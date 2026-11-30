@@ -227,7 +227,6 @@ const makeFoamGeometry = () => {
   const segments = 280;
   const positions: number[] = [];
   const indices: number[] = [];
-  const indices: number[] = [];
   for (let i = 0; i <= segments; i++) {
     const t = i / segments;
     const z = 40 - t * 220;
