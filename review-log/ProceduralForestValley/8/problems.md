@@ -26,3 +26,6 @@
 ## Motion check
 
 Inspect frames 0, 90, 180, 270 and 449, plus the full contact sheet.
+
+
+Round-eight render trigger.
