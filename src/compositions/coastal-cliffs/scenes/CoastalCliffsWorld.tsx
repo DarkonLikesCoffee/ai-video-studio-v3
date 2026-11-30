@@ -449,63 +449,26 @@ const Ocean: React.FC = () => {
   const frame = useCurrentFrame();
   const geometry = useMemo(makeOceanGeometry, []);
   const foam = useMemo(makeFoamGeometry, []);
-  const material = useMemo(() => new THREE.ShaderMaterial({
-    uniforms: {uCoastalTime: {value: 0}},
-    vertexColors: true,
-    side: THREE.DoubleSide,
-    vertexShader: [
-      "attribute vec3 color;",
-      "uniform float uCoastalTime;",
-      "varying vec3 vWaterColor;",
-      "varying vec3 vWaterNormal;",
-      "varying vec3 vWaterPosition;",
-      "varying float vWaterWave;",
-      "void main() {",
-      "  vec3 p = position;",
-      "  float phaseA = p.x * 0.14 + p.z * 0.065 + uCoastalTime * 1.05;",
-      "  float phaseB = p.x * 0.26 - p.z * 0.17 - uCoastalTime * 0.72;",
-      "  float phaseC = p.x * 0.075 + p.z * 0.29 + uCoastalTime * 0.48;",
-      "  float a = sin(phaseA) * 0.58;",
-      "  float b = sin(phaseB) * 0.25;",
-      "  float c = sin(phaseC) * 0.12;",
-      "  float wave = a + b + c;",
-      "  float dx = cos(phaseA) * 0.14 * 0.58 + cos(phaseB) * 0.26 * 0.25 + cos(phaseC) * 0.075 * 0.12;",
-      "  float dz = cos(phaseA) * 0.065 * 0.58 - cos(phaseB) * 0.17 * 0.25 + cos(phaseC) * 0.29 * 0.12;",
-      "  p.y += wave;",
-      "  vWaterColor = color;",
-      "  vWaterNormal = normalize(vec3(-dx, 1.0, -dz));",
-      "  vWaterPosition = p;",
-      "  vWaterWave = wave;",
-      "  gl_Position = projectionMatrix * modelViewMatrix * vec4(p, 1.0);",
-      "}"
-    ].join("\n"),
-    fragmentShader: [
-      "precision highp float;",
-      "uniform float uCoastalTime;",
-      "varying vec3 vWaterColor;",
-      "varying vec3 vWaterNormal;",
-      "varying vec3 vWaterPosition;",
-      "varying float vWaterWave;",
-      "void main() {",
-      "  vec3 n = normalize(vWaterNormal);",
-      "  vec3 lightDir = normalize(vec3(-0.32, 0.86, 0.38));",
-      "  float diffuse = 0.76 + 0.24 * max(dot(n, lightDir), 0.0);",
-      "  float crest = smoothstep(0.18, 0.74, vWaterWave);",
-      "  float ripple = 0.5 + 0.5 * sin(vWaterPosition.x * 0.42 + vWaterPosition.z * 0.31 + uCoastalTime * 1.25);",
-      "  float specular = pow(max(dot(n, normalize(vec3(-0.16, 0.92, 0.36))), 0.0), 18.0);",
-      "  vec3 water = vWaterColor * diffuse;",
-      "  water = mix(water, vec3(0.64, 0.84, 0.85), crest * ripple * 0.23);",
-      "  water += vec3(0.10, 0.19, 0.22) * specular * (0.12 + ripple * 0.16);",
-      "  gl_FragColor = vec4(water, 1.0);",
-      "  #include <tonemapping_fragment>",
-      "  #include <colorspace_fragment>",
-      "}"
-    ].join("\n")
+  const material = useMemo(() => new THREE.MeshPhysicalMaterial({
+    vertexColors: true, roughness: 0.14, metalness: 0.1,
+    clearcoat: 0.94, clearcoatRoughness: 0.11, side: THREE.DoubleSide,
   }), []);
   useLayoutEffect(() => {
-    const timeUniform = material.uniforms.uCoastalTime as {value: number};
-    timeUniform.value = frame / 30;
-  }, [material, frame]);
+    const positions = geometry.getAttribute("position") as THREE.BufferAttribute;
+    const time = frame / 30;
+    for (let index = 0; index < positions.count; index++) {
+      const x = positions.getX(index);
+      const z = positions.getZ(index);
+      const phaseA = x * 0.14 + z * 0.065 + time * 1.05;
+      const phaseB = x * 0.26 - z * 0.17 - time * 0.72;
+      const phaseC = x * 0.075 + z * 0.29 + time * 0.48;
+      const wave = Math.sin(phaseA) * 0.58 + Math.sin(phaseB) * 0.25 + Math.sin(phaseC) * 0.12;
+      positions.setY(index, 0.12 + wave);
+    }
+    positions.needsUpdate = true;
+    geometry.computeVertexNormals();
+    geometry.computeBoundingSphere();
+  }, [geometry, frame]);
   return <>
     <mesh geometry={geometry} material={material} />
     <mesh geometry={foam}>
