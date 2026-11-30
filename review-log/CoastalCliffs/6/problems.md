@@ -14,3 +14,5 @@
 ## Technical
 - Confirm type-check, custom GLSL compilation and WebGL review render.
 - Inspect actual screenshots before accepting the shader.
+
+The first round-6 type-check caught an optional-uniform typing issue; it has been corrected before rerendering.
