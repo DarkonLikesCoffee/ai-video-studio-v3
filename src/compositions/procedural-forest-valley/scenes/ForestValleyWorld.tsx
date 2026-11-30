@@ -207,6 +207,8 @@ const GrassAndFlowers: React.FC = () => {
       dummy.scale.setScalar(flower.scale);
       dummy.updateMatrix();
       stems.current?.setMatrixAt(i, dummy.matrix);
+      dummy.position.y += 0.2 * flower.scale;
+      dummy.updateMatrix();
       heads.current?.setMatrixAt(i, dummy.matrix);
       if (heads.current) heads.current.setColorAt(i, new THREE.Color(flower.color));
     });
