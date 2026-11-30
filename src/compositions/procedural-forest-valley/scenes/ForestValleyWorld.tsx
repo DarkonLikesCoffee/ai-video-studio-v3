@@ -382,13 +382,6 @@ const Mountains: React.FC = () => {
   </group>;
 };
 
-const River: React.FC = () => {
-  const geometry = useMemo(makeRiver, []);
-  return <mesh geometry={geometry} rotation={[0, 0, 0]}>
-    <meshStandardMaterial color="#5c9298" roughness={0.22} metalness={0.18} side={THREE.DoubleSide} />
-  </mesh>;
-};
-
 const BoulderField: React.FC = () => {
   const rocks = useMemo(() => {
     const random = seeded(772);
