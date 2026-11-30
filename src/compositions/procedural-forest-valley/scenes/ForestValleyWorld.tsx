@@ -160,9 +160,9 @@ const Mountains: React.FC = () => {
     const random = seeded(9821);
     return Array.from({length: 19}, (_, i) => ({
       x: -39 + i * 4.35 + (random() - 0.5) * 2.2,
-      z: -54 - random() * 9,
-      height: 9 + random() * 8,
-      width: 3.8 + random() * 2.8,
+      z: -62 - random() * 12,
+      height: 3.8 + random() * 2.8,
+      width: 3.4 + random() * 2.4,
       color: ["#64777b", "#718187", "#566c72"][i % 3]!,
       snow: 0.34 + random() * 0.22,
     }));
