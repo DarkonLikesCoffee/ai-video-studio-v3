@@ -35,3 +35,27 @@ Create each task branch from `main` using the name `review/<slug>`. Push ordinar
 `composition=<id> frames=<comma-separated-frames> round=<n> final=<true|false>`
 
 The metadata identifies the composition and frames to inspect, the review round, and whether to render a final MP4. Commits without `composition=` skip the review-render job. Once the work is approved, merge the review branch into `main` through a pull request.
+
+## Audio and narration
+
+Compositions can use the shared `AudioSystem` from `src/shared/audio/AudioSystem.tsx`.
+It supports one narration track, one music track, independent volume levels, simple
+fade-in/fade-out, and optional music ducking driven by Kokoro word timings.
+
+The current sample narration is configured in `production/narration.json`; edit its
+text, language, voice, or speed to change the DawnBalloon voice-over. The
+`production/narration.example.json` file is a template. The review workflow only
+generates this narration when rendering `DawnBalloon`, so unrelated compositions do
+not spend time downloading or running Kokoro.
+
+For local generation, install `requirements-tts.txt` and run:
+
+```bash
+python scripts/generate-narration.py --config production/narration.json --project-dir . --model-dir ~/.cache/ai-video-studio/kokoro-v1.0
+```
+
+Supported initial settings: Spanish (`es`: `ef_dora`, `em_alex`, `em_santa`)
+and US English (`en-us`: `af_heart`, `af_sarah`). Speed must be between 0.5 and 1.5.
+The generated WAV is ignored by Git; the final rendered MP4 contains the audio.
+When a composition has audio, final review renders are mastered to -16 LUFS / -1.5 dBTP
+and inspected. Silent compositions are allowed and skip audio mastering.
