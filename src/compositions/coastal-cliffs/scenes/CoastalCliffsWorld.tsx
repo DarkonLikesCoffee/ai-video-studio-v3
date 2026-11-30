@@ -445,12 +445,49 @@ const OceanGlints: React.FC = () => {
 };
 
 const Ocean: React.FC = () => {
+  const frame = useCurrentFrame();
   const geometry = useMemo(makeOceanGeometry, []);
   const foam = useMemo(makeFoamGeometry, []);
-  const material = useMemo(() => new THREE.MeshPhysicalMaterial({
-    vertexColors: true, roughness: 0.13, metalness: 0.18,
-    clearcoat: 0.96, clearcoatRoughness: 0.09, side: THREE.DoubleSide,
-  }), []);
+  const material = useMemo(() => {
+    const water = new THREE.MeshPhysicalMaterial({
+      vertexColors: true, roughness: 0.18, metalness: 0.12,
+      clearcoat: 0.9, clearcoatRoughness: 0.13, side: THREE.DoubleSide,
+    });
+    water.onBeforeCompile = (shader) => {
+      shader.uniforms.uCoastalTime = {value: 0};
+      shader.vertexShader = shader.vertexShader.replace(
+        "#include <common>",
+        "#include <common>\nuniform float uCoastalTime;\nvarying float vCoastalWave;"
+      );
+      shader.vertexShader = shader.vertexShader.replace(
+        "#include <begin_vertex>",
+        `#include <begin_vertex>
+        float waveA = sin(position.x * 0.095 + position.z * 0.052 + uCoastalTime * 0.9);
+        float waveB = sin(position.z * 0.18 - position.x * 0.06 - uCoastalTime * 0.62);
+        float waveC = sin(position.x * 0.34 + position.z * 0.28 + uCoastalTime * 0.43);
+        float coastalWave = waveA * 0.28 + waveB * 0.16 + waveC * 0.07;
+        transformed.y += coastalWave;
+        vCoastalWave = coastalWave;`
+      );
+      shader.fragmentShader = shader.fragmentShader.replace(
+        "#include <common>",
+        "#include <common>\nvarying float vCoastalWave;"
+      );
+      shader.fragmentShader = shader.fragmentShader.replace(
+        "#include <color_fragment>",
+        `#include <color_fragment>
+        float waveCrest = smoothstep(0.12, 0.34, vCoastalWave);
+        diffuseColor.rgb = mix(diffuseColor.rgb, diffuseColor.rgb * 1.12 + vec3(0.012, 0.035, 0.045), waveCrest * 0.32);`
+      );
+      water.userData.shader = shader;
+    };
+    water.customProgramCacheKey = () => "coastal-ocean-wave-r1";
+    return water;
+  }, []);
+  useLayoutEffect(() => {
+    const shader = material.userData.shader as {uniforms?: {uCoastalTime?: {value: number}}} | undefined;
+    if (shader?.uniforms?.uCoastalTime) shader.uniforms.uCoastalTime.value = frame / 30;
+  }, [material, frame]);
   return <>
     <mesh geometry={geometry} material={material} />
     <mesh geometry={foam}>
