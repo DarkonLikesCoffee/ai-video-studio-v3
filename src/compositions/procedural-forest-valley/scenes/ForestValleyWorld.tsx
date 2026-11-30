@@ -26,7 +26,7 @@ const seeded = (seed: number) => {
 };
 
 const makeTerrain = () => {
-  const geometry = new THREE.PlaneGeometry(120, 180, 160, 260);
+  const geometry = new THREE.PlaneGeometry(120, 210, 160, 300);
   geometry.rotateX(-Math.PI / 2);
   const positions = geometry.attributes.position as THREE.BufferAttribute;
   const colors: number[] = [];
@@ -37,7 +37,8 @@ const makeTerrain = () => {
   for (let i = 0; i < positions.count; i++) {
     const x = positions.getX(i);
     const z = positions.getZ(i);
-    const y = terrainHeight(x, z);
+    const worldZ = z - 55;
+    const y = terrainHeight(x, worldZ);
     positions.setY(i, y);
     const elevation = THREE.MathUtils.clamp((y - 0.2) / 11.5, 0, 1);
     const color = elevation < 0.68
@@ -53,12 +54,12 @@ const makeTerrain = () => {
 };
 
 const makeRiver = () => {
-  const segments = 260;
+  const segments = 320;
   const positions: number[] = [];
   const indices: number[] = [];
   for (let i = 0; i <= segments; i++) {
     const t = i / segments;
-    const z = 37 - t * 155;
+    const z = 37 - t * 185;
     const x = Math.sin(z * 0.105) * 2.35 + Math.sin(z * 0.23) * 0.55;
     const nextZ = z - 0.08;
     const nextX = Math.sin(nextZ * 0.105) * 2.35 + Math.sin(nextZ * 0.23) * 0.55;
@@ -85,7 +86,7 @@ const makeRiver = () => {
 
 const Terrain: React.FC = () => {
   const geometry = useMemo(makeTerrain, []);
-  return <mesh geometry={geometry} position={[0, 0, -35]} receiveShadow={false}>
+  return <mesh geometry={geometry} position={[0, 0, -55]} receiveShadow={false}>
     <meshStandardMaterial vertexColors roughness={1} metalness={0} />
   </mesh>;
 };
@@ -97,7 +98,7 @@ const makeTrees = (): TreePoint[] => {
   return Array.from({length: 460}, () => {
     const side = random() > 0.5 ? 1 : -1;
     const x = side * (5.8 + random() * 24);
-    const z = -108 + random() * 153;
+    const z = -145 + random() * 190;
     return {
       x, y: terrainHeight(x, z) - 0.08, z,
       scale: 0.82 + random() * 0.72,
@@ -200,7 +201,7 @@ const Mountains: React.FC = () => {
     const random = seeded(9821);
     return Array.from({length: 17}, (_, i) => ({
       x: -42 + i * 5.25 + (random() - 0.5) * 3.2,
-      z: -72 - random() * 30,
+      z: -68 - random() * 34,
       height: 3.8 + random() * 4.8,
       width: 5.2 + random() * 3.8,
       depth: 4.2 + random() * 3.4,
@@ -283,7 +284,7 @@ const CameraFlight: React.FC = () => {
 export const ForestValleyWorld: React.FC = () => <>
   <ThreeCanvas width={1920} height={1080} camera={{position: [18, 14, 28], fov: 47, near: 0.1, far: 180}}>
     <color attach="background" args={["#b7c9c9"]} />
-    <fog attach="fog" args={["#b7c9c9", 28, 105]} />
+    <fog attach="fog" args={["#b7c9c9", 28, 125]} />
     <hemisphereLight args={["#e2edf0", "#354b3c", 1.15]} />
     <ambientLight intensity={0.38} />
     <directionalLight position={[-18, 26, 12]} intensity={2.25} color="#ffe4c1" />
