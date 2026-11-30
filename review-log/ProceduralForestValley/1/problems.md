@@ -1,15 +1,17 @@
 # ProceduralForestValley — review round 1
 
-## Preliminary visual risks to verify against rendered frames
+## Visual problems (ranked)
 
-1. **Landscape readability:** Confirm the procedural height field reads as a broad valley with a clear open floor, rather than a flat green plane or steep uniform walls.
-2. **River visibility and continuity:** Confirm the ribbon stays on top of the terrain, remains visible through the camera move, and does not appear as a floating strip or disappear behind the foreground.
-3. **Forest and mountain depth:** Confirm the instanced trees, nearby boulders, distant mountain silhouettes, and cloud bank separate into readable depth layers without obscuring the river corridor.
+1. **Camera collides with the mountain range at the end.** Frame 449 is almost entirely blocked by huge foreground mountain faces. The camera path reaches the mountain geometry instead of completing the valley reveal.
+2. **The mountain range dominates the composition.** In frames 000 and 180, the repeated oversized cone peaks read as a wall of spikes rather than distant mountains and flatten the sense of scale.
+3. **The forest is too sparse for a forest valley.** The open slopes read as scattered low-poly tree props; increase density and scale variation while preserving the river corridor.
 
 ## Motion check
 
-The camera faces generally down-valley toward the distant mountain range and travels forward along the river corridor, with a gentle lateral drift from right to left. The environment is intentionally stationary so camera parallax communicates movement.
+The camera faces down-valley and travels forward along the river corridor. The camera motion is real, but the end position is invalid because the view intersects the mountain geometry.
 
 ## Technical issues
 
-Pending CI type-check and WebGL frame render. These are hypotheses before inspection, not confirmed defects.
+- TypeScript check passed.
+- Five still frames and the contact sheet rendered successfully under WebGL.
+- No render/runtime error was reported.
