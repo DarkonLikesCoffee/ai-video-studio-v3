@@ -155,29 +155,68 @@ const Forest: React.FC = () => {
   </>;
 };
 
+const makeMountainGeometry = (seed: number) => {
+  const random = seeded(seed);
+  const baseCount = 9;
+  const ridgeCount = 7;
+  const vertices: number[] = [];
+  const indices: number[] = [];
+  const base: [number, number, number][] = [];
+  const ridge: [number, number, number][] = [];
+
+  for (let i = 0; i < baseCount; i++) {
+    const angle = (i / baseCount) * Math.PI * 2;
+    const radius = 0.82 + random() * 0.28;
+    base.push([Math.cos(angle) * radius, (random() - 0.5) * 0.06, Math.sin(angle) * radius]);
+  }
+  for (let i = 0; i < ridgeCount; i++) {
+    const angle = (i / ridgeCount) * Math.PI * 2 + 0.18;
+    const radius = 0.28 + random() * 0.24;
+    ridge.push([Math.cos(angle) * radius, 0.68 + random() * 0.29, Math.sin(angle) * radius]);
+  }
+  const rings = [base, ridge];
+  rings.forEach((ring) => ring.forEach(([x, y, z]) => vertices.push(x, y, z)));
+  const summitIndex = vertices.length / 3;
+  vertices.push((random() - 0.5) * 0.22, 0.78 + random() * 0.22, (random() - 0.5) * 0.22);
+
+  for (let i = 0; i < baseCount; i++) {
+    const next = (i + 1) % baseCount;
+    indices.push(i, next, baseCount + (i % ridgeCount));
+    indices.push(next, baseCount + ((i + 1) % ridgeCount), baseCount + (i % ridgeCount));
+  }
+  for (let i = 0; i < ridgeCount; i++) {
+    indices.push(baseCount + i, baseCount + ((i + 1) % ridgeCount), summitIndex);
+  }
+
+  const geometry = new THREE.BufferGeometry();
+  geometry.setAttribute("position", new THREE.Float32BufferAttribute(vertices, 3));
+  geometry.setIndex(indices);
+  geometry.computeVertexNormals();
+  return geometry;
+};
+
 const Mountains: React.FC = () => {
   const peaks = useMemo(() => {
     const random = seeded(9821);
-    return Array.from({length: 19}, (_, i) => ({
-      x: -39 + i * 4.35 + (random() - 0.5) * 2.2,
-      z: -62 - random() * 12,
-      height: 3.8 + random() * 2.8,
-      width: 3.4 + random() * 2.4,
-      color: ["#64777b", "#718187", "#566c72"][i % 3]!,
-      snow: 0.34 + random() * 0.22,
+    return Array.from({length: 17}, (_, i) => ({
+      x: -47 + i * 5.9 + (random() - 0.5) * 3.2,
+      z: -84 - random() * 24,
+      height: 2.8 + random() * 3.8,
+      width: 5.2 + random() * 3.8,
+      depth: 4.2 + random() * 3.4,
+      color: ["#64777b", "#718187", "#566c72", "#7b8988"][i % 4]!,
+      geometry: makeMountainGeometry(1500 + i * 71),
     }));
   }, []);
   return <group>
-    {peaks.map((peak, i) => <group key={i} position={[peak.x, 0, peak.z]}>
-      <mesh position={[0, peak.height / 2 + 1.8, 0]} scale={[peak.width, peak.height, peak.width * 0.72]}>
-        <coneGeometry args={[1, 2, 6, 1]} />
-        <meshStandardMaterial color={peak.color} roughness={1} flatShading />
-      </mesh>
-      <mesh position={[0, peak.height * (1 - peak.snow) + 2.1, 0]} scale={[peak.width * 0.43, peak.height * peak.snow, peak.width * 0.32]}>
-        <coneGeometry args={[1, 2, 6, 1]} />
-        <meshStandardMaterial color="#d5ddda" roughness={0.95} flatShading />
-      </mesh>
-    </group>)}
+    {peaks.map((peak, i) => <mesh
+      key={i}
+      geometry={peak.geometry}
+      position={[peak.x, 0, peak.z]}
+      scale={[peak.width, peak.height, peak.depth]}
+    >
+      <meshStandardMaterial color={peak.color} roughness={1} flatShading />
+    </mesh>)}
   </group>;
 };
 
