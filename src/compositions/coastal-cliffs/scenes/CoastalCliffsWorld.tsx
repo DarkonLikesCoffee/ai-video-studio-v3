@@ -83,6 +83,7 @@ const makeCliffGeometry = () => {
   const levels = 28;
   const positions: number[] = [];
   const colors: number[] = [];
+  const uvs: number[] = [];
   const indices: number[] = [];
   const top = new THREE.Color("#c6b28d");
   const middle = new THREE.Color("#967f65");
@@ -104,6 +105,7 @@ const makeCliffGeometry = () => {
         + Math.sin(t * 36 + z * 0.09) * 0.2 * smoothstep(0.08, 0.4, t)
         + Math.sin(z * 0.24 + row * 1.7) * 0.1 * (1 - t);
       positions.push(x, y, z + Math.sin(z * 0.42 + row) * 0.08 * t);
+      uvs.push((column / segments) * 8, t * 3.2);
       const color = top.clone().lerp(middle, smoothstep(0.05, 0.62, t))
         .lerp(lower, smoothstep(0.55, 1, t) * 0.72);
       const shade = Math.sin(t * 58 + z * 0.075) * 0.075
@@ -121,10 +123,35 @@ const makeCliffGeometry = () => {
   const geometry = new THREE.BufferGeometry();
   geometry.setAttribute("position", new THREE.Float32BufferAttribute(positions, 3));
   geometry.setAttribute("color", new THREE.Float32BufferAttribute(colors, 3));
+  geometry.setAttribute("uv", new THREE.Float32BufferAttribute(uvs, 2));
   geometry.setIndex(indices);
   geometry.computeVertexNormals();
   geometry.computeBoundingSphere();
   return geometry;
+};
+
+const makeCliffTexture = () => {
+  const size = 128;
+  const data = new Uint8Array(size * size * 4);
+  const random = seeded(8019);
+  for (let y = 0; y < size; y++) {
+    for (let x = 0; x < size; x++) {
+      const band = Math.sin(y * 0.54 + Math.sin(x * 0.07) * 2.2) * 8;
+      const grain = (random() - 0.5) * 26 + Math.sin(x * 0.31 + y * 0.17) * 5;
+      const value = THREE.MathUtils.clamp(166 + band + grain, 0, 255);
+      const offset = (y * size + x) * 4;
+      data[offset] = value;
+      data[offset + 1] = THREE.MathUtils.clamp(value * 0.94, 0, 255);
+      data[offset + 2] = THREE.MathUtils.clamp(value * 0.84, 0, 255);
+      data[offset + 3] = 255;
+    }
+  }
+  const texture = new THREE.DataTexture(data, size, size, THREE.RGBAFormat);
+  texture.wrapS = THREE.RepeatWrapping;
+  texture.wrapT = THREE.RepeatWrapping;
+  texture.colorSpace = THREE.SRGBColorSpace;
+  texture.needsUpdate = true;
+  return texture;
 };
 
 const makeOceanGeometry = () => {
@@ -147,9 +174,9 @@ const makeOceanGeometry = () => {
         + Math.sin(z * 0.18 - x * 0.06) * 0.085
         + Math.sin(x * 0.34 + z * 0.28) * 0.035;
       positions.push(x, 0.12 + wave, z);
-      const nearCoast = smoothstep(-88, -7, x);
-      const color = deep.clone().lerp(blue, smoothstep(-128, -48, x))
-        .lerp(shallow, nearCoast * 0.72);
+      const depth = smoothstep(4, 82, coastX(z) - x);
+      const color = shallow.clone().lerp(blue, depth * 0.58)
+        .lerp(deep, depth * 0.72);
       color.multiplyScalar(0.96 + 0.035 * Math.sin(z * 0.27 + x * 0.12));
       colors.push(color.r, color.g, color.b);
       if (row < rows && column < columns) {
@@ -197,7 +224,7 @@ type PlantPoint = {x: number; y: number; z: number; scale: number; rotation: num
 const makeGrassPoints = (): PlantPoint[] => {
   const random = seeded(913);
   const palette = ["#6e8951", "#91a45e", "#b3a767", "#7d9655"];
-  return Array.from({length: 520}, () => {
+  return Array.from({length: 420}, () => {
     const z = -116 + random() * 144;
     const x = coastX(z) + 2.5 + random() * 27;
     return {
@@ -336,9 +363,10 @@ const CliffRocks: React.FC = () => {
 };
 
 const OceanGlints: React.FC = () => {
+  const frame = useCurrentFrame();
   const points = useMemo(() => {
     const random = seeded(9241);
-    return Array.from({length: 155}, () => {
+    return Array.from({length: 220}, () => {
       const z = -122 + random() * 166;
       const x = -112 + random() * (coastX(z) + 105);
       return {x, z, scale: 0.35 + random() * 1.2, rotation: random() * Math.PI};
@@ -350,7 +378,8 @@ const OceanGlints: React.FC = () => {
   useLayoutEffect(() => {
     const dummy = new THREE.Object3D();
     points.forEach((point, index) => {
-      dummy.position.set(point.x, 0.205, point.z);
+      const z = -122 + ((point.z + frame * 0.055 + 122) % 166);
+      dummy.position.set(point.x, 0.205, z);
       dummy.rotation.set(-Math.PI / 2, 0, point.rotation);
       dummy.scale.set(point.scale, 0.7 + point.scale * 0.15, 1);
       dummy.updateMatrix();
@@ -360,7 +389,7 @@ const OceanGlints: React.FC = () => {
       ref.current.instanceMatrix.needsUpdate = true;
       ref.current.computeBoundingSphere();
     }
-  }, [points]);
+  }, [points, frame]);
   return <instancedMesh ref={ref} args={[geometry, material, points.length]} />;
 };
 
@@ -383,12 +412,13 @@ const Ocean: React.FC = () => {
 const Coast: React.FC = () => {
   const land = useMemo(makeLandGeometry, []);
   const cliff = useMemo(makeCliffGeometry, []);
+  const texture = useMemo(makeCliffTexture, []);
   return <>
     <mesh geometry={land}>
       <meshStandardMaterial vertexColors roughness={0.96} metalness={0} side={THREE.DoubleSide} />
     </mesh>
     <mesh geometry={cliff}>
-      <meshStandardMaterial vertexColors roughness={0.98} metalness={0} flatShading side={THREE.DoubleSide} />
+      <meshStandardMaterial map={texture} vertexColors roughness={0.98} metalness={0} flatShading side={THREE.DoubleSide} />
     </mesh>
     <CliffRocks />
     <Vegetation />
@@ -417,8 +447,8 @@ const SeaStacks: React.FC = () => {
 };
 
 const Lighthouse: React.FC = () => {
-  const z = -39;
-  const x = coastX(z) + 14;
+  const z = -82;
+  const x = coastX(z) + 8.5;
   const y = landHeight(x, z);
   const frame = useCurrentFrame();
   const sweep = frame * 0.012;
@@ -513,21 +543,17 @@ const CoastalCamera: React.FC = () => {
   const {durationInFrames} = useVideoConfig();
   const {camera} = useThree();
   const t = smoothstep(0, 1, frame / Math.max(1, durationInFrames - 1));
-  camera.position.set(
-    THREE.MathUtils.lerp(-24, -23, t),
-    THREE.MathUtils.lerp(16, 18, t),
-    THREE.MathUtils.lerp(33, -58, t),
-  );
-  camera.lookAt(
-    THREE.MathUtils.lerp(-1, -3.5, t),
-    THREE.MathUtils.lerp(6.8, 8, t),
-    THREE.MathUtils.lerp(-9, -43, t),
-  );
+  const cameraZ = THREE.MathUtils.lerp(35, -62, t);
+  const targetZ = cameraZ - 22;
+  const cameraEdge = coastX(cameraZ);
+  const targetEdge = coastX(targetZ);
+  camera.position.set(cameraEdge - 23, THREE.MathUtils.lerp(17, 19, t), cameraZ);
+  camera.lookAt(targetEdge + 3.5, THREE.MathUtils.lerp(7.2, 8.2, t), targetZ);
   return null;
 };
 
 export const CoastalCliffsWorld: React.FC = () => {
-  return <ThreeCanvas width={1920} height={1080} camera={{position: [-24, 16, 33], fov: 46}}>
+  return <ThreeCanvas width={1920} height={1080} camera={{position: [-26, 17, 35], fov: 46}}>
     <color attach="background" args={["#a9d1e2"]} />
     <fog attach="fog" args={["#a9d1e2", 85, 205]} />
     <hemisphereLight args={["#e4f4ff", "#6b785c", 1.28]} />
