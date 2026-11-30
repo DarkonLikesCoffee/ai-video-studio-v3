@@ -333,16 +333,16 @@ const Vegetation: React.FC = () => {
 const CliffRocks: React.FC = () => {
   const points = useMemo(() => {
     const random = seeded(662);
-    return Array.from({length: 82}, () => {
+    return Array.from({length: 64}, () => {
       const z = -124 + random() * 158;
-      const x = coastX(z) + 1.0 + random() * 3.6;
-      const scale = 0.22 + random() * 0.72;
+      const x = coastX(z) + 1.8 + random() * 7.6;
+      const scale = 0.18 + random() * 0.54;
       return {x, y: landHeight(x, z) - scale * 0.1, z, scale, rotation: random() * Math.PI * 2, shade: 0.86 + random() * 0.24};
     });
   }, []);
   const ref = useRef<THREE.InstancedMesh | null>(null);
   const geometry = useMemo(() => new THREE.IcosahedronGeometry(1, 1), []);
-  const material = useMemo(() => new THREE.MeshStandardMaterial({color: "#9b927c", roughness: 0.98, flatShading: true}), []);
+  const material = useMemo(() => new THREE.MeshStandardMaterial({color: "#b0a187", roughness: 0.98, flatShading: true}), []);
   useLayoutEffect(() => {
     const dummy = new THREE.Object3D();
     points.forEach((point, index) => {
@@ -351,7 +351,7 @@ const CliffRocks: React.FC = () => {
       dummy.scale.set(point.scale * 1.25, point.scale * 0.62, point.scale * 0.92);
       dummy.updateMatrix();
       ref.current?.setMatrixAt(index, dummy.matrix);
-      ref.current?.setColorAt(index, new THREE.Color("#a49a83").multiplyScalar(point.shade));
+      ref.current?.setColorAt(index, new THREE.Color("#b5a68d").multiplyScalar(point.shade));
     });
     if (ref.current) {
       ref.current.instanceMatrix.needsUpdate = true;
