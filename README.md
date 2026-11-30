@@ -42,17 +42,11 @@ Compositions can use the shared `AudioSystem` from `src/shared/audio/AudioSystem
 It supports one narration track, one music track, independent volume levels, simple
 fade-in/fade-out, and optional music ducking driven by Kokoro word timings.
 
-To enable generated narration for a review render:
-
-1. Copy `production/narration.example.json` to `production/narration.json`.
-2. Replace the example text and choose a supported language/voice.
-3. Push the change to a `review/**` branch. The review workflow downloads/caches
-   Kokoro ONNX model files, generates `public/audio/narration.wav`, and writes
-   word/speech timing data to `src/generated/narration-alignment.ts` before Remotion renders. Final review MP4s are loudness-mastered to -16 LUFS / -1.5 dBTP and checked for both audio and video streams.
-4. The generated WAV is ignored by Git; the final rendered MP4 contains the audio.
-
-Supported initial settings: Spanish (`es`: `ef_dora`, `em_alex`, `em_santa`)
-and US English (`en-us`: `af_heart`, `af_sarah`). Speed must be between 0.5 and 1.5.
+The current sample narration is configured in `production/narration.json`; edit its
+text, language, voice, or speed to change the DawnBalloon voice-over. The
+`production/narration.example.json` file is a template. The review workflow only
+generates this narration when rendering `DawnBalloon`, so unrelated compositions do
+not spend time downloading or running Kokoro.
 
 For local generation, install `requirements-tts.txt` and run:
 
@@ -60,3 +54,8 @@ For local generation, install `requirements-tts.txt` and run:
 python scripts/generate-narration.py --config production/narration.json --project-dir . --model-dir ~/.cache/ai-video-studio/kokoro-v1.0
 ```
 
+Supported initial settings: Spanish (`es`: `ef_dora`, `em_alex`, `em_santa`)
+and US English (`en-us`: `af_heart`, `af_sarah`). Speed must be between 0.5 and 1.5.
+The generated WAV is ignored by Git; the final rendered MP4 contains the audio.
+When a composition has audio, final review renders are mastered to -16 LUFS / -1.5 dBTP
+and inspected. Silent compositions are allowed and skip audio mastering.
