@@ -7,8 +7,8 @@
 ## Scene 01 — The valley flythrough (450 frames / 15 seconds / 30 fps)
 
 - **Story:** Reveal a broad mountain valley, descend toward its open river corridor, then travel forward between forested slopes toward the distant peaks.
-- **Palette:** Cool blue-grey sky and haze; deep evergreen forest; muted olive and slate terrain; restrained pale snow; blue-green river; warm late-afternoon sunlight.
-- **Environment:** Height-field terrain with an open central valley, irregular custom-mesh mountain ridges at multiple depths, deterministic instanced pine forest, boulders, a procedural river ribbon, and layered cloud banks.
+- **Palette:** Clear warm-blue sky; sunlit meadow greens; varied grass and wildflower colors; natural stone and mountain tones; bright blue-green river; warm golden daylight.
+- **Environment:** Height-field terrain with procedural surface color variation, instanced grass and wildflowers, an open central river corridor, terrain-conforming mountain bases on the outer slopes, instanced pine forest, boulders, a procedural river ribbon, and clustered volumetric cloud forms.
 - **Camera:** One continuous eased-feeling spline flight from a high wide establishing view into a lower forward glide. The camera looks along the river corridor throughout.
 - **Motion:** Continuous camera translation; clouds and terrain remain spatially stable to make parallax legible. No character or narration in this environment-only test.
 - **Sound:** Silent visual test; audio is intentionally out of scope.
