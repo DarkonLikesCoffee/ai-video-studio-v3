@@ -198,13 +198,13 @@ const makeOceanGeometry = () => {
     for (let column = 0; column <= columns; column++) {
       const u = column / columns;
       const x = -148 + u * 156;
-      const wave = Math.sin(x * 0.095 + z * 0.052) * 0.29
-        + Math.sin(z * 0.18 - x * 0.06) * 0.17
-        + Math.sin(x * 0.34 + z * 0.28) * 0.07;
+      const wave = Math.sin(x * 0.095 + z * 0.052) * 0.42
+        + Math.sin(z * 0.18 - x * 0.06) * 0.24
+        + Math.sin(x * 0.34 + z * 0.28) * 0.1;
       positions.push(x, 0.12 + wave, z);
-      const depth = smoothstep(4, 82, coastX(z) - x);
-      const color = shallow.clone().lerp(blue, depth * 0.58)
-        .lerp(deep, depth * 0.72);
+      const depth = smoothstep(0, 38, coastX(z) - x);
+      const color = shallow.clone().lerp(blue, depth * 0.68)
+        .lerp(deep, depth * 0.62);
       color.multiplyScalar(0.91 + 0.075 * Math.sin(z * 0.27 + x * 0.12) + 0.025 * Math.sin(x * 0.43 - z * 0.19));
       colors.push(color.r, color.g, color.b);
       if (row < rows && column < columns) {
@@ -462,7 +462,7 @@ const Ocean: React.FC = () => {
       const phaseA = x * 0.14 + z * 0.065 + time * 1.05;
       const phaseB = x * 0.26 - z * 0.17 - time * 0.72;
       const phaseC = x * 0.075 + z * 0.29 + time * 0.48;
-      const wave = Math.sin(phaseA) * 0.58 + Math.sin(phaseB) * 0.25 + Math.sin(phaseC) * 0.12;
+      const wave = Math.sin(phaseA) * 0.92 + Math.sin(phaseB) * 0.42 + Math.sin(phaseC) * 0.18;
       positions.setY(index, 0.12 + wave);
     }
     positions.needsUpdate = true;
@@ -497,11 +497,11 @@ const Coast: React.FC = () => {
 
 const SeaStacks: React.FC = () => {
   const stacks = [
-    {offset: -34, y: 0.9, z: 10, scale: [1.55, 1.2, 1.9] as [number, number, number]},
-    {offset: -37, y: 0.75, z: -9, scale: [1.3, 1.0, 1.6] as [number, number, number]},
-    {offset: -31, y: 1.1, z: -34, scale: [1.7, 1.8, 1.9] as [number, number, number]},
-    {offset: -40, y: 0.7, z: -54, scale: [1.2, 0.95, 1.5] as [number, number, number]},
-    {offset: -35, y: 0.85, z: -82, scale: [1.55, 1.3, 1.9] as [number, number, number]},
+    {offset: -18, y: 0.9, z: 10, scale: [1.35, 1.15, 1.65] as [number, number, number]},
+    {offset: -21, y: 0.75, z: -9, scale: [1.15, 0.95, 1.4] as [number, number, number]},
+    {offset: -16, y: 1.0, z: -34, scale: [1.45, 1.55, 1.6] as [number, number, number]},
+    {offset: -23, y: 0.7, z: -54, scale: [1.1, 0.9, 1.3] as [number, number, number]},
+    {offset: -19, y: 0.85, z: -82, scale: [1.35, 1.2, 1.6] as [number, number, number]},
   ];
   const geometry = useMemo(() => new THREE.DodecahedronGeometry(1, 1), []);
   return <group>
@@ -617,13 +617,13 @@ const CoastalCamera: React.FC = () => {
   const targetZ = cameraZ - 22;
   const cameraEdge = coastX(cameraZ);
   const targetEdge = coastX(targetZ);
-  camera.position.set(cameraEdge - 23, THREE.MathUtils.lerp(17, 19, t), cameraZ);
-  camera.lookAt(targetEdge + 3.5, THREE.MathUtils.lerp(7.2, 8.2, t), targetZ);
+  camera.position.set(cameraEdge - 34, THREE.MathUtils.lerp(23, 25, t), cameraZ);
+  camera.lookAt(targetEdge + 2.2, THREE.MathUtils.lerp(7.4, 8.2, t), targetZ);
   return null;
 };
 
 export const CoastalCliffsWorld: React.FC = () => {
-  return <ThreeCanvas width={1920} height={1080} camera={{position: [-26, 17, 35], fov: 46}}>
+  return <ThreeCanvas width={1920} height={1080} camera={{position: [-37, 23, 35], fov: 50}}>
     <color attach="background" args={["#a9d1e2"]} />
     <fog attach="fog" args={["#a9d1e2", 85, 205]} />
     <hemisphereLight args={["#e4f4ff", "#8b896d", 1.62]} />
