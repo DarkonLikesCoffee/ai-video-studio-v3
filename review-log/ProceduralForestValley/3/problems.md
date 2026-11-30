@@ -19,3 +19,5 @@ Inspect frames 0, 90, 180, 270 and 449. The camera must complete the forward fli
 ## Technical issues
 
 Pending third-round render and frame inspection.
+
+Review render requested after the third-round scene changes.
