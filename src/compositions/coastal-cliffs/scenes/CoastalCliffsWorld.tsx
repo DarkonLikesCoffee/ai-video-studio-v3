@@ -250,7 +250,7 @@ type PlantPoint = {x: number; y: number; z: number; scale: number; rotation: num
 
 const makeGrassPoints = (): PlantPoint[] => {
   const random = seeded(913);
-  const palette = ["#496c42", "#5d7b48", "#71894c", "#627f4a"];
+  const palette = ["#3c633f", "#527645", "#68864a", "#5b7d43"];
   const clusters = Array.from({length: 8}, () => {
     const z = -112 + random() * 128;
     return {x: coastX(z) + 6 + random() * 13, z};
@@ -315,12 +315,19 @@ const Vegetation: React.FC = () => {
   useLayoutEffect(() => {
     const dummy = new THREE.Object3D();
     grass.forEach((point, index) => {
-      dummy.position.set(point.x, point.y + point.scale * 0.42, point.z);
-      dummy.rotation.set(0, point.rotation, 0);
-      dummy.scale.set(point.scale * 1.05, point.scale * 1.12, point.scale * 0.92);
-      dummy.updateMatrix();
-      grassRef.current?.setMatrixAt(index, dummy.matrix);
-      grassRef.current?.setColorAt(index, new THREE.Color(point.color));
+      const clumps: Array<[number, number, number, number]> = [
+        [-0.32, 0.26, 0.04, 0.78],
+        [0.28, 0.34, -0.08, 0.86],
+        [0.02, 0.42, 0.28, 0.72],
+      ];
+      clumps.forEach(([ox, oy, oz, size], clump) => {
+        dummy.position.set(point.x + ox * point.scale, point.y + oy * point.scale, point.z + oz * point.scale);
+        dummy.rotation.set(0, point.rotation + clump * 1.1, 0);
+        dummy.scale.set(point.scale * size * 0.9, point.scale * size * 0.88, point.scale * size * 0.82);
+        dummy.updateMatrix();
+        grassRef.current?.setMatrixAt(index * 3 + clump, dummy.matrix);
+        grassRef.current?.setColorAt(index * 3 + clump, new THREE.Color(point.color).multiplyScalar(0.94 + clump * 0.035));
+      });
     });
     flowers.forEach((point, index) => {
       dummy.position.set(point.x, point.y + point.scale * 0.44, point.z);
@@ -345,7 +352,7 @@ const Vegetation: React.FC = () => {
         treeRef.current?.setColorAt(index * 3 + crown, new THREE.Color(point.color).multiplyScalar(0.96 + crown * 0.035));
       });
       dummy.position.set(point.x, point.y + point.scale * 0.78, point.z);
-      dummy.scale.set(point.scale * 0.19, point.scale * 1.7, point.scale * 0.19);
+      dummy.scale.set(point.scale * 0.48, point.scale * 1.7, point.scale * 0.48);
       dummy.updateMatrix();
       trunkRef.current?.setMatrixAt(index, dummy.matrix);
     });
@@ -357,7 +364,7 @@ const Vegetation: React.FC = () => {
     }
   }, [grass, flowers, trees]);
 
-  const grassGeometry = useMemo(() => new THREE.SphereGeometry(0.46, 8, 6), []);
+  const grassGeometry = useMemo(() => new THREE.IcosahedronGeometry(0.48, 1), []);
   const flowerGeometry = useMemo(() => new THREE.SphereGeometry(0.095, 7, 6), []);
   const treeGeometry = useMemo(() => new THREE.SphereGeometry(0.78, 8, 6), []);
   const trunkGeometry = useMemo(() => new THREE.CylinderGeometry(0.12, 0.2, 1.4, 7), []);
@@ -367,7 +374,7 @@ const Vegetation: React.FC = () => {
   const trunkMaterial = useMemo(() => new THREE.MeshStandardMaterial({color: "#68513a", roughness: 1}), []);
 
   return <>
-    <instancedMesh ref={grassRef} args={[grassGeometry, grassMaterial, grass.length]} />
+    <instancedMesh ref={grassRef} args={[grassGeometry, grassMaterial, grass.length * 3]} />
     <instancedMesh ref={flowerRef} args={[flowerGeometry, flowerMaterial, flowers.length]} />
     <instancedMesh ref={treeRef} args={[treeGeometry, treeMaterial, trees.length * 3]} />
     <instancedMesh ref={trunkRef} args={[trunkGeometry, trunkMaterial, trees.length]} />
@@ -472,15 +479,15 @@ const Coast: React.FC = () => {
 
 const SeaStacks: React.FC = () => {
   const stacks = [
-    {x: -27, y: 1.3, z: 10, scale: [2.55, 1.85, 2.9] as [number, number, number]},
-    {x: -34, y: 0.95, z: -9, scale: [1.75, 1.25, 2.25] as [number, number, number]},
-    {x: -20, y: 1.65, z: -34, scale: [2.25, 2.6, 2.55] as [number, number, number]},
-    {x: -38, y: 0.9, z: -54, scale: [1.7, 1.35, 2.05] as [number, number, number]},
-    {x: -25, y: 1.2, z: -82, scale: [2.4, 1.75, 2.85] as [number, number, number]},
+    {offset: -42, y: 1.05, z: 10, scale: [2.3, 1.7, 2.7] as [number, number, number]},
+    {offset: -51, y: 0.85, z: -9, scale: [1.6, 1.25, 2.0] as [number, number, number]},
+    {offset: -38, y: 1.35, z: -34, scale: [2.0, 2.3, 2.3] as [number, number, number]},
+    {offset: -55, y: 0.8, z: -54, scale: [1.5, 1.2, 1.8] as [number, number, number]},
+    {offset: -44, y: 1.0, z: -82, scale: [2.1, 1.6, 2.5] as [number, number, number]},
   ];
   const geometry = useMemo(() => new THREE.DodecahedronGeometry(1, 1), []);
   return <group>
-    {stacks.map((stack, index) => <group key={index} position={[stack.x, stack.y, stack.z]} scale={stack.scale}>
+    {stacks.map((stack, index) => <group key={index} position={[coastX(stack.z) + stack.offset, stack.y, stack.z]} scale={stack.scale}>
       <mesh geometry={geometry} rotation={[0.1 * index, 0.4 * index, 0.2]} position={[0, 0, 0]}>
         <meshStandardMaterial color={index % 2 ? "#716d5f" : "#877b68"} roughness={1} flatShading />
       </mesh>
