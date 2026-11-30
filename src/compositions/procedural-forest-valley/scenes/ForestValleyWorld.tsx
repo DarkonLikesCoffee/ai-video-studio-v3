@@ -141,23 +141,17 @@ const Forest: React.FC = () => {
     });
   }, [trees]);
   const count = trees.length;
+  const trunkGeometry = useMemo(() => new THREE.CylinderGeometry(0.075, 0.13, 1, 5), []);
+  const lowerGeometry = useMemo(() => new THREE.ConeGeometry(0.78, 1.45, 7), []);
+  const middleGeometry = useMemo(() => new THREE.ConeGeometry(0.62, 1.28, 7), []);
+  const upperGeometry = useMemo(() => new THREE.ConeGeometry(0.43, 1.08, 7), []);
+  const trunkMaterial = useMemo(() => new THREE.MeshStandardMaterial({color:"#594a38", roughness:1}), []);
+  const foliageMaterial = useMemo(() => new THREE.MeshStandardMaterial({color:"#ffffff", roughness:1, flatShading:true}), []);
   return <>
-    <instancedMesh ref={trunk} args={[undefined as unknown as THREE.BufferGeometry, undefined as unknown as THREE.Material, count]}>
-      <cylinderGeometry args={[0.075, 0.13, 1, 5]} />
-      <meshStandardMaterial color="#594a38" roughness={1} />
-    </instancedMesh>
-    <instancedMesh ref={lower} args={[undefined as unknown as THREE.BufferGeometry, undefined as unknown as THREE.Material, count]}>
-      <coneGeometry args={[0.78, 1.45, 7]} />
-      <meshStandardMaterial color="#34533f" roughness={1} flatShading />
-    </instancedMesh>
-    <instancedMesh ref={middle} args={[undefined as unknown as THREE.BufferGeometry, undefined as unknown as THREE.Material, count]}>
-      <coneGeometry args={[0.62, 1.28, 7]} />
-      <meshStandardMaterial color="#34533f" roughness={1} flatShading />
-    </instancedMesh>
-    <instancedMesh ref={upper} args={[undefined as unknown as THREE.BufferGeometry, undefined as unknown as THREE.Material, count]}>
-      <coneGeometry args={[0.43, 1.08, 7]} />
-      <meshStandardMaterial color="#34533f" roughness={1} flatShading />
-    </instancedMesh>
+    <instancedMesh ref={trunk} args={[trunkGeometry, trunkMaterial, count]} />
+    <instancedMesh ref={lower} args={[lowerGeometry, foliageMaterial, count]} />
+    <instancedMesh ref={middle} args={[middleGeometry, foliageMaterial, count]} />
+    <instancedMesh ref={upper} args={[upperGeometry, foliageMaterial, count]} />
   </>;
 };
 
