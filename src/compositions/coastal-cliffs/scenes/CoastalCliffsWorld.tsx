@@ -454,6 +454,7 @@ const Ocean: React.FC = () => {
     vertexColors: true,
     side: THREE.DoubleSide,
     vertexShader: [
+      "attribute vec3 color;",
       "uniform float uCoastalTime;",
       "varying vec3 vWaterColor;",
       "varying vec3 vWaterNormal;",
