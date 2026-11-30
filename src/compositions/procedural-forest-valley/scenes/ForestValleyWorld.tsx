@@ -12,9 +12,9 @@ const smoothstep = (a: number, b: number, x: number) => {
 // The valley floor stays open around the river; the terrain rises into forested shoulders.
 const terrainHeight = (x: number, z: number) => {
   const shoulder = smoothstep(4.5, 30, Math.abs(x)) * 8.2;
-  const ridges = Math.sin(x * 0.24 + z * 0.08) * 0.75 + Math.sin(z * 0.19 - x * 0.12) * 0.48;
-  const foregroundRoll = Math.sin(z * 0.11 + x * 0.06) * 0.55;
-  return 0.12 + shoulder + ridges * (0.25 + shoulder * 0.12) + foregroundRoll;
+  const ridges = Math.sin(x * 0.17 + z * 0.055) * 0.34 + Math.sin(z * 0.13 - x * 0.09) * 0.22;
+  const foregroundRoll = Math.sin(z * 0.075 + x * 0.045) * 0.22;
+  return 0.12 + shoulder + ridges * (0.25 + shoulder * 0.08) + foregroundRoll;
 };
 
 const seeded = (seed: number) => {
@@ -44,10 +44,9 @@ const makeTerrain = () => {
     const color = elevation < 0.68
       ? low.clone().lerp(mid, elevation / 0.68)
       : mid.clone().lerp(high, (elevation - 0.68) / 0.32);
-    const groundVariation = Math.sin(x * 1.7 + worldZ * 0.9) * 0.035
-      + Math.sin(x * 0.43 - worldZ * 0.62) * 0.045
-      + Math.sin(worldZ * 2.4 + x * 1.1) * 0.018;
-    color.offsetHSL(groundVariation * 0.45, 0.025, groundVariation);
+    const groundVariation = Math.sin(x * 0.42 + worldZ * 0.31) * 0.018
+      + Math.sin(x * 0.17 - worldZ * 0.24) * 0.014;
+    color.offsetHSL(groundVariation * 0.28, 0.018, groundVariation);
     if (y > 9.5) color.lerp(peak, smoothstep(9.5, 13, y) * 0.72);
     colors.push(color.r, color.g, color.b);
   }
@@ -57,25 +56,25 @@ const makeTerrain = () => {
   return geometry;
 };
 
-const makeRiver = () => {
-  const segments = 320;
+const riverCenter = (z: number) => Math.sin(z * 0.105) * 2.35 + Math.sin(z * 0.23) * 0.55;
+
+const makeRiverBed = () => {
+  const segments = 360;
   const positions: number[] = [];
   const indices: number[] = [];
   for (let i = 0; i <= segments; i++) {
     const t = i / segments;
-    const z = 37 - t * 185;
-    const x = Math.sin(z * 0.105) * 2.35 + Math.sin(z * 0.23) * 0.55;
-    const nextZ = z - 0.08;
-    const nextX = Math.sin(nextZ * 0.105) * 2.35 + Math.sin(nextZ * 0.23) * 0.55;
+    const z = 39 - t * 187;
+    const x = riverCenter(z);
+    const nextX = riverCenter(z - 0.08);
     const dx = nextX - x;
-    const dz = nextZ - z;
+    const dz = -0.08;
     const length = Math.hypot(dx, dz) || 1;
     const px = -dz / length;
     const pz = dx / length;
-    const width = 0.78 + Math.sin(t * Math.PI * 5) * 0.12;
-    const y = terrainHeight(x, z) + 0.11;
-    positions.push(x + px * width, y, z + pz * width);
-    positions.push(x - px * width, y, z - pz * width);
+    const width = 2.35 + Math.sin(t * Math.PI * 4.5) * 0.28 + Math.sin(t * 19) * 0.12;
+    const y = terrainHeight(x, z) + 0.035;
+    positions.push(x + px * width, y, z + pz * width, x - px * width, y, z - pz * width);
     if (i < segments) {
       const a = i * 2;
       indices.push(a, a + 1, a + 2, a + 1, a + 3, a + 2);
@@ -86,6 +85,86 @@ const makeRiver = () => {
   geometry.setIndex(indices);
   geometry.computeVertexNormals();
   return geometry;
+};
+
+const makeRiverSurface = () => {
+  const segments = 360;
+  const positions: number[] = [];
+  const colors: number[] = [];
+  const indices: number[] = [];
+  const color = new THREE.Color();
+  const lanes = [-1, -0.52, 0, 0.52, 1];
+  for (let i = 0; i <= segments; i++) {
+    const t = i / segments;
+    const z = 39 - t * 187;
+    const x = riverCenter(z);
+    const nextX = riverCenter(z - 0.08);
+    const dx = nextX - x;
+    const dz = -0.08;
+    const length = Math.hypot(dx, dz) || 1;
+    const px = -dz / length;
+    const pz = dx / length;
+    const width = 1.82 + Math.sin(t * Math.PI * 4.5) * 0.25 + Math.sin(t * 19) * 0.1;
+    lanes.forEach((lane, j) => {
+      const wave = Math.sin(z * 0.72 + lane * 5) * 0.035 + Math.sin(z * 1.31 + lane * 2.4) * 0.018;
+      const xx = x + px * width * lane;
+      const zz = z + pz * width * lane;
+      const yy = terrainHeight(x, z) + 0.105 + wave + (1 - Math.abs(lane)) * 0.035;
+      positions.push(xx, yy, zz);
+      const palette = ["#4c8585", "#72b7b2", "#9bd0c5", "#72b7b2", "#4c8585"];
+      color.set(palette[j]!);
+      const variation = 0.94 + 0.06 * Math.sin(z * 0.42 + j * 2.1);
+      color.multiplyScalar(variation);
+      colors.push(color.r, color.g, color.b);
+      if (i < segments && j < lanes.length - 1) {
+        const a = i * lanes.length + j;
+        const b = a + lanes.length;
+        indices.push(a, a + 1, b, a + 1, b + 1, b);
+      }
+    });
+  }
+  const geometry = new THREE.BufferGeometry();
+  geometry.setAttribute("position", new THREE.Float32BufferAttribute(positions, 3));
+  geometry.setAttribute("color", new THREE.Float32BufferAttribute(colors, 3));
+  geometry.setIndex(indices);
+  geometry.computeVertexNormals();
+  return geometry;
+};
+
+const RiverShore: React.FC = () => {
+  const stones = useMemo(() => {
+    const random = seeded(7721);
+    return Array.from({length: 190}, () => {
+      const z = -142 + random() * 176;
+      const center = riverCenter(z);
+      const side = random() > 0.5 ? 1 : -1;
+      const distance = 2.0 + random() * 2.4;
+      const x = center + side * distance;
+      const size = 0.08 + random() * 0.28;
+      return {x, y: terrainHeight(x, z) + size * 0.2, z, size, rotation: random() * Math.PI * 2, color: ["#8b927e", "#aaa58b", "#6f7e72", "#b2aa91"][Math.floor(random() * 4)]!};
+    });
+  }, []);
+  return <group>
+    {stones.map((stone, i) => <mesh key={i} position={[stone.x, stone.y, stone.z]} rotation={[stone.rotation, stone.rotation * 0.6, 0]} scale={[stone.size * 1.4, stone.size * 0.55, stone.size]}>
+      <icosahedronGeometry args={[1, 0]} />
+      <meshStandardMaterial color={stone.color} roughness={1} flatShading />
+    </mesh>)}
+  </group>;
+};
+
+const River: React.FC = () => {
+  const bed = useMemo(makeRiverBed, []);
+  const water = useMemo(makeRiverSurface, []);
+  const waterMaterial = useMemo(() => new THREE.MeshStandardMaterial({
+    vertexColors: true, roughness: 0.2, metalness: 0.08, side: THREE.DoubleSide,
+  }), []);
+  return <>
+    <mesh geometry={bed}>
+      <meshStandardMaterial color="#526f61" roughness={1} side={THREE.DoubleSide} />
+    </mesh>
+    <mesh geometry={water} material={waterMaterial} />
+    <RiverShore />
+  </>;
 };
 
 const Terrain: React.FC = () => {
@@ -387,9 +466,9 @@ export const ForestValleyWorld: React.FC = () => <>
   <ThreeCanvas width={1920} height={1080} camera={{position: [18, 14, 28], fov: 47, near: 0.1, far: 180}}>
     <color attach="background" args={["#a9d5ee"]} />
     <fog attach="fog" args={["#b9d9e8", 48, 165]} />
-    <hemisphereLight args={["#d9efff", "#71834d", 1.75]} />
-    <ambientLight intensity={0.42} />
-    <directionalLight position={[-24, 34, 16]} intensity={3.1} color="#fff0cf" />
+    <hemisphereLight args={["#e2f3ff", "#82965d", 2.05]} />
+    <ambientLight intensity={0.58} />
+    <directionalLight position={[-24, 34, 16]} intensity={2.25} color="#fff0cf" />
     <directionalLight position={[16, 13, -22]} intensity={0.72} color="#c6e4f2" />
     <group position={[-19, 24, -37]}>
       <mesh>
