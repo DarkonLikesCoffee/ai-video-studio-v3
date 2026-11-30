@@ -29,3 +29,7 @@ Inspect frames 0, 90, 180, 270 and 449, plus the full contact sheet.
 
 
 Round-eight render trigger.
+
+## Build correction
+
+- The first round-8 workflow exposed a stale duplicate River component left behind after the replacement river system was added. Removed the obsolete component; the new riverbed, water surface and shoreline implementation remains intact. Re-run type-check and visual review.
