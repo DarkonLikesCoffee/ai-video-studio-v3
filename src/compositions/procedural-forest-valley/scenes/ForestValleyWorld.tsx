@@ -30,10 +30,10 @@ const makeTerrain = () => {
   geometry.rotateX(-Math.PI / 2);
   const positions = geometry.attributes.position as THREE.BufferAttribute;
   const colors: number[] = [];
-  const low = new THREE.Color("#344f3d");
-  const mid = new THREE.Color("#59664d");
-  const high = new THREE.Color("#747d7d");
-  const peak = new THREE.Color("#aeb8b6");
+  const low = new THREE.Color("#426b43");
+  const mid = new THREE.Color("#71904f");
+  const high = new THREE.Color("#8d9a69");
+  const peak = new THREE.Color("#c0c6b5");
   for (let i = 0; i < positions.count; i++) {
     const x = positions.getX(i);
     const z = positions.getZ(i);
@@ -44,7 +44,11 @@ const makeTerrain = () => {
     const color = elevation < 0.68
       ? low.clone().lerp(mid, elevation / 0.68)
       : mid.clone().lerp(high, (elevation - 0.68) / 0.32);
-    if (y > 9.5) color.lerp(peak, smoothstep(9.5, 13, y) * 0.8);
+    const groundVariation = Math.sin(x * 1.7 + worldZ * 0.9) * 0.035
+      + Math.sin(x * 0.43 - worldZ * 0.62) * 0.045
+      + Math.sin(worldZ * 2.4 + x * 1.1) * 0.018;
+    color.offsetHSL(groundVariation * 0.45, 0.025, groundVariation);
+    if (y > 9.5) color.lerp(peak, smoothstep(9.5, 13, y) * 0.72);
     colors.push(color.r, color.g, color.b);
   }
   geometry.setAttribute("color", new THREE.Float32BufferAttribute(colors, 3));
@@ -156,7 +160,76 @@ const Forest: React.FC = () => {
   </>;
 };
 
-const makeMountainGeometry = (seed: number) => {
+
+type GroundDetail = {x: number; y: number; z: number; scale: number; rotation: number; color: string};
+const makeGroundDetails = () => {
+  const random = seeded(1818);
+  const grass: GroundDetail[] = [];
+  const flowers: GroundDetail[] = [];
+  const grassColors = ["#6e9b50", "#83a95b", "#9ab768", "#5f8748"];
+  const flowerColors = ["#fff2c7", "#f7c7d7", "#e8d66f", "#d9e8f4", "#e7a5a0"];
+  for (let i = 0; i < 5200; i++) {
+    const x = (random() * 2 - 1) * 29;
+    const z = -145 + random() * 190;
+    const riverX = Math.sin(z * 0.105) * 2.35 + Math.sin(z * 0.23) * 0.55;
+    if (Math.abs(x - riverX) < 3.2) continue;
+    grass.push({x, y: terrainHeight(x, z), z, scale: 0.65 + random() * 1.1, rotation: random() * Math.PI * 2, color: grassColors[Math.floor(random() * grassColors.length)]!});
+  }
+  for (let i = 0; i < 1100; i++) {
+    const x = (random() * 2 - 1) * 27;
+    const z = -140 + random() * 182;
+    const riverX = Math.sin(z * 0.105) * 2.35 + Math.sin(z * 0.23) * 0.55;
+    if (Math.abs(x - riverX) < 3.8 || random() < 0.34) continue;
+    flowers.push({x, y: terrainHeight(x, z), z, scale: 0.55 + random() * 0.85, rotation: random() * Math.PI * 2, color: flowerColors[Math.floor(random() * flowerColors.length)]!});
+  }
+  return {grass, flowers};
+};
+
+const GrassAndFlowers: React.FC = () => {
+  const details = useMemo(makeGroundDetails, []);
+  const grassMesh = useRef<THREE.InstancedMesh | null>(null);
+  const stems = useRef<THREE.InstancedMesh | null>(null);
+  const heads = useRef<THREE.InstancedMesh | null>(null);
+  useLayoutEffect(() => {
+    const dummy = new THREE.Object3D();
+    details.grass.forEach((blade, i) => {
+      if (!grassMesh.current) return;
+      dummy.position.set(blade.x, blade.y + 0.17 * blade.scale, blade.z);
+      dummy.rotation.set(0, blade.rotation, 0);
+      dummy.scale.set(blade.scale, blade.scale, blade.scale);
+      dummy.updateMatrix();
+      grassMesh.current.setMatrixAt(i, dummy.matrix);
+      grassMesh.current.setColorAt(i, new THREE.Color(blade.color));
+    });
+    details.flowers.forEach((flower, i) => {
+      dummy.position.set(flower.x, flower.y + 0.11 * flower.scale, flower.z);
+      dummy.rotation.set(0, flower.rotation, 0);
+      dummy.scale.setScalar(flower.scale);
+      dummy.updateMatrix();
+      stems.current?.setMatrixAt(i, dummy.matrix);
+      heads.current?.setMatrixAt(i, dummy.matrix);
+      if (heads.current) heads.current.setColorAt(i, new THREE.Color(flower.color));
+    });
+    [grassMesh.current, stems.current, heads.current].forEach(mesh => {
+      if (!mesh) return;
+      mesh.instanceMatrix.needsUpdate = true;
+      if (mesh.instanceColor) mesh.instanceColor.needsUpdate = true;
+    });
+  }, [details]);
+  const grassGeometry = useMemo(() => new THREE.ConeGeometry(0.045, 0.42, 3), []);
+  const grassMaterial = useMemo(() => new THREE.MeshStandardMaterial({color: "#ffffff", roughness: 1, flatShading: true}), []);
+  const stemGeometry = useMemo(() => new THREE.CylinderGeometry(0.012, 0.018, 0.22, 4), []);
+  const stemMaterial = useMemo(() => new THREE.MeshStandardMaterial({color: "#527d3d", roughness: 1}), []);
+  const flowerGeometry = useMemo(() => new THREE.DodecahedronGeometry(0.075, 0), []);
+  const flowerMaterial = useMemo(() => new THREE.MeshStandardMaterial({color: "#ffffff", roughness: 0.85, flatShading: true}), []);
+  return <>
+    <instancedMesh ref={grassMesh} args={[grassGeometry, grassMaterial, details.grass.length]} />
+    <instancedMesh ref={stems} args={[stemGeometry, stemMaterial, details.flowers.length]} />
+    <instancedMesh ref={heads} args={[flowerGeometry, flowerMaterial, details.flowers.length]} />
+  </>;
+};
+
+const makeMountainGeometry = (seed: number, centerX: number, centerZ: number, width: number, height: number, depth: number) => {
   const random = seeded(seed);
   const baseCount = 9;
   const ridgeCount = 7;
@@ -167,18 +240,23 @@ const makeMountainGeometry = (seed: number) => {
 
   for (let i = 0; i < baseCount; i++) {
     const angle = (i / baseCount) * Math.PI * 2;
-    const radius = 0.82 + random() * 0.28;
-    base.push([Math.cos(angle) * radius, (random() - 0.5) * 0.06, Math.sin(angle) * radius]);
+    const radius = 0.88 + random() * 0.2;
+    const px = Math.cos(angle) * radius * width;
+    const pz = Math.sin(angle) * radius * depth;
+    base.push([px, terrainHeight(centerX + px, centerZ + pz) - 0.55, pz]);
   }
   for (let i = 0; i < ridgeCount; i++) {
     const angle = (i / ridgeCount) * Math.PI * 2 + 0.18;
-    const radius = 0.28 + random() * 0.24;
-    ridge.push([Math.cos(angle) * radius, 0.68 + random() * 0.29, Math.sin(angle) * radius]);
+    const radius = 0.26 + random() * 0.18;
+    const px = Math.cos(angle) * radius * width;
+    const pz = Math.sin(angle) * radius * depth;
+    const baseY = terrainHeight(centerX + px, centerZ + pz);
+    ridge.push([px, baseY + height * (0.58 + random() * 0.12), pz]);
   }
   const rings = [base, ridge];
   rings.forEach((ring) => ring.forEach(([x, y, z]) => vertices.push(x, y, z)));
   const summitIndex = vertices.length / 3;
-  vertices.push((random() - 0.5) * 0.22, 0.78 + random() * 0.22, (random() - 0.5) * 0.22);
+  vertices.push((random() - 0.5) * width * 0.12, terrainHeight(centerX, centerZ) + height, (random() - 0.5) * depth * 0.12);
 
   for (let i = 0; i < baseCount; i++) {
     const next = (i + 1) % baseCount;
@@ -199,22 +277,24 @@ const makeMountainGeometry = (seed: number) => {
 const Mountains: React.FC = () => {
   const peaks = useMemo(() => {
     const random = seeded(9821);
-    return Array.from({length: 17}, (_, i) => ({
-      x: -42 + i * 5.25 + (random() - 0.5) * 3.2,
-      z: -68 - random() * 34,
-      height: 3.8 + random() * 4.8,
-      width: 5.2 + random() * 3.8,
-      depth: 4.2 + random() * 3.4,
-      color: ["#64777b", "#718187", "#566c72", "#7b8988"][i % 4]!,
-      geometry: makeMountainGeometry(1500 + i * 71),
-    }));
+    return Array.from({length: 14}, (_, i) => {
+      const side = i % 2 === 0 ? -1 : 1;
+      const x = side * (19 + random() * 21);
+      const z = -68 - random() * 34;
+      const height = 4.8 + random() * 6.2;
+      const width = 6.8 + random() * 4.8;
+      const depth = 5.5 + random() * 4.5;
+      return {
+        x, z, color: ["#718b83", "#82978b", "#627f79", "#91a092"][i % 4]!,
+        geometry: makeMountainGeometry(1500 + i * 71, x, z, width, height, depth),
+      };
+    });
   }, []);
   return <group>
     {peaks.map((peak, i) => <mesh
       key={i}
       geometry={peak.geometry}
-      position={[peak.x, terrainHeight(peak.x, peak.z) - 0.22, peak.z]}
-      scale={[peak.width, peak.height, peak.depth]}
+      position={[peak.x, 0, peak.z]}
     >
       <meshStandardMaterial color={peak.color} roughness={1} flatShading />
     </mesh>)}
@@ -246,17 +326,37 @@ const BoulderField: React.FC = () => {
   </group>;
 };
 
-const CloudBank: React.FC = () => <group>
-  {Array.from({length: 8}, (_, i) => {
-    const x = -30 + i * 8.2;
-    const y = 16 + (i % 3) * 1.8;
-    const z = -32 - (i % 2) * 5;
-    return <group key={i} position={[x, y, z]}>
-      <mesh scale={[4.8, 1.25, 2.3]}><sphereGeometry args={[1, 12, 8]} /><meshStandardMaterial color="#d5e0dc" transparent opacity={0.25} roughness={1} /></mesh>
-      <mesh position={[2.8, 0.25, 0.2]} scale={[3.2, 1.05, 2]}><sphereGeometry args={[1, 12, 8]} /><meshStandardMaterial color="#d5e0dc" transparent opacity={0.2} roughness={1} /></mesh>
-    </group>;
-  })}
-</group>;
+const CloudBank: React.FC = () => {
+  const clouds = useMemo(() => {
+    const random = seeded(6061);
+    return [-38, -5, 19, 42].map((x, cluster) => ({
+      x,
+      y: 19 + random() * 4,
+      z: -45 - random() * 13,
+      puffs: Array.from({length: 7}, (_, i) => ({
+        x: (random() - 0.5) * 9,
+        y: (random() - 0.5) * 2.2,
+        z: (random() - 0.5) * 4,
+        scale: [1.8, 2.5, 3.1][Math.floor(random() * 3)]! * (i === 0 ? 1.25 : 1),
+      })),
+      tint: cluster % 2 === 0 ? "#fff4df" : "#f1f7f5",
+    }));
+  }, []);
+  const cloudMaterial = useMemo(() => new THREE.MeshStandardMaterial({
+    color: "#ffffff", roughness: 1, transparent: true, opacity: 0.68,
+    depthWrite: false,
+  }), []);
+  const cloudGeometry = useMemo(() => new THREE.SphereGeometry(1, 16, 12), []);
+  return <group>
+    {clouds.map((cloud, i) => <group key={i} position={[cloud.x, cloud.y, cloud.z]}>
+      {cloud.puffs.map((puff, j) => <mesh
+        key={j} geometry={cloudGeometry} material={cloudMaterial}
+        position={[puff.x, puff.y, puff.z]}
+        scale={[puff.scale * 1.35, puff.scale * 0.72, puff.scale]}
+      />)}
+    </group>)}
+  </group>;
+};
 
 const CameraFlight: React.FC = () => {
   const frame = useCurrentFrame();
@@ -283,20 +383,31 @@ const CameraFlight: React.FC = () => {
 
 export const ForestValleyWorld: React.FC = () => <>
   <ThreeCanvas width={1920} height={1080} camera={{position: [18, 14, 28], fov: 47, near: 0.1, far: 180}}>
-    <color attach="background" args={["#b7c9c9"]} />
-    <fog attach="fog" args={["#b7c9c9", 28, 125]} />
-    <hemisphereLight args={["#e2edf0", "#354b3c", 1.15]} />
-    <ambientLight intensity={0.38} />
-    <directionalLight position={[-18, 26, 12]} intensity={2.25} color="#ffe4c1" />
-    <directionalLight position={[16, 11, -22]} intensity={0.65} color="#b4d2e2" />
-    <mesh position={[-19, 22, -37]}>
-      <sphereGeometry args={[2.1, 20, 16]} />
-      <meshBasicMaterial color="#ffe1b3" />
-    </mesh>
+    <color attach="background" args={["#a9d5ee"]} />
+    <fog attach="fog" args={["#b9d9e8", 48, 165]} />
+    <hemisphereLight args={["#d9efff", "#71834d", 1.75]} />
+    <ambientLight intensity={0.42} />
+    <directionalLight position={[-24, 34, 16]} intensity={3.1} color="#fff0cf" />
+    <directionalLight position={[16, 13, -22]} intensity={0.72} color="#c6e4f2" />
+    <group position={[-19, 24, -37]}>
+      <mesh>
+        <sphereGeometry args={[2.8, 24, 18]} />
+        <meshBasicMaterial color="#fff0c4" />
+      </mesh>
+      <mesh scale={1.7}>
+        <sphereGeometry args={[2.8, 24, 18]} />
+        <meshBasicMaterial color="#ffd88b" transparent opacity={0.12} depthWrite={false} />
+      </mesh>
+      <mesh scale={2.5}>
+        <sphereGeometry args={[2.8, 24, 18]} />
+        <meshBasicMaterial color="#ffd88b" transparent opacity={0.055} depthWrite={false} />
+      </mesh>
+    </group>
     <Terrain />
     <Mountains />
     <River />
     <BoulderField />
+    <GrassAndFlowers />
     <Forest />
     <CloudBank />
     <CameraFlight />
