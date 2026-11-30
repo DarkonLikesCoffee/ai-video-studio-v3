@@ -35,9 +35,10 @@ const landHeight = (x: number, z: number) => {
 
 const makeLandGeometry = () => {
   const columns = 112;
-  const rows = 220;
+  const rows = 250;
   const positions: number[] = [];
   const colors: number[] = [];
+  const uvs: number[] = [];
   const indices: number[] = [];
   const low = new THREE.Color("#496f50");
   const mid = new THREE.Color("#75915d");
@@ -46,13 +47,14 @@ const makeLandGeometry = () => {
 
   for (let row = 0; row <= rows; row++) {
     const v = row / rows;
-    const z = 48 - v * 220;
+    const z = 48 - v * 250;
     const edge = coastX(z) - 0.18;
     for (let column = 0; column <= columns; column++) {
       const u = column / columns;
       const x = edge + u * (110 - edge);
       const y = landHeight(x, z);
       positions.push(x, y, z);
+      uvs.push(u * 7, v * 10);
       const elevation = clamp01((y - 7.3) / 5.2);
       const color = low.clone().lerp(mid, smoothstep(0.02, 0.55, elevation))
         .lerp(high, smoothstep(0.48, 0.9, elevation) * 0.52);
@@ -72,14 +74,39 @@ const makeLandGeometry = () => {
   const geometry = new THREE.BufferGeometry();
   geometry.setAttribute("position", new THREE.Float32BufferAttribute(positions, 3));
   geometry.setAttribute("color", new THREE.Float32BufferAttribute(colors, 3));
+  geometry.setAttribute("uv", new THREE.Float32BufferAttribute(uvs, 2));
   geometry.setIndex(indices);
   geometry.computeVertexNormals();
   geometry.computeBoundingSphere();
   return geometry;
 };
 
+const makeGroundTexture = () => {
+  const size = 128;
+  const data = new Uint8Array(size * size * 4);
+  const random = seeded(4471);
+  for (let y = 0; y < size; y++) {
+    for (let x = 0; x < size; x++) {
+      const broad = Math.sin(x * 0.11 + Math.sin(y * 0.06) * 2) * 5
+        + Math.sin(y * 0.16 - x * 0.08) * 4;
+      const grain = (random() - 0.5) * 16;
+      const offset = (y * size + x) * 4;
+      data[offset] = THREE.MathUtils.clamp(124 + broad + grain, 0, 255);
+      data[offset + 1] = THREE.MathUtils.clamp(151 + broad + grain, 0, 255);
+      data[offset + 2] = THREE.MathUtils.clamp(94 + broad * 0.75 + grain * 0.55, 0, 255);
+      data[offset + 3] = 255;
+    }
+  }
+  const texture = new THREE.DataTexture(data, size, size, THREE.RGBAFormat);
+  texture.wrapS = THREE.RepeatWrapping;
+  texture.wrapT = THREE.RepeatWrapping;
+  texture.colorSpace = THREE.SRGBColorSpace;
+  texture.needsUpdate = true;
+  return texture;
+};
+
 const makeCliffGeometry = () => {
-  const segments = 190;
+  const segments = 240;
   const levels = 28;
   const positions: number[] = [];
   const colors: number[] = [];
@@ -93,7 +120,7 @@ const makeCliffGeometry = () => {
     const t = row / levels;
     for (let column = 0; column <= segments; column++) {
       const u = column / segments;
-      const z = 42 - u * 176;
+      const z = 42 - u * 226;
       const edge = coastX(z);
       const topY = landHeight(edge + 0.45, z) - 0.08;
       const rough = Math.sin(z * 0.78 + row * 1.83) * 0.28
@@ -156,7 +183,7 @@ const makeCliffTexture = () => {
 
 const makeOceanGeometry = () => {
   const columns = 112;
-  const rows = 176;
+  const rows = 220;
   const positions: number[] = [];
   const colors: number[] = [];
   const indices: number[] = [];
@@ -166,7 +193,7 @@ const makeOceanGeometry = () => {
 
   for (let row = 0; row <= rows; row++) {
     const v = row / rows;
-    const z = 46 - v * 184;
+    const z = 46 - v * 230;
     for (let column = 0; column <= columns; column++) {
       const u = column / columns;
       const x = -148 + u * 156;
@@ -197,12 +224,13 @@ const makeOceanGeometry = () => {
 };
 
 const makeFoamGeometry = () => {
-  const segments = 240;
+  const segments = 280;
   const positions: number[] = [];
+  const indices: number[] = [];
   const indices: number[] = [];
   for (let i = 0; i <= segments; i++) {
     const t = i / segments;
-    const z = 40 - t * 170;
+    const z = 40 - t * 220;
     const x = coastX(z) - 1.55 + Math.sin(z * 0.55) * 0.18;
     const width = 0.18 + 0.16 * (0.5 + 0.5 * Math.sin(z * 0.37));
     const y = 0.27 + Math.sin(z * 0.31) * 0.018;
@@ -290,7 +318,7 @@ const Vegetation: React.FC = () => {
     grass.forEach((point, index) => {
       dummy.position.set(point.x, point.y + point.scale * 0.24, point.z);
       dummy.rotation.set(0, point.rotation, 0);
-      dummy.scale.set(point.scale * 1.45, point.scale * 0.62, point.scale * 1.15);
+      dummy.scale.set(point.scale * 1.42, point.scale * 0.96, point.scale * 1.2);
       dummy.updateMatrix();
       grassRef.current?.setMatrixAt(index, dummy.matrix);
       grassRef.current?.setColorAt(index, new THREE.Color(point.color));
@@ -344,7 +372,7 @@ const CliffRocks: React.FC = () => {
   const points = useMemo(() => {
     const random = seeded(662);
     return Array.from({length: 46}, () => {
-      const z = -124 + random() * 158;
+      const z = -174 + random() * 208;
       const x = coastX(z) + 2.5 + random() * 9;
       const scale = 0.24 + random() * 0.62;
       return {x, y: landHeight(x, z) - scale * 0.1, z, scale, rotation: random() * Math.PI * 2, shade: 0.86 + random() * 0.24};
@@ -422,10 +450,11 @@ const Ocean: React.FC = () => {
 const Coast: React.FC = () => {
   const land = useMemo(makeLandGeometry, []);
   const cliff = useMemo(makeCliffGeometry, []);
+  const groundTexture = useMemo(makeGroundTexture, []);
   const texture = useMemo(makeCliffTexture, []);
   return <>
     <mesh geometry={land}>
-      <meshStandardMaterial vertexColors roughness={0.96} metalness={0} side={THREE.DoubleSide} />
+      <meshStandardMaterial map={groundTexture} vertexColors roughness={0.96} metalness={0} side={THREE.DoubleSide} />
     </mesh>
     <mesh geometry={cliff}>
       <meshStandardMaterial map={texture} vertexColors roughness={0.98} metalness={0} flatShading side={THREE.DoubleSide} />
@@ -566,8 +595,8 @@ export const CoastalCliffsWorld: React.FC = () => {
   return <ThreeCanvas width={1920} height={1080} camera={{position: [-26, 17, 35], fov: 46}}>
     <color attach="background" args={["#a9d1e2"]} />
     <fog attach="fog" args={["#a9d1e2", 85, 205]} />
-    <hemisphereLight args={["#e4f4ff", "#7d8065", 1.48]} />
-    <ambientLight intensity={0.5} />
+    <hemisphereLight args={["#e4f4ff", "#8b896d", 1.62]} />
+    <ambientLight intensity={0.62} />
     <directionalLight position={[26, 48, 16]} color="#fff0d3" intensity={2.35} />
     <directionalLight position={[-40, 24, -24]} color="#a3d8ec" intensity={1.18} />
     <Ocean />
