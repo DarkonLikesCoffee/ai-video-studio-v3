@@ -503,7 +503,8 @@ const Ocean: React.FC = () => {
     ].join("\n")
   }), []);
   useLayoutEffect(() => {
-    material.uniforms.uCoastalTime.value = frame / 30;
+    const timeUniform = material.uniforms.uCoastalTime as {value: number};
+    timeUniform.value = frame / 30;
   }, [material, frame]);
   return <>
     <mesh geometry={geometry} material={material} />
