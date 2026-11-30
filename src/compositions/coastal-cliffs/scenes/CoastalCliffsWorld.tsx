@@ -1,0 +1,541 @@
+import React, {useLayoutEffect, useMemo, useRef} from "react";
+import {ThreeCanvas} from "@remotion/three";
+import {useCurrentFrame, useVideoConfig} from "remotion";
+import {useThree} from "@react-three/fiber";
+import * as THREE from "three";
+
+const clamp01 = (value: number) => THREE.MathUtils.clamp(value, 0, 1);
+const smoothstep = (a: number, b: number, value: number) => {
+  const t = clamp01((value - a) / (b - a));
+  return t * t * (3 - 2 * t);
+};
+
+const seeded = (seed: number) => {
+  let value = seed >>> 0;
+  return () => {
+    value = (value * 1664525 + 1013904223) >>> 0;
+    return value / 4294967296;
+  };
+};
+
+// The coastline is deliberately irregular, but its shape is deterministic.
+const coastX = (z: number) =>
+  -3.2 + Math.sin(z * 0.037) * 2.8 + Math.sin(z * 0.12) * 0.85
+  + Math.sin(z * 0.19 + 1.4) * 0.32 + 3.8 * Math.exp(-Math.pow((z + 38) / 13, 2));
+
+const landHeight = (x: number, z: number) => {
+  const inland = Math.max(0, x - coastX(z));
+  const broad = 9.1 + Math.sin(x * 0.052 + z * 0.031) * 1.7
+    + Math.cos(z * 0.083 - x * 0.027) * 1.2
+    + Math.sin(x * 0.15 + z * 0.061) * 0.48;
+  const inlandRise = smoothstep(0, 42, inland) * 2.1;
+  const lowHeadland = 1.5 * Math.exp(-Math.pow((z + 38) / 14, 2));
+  return broad + inlandRise - lowHeadland;
+};
+
+const makeLandGeometry = () => {
+  const columns = 112;
+  const rows = 176;
+  const positions: number[] = [];
+  const colors: number[] = [];
+  const indices: number[] = [];
+  const low = new THREE.Color("#496f50");
+  const mid = new THREE.Color("#75915d");
+  const high = new THREE.Color("#9e9a6d");
+  const stone = new THREE.Color("#b5a27f");
+
+  for (let row = 0; row <= rows; row++) {
+    const v = row / rows;
+    const z = 42 - v * 176;
+    const edge = coastX(z) + 0.42;
+    for (let column = 0; column <= columns; column++) {
+      const u = column / columns;
+      const x = edge + u * (62 - edge);
+      const y = landHeight(x, z);
+      positions.push(x, y, z);
+      const elevation = clamp01((y - 7.3) / 5.2);
+      const color = low.clone().lerp(mid, smoothstep(0.02, 0.55, elevation))
+        .lerp(high, smoothstep(0.48, 0.9, elevation) * 0.52);
+      const variation = Math.sin(x * 0.31 + z * 0.17) * 0.018
+        + Math.sin(x * 0.11 - z * 0.29) * 0.014;
+      color.offsetHSL(variation * 0.24, 0.012, variation);
+      if (y > 12.1) color.lerp(stone, smoothstep(12.1, 13.4, y) * 0.35);
+      colors.push(color.r, color.g, color.b);
+      if (row < rows && column < columns) {
+        const a = row * (columns + 1) + column;
+        const b = a + columns + 1;
+        indices.push(a, b, a + 1, a + 1, b, b + 1);
+      }
+    }
+  }
+
+  const geometry = new THREE.BufferGeometry();
+  geometry.setAttribute("position", new THREE.Float32BufferAttribute(positions, 3));
+  geometry.setAttribute("color", new THREE.Float32BufferAttribute(colors, 3));
+  geometry.setIndex(indices);
+  geometry.computeVertexNormals();
+  geometry.computeBoundingSphere();
+  return geometry;
+};
+
+const makeCliffGeometry = () => {
+  const segments = 190;
+  const levels = 7;
+  const positions: number[] = [];
+  const colors: number[] = [];
+  const indices: number[] = [];
+  const top = new THREE.Color("#c6b28d");
+  const middle = new THREE.Color("#967f65");
+  const lower = new THREE.Color("#5f6255");
+
+  for (let row = 0; row <= levels; row++) {
+    const t = row / levels;
+    for (let column = 0; column <= segments; column++) {
+      const u = column / segments;
+      const z = 42 - u * 176;
+      const edge = coastX(z);
+      const topY = landHeight(edge + 0.45, z) - 0.08;
+      const rough = Math.sin(z * 0.78 + row * 1.83) * 0.23
+        + Math.sin(z * 1.61 - row * 0.91) * 0.11;
+      const x = edge + 0.35 - t * (1.45 + Math.sin(z * 0.16) * 0.28) + rough * t;
+      const y = THREE.MathUtils.lerp(topY, 0.24, t)
+        + Math.sin(z * 0.24 + row * 1.7) * 0.12 * (1 - t);
+      positions.push(x, y, z + Math.sin(z * 0.42 + row) * 0.08 * t);
+      const color = top.clone().lerp(middle, smoothstep(0.05, 0.62, t))
+        .lerp(lower, smoothstep(0.55, 1, t) * 0.72);
+      const shade = Math.sin(z * 0.43 + row * 2.1) * 0.045;
+      color.offsetHSL(0, 0, shade);
+      colors.push(color.r, color.g, color.b);
+      if (row < levels && column < segments) {
+        const a = row * (segments + 1) + column;
+        const b = a + segments + 1;
+        indices.push(a, a + 1, b, a + 1, b + 1, b);
+      }
+    }
+  }
+
+  const geometry = new THREE.BufferGeometry();
+  geometry.setAttribute("position", new THREE.Float32BufferAttribute(positions, 3));
+  geometry.setAttribute("color", new THREE.Float32BufferAttribute(colors, 3));
+  geometry.setIndex(indices);
+  geometry.computeVertexNormals();
+  geometry.computeBoundingSphere();
+  return geometry;
+};
+
+const makeOceanGeometry = () => {
+  const columns = 112;
+  const rows = 176;
+  const positions: number[] = [];
+  const colors: number[] = [];
+  const indices: number[] = [];
+  const deep = new THREE.Color("#174e68");
+  const blue = new THREE.Color("#247d91");
+  const shallow = new THREE.Color("#64b5ad");
+
+  for (let row = 0; row <= rows; row++) {
+    const v = row / rows;
+    const z = 46 - v * 184;
+    for (let column = 0; column <= columns; column++) {
+      const u = column / columns;
+      const x = -148 + u * 156;
+      const wave = Math.sin(x * 0.095 + z * 0.052) * 0.075
+        + Math.sin(z * 0.18 - x * 0.06) * 0.042
+        + Math.sin(x * 0.34 + z * 0.28) * 0.018;
+      positions.push(x, 0.12 + wave, z);
+      const nearCoast = smoothstep(-88, -7, x);
+      const color = deep.clone().lerp(blue, smoothstep(-128, -48, x))
+        .lerp(shallow, nearCoast * 0.72);
+      color.multiplyScalar(0.96 + 0.035 * Math.sin(z * 0.27 + x * 0.12));
+      colors.push(color.r, color.g, color.b);
+      if (row < rows && column < columns) {
+        const a = row * (columns + 1) + column;
+        const b = a + columns + 1;
+        indices.push(a, a + 1, b, a + 1, b + 1, b);
+      }
+    }
+  }
+
+  const geometry = new THREE.BufferGeometry();
+  geometry.setAttribute("position", new THREE.Float32BufferAttribute(positions, 3));
+  geometry.setAttribute("color", new THREE.Float32BufferAttribute(colors, 3));
+  geometry.setIndex(indices);
+  geometry.computeVertexNormals();
+  geometry.computeBoundingSphere();
+  return geometry;
+};
+
+const makeFoamGeometry = () => {
+  const segments = 240;
+  const positions: number[] = [];
+  const indices: number[] = [];
+  for (let i = 0; i <= segments; i++) {
+    const t = i / segments;
+    const z = 40 - t * 170;
+    const x = coastX(z) - 1.55 + Math.sin(z * 0.55) * 0.18;
+    const width = 0.18 + 0.16 * (0.5 + 0.5 * Math.sin(z * 0.37));
+    const y = 0.27 + Math.sin(z * 0.31) * 0.018;
+    positions.push(x - width, y, z, x + width, y + 0.012, z);
+    if (i < segments) {
+      const a = i * 2;
+      indices.push(a, a + 1, a + 2, a + 1, a + 3, a + 2);
+    }
+  }
+  const geometry = new THREE.BufferGeometry();
+  geometry.setAttribute("position", new THREE.Float32BufferAttribute(positions, 3));
+  geometry.setIndex(indices);
+  geometry.computeVertexNormals();
+  return geometry;
+};
+
+type PlantPoint = {x: number; y: number; z: number; scale: number; rotation: number; color: string};
+
+const makeGrassPoints = (): PlantPoint[] => {
+  const random = seeded(913);
+  const palette = ["#6e8951", "#91a45e", "#b3a767", "#7d9655"];
+  return Array.from({length: 760}, () => {
+    const z = -116 + random() * 144;
+    const x = coastX(z) + 2.5 + random() * 27;
+    return {
+      x, y: landHeight(x, z), z,
+      scale: 0.55 + random() * 1.15,
+      rotation: random() * Math.PI * 2,
+      color: palette[Math.floor(random() * palette.length)]!,
+    };
+  });
+};
+
+const makeFlowerPoints = (): PlantPoint[] => {
+  const random = seeded(1441);
+  const palette = ["#e6c46c", "#e7d6a0", "#c6a9c5", "#f0e2bd"];
+  return Array.from({length: 190}, () => {
+    const z = -112 + random() * 138;
+    const x = coastX(z) + 2 + random() * 17;
+    return {
+      x, y: landHeight(x, z) + 0.1, z,
+      scale: 0.45 + random() * 0.75,
+      rotation: random() * Math.PI * 2,
+      color: palette[Math.floor(random() * palette.length)]!,
+    };
+  });
+};
+
+const makeTreePoints = (): PlantPoint[] => {
+  const random = seeded(3782);
+  const palette = ["#24483e", "#315b49", "#3c684f", "#496e54"];
+  return Array.from({length: 62}, () => {
+    const z = -112 + random() * 132;
+    const x = coastX(z) + 12 + random() * 30;
+    return {
+      x, y: landHeight(x, z), z,
+      scale: 0.72 + random() * 0.72,
+      rotation: random() * Math.PI * 2,
+      color: palette[Math.floor(random() * palette.length)]!,
+    };
+  });
+};
+
+const Vegetation: React.FC = () => {
+  const grass = useMemo(makeGrassPoints, []);
+  const flowers = useMemo(makeFlowerPoints, []);
+  const trees = useMemo(makeTreePoints, []);
+  const grassRef = useRef<THREE.InstancedMesh | null>(null);
+  const flowerRef = useRef<THREE.InstancedMesh | null>(null);
+  const treeRef = useRef<THREE.InstancedMesh | null>(null);
+  const trunkRef = useRef<THREE.InstancedMesh | null>(null);
+
+  useLayoutEffect(() => {
+    const dummy = new THREE.Object3D();
+    grass.forEach((point, index) => {
+      dummy.position.set(point.x, point.y + point.scale * 0.34, point.z);
+      dummy.rotation.set(0, point.rotation, 0);
+      dummy.scale.set(point.scale * 0.62, point.scale, point.scale * 0.62);
+      dummy.updateMatrix();
+      grassRef.current?.setMatrixAt(index, dummy.matrix);
+      grassRef.current?.setColorAt(index, new THREE.Color(point.color));
+    });
+    flowers.forEach((point, index) => {
+      dummy.position.set(point.x, point.y + point.scale * 0.44, point.z);
+      dummy.rotation.set(0, point.rotation, 0);
+      dummy.scale.setScalar(point.scale);
+      dummy.updateMatrix();
+      flowerRef.current?.setMatrixAt(index, dummy.matrix);
+      flowerRef.current?.setColorAt(index, new THREE.Color(point.color));
+    });
+    trees.forEach((point, index) => {
+      dummy.position.set(point.x, point.y + point.scale * 1.8, point.z);
+      dummy.rotation.set(0, point.rotation, 0);
+      dummy.scale.set(point.scale, point.scale, point.scale);
+      dummy.updateMatrix();
+      treeRef.current?.setMatrixAt(index, dummy.matrix);
+      treeRef.current?.setColorAt(index, new THREE.Color(point.color));
+      dummy.position.set(point.x, point.y + point.scale * 0.55, point.z);
+      dummy.scale.set(point.scale * 0.13, point.scale * 1.15, point.scale * 0.13);
+      dummy.updateMatrix();
+      trunkRef.current?.setMatrixAt(index, dummy.matrix);
+    });
+    for (const mesh of [grassRef.current, flowerRef.current, treeRef.current, trunkRef.current]) {
+      if (!mesh) continue;
+      mesh.instanceMatrix.needsUpdate = true;
+      if (mesh.instanceColor) mesh.instanceColor.needsUpdate = true;
+      mesh.computeBoundingSphere();
+    }
+  }, [grass, flowers, trees]);
+
+  const grassGeometry = useMemo(() => new THREE.ConeGeometry(0.12, 0.9, 4), []);
+  const flowerGeometry = useMemo(() => new THREE.SphereGeometry(0.095, 7, 6), []);
+  const treeGeometry = useMemo(() => new THREE.ConeGeometry(1.0, 3.9, 8), []);
+  const trunkGeometry = useMemo(() => new THREE.CylinderGeometry(0.1, 0.16, 1.2, 6), []);
+  const grassMaterial = useMemo(() => new THREE.MeshStandardMaterial({color: "#ffffff", roughness: 1, flatShading: true}), []);
+  const flowerMaterial = useMemo(() => new THREE.MeshStandardMaterial({color: "#ffffff", roughness: 0.92, flatShading: true}), []);
+  const treeMaterial = useMemo(() => new THREE.MeshStandardMaterial({color: "#ffffff", roughness: 1, flatShading: true}), []);
+  const trunkMaterial = useMemo(() => new THREE.MeshStandardMaterial({color: "#68513a", roughness: 1}), []);
+
+  return <>
+    <instancedMesh ref={grassRef} args={[grassGeometry, grassMaterial, grass.length]} />
+    <instancedMesh ref={flowerRef} args={[flowerGeometry, flowerMaterial, flowers.length]} />
+    <instancedMesh ref={treeRef} args={[treeGeometry, treeMaterial, trees.length]} />
+    <instancedMesh ref={trunkRef} args={[trunkGeometry, trunkMaterial, trees.length]} />
+  </>;
+};
+
+const CliffRocks: React.FC = () => {
+  const points = useMemo(() => {
+    const random = seeded(662);
+    return Array.from({length: 145}, () => {
+      const z = -124 + random() * 158;
+      const x = coastX(z) + 0.3 + random() * 4.2;
+      const scale = 0.28 + random() * 1.15;
+      return {x, y: landHeight(x, z) + scale * 0.12, z, scale, rotation: random() * Math.PI * 2, shade: 0.8 + random() * 0.3};
+    });
+  }, []);
+  const ref = useRef<THREE.InstancedMesh | null>(null);
+  const geometry = useMemo(() => new THREE.IcosahedronGeometry(1, 1), []);
+  const material = useMemo(() => new THREE.MeshStandardMaterial({color: "#9b927c", roughness: 0.98, flatShading: true}), []);
+  useLayoutEffect(() => {
+    const dummy = new THREE.Object3D();
+    points.forEach((point, index) => {
+      dummy.position.set(point.x, point.y, point.z);
+      dummy.rotation.set(point.rotation * 0.3, point.rotation, point.rotation * 0.2);
+      dummy.scale.set(point.scale * 1.35, point.scale * 0.72, point.scale);
+      dummy.updateMatrix();
+      ref.current?.setMatrixAt(index, dummy.matrix);
+      ref.current?.setColorAt(index, new THREE.Color("#a49a83").multiplyScalar(point.shade));
+    });
+    if (ref.current) {
+      ref.current.instanceMatrix.needsUpdate = true;
+      if (ref.current.instanceColor) ref.current.instanceColor.needsUpdate = true;
+      ref.current.computeBoundingSphere();
+    }
+  }, [points]);
+  return <instancedMesh ref={ref} args={[geometry, material, points.length]} />;
+};
+
+const OceanGlints: React.FC = () => {
+  const points = useMemo(() => {
+    const random = seeded(9241);
+    return Array.from({length: 155}, () => {
+      const z = -122 + random() * 166;
+      const x = -112 + random() * (coastX(z) + 105);
+      return {x, z, scale: 0.35 + random() * 1.2, rotation: random() * Math.PI};
+    });
+  }, []);
+  const ref = useRef<THREE.InstancedMesh | null>(null);
+  const geometry = useMemo(() => new THREE.PlaneGeometry(1, 0.055), []);
+  const material = useMemo(() => new THREE.MeshBasicMaterial({color: "#e5f6e8", transparent: true, opacity: 0.22, depthWrite: false, side: THREE.DoubleSide}), []);
+  useLayoutEffect(() => {
+    const dummy = new THREE.Object3D();
+    points.forEach((point, index) => {
+      dummy.position.set(point.x, 0.205, point.z);
+      dummy.rotation.set(-Math.PI / 2, 0, point.rotation);
+      dummy.scale.set(point.scale, 0.7 + point.scale * 0.15, 1);
+      dummy.updateMatrix();
+      ref.current?.setMatrixAt(index, dummy.matrix);
+    });
+    if (ref.current) {
+      ref.current.instanceMatrix.needsUpdate = true;
+      ref.current.computeBoundingSphere();
+    }
+  }, [points]);
+  return <instancedMesh ref={ref} args={[geometry, material, points.length]} />;
+};
+
+const Ocean: React.FC = () => {
+  const geometry = useMemo(makeOceanGeometry, []);
+  const foam = useMemo(makeFoamGeometry, []);
+  const material = useMemo(() => new THREE.MeshPhysicalMaterial({
+    vertexColors: true, roughness: 0.24, metalness: 0.14,
+    clearcoat: 0.82, clearcoatRoughness: 0.18, side: THREE.DoubleSide,
+  }), []);
+  return <>
+    <mesh geometry={geometry} material={material} />
+    <mesh geometry={foam}>
+      <meshBasicMaterial color="#d7eee0" transparent opacity={0.62} depthWrite={false} side={THREE.DoubleSide} />
+    </mesh>
+    <OceanGlints />
+  </>;
+};
+
+const Coast: React.FC = () => {
+  const land = useMemo(makeLandGeometry, []);
+  const cliff = useMemo(makeCliffGeometry, []);
+  return <>
+    <mesh geometry={land}>
+      <meshStandardMaterial vertexColors roughness={0.96} metalness={0} side={THREE.DoubleSide} />
+    </mesh>
+    <mesh geometry={cliff}>
+      <meshStandardMaterial vertexColors roughness={0.98} metalness={0} flatShading side={THREE.DoubleSide} />
+    </mesh>
+    <CliffRocks />
+    <Vegetation />
+  </>;
+};
+
+const SeaStacks: React.FC = () => {
+  const stacks = [
+    {x: -24, y: 1.9, z: 12, scale: [3.8, 2.8, 4.4] as [number, number, number]},
+    {x: -31, y: 1.2, z: -6, scale: [2.4, 1.7, 3.1] as [number, number, number]},
+    {x: -18, y: 2.4, z: -32, scale: [3.2, 3.8, 3.7] as [number, number, number]},
+    {x: -35, y: 1.1, z: -52, scale: [2.2, 1.8, 2.8] as [number, number, number]},
+    {x: -22, y: 1.6, z: -81, scale: [3.4, 2.5, 4.1] as [number, number, number]},
+  ];
+  const geometry = useMemo(() => new THREE.DodecahedronGeometry(1, 1), []);
+  return <group>
+    {stacks.map((stack, index) => <group key={index} position={[stack.x, stack.y, stack.z]} scale={stack.scale}>
+      <mesh geometry={geometry} rotation={[0.1 * index, 0.4 * index, 0.2]} position={[0, 0, 0]}>
+        <meshStandardMaterial color={index % 2 ? "#716d5f" : "#877b68"} roughness={1} flatShading />
+      </mesh>
+      <mesh geometry={geometry} scale={[0.58, 0.72, 0.62]} position={[0.2, 0.85, -0.3]} rotation={[0.4, index, 0.2]}>
+        <meshStandardMaterial color="#a09278" roughness={1} flatShading />
+      </mesh>
+    </group>)}
+  </group>;
+};
+
+const Lighthouse: React.FC = () => {
+  const z = -39;
+  const x = coastX(z) + 14;
+  const y = landHeight(x, z);
+  const frame = useCurrentFrame();
+  const sweep = frame * 0.012;
+  return <group position={[x, y, z]}>
+    <mesh position={[0, 0.45, 0]}>
+      <cylinderGeometry args={[1.45, 1.72, 0.9, 10]} />
+      <meshStandardMaterial color="#b4a58c" roughness={1} flatShading />
+    </mesh>
+    <mesh position={[0, 3.25, 0]}>
+      <cylinderGeometry args={[0.72, 1.02, 5.4, 14, 1]} />
+      <meshStandardMaterial color="#eee6d4" roughness={0.78} />
+    </mesh>
+    <mesh position={[0, 2.35, 0]}>
+      <cylinderGeometry args={[0.84, 0.9, 0.38, 14]} />
+      <meshStandardMaterial color="#bd5945" roughness={0.8} />
+    </mesh>
+    <mesh position={[0, 4.2, 0]}>
+      <cylinderGeometry args={[0.78, 0.82, 0.34, 14]} />
+      <meshStandardMaterial color="#bd5945" roughness={0.8} />
+    </mesh>
+    <mesh position={[0, 6.05, 0]}>
+      <cylinderGeometry args={[0.86, 0.86, 1.12, 14]} />
+      <meshStandardMaterial color="#493f35" roughness={0.55} metalness={0.12} />
+    </mesh>
+    <mesh position={[0, 6.05, 0]}>
+      <cylinderGeometry args={[0.69, 0.69, 0.94, 14]} />
+      <meshBasicMaterial color="#ffe7a7" transparent opacity={0.42} />
+    </mesh>
+    <mesh position={[0, 6.72, 0]}>
+      <coneGeometry args={[1.05, 0.78, 12]} />
+      <meshStandardMaterial color="#b84f3d" roughness={0.76} />
+    </mesh>
+    <mesh position={[0, 6.05, 0]}>
+      <sphereGeometry args={[0.2, 10, 8]} />
+      <meshBasicMaterial color="#fff4cc" />
+    </mesh>
+    <pointLight position={[0, 6.1, 0]} color="#ffe8b7" intensity={18} distance={28} decay={2} />
+    <mesh position={[Math.cos(sweep) * 2.7, 6.0, Math.sin(sweep) * 2.7]} rotation={[0, -sweep, Math.PI / 2]}>
+      <coneGeometry args={[0.52, 5.4, 16, 1, true]} />
+      <meshBasicMaterial color="#fff0bd" transparent opacity={0.075} depthWrite={false} side={THREE.DoubleSide} />
+    </mesh>
+  </group>;
+};
+
+const Birds: React.FC = () => {
+  const frame = useCurrentFrame();
+  const birds = useMemo(() => {
+    const random = seeded(552);
+    return Array.from({length: 11}, (_, index) => ({
+      x: -8 + random() * 27,
+      y: 17 + random() * 10,
+      z: 16 - random() * 92,
+      speed: 0.035 + random() * 0.025,
+      phase: random() * Math.PI * 2,
+      size: 0.45 + random() * 0.42,
+      index,
+    }));
+  }, []);
+  return <group>
+    {birds.map((bird) => {
+      const x = bird.x + frame * bird.speed;
+      const y = bird.y + Math.sin(frame * 0.035 + bird.phase) * 0.55;
+      const z = bird.z - frame * bird.speed * 0.46;
+      const flap = Math.sin(frame * 0.18 + bird.phase) * 0.2;
+      return <group key={bird.index} position={[x, y, z]} scale={bird.size}>
+        <mesh position={[-0.32, 0, 0]} rotation={[0, 0, 0.18 + flap]}>
+          <boxGeometry args={[0.72, 0.055, 0.09]} />
+          <meshBasicMaterial color="#41535a" />
+        </mesh>
+        <mesh position={[0.32, 0, 0]} rotation={[0, 0, -0.18 - flap]}>
+          <boxGeometry args={[0.72, 0.055, 0.09]} />
+          <meshBasicMaterial color="#41535a" />
+        </mesh>
+      </group>;
+    })}
+  </group>;
+};
+
+const Sun: React.FC = () => <group position={[-45, 42, -105]}>
+  <mesh>
+    <sphereGeometry args={[3.5, 24, 20]} />
+    <meshBasicMaterial color="#fff0c8" />
+  </mesh>
+  <mesh scale={[1.8, 1.8, 1.8]}>
+    <sphereGeometry args={[3.5, 24, 20]} />
+    <meshBasicMaterial color="#ffe6aa" transparent opacity={0.09} depthWrite={false} />
+  </mesh>
+</group>;
+
+const CoastalCamera: React.FC = () => {
+  const frame = useCurrentFrame();
+  const {durationInFrames} = useVideoConfig();
+  const {camera} = useThree();
+  const t = smoothstep(0, 1, frame / Math.max(1, durationInFrames - 1));
+  camera.position.set(
+    THREE.MathUtils.lerp(-20, -17, t),
+    THREE.MathUtils.lerp(14, 17, t),
+    THREE.MathUtils.lerp(29, -93, t),
+  );
+  camera.lookAt(
+    THREE.MathUtils.lerp(3, 1.5, t),
+    THREE.MathUtils.lerp(6.6, 8.2, t),
+    THREE.MathUtils.lerp(-10, -76, t),
+  );
+  return null;
+};
+
+export const CoastalCliffsWorld: React.FC = () => {
+  return <ThreeCanvas width={1920} height={1080} camera={{position: [-20, 14, 29], fov: 43}}>
+    <color attach="background" args={["#a9d1e2"]} />
+    <fog attach="fog" args={["#a9d1e2", 85, 205]} />
+    <hemisphereLight args={["#e4f4ff", "#6b785c", 1.28]} />
+    <ambientLight intensity={0.34} />
+    <directionalLight position={[26, 48, 16]} color="#fff0d3" intensity={2.25} />
+    <directionalLight position={[-40, 16, -24]} color="#86c8e4" intensity={0.72} />
+    <Ocean />
+    <Coast />
+    <SeaStacks />
+    <Lighthouse />
+    <Sun />
+    <Birds />
+    <CoastalCamera />
+  </ThreeCanvas>;
+};
