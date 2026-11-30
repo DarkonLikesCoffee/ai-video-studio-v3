@@ -123,12 +123,13 @@ const makeCliffGeometry = () => {
       const z = 42 - u * 226;
       const edge = coastX(z);
       const topY = landHeight(edge + 0.45, z) - 0.08;
+      const baseY = -0.55 + Math.sin(z * 0.12 + 0.7) * 0.38 + Math.sin(z * 0.27) * 0.16;
       const rough = Math.sin(z * 0.78 + row * 1.83) * 0.28
         + Math.sin(z * 1.61 - row * 0.91) * 0.14;
       const strata = Math.sin(t * 16 + z * 0.045 + Math.sin(z * 0.22) * 0.5);
       const x = edge + 0.38 - t * (2.05 + Math.sin(z * 0.16) * 0.35)
         + rough * t + strata * 0.035 * smoothstep(0.08, 0.55, t);
-      const y = THREE.MathUtils.lerp(topY, 0.24, t)
+      const y = THREE.MathUtils.lerp(topY, baseY, t)
         + Math.sin(t * 15 + z * 0.06) * 0.075 * smoothstep(0.08, 0.4, t)
         + Math.sin(z * 0.24 + row * 1.7) * 0.1 * (1 - t);
       positions.push(x, y, z + Math.sin(z * 0.42 + row) * 0.08 * t);
@@ -448,45 +449,60 @@ const Ocean: React.FC = () => {
   const frame = useCurrentFrame();
   const geometry = useMemo(makeOceanGeometry, []);
   const foam = useMemo(makeFoamGeometry, []);
-  const material = useMemo(() => {
-    const water = new THREE.MeshPhysicalMaterial({
-      vertexColors: true, roughness: 0.18, metalness: 0.12,
-      clearcoat: 0.9, clearcoatRoughness: 0.13, side: THREE.DoubleSide,
-    });
-    water.onBeforeCompile = (shader) => {
-      shader.uniforms.uCoastalTime = {value: 0};
-      shader.vertexShader = shader.vertexShader.replace(
-        "#include <common>",
-        "#include <common>\nuniform float uCoastalTime;\nvarying float vCoastalWave;"
-      );
-      shader.vertexShader = shader.vertexShader.replace(
-        "#include <begin_vertex>",
-        `#include <begin_vertex>
-        float waveA = sin(position.x * 0.095 + position.z * 0.052 + uCoastalTime * 0.9);
-        float waveB = sin(position.z * 0.18 - position.x * 0.06 - uCoastalTime * 0.62);
-        float waveC = sin(position.x * 0.34 + position.z * 0.28 + uCoastalTime * 0.43);
-        float coastalWave = waveA * 0.28 + waveB * 0.16 + waveC * 0.07;
-        transformed.y += coastalWave;
-        vCoastalWave = coastalWave;`
-      );
-      shader.fragmentShader = shader.fragmentShader.replace(
-        "#include <common>",
-        "#include <common>\nvarying float vCoastalWave;"
-      );
-      shader.fragmentShader = shader.fragmentShader.replace(
-        "#include <color_fragment>",
-        `#include <color_fragment>
-        float waveCrest = smoothstep(0.12, 0.34, vCoastalWave);
-        diffuseColor.rgb = mix(diffuseColor.rgb, diffuseColor.rgb * 1.12 + vec3(0.012, 0.035, 0.045), waveCrest * 0.32);`
-      );
-      water.userData.shader = shader;
-    };
-    water.customProgramCacheKey = () => "coastal-ocean-wave-r1";
-    return water;
-  }, []);
+  const material = useMemo(() => new THREE.ShaderMaterial({
+    uniforms: {uCoastalTime: {value: 0}},
+    vertexColors: true,
+    side: THREE.DoubleSide,
+    vertexShader: [
+      "uniform float uCoastalTime;",
+      "varying vec3 vWaterColor;",
+      "varying vec3 vWaterNormal;",
+      "varying vec3 vWaterPosition;",
+      "varying float vWaterWave;",
+      "void main() {",
+      "  vec3 p = position;",
+      "  float phaseA = p.x * 0.14 + p.z * 0.065 + uCoastalTime * 1.05;",
+      "  float phaseB = p.x * 0.26 - p.z * 0.17 - uCoastalTime * 0.72;",
+      "  float phaseC = p.x * 0.075 + p.z * 0.29 + uCoastalTime * 0.48;",
+      "  float a = sin(phaseA) * 0.58;",
+      "  float b = sin(phaseB) * 0.25;",
+      "  float c = sin(phaseC) * 0.12;",
+      "  float wave = a + b + c;",
+      "  float dx = cos(phaseA) * 0.14 * 0.58 + cos(phaseB) * 0.26 * 0.25 + cos(phaseC) * 0.075 * 0.12;",
+      "  float dz = cos(phaseA) * 0.065 * 0.58 - cos(phaseB) * 0.17 * 0.25 + cos(phaseC) * 0.29 * 0.12;",
+      "  p.y += wave;",
+      "  vWaterColor = color;",
+      "  vWaterNormal = normalize(vec3(-dx, 1.0, -dz));",
+      "  vWaterPosition = p;",
+      "  vWaterWave = wave;",
+      "  gl_Position = projectionMatrix * modelViewMatrix * vec4(p, 1.0);",
+      "}"
+    ].join("\n"),
+    fragmentShader: [
+      "precision highp float;",
+      "uniform float uCoastalTime;",
+      "varying vec3 vWaterColor;",
+      "varying vec3 vWaterNormal;",
+      "varying vec3 vWaterPosition;",
+      "varying float vWaterWave;",
+      "void main() {",
+      "  vec3 n = normalize(vWaterNormal);",
+      "  vec3 lightDir = normalize(vec3(-0.32, 0.86, 0.38));",
+      "  float diffuse = 0.76 + 0.24 * max(dot(n, lightDir), 0.0);",
+      "  float crest = smoothstep(0.18, 0.74, vWaterWave);",
+      "  float ripple = 0.5 + 0.5 * sin(vWaterPosition.x * 0.42 + vWaterPosition.z * 0.31 + uCoastalTime * 1.25);",
+      "  float specular = pow(max(dot(n, normalize(vec3(-0.16, 0.92, 0.36))), 0.0), 18.0);",
+      "  vec3 water = vWaterColor * diffuse;",
+      "  water = mix(water, vec3(0.64, 0.84, 0.85), crest * ripple * 0.23);",
+      "  water += vec3(0.10, 0.19, 0.22) * specular * (0.12 + ripple * 0.16);",
+      "  gl_FragColor = vec4(water, 1.0);",
+      "  #include <tonemapping_fragment>",
+      "  #include <colorspace_fragment>",
+      "}"
+    ].join("\n")
+  }), []);
   useLayoutEffect(() => {
-    const shader = material.userData.shader as {uniforms?: {uCoastalTime?: {value: number}}} | undefined;
-    if (shader?.uniforms?.uCoastalTime) shader.uniforms.uCoastalTime.value = frame / 30;
+    material.uniforms.uCoastalTime.value = frame / 30;
   }, [material, frame]);
   return <>
     <mesh geometry={geometry} material={material} />
@@ -516,11 +532,11 @@ const Coast: React.FC = () => {
 
 const SeaStacks: React.FC = () => {
   const stacks = [
-    {offset: -42, y: 1.05, z: 10, scale: [2.3, 1.7, 2.7] as [number, number, number]},
-    {offset: -51, y: 0.85, z: -9, scale: [1.6, 1.25, 2.0] as [number, number, number]},
-    {offset: -38, y: 1.35, z: -34, scale: [2.0, 2.3, 2.3] as [number, number, number]},
-    {offset: -55, y: 0.8, z: -54, scale: [1.5, 1.2, 1.8] as [number, number, number]},
-    {offset: -44, y: 1.0, z: -82, scale: [2.1, 1.6, 2.5] as [number, number, number]},
+    {offset: -34, y: 0.9, z: 10, scale: [1.55, 1.2, 1.9] as [number, number, number]},
+    {offset: -37, y: 0.75, z: -9, scale: [1.3, 1.0, 1.6] as [number, number, number]},
+    {offset: -31, y: 1.1, z: -34, scale: [1.7, 1.8, 1.9] as [number, number, number]},
+    {offset: -40, y: 0.7, z: -54, scale: [1.2, 0.95, 1.5] as [number, number, number]},
+    {offset: -35, y: 0.85, z: -82, scale: [1.55, 1.3, 1.9] as [number, number, number]},
   ];
   const geometry = useMemo(() => new THREE.DodecahedronGeometry(1, 1), []);
   return <group>
