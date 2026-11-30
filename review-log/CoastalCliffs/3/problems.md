@@ -1,14 +1,24 @@
 # CoastalCliffs — round 3 review
 
-Review the refinements to surface materials, land detail and vegetation.
+## Three worst aesthetic problems
+1. The cliff face still has a repeated diamond/faceted pattern that overwhelms the sediment detail. It reads as a stylized cutout wall instead of a natural rock formation.
+2. Tree canopies remain isolated low-poly blobs, and the scrub reads as light-colored stones scattered over the grass. The vegetation does not yet feel native to a Mediterranean coast.
+3. The ocean is broad but too uniformly turquoise and still reads mostly flat. Small glints look like thin scratches rather than natural specular highlights.
 
-## Review targets
-1. Does the cliff now read as warm, sunlit limestone rather than dark artificial stripes?
-2. Does the procedural ground texture and clustered plant distribution give the plateau a more natural surface?
-3. Are tree trunks visible beneath their canopies, and do the trees read as trees rather than detached blobs?
+## Composition and motion
+- Opening: sea remains on the seaward side of the cliff. The lighthouse is clipped at the left edge and is not yet a useful opening landmark.
+- Middle: lighthouse is visible at the left side, with the coast continuous through the frame.
+- Ending: lighthouse is near the center and remains grounded; camera still follows the coast forward.
+- Birds cross the sky and highlights move along the ocean, but water surface movement is too subtle.
 
-## Motion and continuity
-- Verify that the camera continues down-coast and does not reverse its look direction.
-- Check whether the lighthouse is revealed without being clipped at either end.
-- Confirm sea, cliff and shoreline continue beyond the final camera view without visible geometry edges.
-- Check that the glints move without appearing as scratches or flicker.
+## Technical checks
+- TypeScript check passed.
+- Five sampled still frames and contact sheet rendered successfully.
+- No WebGL or workflow failure reported.
+
+## Round 4 changes
+- Remove flat-shaded cliff lighting to stop the repeated triangular shading pattern; soften the strata geometry and lighten limestone colors.
+- Rework coastal trees into clustered multi-crown forms with more visible trunks.
+- Use smoother, darker green scrub volumes so they read as plants rather than pebbles.
+- Deepen the ocean palette, increase wave amplitude and reduce the thin scratched appearance of glints.
+- Move the lighthouse slightly earlier along the flight path so it is visible before the final seconds.
