@@ -19,3 +19,5 @@ The camera continues to face down-valley and travel forward along the river corr
 ## Technical issues
 
 Pending second-round render and frame inspection.
+
+Render request: second-round review frames requested by the composition workflow.
