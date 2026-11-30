@@ -35,7 +35,7 @@ const landHeight = (x: number, z: number) => {
 
 const makeLandGeometry = () => {
   const columns = 112;
-  const rows = 250;
+  const rows = 320;
   const positions: number[] = [];
   const colors: number[] = [];
   const uvs: number[] = [];
@@ -47,11 +47,11 @@ const makeLandGeometry = () => {
 
   for (let row = 0; row <= rows; row++) {
     const v = row / rows;
-    const z = 48 - v * 250;
+    const z = 48 - v * 320;
     const edge = coastX(z) - 0.18;
     for (let column = 0; column <= columns; column++) {
       const u = column / columns;
-      const x = edge + u * (110 - edge);
+      const x = edge + u * (220 - edge);
       const y = landHeight(x, z);
       positions.push(x, y, z);
       uvs.push(u * 7, v * 10);
@@ -184,7 +184,7 @@ const makeCliffTexture = () => {
 
 const makeOceanGeometry = () => {
   const columns = 112;
-  const rows = 220;
+  const rows = 280;
   const positions: number[] = [];
   const colors: number[] = [];
   const indices: number[] = [];
@@ -194,7 +194,7 @@ const makeOceanGeometry = () => {
 
   for (let row = 0; row <= rows; row++) {
     const v = row / rows;
-    const z = 46 - v * 230;
+    const z = 46 - v * 290;
     for (let column = 0; column <= columns; column++) {
       const u = column / columns;
       const x = -148 + u * 156;
@@ -230,7 +230,7 @@ const makeFoamGeometry = () => {
   const indices: number[] = [];
   for (let i = 0; i <= segments; i++) {
     const t = i / segments;
-    const z = 40 - t * 220;
+    const z = 40 - t * 280;
     const x = coastX(z) - 1.55 + Math.sin(z * 0.55) * 0.18;
     const width = 0.18 + 0.16 * (0.5 + 0.5 * Math.sin(z * 0.37));
     const y = 0.27 + Math.sin(z * 0.31) * 0.018;
@@ -497,11 +497,11 @@ const Coast: React.FC = () => {
 
 const SeaStacks: React.FC = () => {
   const stacks = [
-    {offset: -18, y: 0.9, z: 10, scale: [1.35, 1.15, 1.65] as [number, number, number]},
-    {offset: -21, y: 0.75, z: -9, scale: [1.15, 0.95, 1.4] as [number, number, number]},
-    {offset: -16, y: 1.0, z: -34, scale: [1.45, 1.55, 1.6] as [number, number, number]},
-    {offset: -23, y: 0.7, z: -54, scale: [1.1, 0.9, 1.3] as [number, number, number]},
-    {offset: -19, y: 0.85, z: -82, scale: [1.35, 1.2, 1.6] as [number, number, number]},
+    {offset: -20, y: 0.72, z: -45, scale: [0.95, 1.15, 1.1] as [number, number, number]},
+    {offset: -23, y: 0.82, z: -75, scale: [1.1, 1.35, 1.25] as [number, number, number]},
+    {offset: -18, y: 0.72, z: -105, scale: [0.9, 1.05, 1.0] as [number, number, number]},
+    {offset: -24, y: 0.78, z: -135, scale: [1.15, 1.4, 1.2] as [number, number, number]},
+    {offset: -21, y: 0.7, z: -165, scale: [0.92, 1.1, 1.05] as [number, number, number]},
   ];
   const geometry = useMemo(() => new THREE.DodecahedronGeometry(1, 1), []);
   return <group>
@@ -518,7 +518,7 @@ const SeaStacks: React.FC = () => {
 
 const Lighthouse: React.FC = () => {
   const z = -72;
-  const x = coastX(z) + 8.5;
+  const x = coastX(z) + 12;
   const y = landHeight(x, z);
   const frame = useCurrentFrame();
   const sweep = frame * 0.012;
