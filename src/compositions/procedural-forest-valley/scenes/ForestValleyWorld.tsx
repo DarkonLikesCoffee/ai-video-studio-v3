@@ -94,13 +94,13 @@ type TreePoint = {x: number; y: number; z: number; scale: number; rotation: numb
 const makeTrees = (): TreePoint[] => {
   const random = seeded(4317);
   const palette = ["#294638", "#34533f", "#3d5b45", "#48634b"];
-  return Array.from({length: 176}, () => {
+  return Array.from({length: 260}, () => {
     const side = random() > 0.5 ? 1 : -1;
     const x = side * (5.8 + random() * 24);
     const z = -34 + random() * 68;
     return {
       x, y: terrainHeight(x, z) - 0.08, z,
-      scale: 0.68 + random() * 0.72,
+      scale: 0.82 + random() * 0.72,
       rotation: random() * Math.PI * 2,
       tint: palette[Math.floor(random() * palette.length)]!,
     };
@@ -160,9 +160,9 @@ const Mountains: React.FC = () => {
     const random = seeded(9821);
     return Array.from({length: 19}, (_, i) => ({
       x: -39 + i * 4.35 + (random() - 0.5) * 2.2,
-      z: -35 - random() * 9,
-      height: 11 + random() * 12,
-      width: 4.8 + random() * 3.8,
+      z: -54 - random() * 9,
+      height: 9 + random() * 8,
+      width: 3.8 + random() * 2.8,
       color: ["#64777b", "#718187", "#566c72"][i % 3]!,
       snow: 0.34 + random() * 0.22,
     }));
