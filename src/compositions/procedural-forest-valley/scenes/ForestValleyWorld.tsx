@@ -26,7 +26,7 @@ const seeded = (seed: number) => {
 };
 
 const makeTerrain = () => {
-  const geometry = new THREE.PlaneGeometry(76, 82, 112, 112);
+  const geometry = new THREE.PlaneGeometry(120, 180, 160, 260);
   geometry.rotateX(-Math.PI / 2);
   const positions = geometry.attributes.position as THREE.BufferAttribute;
   const colors: number[] = [];
@@ -53,12 +53,12 @@ const makeTerrain = () => {
 };
 
 const makeRiver = () => {
-  const segments = 180;
+  const segments = 260;
   const positions: number[] = [];
   const indices: number[] = [];
   for (let i = 0; i <= segments; i++) {
     const t = i / segments;
-    const z = 37 - t * 76;
+    const z = 37 - t * 155;
     const x = Math.sin(z * 0.105) * 2.35 + Math.sin(z * 0.23) * 0.55;
     const nextZ = z - 0.08;
     const nextX = Math.sin(nextZ * 0.105) * 2.35 + Math.sin(nextZ * 0.23) * 0.55;
@@ -85,7 +85,7 @@ const makeRiver = () => {
 
 const Terrain: React.FC = () => {
   const geometry = useMemo(makeTerrain, []);
-  return <mesh geometry={geometry} receiveShadow={false}>
+  return <mesh geometry={geometry} position={[0, 0, -35]} receiveShadow={false}>
     <meshStandardMaterial vertexColors roughness={1} metalness={0} />
   </mesh>;
 };
@@ -94,10 +94,10 @@ type TreePoint = {x: number; y: number; z: number; scale: number; rotation: numb
 const makeTrees = (): TreePoint[] => {
   const random = seeded(4317);
   const palette = ["#294638", "#34533f", "#3d5b45", "#48634b"];
-  return Array.from({length: 260}, () => {
+  return Array.from({length: 460}, () => {
     const side = random() > 0.5 ? 1 : -1;
     const x = side * (5.8 + random() * 24);
-    const z = -34 + random() * 68;
+    const z = -108 + random() * 153;
     return {
       x, y: terrainHeight(x, z) - 0.08, z,
       scale: 0.82 + random() * 0.72,
@@ -199,9 +199,9 @@ const Mountains: React.FC = () => {
   const peaks = useMemo(() => {
     const random = seeded(9821);
     return Array.from({length: 17}, (_, i) => ({
-      x: -47 + i * 5.9 + (random() - 0.5) * 3.2,
-      z: -84 - random() * 24,
-      height: 2.8 + random() * 3.8,
+      x: -42 + i * 5.25 + (random() - 0.5) * 3.2,
+      z: -72 - random() * 30,
+      height: 3.8 + random() * 4.8,
       width: 5.2 + random() * 3.8,
       depth: 4.2 + random() * 3.4,
       color: ["#64777b", "#718187", "#566c72", "#7b8988"][i % 4]!,
@@ -212,7 +212,7 @@ const Mountains: React.FC = () => {
     {peaks.map((peak, i) => <mesh
       key={i}
       geometry={peak.geometry}
-      position={[peak.x, 0, peak.z]}
+      position={[peak.x, terrainHeight(peak.x, peak.z) - 0.22, peak.z]}
       scale={[peak.width, peak.height, peak.depth]}
     >
       <meshStandardMaterial color={peak.color} roughness={1} flatShading />
