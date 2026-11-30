@@ -51,7 +51,7 @@ const makeLandGeometry = () => {
     const edge = coastX(z) - 0.18;
     for (let column = 0; column <= columns; column++) {
       const u = column / columns;
-      const x = edge + u * (220 - edge);
+      const x = edge + u * (600 - edge);
       const y = landHeight(x, z);
       positions.push(x, y, z);
       uvs.push(u * 7, v * 10);
@@ -123,7 +123,7 @@ const makeCliffGeometry = () => {
       const z = 42 - u * 226;
       const edge = coastX(z);
       const topY = landHeight(edge + 0.45, z) - 0.08;
-      const baseY = -0.55 + Math.sin(z * 0.12 + 0.7) * 0.38 + Math.sin(z * 0.27) * 0.16;
+      const baseY = -0.9 + Math.sin(z * 0.12 + 0.7) * 0.68 + Math.sin(z * 0.27) * 0.28;
       const rough = Math.sin(z * 0.78 + row * 1.83) * 0.28
         + Math.sin(z * 1.61 - row * 0.91) * 0.14;
       const strata = Math.sin(t * 16 + z * 0.045 + Math.sin(z * 0.22) * 0.5);
@@ -183,8 +183,8 @@ const makeCliffTexture = () => {
 };
 
 const makeOceanGeometry = () => {
-  const columns = 112;
-  const rows = 280;
+  const columns = 128;
+  const rows = 300;
   const positions: number[] = [];
   const colors: number[] = [];
   const indices: number[] = [];
@@ -197,7 +197,7 @@ const makeOceanGeometry = () => {
     const z = 46 - v * 290;
     for (let column = 0; column <= columns; column++) {
       const u = column / columns;
-      const x = -148 + u * 156;
+      const x = -240 + u * 248;
       const wave = Math.sin(x * 0.095 + z * 0.052) * 0.42
         + Math.sin(z * 0.18 - x * 0.06) * 0.24
         + Math.sin(x * 0.34 + z * 0.28) * 0.1;
@@ -617,13 +617,13 @@ const CoastalCamera: React.FC = () => {
   const targetZ = cameraZ - 22;
   const cameraEdge = coastX(cameraZ);
   const targetEdge = coastX(targetZ);
-  camera.position.set(cameraEdge - 34, THREE.MathUtils.lerp(23, 25, t), cameraZ);
-  camera.lookAt(targetEdge + 2.2, THREE.MathUtils.lerp(7.4, 8.2, t), targetZ);
+  camera.position.set(cameraEdge - 52, THREE.MathUtils.lerp(21, 22, t), cameraZ);
+  camera.lookAt(targetEdge - 14, THREE.MathUtils.lerp(7.0, 7.8, t), targetZ);
   return null;
 };
 
 export const CoastalCliffsWorld: React.FC = () => {
-  return <ThreeCanvas width={1920} height={1080} camera={{position: [-37, 23, 35], fov: 50}}>
+  return <ThreeCanvas width={1920} height={1080} camera={{position: [-55, 21, 35], fov: 50}}>
     <color attach="background" args={["#a9d1e2"]} />
     <fog attach="fog" args={["#a9d1e2", 85, 205]} />
     <hemisphereLight args={["#e4f4ff", "#8b896d", 1.62]} />
