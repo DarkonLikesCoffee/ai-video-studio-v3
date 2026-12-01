@@ -1,15 +1,15 @@
-# Coastal Cliffs — projecting mainland headland
+# Coastal Cliffs — tapered limestone headland
 
 ## Direction
-A simple, cinematic Mediterranean coastline with one strong headland projecting into the sea. The central tip reaches out over the water, with the coast receding on both sides. Land continues inland and rises into a modest coastal ridge.
+A simple, cinematic Mediterranean coastline with one strong headland projecting into the sea. The central tip reaches out over the water, the cliff face turns away along the shore, and both ends taper down into lower coastal terrain. Land continues inland and rises into a modest ridge.
 
 ## Technique
-Procedural Three.js geometry in Remotion's WebGL renderer. The coastline, cliff wall and inland terrain share deterministic shape and height functions. Keep the environment to its core forms rather than adding decorative props.
+Procedural Three.js geometry in Remotion's WebGL renderer. The coastline, cliff wall and inland terrain share deterministic shape and height functions. The cliff top must meet the land mesh exactly; the cliff height fades into the lower shoreline at both ends.
 
 ## Visual hierarchy
-1. A distinct pale limestone headland with a steep face, broad buttresses and a few broken strata ledges.
+1. A distinct pale limestone headland with a steep face, broad buttresses and a few broken, localized shelves.
 2. A visible inland ridge that gives the land a natural skyline.
-3. Open Mediterranean water in the foreground, with a deep-blue-to-turquoise gradient, restrained swells and a fine shoreline foam edge.
+3. Open Mediterranean water in the foreground, with a deep-blue-to-turquoise gradient, restrained swells and a soft surface sheen.
 4. One readable lighthouse on the inland ridge.
 
 ## Palette
@@ -23,8 +23,8 @@ No birds, sea stacks, tree clusters, flowers, grass clumps, scattered rocks, fak
 
 ## Review criteria
 - The central headland must project seaward and the shoreline must visibly recede into the distance.
-- The cliff should read as limestone through large-scale rock forms, ledges and directional lighting—not a smooth beige wall.
-- The land must continue inland and rise into a restrained ridge.
-- The land surface and cliff wall must meet without gaps.
-- Water should occupy a substantial foreground area and show gentle surface motion.
+- The cliff should read as limestone through large-scale rock forms, localized shelves and directional lighting—not continuous stripes.
+- Cliff ends must taper into low shore rather than terminate as a cut wall.
+- The cliff top and land surface must join without visible seams.
+- Water should occupy a substantial foreground area with gentle motion and no overpowering reflection.
 - The lighthouse should be visible, grounded and secondary to the landform.
