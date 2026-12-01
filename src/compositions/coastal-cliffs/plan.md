@@ -1,29 +1,30 @@
-# Coastal Cliffs — simplified visual rebuild
+# Coastal Cliffs — compact headland rebuild
 
 ## Direction
-A clean, restrained Mediterranean coastal shot. The current composition has too many decorative elements and a coastline that reads as one long beige shelf. This pass prioritizes a convincing cliff silhouette and a clear camera composition before adding environmental detail.
+A simple, cinematic Mediterranean headland surrounded by open water. The earlier linear coast repeatedly rendered as a flat beige wall. This pass replaces the endless shoreline with one compact, three-dimensional limestone landform whose curved perimeter and steep sides create a recognisable silhouette.
 
 ## Technique
-Procedural Three.js geometry in Remotion's WebGL renderer. Keep the scene self-contained and deterministic; no downloaded models, generated backplates, or texture dependencies.
+Procedural Three.js geometry in Remotion's WebGL renderer. Build the top land surface and cliff perimeter from a shared deterministic shape so their edges meet exactly. No downloaded models, generated backplates, or texture dependencies.
 
 ## Visual hierarchy
-1. A single prominent limestone headland with a near-vertical, irregular rock face and a grassy plateau above it.
-2. Open Mediterranean water with restrained depth colour and gentle frame-driven surface movement.
-3. One small, grounded lighthouse as a scale cue.
-4. Soft sky and distance haze; nothing else competes with the cliff.
+1. One prominent limestone headland with a faceted, irregular cliff perimeter and a modestly rolling coastal plateau.
+2. Open Mediterranean water around the landform, with a restrained deep-blue-to-turquoise depth gradient and gentle frame-driven swell.
+3. One readable lighthouse placed on the plateau as a scale cue.
+4. Soft sky and distance haze.
 
 ## Palette
-Warm pale limestone, muted olive/sage land, deep marine blue transitioning to clear turquoise near the coast, and a pale warm-blue sky. Avoid saturated toy-like greens and bright decorative accents.
+Warm pale limestone with restrained stone variation, muted sage/olive land, deep marine blue transitioning to clear turquoise near the island, and a pale warm-blue sky.
 
 ## Composition and motion
-A low offshore three-quarter view. The cliff face occupies the visual centre; open water provides negative space in the foreground and left side. The lighthouse sits back from the edge and remains readable without becoming the main subject. A slow, subtle camera drift follows the coastline for 15 seconds.
+A low offshore three-quarter view that shows the cliff's curved side and the landform's top at once. The cliff should occupy a strong part of the frame while open water provides negative space. A slow camera arc around the headland keeps the same landmark in view and reveals its depth.
 
 ## Deliberately excluded for this pass
 No birds, sea stacks, tree clusters, flowers, grass clumps, scattered rocks, fake water glints, lighthouse beam, or extra atmospheric ornaments. Reintroduce detail only after the simple environment works.
 
 ## Review criteria
-- The cliff must read as tall, rocky and irregular, not as a sloping strip or a smooth wall.
-- Land must meet the top edge cleanly; water must meet the cliff base without visible geometry gaps.
-- The lighthouse must be grounded and remain inside the composition.
-- The sea should have restrained depth and motion, not compete with the cliff.
-- Camera movement should reveal the same coherent headland rather than repeat an unchanging lateral view.
+- The headland must read as one three-dimensional landform, not a long wall or flat slab.
+- The perimeter must have an irregular but coherent silhouette, with visible depth and faceted rock planes.
+- The land top and cliff wall must meet without gaps.
+- The lighthouse must be grounded and clearly visible without overwhelming the cliff.
+- The surrounding sea should frame the landform with subtle depth and motion.
+- Camera movement should show parallax around the form, not merely slide along a flat face.
