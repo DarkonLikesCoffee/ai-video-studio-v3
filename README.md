@@ -59,3 +59,9 @@ and US English (`en-us`: `af_heart`, `af_sarah`). Speed must be between 0.5 and 
 The generated WAV is ignored by Git; the final rendered MP4 contains the audio.
 When a composition has audio, final review renders are mastered to -16 LUFS / -1.5 dBTP
 and inspected. Silent compositions are allowed and skip audio mastering.
+
+## Three.js development
+
+The project-specific Three.js implementation rules and version notes are in [`docs/THREEJS_GUIDE.md`](docs/THREEJS_GUIDE.md). The guide adapts the MIT-licensed [CloudAI-X/threejs-skills](https://github.com/CloudAI-X/threejs-skills) reference set to the current pinned stack (Three.js r180, React Three Fiber 9.8, Remotion 4). The upstream skills target Three.js r186, so examples must be checked for compatibility before use. Current compositions render with WebGL through Remotion; do not copy WebGPU/TSL-only examples into this runtime.
+
+The approved procedural environment currently in `main` is `ProceduralForestValley`. It is a composition, not a general-purpose environment-generation framework; reusable abstractions should be extracted only after they prove useful across materially different scenes.
