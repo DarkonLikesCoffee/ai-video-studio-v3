@@ -3,35 +3,30 @@ import { AbsoluteFill, Img, interpolate, useCurrentFrame, useVideoConfig } from 
 import { CameraPush } from "../../../shared/parallax";
 import { Fog, Vignette } from "../../../shared/overlays";
 
-type DepthPlaneProps = {
+type ImagePlaneProps = {
   imageSrc: string;
   depth: number;
   baseScale: number;
-  clipPath: string;
+  maskImage: string;
   filter?: string;
 };
 
-// First experiment only: keep depth masks local until this technique proves reusable.
-const UPPER_LENSING_ARC =
-  "polygon(32% 49%, 34% 41%, 38% 33%, 43% 27%, 48% 23%, 54% 23%, 59% 27%, 64% 34%, 68% 42%, 70% 49%, 66% 47%, 62% 40%, 57% 33%, 53% 29%, 48% 29%, 43% 33%, 38% 40%, 35% 47%)";
+// Complementary soft masks avoid hard polygon edges and keep the original
+// image continuous. These masks are intentionally local to this benchmark.
+const BACKGROUND_MASK =
+  "linear-gradient(180deg, #000 0%, #000 38%, transparent 46%, transparent 68%, #000 76%, #000 100%)";
 
-const LEFT_DISK =
-  "polygon(0 46%, 10% 44%, 21% 42%, 31% 42%, 40% 44%, 47% 48%, 48% 57%, 40% 57%, 30% 55%, 20% 55%, 10% 57%, 0 60%)";
+const DISK_MASK =
+  "linear-gradient(180deg, transparent 0%, transparent 39%, rgba(0,0,0,0.22) 44%, #000 49%, #000 63%, rgba(0,0,0,0.7) 70%, transparent 76%, transparent 100%)";
 
-const RIGHT_DISK =
-  "polygon(53% 48%, 60% 44%, 69% 42%, 79% 43%, 90% 45%, 100% 44%, 100% 60%, 90% 58%, 80% 57%, 69% 55%, 60% 57%, 53% 57%)";
+const EVENT_HORIZON_MASK =
+  "radial-gradient(circle at 54% 50%, #000 0 10.5%, rgba(0,0,0,0.82) 12.5%, transparent 16%)";
 
-const EVENT_HORIZON =
-  "circle(14% at 54% 50%)";
-
-const LOWER_LENSED_ARC =
-  "polygon(38% 57%, 43% 61%, 48% 64%, 54% 66%, 60% 64%, 65% 61%, 69% 57%, 66% 64%, 61% 69%, 54% 72%, 47% 70%, 41% 65%)";
-
-const DepthPlane: React.FC<DepthPlaneProps> = ({
+const ImagePlane: React.FC<ImagePlaneProps> = ({
   imageSrc,
   depth,
   baseScale,
-  clipPath,
+  maskImage,
   filter = "none",
 }) => {
   const frame = useCurrentFrame();
@@ -43,7 +38,7 @@ const DepthPlane: React.FC<DepthPlaneProps> = ({
   const driftX = -offset * 15 * depth;
   const driftY = -offset * 1.8 * depth;
   const progress = frame / Math.max(1, durationInFrames - 1);
-  const scale = baseScale + progress * 0.008;
+  const scale = baseScale + progress * 0.006 * depth;
 
   return (
     <AbsoluteFill style={{ overflow: "hidden", pointerEvents: "none" }}>
@@ -53,7 +48,8 @@ const DepthPlane: React.FC<DepthPlaneProps> = ({
           width: "100%",
           height: "100%",
           objectFit: "cover",
-          clipPath,
+          maskImage,
+          WebkitMaskImage: maskImage,
           transform: `translate3d(${driftX}px, ${driftY}px, 0) scale(${scale})`,
           transformOrigin: "50% 50%",
           filter,
@@ -73,43 +69,38 @@ export const BlackHoleParallax: React.FC<{ imageSrc: string }> = ({ imageSrc }) 
   const frameNumber = String(frame + 1).padStart(3, "0");
 
   return (
-    <CameraPush fromScale={1.012} toScale={1.052} panX={-10} panY={1}>
+    <CameraPush fromScale={1.012} toScale={1.052} panX={-12} panY={1}>
       <AbsoluteFill style={{ overflow: "hidden", backgroundColor: "#03060c" }}>
-        {/* The softened full plate fills gaps; crisp cropped planes provide the parallax. */}
-        <Img
-          src={imageSrc}
-          style={{
-            width: "100%",
-            height: "100%",
-            objectFit: "cover",
-            transform: "scale(1.08)",
-            filter: "blur(5px) brightness(0.72) saturate(0.9)",
-          }}
+        {/* The background mask removes the disk band so it cannot appear twice. */}
+        <ImagePlane
+          imageSrc={imageSrc}
+          depth={0.22}
+          baseScale={1.055}
+          maskImage={BACKGROUND_MASK}
+          filter="brightness(0.86) saturate(0.92)"
         />
 
-        <DepthPlane imageSrc={imageSrc} depth={0.28} baseScale={1.04}
-          clipPath="polygon(0 0, 100% 0, 100% 100%, 0 100%)"
-          filter="blur(1.3px) brightness(0.88) saturate(0.92)" />
-        <DepthPlane imageSrc={imageSrc} depth={0.55} baseScale={1.045}
-          clipPath={UPPER_LENSING_ARC}
-          filter="brightness(1.06) saturate(1.04)" />
-        <DepthPlane imageSrc={imageSrc} depth={1.35} baseScale={1.06}
-          clipPath={LEFT_DISK}
-          filter="contrast(1.04) saturate(1.06)" />
-        <DepthPlane imageSrc={imageSrc} depth={1.35} baseScale={1.06}
-          clipPath={RIGHT_DISK}
-          filter="contrast(1.04) saturate(1.06)" />
-        <DepthPlane imageSrc={imageSrc} depth={0.35} baseScale={1.04}
-          clipPath={LOWER_LENSED_ARC}
-          filter="brightness(1.04)" />
-        <DepthPlane imageSrc={imageSrc} depth={0} baseScale={1.02}
-          clipPath={EVENT_HORIZON}
-          filter="contrast(1.08) brightness(0.85)" />
+        {/* One broad, softly feathered disk plane replaces the round-1 cutouts. */}
+        <ImagePlane
+          imageSrc={imageSrc}
+          depth={1.25}
+          baseScale={1.06}
+          maskImage={DISK_MASK}
+          filter="contrast(1.035) saturate(1.05)"
+        />
 
-        <Fog opacity={0.045} color="#0b1320" />
-        <Vignette strength={0.24} />
+        {/* Keep the central dark shadow anchored while the disk drifts around it. */}
+        <ImagePlane
+          imageSrc={imageSrc}
+          depth={0}
+          baseScale={1.02}
+          maskImage={EVENT_HORIZON_MASK}
+          filter="contrast(1.08) brightness(0.82)"
+        />
 
-        {/* Diagnostic readout is intentionally restrained and benchmark-specific. */}
+        <Fog opacity={0.04} color="#0b1320" />
+        <Vignette strength={0.22} />
+
         <AbsoluteFill style={{ pointerEvents: "none" }}>
           <div
             style={{
@@ -125,7 +116,7 @@ export const BlackHoleParallax: React.FC<{ imageSrc: string }> = ({ imageSrc }) 
               IMAGE ENVIRONMENT / SPACE 01
             </div>
             <div style={{ marginTop: 7, fontSize: 10, letterSpacing: "0.14em", opacity: 0.78 }}>
-              DEPTH_STACK [ SPACE / LENS / DISK / HORIZON ] · {frameNumber}
+              DEPTH_STACK [ SPACE 0.22 / DISK 1.25 / HORIZON 0 ] · {frameNumber}
             </div>
             <div style={{ width: 170, height: 2, marginTop: 10, background: "rgba(222,237,247,0.2)" }}>
               <div style={{ height: "100%", width: `${progress}%`, background: "rgba(180,225,248,0.88)" }} />
