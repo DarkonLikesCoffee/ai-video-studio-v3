@@ -1,32 +1,29 @@
-# Coastal Cliffs — scene plan
+# Coastal Cliffs — simplified visual rebuild
 
 ## Direction
-- User-approved experiment: a new procedural Three.js environment, materially different from the forest valley.
-- Technique: procedural Three.js geometry and instancing in Remotion's WebGL renderer. No downloaded models or image backplates.
-- Runtime target: 15 seconds, 450 frames, 30 fps, 1920×1080.
+A clean, restrained Mediterranean coastal shot. The current composition has too many decorative elements and a coastline that reads as one long beige shelf. This pass prioritizes a convincing cliff silhouette and a clear camera composition before adding environmental detail.
 
-## Environment and composition
-A bright Mediterranean coastline viewed from a low aerial camera just offshore. The sea fills the left and lower planes; an irregular coast of stratified limestone cliffs and green headlands runs through the right side. A lighthouse is the clear landmark, with offshore sea stacks, distant headlands, scattered pines, coastal shrubs and wild grass providing scale.
+## Technique
+Procedural Three.js geometry in Remotion's WebGL renderer. Keep the scene self-contained and deterministic; no downloaded models, generated backplates, or texture dependencies.
 
 ## Visual hierarchy
-1. Foreground: textured water, moving glints and a shoreline foam band.
-2. Midground: stratified cliff faces, a readable lighthouse, sea stacks and coastal plants.
-3. Background: receding headlands, sky, sun and atmospheric haze.
+1. A single prominent limestone headland with a near-vertical, irregular rock face and a grassy plateau above it.
+2. Open Mediterranean water with restrained depth colour and gentle frame-driven surface movement.
+3. One small, grounded lighthouse as a scale cue.
+4. Soft sky and distance haze; nothing else competes with the cliff.
 
 ## Palette
-Deep marine blue, clear turquoise, warm limestone, muted Mediterranean green, pale sky blue and warm sunlight. Avoid the grey/cloudy mood from the earlier valley iteration.
+Warm pale limestone, muted olive/sage land, deep marine blue transitioning to clear turquoise near the coast, and a pale warm-blue sky. Avoid saturated toy-like greens and bright decorative accents.
 
-## Motion and camera
-A continuous frame-deterministic aerial drift follows the coastline. The camera gradually rises and advances, revealing the lighthouse and the coast beyond. Small bird silhouettes cross the sky; water glints drift slowly. No hard cuts or independent real-time animation loop.
+## Composition and motion
+A low offshore three-quarter view. The cliff face occupies the visual centre; open water provides negative space in the foreground and left side. The lighthouse sits back from the edge and remains readable without becoming the main subject. A slow, subtle camera drift follows the coastline for 15 seconds.
 
-## Lighting and materials
-Warm directional sun, cool sky fill, gentle ambient contribution, distance fog, rough PBR limestone and vegetation, and a more reflective physical water material with depth-dependent color and surface variation.
+## Deliberately excluded for this pass
+No birds, sea stacks, tree clusters, flowers, grass clumps, scattered rocks, fake water glints, lighthouse beam, or extra atmospheric ornaments. Reintroduce detail only after the simple environment works.
 
-## Audio and transitions
-This environment test is silent and has no title cards. It is one continuous camera move, so no scene transition is needed.
-
-## Review focus
-- Coastline should read as a real vertical cliff edge, not a flat terrain plane.
-- Water must read as open sea, with depth, surface variation and shoreline foam rather than a blue ribbon.
-- Lighthouse must remain grounded and readable.
-- All procedural placements and animation must be deterministic from fixed seeds and Remotion frames.
+## Review criteria
+- The cliff must read as tall, rocky and irregular, not as a sloping strip or a smooth wall.
+- Land must meet the top edge cleanly; water must meet the cliff base without visible geometry gaps.
+- The lighthouse must be grounded and remain inside the composition.
+- The sea should have restrained depth and motion, not compete with the cliff.
+- Camera movement should reveal the same coherent headland rather than repeat an unchanging lateral view.
