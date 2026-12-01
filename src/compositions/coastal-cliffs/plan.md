@@ -1,30 +1,30 @@
-# Coastal Cliffs — compact headland rebuild
+# Coastal Cliffs — projecting mainland headland
 
 ## Direction
-A simple, cinematic Mediterranean headland surrounded by open water. The earlier linear coast repeatedly rendered as a flat beige wall. This pass replaces the endless shoreline with one compact, three-dimensional limestone landform whose curved perimeter and steep sides create a recognisable silhouette.
+A simple, cinematic Mediterranean coastline with one strong headland projecting into the sea. The previous oval island looked like a table, while the first mainland version had a nearly straight shoreline. This pass uses a prominent outward-pointing headland with land continuing inland and a raised ridge behind the cliff.
 
 ## Technique
-Procedural Three.js geometry in Remotion's WebGL renderer. Build the top land surface and cliff perimeter from a shared deterministic shape so their edges meet exactly. No downloaded models, generated backplates, or texture dependencies.
+Procedural Three.js geometry in Remotion's WebGL renderer. The coastline, cliff wall and inland terrain share the same deterministic shoreline and height functions. Keep the scene to geometry and lighting rather than adding decorative props or texture effects.
 
 ## Visual hierarchy
-1. One prominent limestone headland with a faceted, irregular cliff perimeter and a modestly rolling coastal plateau.
-2. Open Mediterranean water around the landform, with a restrained deep-blue-to-turquoise depth gradient and gentle frame-driven swell.
-3. One readable lighthouse placed on the plateau as a scale cue.
-4. Soft sky and distance haze.
+1. A distinct pale limestone headland that projects over the sea, with a steep cliff face and broad geological ribs.
+2. A visible inland ridge that creates a natural skyline behind the cliff.
+3. Open Mediterranean water in the foreground, with a deep-blue-to-turquoise gradient and restrained frame-driven swell.
+4. One readable lighthouse placed on the inland ridge.
 
 ## Palette
-Warm pale limestone with restrained stone variation, muted sage/olive land, deep marine blue transitioning to clear turquoise near the island, and a pale warm-blue sky.
+Warm limestone, muted olive and sage terrain, deep marine blue and restrained turquoise, pale warm-blue sky.
 
 ## Composition and motion
-A low offshore three-quarter view that shows the cliff's curved side and the landform's top at once. The cliff should occupy a strong part of the frame while open water provides negative space. A slow camera arc around the headland keeps the same landmark in view and reveals its depth.
+A low offshore view facing the projecting tip of the headland. The tip should sit near the centre, with the coastline curving away to either side and open water filling the lower foreground. The camera makes a very slow lateral drift across the headland, keeping the cliff face prominent and the lighthouse visible.
 
-## Deliberately excluded for this pass
-No birds, sea stacks, tree clusters, flowers, grass clumps, scattered rocks, fake water glints, lighthouse beam, or extra atmospheric ornaments. Reintroduce detail only after the simple environment works.
+## Deliberately excluded
+No birds, sea stacks, tree clusters, flowers, grass clumps, scattered rocks, fake water glints, lighthouse beam, surf ornaments, titles, or extra atmospheric props. The base landform, sea and lighthouse must work before any detail is added.
 
 ## Review criteria
-- The headland must read as one three-dimensional landform, not a long wall or flat slab.
-- The perimeter must have an irregular but coherent silhouette, with visible depth and faceted rock planes.
-- The land top and cliff wall must meet without gaps.
-- The lighthouse must be grounded and clearly visible without overwhelming the cliff.
-- The surrounding sea should frame the landform with subtle depth and motion.
-- Camera movement should show parallax around the form, not merely slide along a flat face.
+- The centre of the coast must project seaward, with both sides receding to create a clear headland silhouette.
+- The land must continue inland behind the cliff and rise into a visible but restrained ridge.
+- The land surface and cliff wall must meet without gaps.
+- The cliff should read as limestone through large-scale forms, restrained strata and directional lighting, not a smooth beige strip.
+- Water should occupy a substantial foreground area and frame the cliff.
+- The lighthouse should be visible, grounded and secondary to the landform.
