@@ -27,3 +27,12 @@
 
 ## Branch workflow
 20. Work happens on `review/<slug>` branches created from `main`; merge to `main` by PR when approved.
+
+## Three.js implementation standards
+
+21. Follow `docs/THREEJS_GUIDE.md` before implementing 3D scenes. It adapts the supplied CloudAI-X Three.js skills to this repository's pinned runtime; those skills target r186, while the project currently uses Three.js r180. Do not copy WebGPU/TSL or later-version APIs without verifying compatibility.
+22. Three.js scenes must be deterministic and Remotion-frame-driven. Use `useCurrentFrame()` / `useVideoConfig()` for camera, object and shader motion; do not start independent browser animation loops or accumulate real-time deltas.
+23. Seed all procedural randomness. Use `BufferGeometry` for custom surfaces, consistent world-space height functions for terrain and props, vertex colors for controlled natural variation, and `InstancedMesh` or merged geometry for repeated details.
+24. Build a deliberate visual hierarchy: foreground, midground, background, atmospheric depth, and a camera path that reveals the environment. Avoid flat placeholder surfaces, primitive repetition, and unmotivated high-frequency terrain normals.
+25. Use PBR materials and a purposeful key/fill/ambient lighting setup. Set loaded color textures to `SRGBColorSpace`; keep data maps in their proper non-color space. Use shadows and post-processing selectively and only with APIs supported by the pinned WebGL stack.
+26. A 3D environment is not considered a reusable system merely because one composition is procedural. Test techniques in a second, materially different environment before extracting abstractions; extract only components that prove reusable.
