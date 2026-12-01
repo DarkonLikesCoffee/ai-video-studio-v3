@@ -106,15 +106,23 @@ const makeGroundTexture = () => {
 };
 
 const makeCliffGeometry = () => {
-  const segments = 240;
-  const levels = 28;
+  // A steep, eroded limestone wall: the profile is built from geological
+  // strata, not a single smooth sloping sheet.
+  const segments = 320;
+  const levels = 64;
   const positions: number[] = [];
   const colors: number[] = [];
   const uvs: number[] = [];
   const indices: number[] = [];
-  const top = new THREE.Color("#e5d3b1");
-  const middle = new THREE.Color("#c4ad8d");
-  const lower = new THREE.Color("#a18e75");
+  const chalk = new THREE.Color("#e5d4b5");
+  const warm = new THREE.Color("#c9b28f");
+  const ochre = new THREE.Color("#a88f70");
+  const shadow = new THREE.Color("#756b5a");
+  const fract = (z: number, t: number) =>
+    Math.sin(z * 0.31 + t * 7.3) * 0.34
+    + Math.sin(z * 0.77 - t * 12.1) * 0.16
+    + Math.sin(z * 1.63 + t * 19.7) * 0.065
+    + Math.sin(z * 0.105 + 1.8) * 0.42;
 
   for (let row = 0; row <= levels; row++) {
     const t = row / levels;
@@ -122,24 +130,40 @@ const makeCliffGeometry = () => {
       const u = column / segments;
       const z = 42 - u * 226;
       const edge = coastX(z);
-      const topY = landHeight(edge + 0.45, z) - 0.08;
-      const baseY = -0.9 + Math.sin(z * 0.12 + 0.7) * 0.68 + Math.sin(z * 0.27) * 0.28;
-      const rough = Math.sin(z * 0.78 + row * 1.83) * 0.28
-        + Math.sin(z * 1.61 - row * 0.91) * 0.14;
-      const strata = Math.sin(t * 16 + z * 0.045 + Math.sin(z * 0.22) * 0.5);
-      const x = edge + 0.38 - t * (2.05 + Math.sin(z * 0.16) * 0.35)
-        + rough * t + strata * 0.035 * smoothstep(0.08, 0.55, t);
-      const y = THREE.MathUtils.lerp(topY, baseY, t)
-        + Math.sin(t * 15 + z * 0.06) * 0.075 * smoothstep(0.08, 0.4, t)
-        + Math.sin(z * 0.24 + row * 1.7) * 0.1 * (1 - t);
-      positions.push(x, y, z + Math.sin(z * 0.42 + row) * 0.08 * t);
-      uvs.push((column / segments) * 8, t * 3.2);
-      const color = top.clone().lerp(middle, smoothstep(0.05, 0.62, t))
-        .lerp(lower, smoothstep(0.55, 1, t) * 0.72);
-      const shade = Math.sin(t * 16 + z * 0.045) * 0.018
-        + Math.sin(t * 7 + z * 0.11) * 0.012;
-      color.offsetHSL(0, 0.018, shade);
+      const topY = landHeight(edge + 0.5, z) - 0.02
+        + Math.sin(z * 0.18) * 0.24 + Math.sin(z * 0.49) * 0.11;
+      const baseY = 0.05 + Math.sin(z * 0.12 + 0.7) * 0.32;
+      const height = topY - baseY;
+      const strataPhase = t * 17.5 + z * 0.035 + Math.sin(z * 0.12) * 0.6;
+      const ledge = Math.sin(strataPhase) * 0.16
+        + Math.sin(strataPhase * 0.47 + 1.2) * 0.11;
+      const erosion = fract(z, t);
+      // A broken overhang at the top, recessed middle wall and irregular
+      // lower toe create a more vertical, undercut cliff silhouette.
+      const profile = 0.28 + 2.65 * Math.pow(t, 0.72)
+        - 0.48 * Math.exp(-Math.pow((t - 0.16) / 0.12, 2))
+        + 0.34 * Math.exp(-Math.pow((t - 0.82) / 0.17, 2));
+      const x = edge + 0.16 - profile + erosion * (0.18 + t * 0.34)
+        + ledge * smoothstep(0.06, 0.9, t);
+      const verticalBreaks = Math.sin(z * 0.23 + Math.sin(z * 0.061) * 2.4)
+        * Math.pow(Math.abs(Math.sin(z * 0.41 + 0.7)), 5);
+      const y = topY - t * height
+        + Math.sin(strataPhase) * 0.075
+        + verticalBreaks * 0.19 * smoothstep(0.08, 0.35, t)
+        + erosion * 0.055;
+      positions.push(x, y, z + erosion * 0.13 * t);
+      uvs.push(u * 10, t * 4.5);
+
+      const band = Math.sin(strataPhase * 1.12 + Math.sin(z * 0.08) * 0.8);
+      const color = chalk.clone().lerp(warm, smoothstep(0.04, 0.68, t) * 0.88)
+        .lerp(ochre, smoothstep(0.52, 1, t) * 0.56);
+      if (band < -0.66) color.lerp(shadow, 0.28);
+      if (band > 0.72) color.lerp(chalk, 0.18);
+      const weathering = Math.sin(z * 0.67 + t * 4.1) * 0.025
+        + Math.sin(z * 1.47 - t * 8.3) * 0.014;
+      color.offsetHSL(0, 0.018, weathering + erosion * 0.012);
       colors.push(color.r, color.g, color.b);
+
       if (row < levels && column < segments) {
         const a = row * (segments + 1) + column;
         const b = a + segments + 1;
@@ -157,7 +181,6 @@ const makeCliffGeometry = () => {
   geometry.computeBoundingSphere();
   return geometry;
 };
-
 const makeCliffTexture = () => {
   const size = 128;
   const data = new Uint8Array(size * size * 4);
