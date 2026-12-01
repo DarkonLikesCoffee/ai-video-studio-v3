@@ -10,20 +10,25 @@ const smoothstep = (a: number, b: number, value: number) => {
   return t * t * (3 - 2 * t);
 };
 
-// The central headland projects seaward; both ends of the shore recede.
+// The central point projects out into the sea; the coastline recedes at both ends.
 const coastX = (z: number) =>
   8 - 28 * Math.exp(-Math.pow((z + 38) / 20, 2))
   + Math.sin(z * 0.105 + 0.6) * 0.42;
 
+// The main bluff fades into low coastal ground instead of ending as a cut wall.
+const cliffFade = (z: number) =>
+  smoothstep(0, 22, Math.min(z + 100, 25 - z));
+
 const landHeight = (x: number, z: number) => {
-  const inland = Math.max(0, x - coastX(z));
+  const inland = Math.max(0, x - coastX(z) - 0.14);
+  const shoreBase = 1.2 + 11.15 * cliffFade(z);
   const mainRidge = 8.5 * Math.exp(-Math.pow((inland - 38) / 18, 2))
     * Math.exp(-Math.pow((z + 40) / 29, 2));
   const rearRidge = 3.1 * Math.exp(-Math.pow((inland - 76) / 25, 2))
     * Math.exp(-Math.pow((z + 48) / 62, 2));
   const broadShape = Math.sin(z * 0.062 + inland * 0.025) * 0.34
     + Math.sin(z * 0.13 - inland * 0.058) * 0.16;
-  return 12.35 + mainRidge + rearRidge + broadShape;
+  return shoreBase + mainRidge + rearRidge + broadShape * (0.25 + 0.75 * cliffFade(z));
 };
 
 const makeLandGeometry = () => {
@@ -72,9 +77,9 @@ const makeLandGeometry = () => {
 };
 
 const makeCliffGeometry = () => {
-  // Coarse topology gives the main limestone planes room to read as rock.
-  const segments = 72;
-  const levels = 10;
+  // Coarse topology gives the major limestone planes room to read as rock.
+  const segments = 64;
+  const levels = 9;
   const positions: number[] = [];
   const colors: number[] = [];
   const indices: number[] = [];
@@ -87,43 +92,50 @@ const makeCliffGeometry = () => {
     const profile = Math.sin(Math.PI * t);
     for (let column = 0; column <= segments; column++) {
       const u = column / segments;
-      const z = 48 - u * 172;
+      const z = 25 - u * 125;
       const edge = coastX(z) + 0.14;
       const topY = landHeight(edge, z);
       const baseY = 0.34 + Math.sin(z * 0.12) * 0.1;
 
-      // Three broad buttresses project seaward; deep gullies split their faces.
       const buttress = 4.2 * Math.exp(-Math.pow((z + 78) / 12, 2))
         + 5.6 * Math.exp(-Math.pow((z + 41) / 13, 2))
         + 3.9 * Math.exp(-Math.pow((z - 1) / 11, 2));
       const gully = 2.35 * Math.exp(-Math.pow((z + 59) / 4.8, 2))
         + 1.95 * Math.exp(-Math.pow((z + 19) / 5.2, 2));
-      const fracture = Math.sin(z * 0.18 + t * 1.9) * 0.19
-        + Math.sin(z * 0.39 - t * 2.6) * 0.08;
+      const fracture = (
+        Math.sin(z * 0.18 + t * 1.9) * 0.19
+        + Math.sin(z * 0.39 - t * 2.6) * 0.08
+      ) * profile;
 
-      // Three broken ledges project from the cliff at different heights.
-      const ledges = 0.9 * Math.exp(-Math.pow((t - 0.2) / 0.035, 2))
-        + 1.25 * Math.exp(-Math.pow((t - 0.54) / 0.045, 2))
-        + 0.82 * Math.exp(-Math.pow((t - 0.84) / 0.04, 2));
-      const ledgeVariation = 0.68 + 0.32 * Math.pow(Math.sin(z * 0.075 + 0.8), 2);
+      // Shelves occur on selected buttresses instead of running as continuous stripes.
+      const shelfA = Math.exp(-Math.pow((t - 0.22) / 0.05, 2))
+        * (0.08 + 0.92 * Math.exp(-Math.pow((z + 78) / 17, 2))) * 0.95;
+      const shelfB = Math.exp(-Math.pow((t - 0.57) / 0.055, 2))
+        * (0.08 + 0.92 * Math.exp(-Math.pow((z + 41) / 20, 2))) * 1.25;
+      const shelfC = Math.exp(-Math.pow((t - 0.84) / 0.045, 2))
+        * (0.08 + 0.92 * Math.exp(-Math.pow((z - 1) / 15, 2))) * 0.8;
+      const shelves = (shelfA + shelfB + shelfC) * profile;
 
       const x = edge - (1 - t) * 2.8
         - buttress * profile
         + gully * profile
-        - ledges * ledgeVariation
+        - shelves
         + fracture;
-      const y = baseY + t * (topY - baseY)
-        + Math.sin(z * 0.12 + t * 3.4) * 0.18
-        + Math.sin(z * 0.31) * 0.14 * t;
-      positions.push(x, y, z + Math.sin(z * 0.21 + t * 2.1) * 0.2 * profile);
+      const verticalWeathering = (
+        Math.sin(z * 0.12 + t * 3.4) * 0.18
+        + Math.sin(z * 0.31) * 0.14 * t
+      ) * profile;
+      const y = baseY + t * (topY - baseY) + verticalWeathering;
+      const displacedZ = z + Math.sin(z * 0.21 + t * 2.1) * 0.2 * profile;
+      positions.push(x, y, displacedZ);
 
-      const band = Math.sin(t * 9.2 + z * 0.022 + Math.sin(z * 0.06) * 0.7);
       const color = warmStone.clone().lerp(paleLimestone, smoothstep(0.06, 0.9, t) * 0.66);
-      if (band > 0.72) color.lerp(paleLimestone, 0.18);
-      if (band < -0.72) color.lerp(shadowStone, 0.3);
-      const joint = Math.pow(Math.max(0, Math.sin(z * 0.145 + 0.55)), 18);
-      color.lerp(shadowStone, joint * 0.23 * smoothstep(0.1, 0.94, t));
-      color.offsetHSL(0, 0.015, fracture * 0.03);
+      const gullyShade = clamp01(gully * 0.22);
+      color.lerp(shadowStone, gullyShade);
+      const verticalJoint = Math.pow(Math.max(0, Math.sin(z * 0.145 + 0.55)), 18);
+      color.lerp(shadowStone, verticalJoint * 0.2 * smoothstep(0.1, 0.94, t));
+      const broadWeathering = Math.sin(z * 0.075 + t * 4.2) * 0.028;
+      color.offsetHSL(0, 0.012, broadWeathering);
       colors.push(color.r, color.g, color.b);
 
       if (row < levels && column < segments) {
@@ -186,40 +198,15 @@ const makeOceanGeometry = () => {
   return geometry;
 };
 
-const makeFoamGeometry = () => {
-  const segments = 160;
-  const positions: number[] = [];
-  const indices: number[] = [];
-  for (let index = 0; index <= segments; index++) {
-    const u = index / segments;
-    const z = 44 - u * 164;
-    const x = coastX(z) - 3.5 + Math.sin(z * 0.4) * 0.18;
-    const width = 0.24 + 0.14 * (0.5 + 0.5 * Math.sin(z * 0.21));
-    const y = 0.25 + Math.sin(z * 0.26) * 0.025;
-    positions.push(x - width, y, z, x + width, y + 0.015, z);
-    if (index < segments) {
-      const a = index * 2;
-      indices.push(a, a + 1, a + 2, a + 1, a + 3, a + 2);
-    }
-  }
-
-  const geometry = new THREE.BufferGeometry();
-  geometry.setAttribute("position", new THREE.Float32BufferAttribute(positions, 3));
-  geometry.setIndex(indices);
-  geometry.computeVertexNormals();
-  return geometry;
-};
-
 const Ocean: React.FC = () => {
   const frame = useCurrentFrame();
   const geometry = useMemo(makeOceanGeometry, []);
-  const foam = useMemo(makeFoamGeometry, []);
   const material = useMemo(() => new THREE.MeshPhysicalMaterial({
     vertexColors: true,
-    roughness: 0.18,
-    metalness: 0.04,
-    clearcoat: 0.84,
-    clearcoatRoughness: 0.18,
+    roughness: 0.38,
+    metalness: 0.015,
+    clearcoat: 0.22,
+    clearcoatRoughness: 0.4,
     side: THREE.DoubleSide,
   }), []);
 
@@ -229,8 +216,8 @@ const Ocean: React.FC = () => {
     for (let index = 0; index < positions.count; index++) {
       const x = positions.getX(index);
       const z = positions.getZ(index);
-      const wave = Math.sin(x * 0.07 + z * 0.043 + time * 0.64) * 0.19
-        + Math.sin(x * 0.115 - z * 0.068 - time * 0.42) * 0.09;
+      const wave = Math.sin(x * 0.07 + z * 0.043 + time * 0.64) * 0.16
+        + Math.sin(x * 0.115 - z * 0.068 - time * 0.42) * 0.07;
       positions.setY(index, 0.06 + wave);
     }
     positions.needsUpdate = true;
@@ -238,18 +225,7 @@ const Ocean: React.FC = () => {
     geometry.computeBoundingSphere();
   }, [geometry, frame]);
 
-  return <>
-    <mesh geometry={geometry} material={material} />
-    <mesh geometry={foam}>
-      <meshBasicMaterial
-        color="#e1e9d9"
-        transparent
-        opacity={0.56}
-        depthWrite={false}
-        side={THREE.DoubleSide}
-      />
-    </mesh>
-  </>;
+  return <mesh geometry={geometry} material={material} />;
 };
 
 const Coast: React.FC = () => {
