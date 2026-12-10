@@ -26,3 +26,6 @@ The first architecture commit was followed by a placement correction: pitched ro
 The first round 4 type-check exposed a strict TypeScript error: indexed produce-colour lookup was inferred as possibly undefined. The colour tuple is now declared `as const`, preserving a non-optional colour type.
 
 The corrected type-check and six-frame render are pending. Visual quality must be assessed from the resulting PNGs before further changes are selected.
+
+
+Round 4 retry: `composition=MedievalCity frames=0,90,180,270,360,449 round=4 final=false`.
