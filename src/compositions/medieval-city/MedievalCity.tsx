@@ -302,13 +302,13 @@ const CameraMove: React.FC = () => {
     new THREE.Vector3(-0.9, 4.5, 14),
     new THREE.Vector3(0.9, 4.65, 1),
     new THREE.Vector3(0.2, 5.1, -15),
-    new THREE.Vector3(16, 6.3, -29),
+    new THREE.Vector3(18, 6.3, -27),
   ]), []);
   const look = useMemo(() => new THREE.CatmullRomCurve3([
     new THREE.Vector3(0, 4.5, -5),
     new THREE.Vector3(0, 5.6, -19),
     new THREE.Vector3(0, 9.0, -37),
-    new THREE.Vector3(0, 13.0, -55),
+    new THREE.Vector3(0, 14.0, -55),
   ]), []);
   const t = THREE.MathUtils.clamp(frame / Math.max(1, durationInFrames - 1), 0, 1);
   camera.position.copy(path.getPoint(t));
@@ -319,7 +319,7 @@ const CameraMove: React.FC = () => {
 
 const CityWorld: React.FC = () => {
   const houses = useMemo(makeHouses, []);
-  return <ThreeScene background="#b7c0c1" cameraFrom={[0, 4.2, 27]} cameraTo={[16, 6.3, -29]} cameraFov={54} durationInFrames={450}>
+  return <ThreeScene background="#b7c0c1" cameraFrom={[0, 4.2, 27]} cameraTo={[18, 6.3, -27]} cameraFov={60} durationInFrames={450}>
     <hemisphereLight args={["#e2e8e4", "#77614d", 0.72]}/>
     <directionalLight position={[-18, 24, 14]} intensity={1.9} color="#ffe0bd"/>
     <directionalLight position={[12, 14, -30]} intensity={0.62} color="#b9cbd5"/>
