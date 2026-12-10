@@ -1,30 +1,27 @@
-# Medieval City — round 11 design plan
+# Medieval City — round 12 environment redesign
 
-- **Style:** 3D medieval European town, stylized but architecturally varied.
-- **Technique:** Deterministic procedural Three.js geometry in Remotion.
-- **Goal:** Break the repeated-house template and give the plaza a deliberate civic layout without disturbing the camera path or cathedral composition.
+- **Style:** 3D medieval European town, stylized architectural realism.
+- **Technique:** Deterministic procedural Three.js geometry in Remotion through the shared ThreeScene wrapper.
+- **Goal:** Address the structural shortcomings exposed by round 11: a visually left-heavy fountain, an ungrounded cathedral, an empty horizon, a flat sky and awkward projecting house volumes.
 
-## Architecture pass
+## Architecture and plaza
 
-The eight houses use four distinct façade archetypes distributed across both sides rather than one shared façade with only random colour and dimensions:
-- **Merchant:** timber-framed façade with a projecting upper storey and balcony.
-- **Stone townhouse:** broader, heavier masonry frontage with a three-window rhythm.
-- **Narrow house:** taller, slimmer proportions and a single central window rhythm.
-- **Shop:** lower two-storey frontage with a projecting shop canopy.
+- Shift the fountain and its concentric paving motif to x=+4.5 so they balance in the final oblique camera composition. Keep the central approach to the cathedral portal clear.
+- Remove the broad mid-height jetty box that caused merchant houses to look malformed. Preserve archetype differences through scale, façade rhythm, roof silhouette, materials, shop canopies and balconies.
+- Give the cathedral a broad stone foundation, raised plinth and five-step portal approach.
+- Add four small town buildings around the cathedral quarter, plus a low distant roofline, to make the cathedral part of a settlement rather than an isolated prop.
 
-The archetypes are mixed on both sides. Seeded variation remains for dimensions, wall and roof colours, placement, and window details. The goal is varied silhouettes and façade rhythms, not a left-side/right-side colour split.
+## Sky and lighting
 
-## Plaza layout
-
-- The fountain is fixed at (-4.5, 0, -37), near the civic centre but offset from the cathedral's central portal sightline.
-- The circular paving motif is moved to the same centre as the fountain so the feature belongs to the square rather than floating independently.
-- The direct approach to the cathedral remains open; market stalls stay on the outer edges.
-- The fountain is a secondary square landmark. The cathedral remains the primary visual destination.
+- Replace the flat background with a large vertex-coloured sky dome, warm near the horizon and cooler toward the zenith.
+- Retain the warm late-afternoon key and cool fill; strengthen their separation modestly.
+- No fog is used, because the previous fog implementation obscured the distant landmark.
 
 ## Review gates
 
-1. Confirm the four house archetypes are visually distinguishable in the rendered frames.
-2. Check both sides contain a mixture of forms; avoid mirrored or repeated sequences.
-3. Confirm the fountain aligns with the paving motif and does not obstruct the cathedral portal.
-4. Preserve the successful round 10 camera path and cathedral framing.
-5. Run the TypeScript check, render frames 0, 90, 180, 270, 360 and 449, and inspect the actual PNGs/contact sheet before judging the round.
+1. Fountain and paving motif read as balanced from frame 449 and do not block the portal.
+2. Cathedral visibly meets the ground through its plinth and steps.
+3. Surrounding buildings frame, rather than compete with, the cathedral.
+4. Sky has a readable gradient and atmospheric depth.
+5. No malformed overlapping house volumes.
+6. Run type-check; render and inspect frames 0, 90, 180, 270, 360 and 449.
