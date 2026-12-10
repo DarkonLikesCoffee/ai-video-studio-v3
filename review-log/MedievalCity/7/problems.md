@@ -22,3 +22,13 @@ The camera faces forward toward the cathedral and travels forward from the old s
 ## Technical checks
 
 Pending: TypeScript validation and the six-frame review render. Inspect actual rendered frames before deciding whether the new massing and plaza composition worked.
+
+
+## Round 7 visual review
+
+The CI type-check and six still renders passed. The actual PNGs show a real improvement in the square opening by frame 270, but the result is not ready:
+1. The end frame is still nearly head-on. The west front hides most of the long nave and crossing, so the cathedral again reads as a tall façade with a roof behind it.
+2. The tower spires are clipped by the top of the frame at the final shot; the landmark is too large vertically for the current camera framing.
+3. The approach remains strongly corridor-shaped through frames 90 and 180. The square becomes visible later, but the final image needs more lateral context.
+
+Round 8 will change the camera path rather than add more façade decoration: enter the square diagonally, view the cathedral from an oblique angle, aim higher, and widen the field of view.
