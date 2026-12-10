@@ -23,4 +23,6 @@ The camera continues travelling forward along the street toward the cathedral, w
 
 The first architecture commit was followed by a placement correction: pitched roofs are positioned at the building eaves, and tower lancet openings are raised into the tower shafts.
 
-Pending round 4 type-check and six-frame render. Visual quality must be assessed from the resulting PNGs before further changes are selected.
+The first round 4 type-check exposed a strict TypeScript error: indexed produce-colour lookup was inferred as possibly undefined. The colour tuple is now declared `as const`, preserving a non-optional colour type.
+
+The corrected type-check and six-frame render are pending. Visual quality must be assessed from the resulting PNGs before further changes are selected.
