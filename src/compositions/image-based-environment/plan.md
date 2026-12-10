@@ -46,3 +46,8 @@ This is one benchmark composition, not a new environment framework. Keep layer c
 ## Round 3 asset preflight update
 
 The initial canyon alpha layers were rejected after full-resolution inspection: midground and foreground extraction introduced large smeared regions, and the five-frame local preview overstated the quality of the result. A local `CanyonParallax` component has been staged, but it is not registered in `Root.tsx` and cannot be considered validated until clean assets are available. See `review-log/ImageBasedEnvironment/3/problems.md`. No Remotion render or final MP4 has been produced for round 3.
+
+
+## Round 4 — generated plate with near-field overlay
+
+Round 3's damaged midground extraction has been abandoned. A new complete canyon panorama was generated and used locally as the environment plate, with a feathered near-field overlay derived from the same image to avoid inpainting artifacts. The composition source now uses a restrained two-plane camera move. The preview remains a local preflight, not a Remotion render; the two required image assets are not yet committed. See `review-log/ImageBasedEnvironment/4/problems.md`. The next gate is to add the assets, render actual Remotion frames and inspect the full 15-second output.
