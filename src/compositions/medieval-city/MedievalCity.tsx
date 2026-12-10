@@ -126,7 +126,7 @@ const House: React.FC<{house:HouseData}> = ({house}) => {
 };
 
 const Cathedral: React.FC = () => (
-  <group position={[0,0,-48]}>
+  <group position={[0,0,-55]}>
     <mesh position={[0,7,0]} castShadow>
       <boxGeometry args={[15,14,9]}/>
       <meshStandardMaterial color="#b9b09d" roughness={0.94}/>
@@ -233,13 +233,13 @@ const CameraMove: React.FC = () => {
     new THREE.Vector3(-0.7,4.4,13),
     new THREE.Vector3(0.9,4.1,1),
     new THREE.Vector3(0,4.7,-12),
-    new THREE.Vector3(0,5.8,-28),
+    new THREE.Vector3(0,5.8,-6),
   ]),[]);
   const look=useMemo(()=>new THREE.CatmullRomCurve3([
     new THREE.Vector3(0,4,-5),
     new THREE.Vector3(0,4.3,-17),
     new THREE.Vector3(0,5,-31),
-    new THREE.Vector3(0,7.5,-51),
+    new THREE.Vector3(0,7.5,-58),
   ]),[]);
   const t=THREE.MathUtils.clamp(frame/Math.max(1,durationInFrames-1),0,1);
   camera.position.copy(path.getPoint(t));
@@ -250,7 +250,7 @@ const CameraMove: React.FC = () => {
 
 const CityWorld: React.FC = () => {
   const houses=useMemo(makeHouses,[]);
-  return <ThreeScene background="#9eafba" cameraFrom={[0,4.2,25]} cameraTo={[0,5.8,-28]} durationInFrames={450}>
+  return <ThreeScene background="#9eafba" cameraFrom={[0,4.2,25]} cameraTo={[0,5.8,-6]} durationInFrames={450}>
     <Street/>
     {houses.map((house,i)=><House key={i} house={house}/>)}
     <Market/>
