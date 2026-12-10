@@ -20,3 +20,10 @@ The camera continues facing the cathedral and moving forward; the lateral move i
 ## Technical checks
 
 Pending: TypeScript validation, six still renders, contact sheet inspection, and final-frame crop review.
+
+
+## Round 9 visual review
+
+The type-check and all requested renders passed. The delayed turn fixed the frame-270 obstruction, and frame 449 now reveals the nave's long side and the sequence of external buttresses. The plaza remains visibly open.
+
+One remaining composition flaw is that the nearer tower spire touches and slightly exceeds the top edge in the final frame. The final landmark is still too close to the camera for that oblique angle. Round 10 will move the endpoint slightly back, widen the field of view, and lift the look target while preserving the diagonal approach.
