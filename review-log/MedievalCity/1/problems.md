@@ -15,7 +15,7 @@ The planned camera travels forward from the old-town entrance toward the cathedr
 
 ## Technical issues
 
-Pending npm run check, WebGL still renders at 1920×1080, and inspection of all requested frames plus the contact sheet.
+Pending npm run check, WebGL still renders at 1920×1080, and inspection of all requested frames plus the contact sheet. The scene uses the repository's shared ThreeScene wrapper.
 
 ## Review request
 
