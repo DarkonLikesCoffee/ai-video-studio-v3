@@ -10,7 +10,7 @@
 - **Architecture:** Orient the cathedral correctly toward the arriving camera. The nave extends behind the west front; side aisles, transept, roof ridges, buttresses, side lancets, central gable, twin towers, spires, portal and rose window must read as one coherent building. Avoid a single blank façade plane.
 - **Square:** Pull the final row of houses back from the plaza, widen the paved ground, use a restrained paving ring, and place market stalls at the square edges rather than in the camera's central path.
 - **Palette:** Warm limestone and weathered plaster; dark timber; muted terracotta roofs; aged slate; restrained burgundy and ochre fabric; cool blue-grey distance; late-afternoon amber key light.
-- **Camera:** Continuous forward dolly with a slight lateral bend and rise. End inside the square, looking toward the cathedral at a wider field of view. No static hold.
+- **Camera:** Continuous forward dolly with a stronger rightward bend through the square. End at an oblique angle to the cathedral so the west front and long nave side are both visible. Use a wider field of view to retain the full tower silhouette. No static hold.
 - **Motion:** Deterministic frame-driven camera movement; subtle movement in tower banners and market awnings. All procedural placement is seeded.
 - **Sound:** Silent environment benchmark; audio remains out of scope.
 - **Transition:** One uninterrupted shot.
