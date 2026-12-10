@@ -1,7 +1,7 @@
 import React, {useMemo} from "react";
-import {ThreeCanvas} from "@remotion/three";
 import {useCurrentFrame, useVideoConfig} from "remotion";
 import {useThree} from "@react-three/fiber";
+import {ThreeScene} from "../../shared/three-scene";
 import * as THREE from "three";
 
 const palette = {
@@ -246,19 +246,13 @@ const CameraMove: React.FC = () => {
 
 const CityWorld: React.FC = () => {
   const houses=useMemo(makeHouses,[]);
-  return <ThreeCanvas width={1920} height={1080} camera={{position:[0,4.2,25],fov:57,near:0.1,far:150}}>
-    <color attach="background" args={["#9eafba"]}/>
-    <fog attach="fog" args={["#b7b7ad",48,112]}/>
-    <hemisphereLight args={["#dce8f0","#796a57",1.65]}/>
-    <ambientLight intensity={0.42}/>
-    <directionalLight position={[-22,28,12]} intensity={2.15} color="#ffe0b0"/>
-    <directionalLight position={[16,12,-30]} intensity={0.55} color="#c7d7e2"/>
+  return <ThreeScene background="#9eafba" cameraFrom={[0,4.2,25]} cameraTo={[0,5.1,-28]} durationInFrames={450}>
     <Street/>
     {houses.map((house,i)=><House key={i} house={house}/>)}
     <Market/>
     <Cathedral/>
     <CameraMove/>
-  </ThreeCanvas>;
+  </ThreeScene>;
 };
 
 export const MedievalCity: React.FC = () => <CityWorld/>;
