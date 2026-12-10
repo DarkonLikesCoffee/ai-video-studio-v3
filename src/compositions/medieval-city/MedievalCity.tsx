@@ -88,6 +88,9 @@ const Cathedral:React.FC=()=>(
     {/* Long nave and crossing give the landmark a real building mass, not just a stage facade. */}
     <mesh position={[0,7,-8]} castShadow><boxGeometry args={[15,14,22]}/><meshStandardMaterial color="#b9b09d" roughness={0.94}/></mesh>
     <mesh position={[0,14.2,-8]}><boxGeometry args={[9,1.2,22.5]}/><meshStandardMaterial color="#6e6960" roughness={0.9}/></mesh>
+    <group position={[0,14.25,-8]}><GableRoof width={15.8} depth={23.2} height={4.6} color="#55514d"/></group>
+    <mesh position={[0,14.1,4.2]}><boxGeometry args={[14.8,0.55,0.65]}/><meshStandardMaterial color="#d0c3aa" roughness={0.95}/></mesh>
+    {[-1,1].map(s=><mesh key={s} position={[s*4.8,15.2,4.35]} rotation={[0,0,s*0.52]}><boxGeometry args={[0.22,2.1,0.28]}/><meshStandardMaterial color="#d0c3aa"/></mesh>)}
     <mesh position={[0,8,-17]}><boxGeometry args={[25,13,7]}/><meshStandardMaterial color="#b1a58f" roughness={0.95}/></mesh>
     {[-1,1].map(s=><group key={s} position={[s*7.1,0,0]}>
       <mesh position={[0,9,0]} castShadow><boxGeometry args={[3.5,18,4.2]}/><meshStandardMaterial color="#c6baa4" roughness={0.9}/></mesh>
@@ -132,6 +135,9 @@ const Market:React.FC=()=>(
       {[-1,1].map(s=><mesh key={s} position={[s*1.1,2.1,0]}><cylinderGeometry args={[0.07,0.07,1.5,6]}/><meshStandardMaterial color="#49382d"/></mesh>)}
       <mesh position={[0,2.85,0]} rotation={[0,0.04,0]}><boxGeometry args={[3.05,0.12,2.25]}/><meshStandardMaterial color={i===0?"#9a5945":"#a68a50"}/></mesh>
       <mesh position={[0,2.5,0]}><boxGeometry args={[2.8,0.14,2]}/><meshStandardMaterial color={i===0?"#9a5945":"#a68a50"}/></mesh>
+      <mesh position={[0,3.05,0]} rotation={[i===0?-0.12:0.12,0,0]}><boxGeometry args={[3.25,0.12,2.45]}/><meshStandardMaterial color={i===0?"#8b4639":"#b18d4e"} roughness={0.98} side={THREE.DoubleSide}/></mesh>
+      {[-1,1].map(s=><mesh key={s} position={[s*1.22,2.15,0.82]}><boxGeometry args={[0.09,1.85,0.09]}/><meshStandardMaterial color="#49382d"/></mesh>)}
+      <mesh position={[0,2.2,-1.02]}><boxGeometry args={[2.7,1.5,0.08]}/><meshStandardMaterial color="#49382d"/></mesh>
       {Array.from({length:5},(_,j)=><mesh key={j} position={[-0.9+j*0.42,1.55,0.1]}><sphereGeometry args={[0.16,8,6]}/><meshStandardMaterial color={(["#a64f3d","#c28a36","#71834f"] as const)[j%3]!}/></mesh>)}
     </group>)}
   </group>
@@ -146,7 +152,10 @@ const CameraMove:React.FC=()=>{
 };
 const CityWorld:React.FC=()=>{
   const houses=useMemo(makeHouses,[]);
-  return <ThreeScene background="#9eafba" cameraFrom={[0,4.2,25]} cameraTo={[0,5.8,-6]} durationInFrames={450}>
+  return <ThreeScene background="#b7c1c3" fog="#b7c1c3" cameraFrom={[0,4.2,25]} cameraTo={[0,5.8,-6]} durationInFrames={450}>
+    <hemisphereLight args={["#dce8e7","#78634d",0.85]}/>
+    <directionalLight position={[-14,22,10]} intensity={1.65} color="#ffe0b4"/>
+    <directionalLight position={[8,12,-30]} intensity={0.55} color="#b4c9d4"/>
     <Street/>{houses.map((house,i)=><House key={i} house={house}/>)}
     <Market/><Cathedral/><CameraMove/>
   </ThreeScene>;
