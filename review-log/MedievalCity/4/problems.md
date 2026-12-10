@@ -29,3 +29,15 @@ The corrected type-check and six-frame render are pending. Visual quality must b
 
 
 Round 4 retry: `composition=MedievalCity frames=0,90,180,270,360,449 round=4 final=false`.
+
+
+## Round 4 visual review
+
+The round 4 render type-checked and rendered all six requested frames. The final square frame shows the cathedral silhouette fully in view, but the composition still reads as a stylized blockout: broad unmodulated stone surfaces, a flat nave roofline, bare market tables, and even lighting with little atmospheric depth.
+
+## Round 5 changes
+
+- Added a pitched nave roof and restrained stone cornice details to strengthen the cathedral silhouette.
+- Reworked the market stall profile with sloped fabric canopies, supports, and a rear counter so the stalls read as structures rather than tables.
+- Added a warm directional key, cool fill, hemisphere illumination, and restrained distance fog to create more depth and separation without changing the camera path.
+- Keep the camera and house layout fixed in this pass so the visual changes can be judged independently.
