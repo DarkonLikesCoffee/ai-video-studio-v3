@@ -74,7 +74,7 @@ const House:React.FC<{house:HouseData}> = ({house})=>{
       <mesh position={[0,house.height*0.51,house.depth/2+0.13]} rotation={[0,0,0.72]}><boxGeometry args={[0.16,house.height*0.36,0.16]}/><meshStandardMaterial color={palette.timber}/></mesh>
       <mesh position={[0,house.height*0.51,house.depth/2+0.13]} rotation={[0,0,-0.72]}><boxGeometry args={[0.16,house.height*0.36,0.16]}/><meshStandardMaterial color={palette.timber}/></mesh>
     </group>}
-    <GableRoof width={house.width+0.9} depth={house.depth+0.8} height={house.width*0.36} color={house.roof}/>
+    <group position={[0,house.height,0]}><GableRoof width={house.width+0.9} depth={house.depth+0.8} height={house.width*0.36} color={house.roof}/></group>
     <mesh position={[house.width*0.34,house.height+house.width*0.18,-house.depth*0.18]}><boxGeometry args={[0.62,1.8,0.62]}/><meshStandardMaterial color="#85796b"/></mesh>
     <group position={[0,Math.min(house.height-0.5,house.height*0.68),house.depth/2+0.6]}>
       <mesh position={[0,0,0.28]}><boxGeometry args={[1.7,0.14,0.65]}/><meshStandardMaterial color="#76533b"/></mesh>
@@ -94,7 +94,7 @@ const Cathedral:React.FC=()=>(
       <mesh position={[0,19,0]}><coneGeometry args={[2.5,4.5,4]}/><meshStandardMaterial color="#5b5550" roughness={0.9}/></mesh>
       <mesh position={[0,22,0]}><sphereGeometry args={[0.18,8,8]}/><meshStandardMaterial color="#9d8b6c" metalness={0.25}/></mesh>
       {[-1,1].map(t=><mesh key={t} position={[t*1.35,9,2.17]}><boxGeometry args={[0.22,13,0.22]}/><meshStandardMaterial color="#8f8575"/></mesh>)}
-      <PointedArch width={1.55} height={3.5} color="#35434a" z={2.14}/>
+      <group position={[0,7.2,0]}><PointedArch width={1.55} height={3.5} color="#35434a" z={2.14}/></group>
       <mesh position={[0,17,2.18]}><boxGeometry args={[2.7,0.2,0.22]}/><meshStandardMaterial color="#9c907c"/></mesh>
     </group>)}
     {/* Deep central portal with nested pointed archivolts. */}
