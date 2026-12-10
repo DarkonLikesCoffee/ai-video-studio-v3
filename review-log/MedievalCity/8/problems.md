@@ -19,3 +19,13 @@ The camera continues facing the cathedral and travelling forward from the old st
 ## Technical checks
 
 Pending: TypeScript validation, six still renders, contact sheet inspection, and final-frame crop review.
+
+
+## Round 8 visual review
+
+The type-check and render completed successfully. The final frame now includes both tower spires, and the square reads as a wider space. However:
+1. The camera begins moving laterally while still beside the last house row; frame 270 is partly blocked by a close right-hand façade.
+2. The final endpoint is still too close to a head-on view, so the cathedral's side nave remains mostly hidden.
+3. The fountain and market stalls are pushed toward the edges; the final composition feels more open but still lacks a strong oblique architectural read.
+
+Round 9 will keep the camera centred until it clears the final houses, then make a stronger diagonal move deeper into the square. The fountain and stalls are repositioned to remain visible from that endpoint.
