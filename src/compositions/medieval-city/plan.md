@@ -1,26 +1,25 @@
-# Medieval City — scene plan
+# Medieval City — round 7 redesign plan
 
-- **Style:** 3D; chosen for this environment benchmark because the scene depends on architectural scale, street-level perspective, occlusion, and a moving camera.
-- **Technique:** Deterministic procedural Three.js geometry in Remotion, using shared primitives and instancing where useful. No hand-drawn SVG scenery and no external image planes.
-- **Purpose:** Test whether the Forest Valley workflow can produce a materially different environment with coherent architecture, readable street composition, convincing depth, and a continuous camera move.
+- **Style:** 3D; selected for this environment benchmark because architectural massing, occlusion, and a continuous street-level camera move are central to the scene.
+- **Technique:** Deterministic procedural Three.js geometry in Remotion. Keep the environment in 3D; no SVG scenery or image-plane shortcut.
+- **Goal for this round:** Correct the structural composition revealed by round 6. The prior cathedral read as a shallow rectangular wall, while the approach still felt like a narrow street. Rebuild the landmark around a clear west front and make the square visibly open before adding fine decoration.
 
 ## Scene 01 — Old town to cathedral square (450 frames / 15 seconds / 30 fps)
 
-- **Story:** Begin beneath a narrow old-town street, move forward between close timber-and-stone buildings, pass a small market street, then emerge into a broad cathedral square with the cathedral as the dominant landmark.
-- **Palette:** Warm limestone and weathered plaster; dark timber; muted terracotta roofs; aged slate; restrained burgundy and ochre fabric; cool blue-grey shadows; late-afternoon amber sunlight.
-- **Environment:** A winding cobbled street with irregular stone paving, varied multi-storey façades, selective exposed timber framing, stone plinths, pointed-arch windows, recessed doors, small balconies, chimneys, market stalls and a distant cathedral with a long nave, crossing, twin towers, nested pointed portal, rose-window tracery and side buttresses.
-- **Architecture pass:** Keep the procedural 3D approach, but give each building a stronger silhouette and readable construction. The cathedral must have longitudinal mass and side-wall articulation, not only a flat front. Avoid adding detail that does not improve the street-level read.
-- **Composition:** Strong foreground framing from close façades; midground street furniture and market stalls; cathedral silhouette held in the background and revealed progressively. Avoid a symmetrical corridor of identical boxes.
-- **Camera:** One continuous forward dolly with a gentle bend and slight rise, looking down the street. The camera emerges into the square and settles on the cathedral without stopping.
-- **Motion:** Frame-deterministic camera path; subtle cloth/awning movement and hanging sign sway derived from frame number. No wall-clock animation or random values during render.
-- **Sound:** Silent environment benchmark; audio intentionally out of scope.
-- **Transition:** One uninterrupted shot; no title card or hard cut.
+- **Story:** The camera leaves a close old-town street, passes the last façades and market stalls, then enters a broad stone square. A small fountain provides foreground scale while the cathedral's west front and long nave establish the destination.
+- **Architecture:** Orient the cathedral correctly toward the arriving camera. The nave extends behind the west front; side aisles, transept, roof ridges, buttresses, side lancets, central gable, twin towers, spires, portal and rose window must read as one coherent building. Avoid a single blank façade plane.
+- **Square:** Pull the final row of houses back from the plaza, widen the paved ground, use a restrained paving ring, and place market stalls at the square edges rather than in the camera's central path.
+- **Palette:** Warm limestone and weathered plaster; dark timber; muted terracotta roofs; aged slate; restrained burgundy and ochre fabric; cool blue-grey distance; late-afternoon amber key light.
+- **Camera:** Continuous forward dolly with a slight lateral bend and rise. End inside the square, looking toward the cathedral at a wider field of view. No static hold.
+- **Motion:** Deterministic frame-driven camera movement; subtle movement in tower banners and market awnings. All procedural placement is seeded.
+- **Sound:** Silent environment benchmark; audio remains out of scope.
+- **Transition:** One uninterrupted shot.
 
-## Review criteria
+## Round 7 review gates
 
-1. Does the street read as a coherent old town rather than repeated primitive blocks?
-2. Do rooflines, façades, paving and street furniture create convincing depth and scale?
-3. Is the cathedral revealed clearly and does it anchor the square?
-4. Does the camera move through the space rather than merely zoom?
-5. Are all sampled frames composed well, without clipping, floating props, or obvious geometry repetition?
-6. Does the scene type-check and render under the pinned WebGL stack?
+1. The cathedral must read as a three-dimensional church with a clear west front, nave, crossing and side articulation—not a flat box.
+2. The square must open spatially around the camera; no close house wall should continue to frame the final approach like a corridor.
+3. The fountain and market stalls should give the square scale without obscuring the cathedral entrance.
+4. The camera must travel forward into the square and keep the cathedral in view.
+5. Check frames 0, 90, 180, 270, 360 and 449 individually and in the contact sheet.
+6. Run the TypeScript check before visual review; judge the result only from the actual rendered PNGs.
