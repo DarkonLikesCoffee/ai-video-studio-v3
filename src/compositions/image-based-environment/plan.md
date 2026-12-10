@@ -41,3 +41,8 @@ Silent. This is an environment and camera-motion benchmark.
 
 ## Scope guardrails
 This is one benchmark composition, not a new environment framework. Keep layer composition local until it has been tested on another materially different generated environment. Compare against Forest Valley only after the actual rendered frames have been inspected.
+
+
+## Round 3 asset preflight update
+
+The initial canyon alpha layers were rejected after full-resolution inspection: midground and foreground extraction introduced large smeared regions, and the five-frame local preview overstated the quality of the result. A local `CanyonParallax` component has been staged, but it is not registered in `Root.tsx` and cannot be considered validated until clean assets are available. See `review-log/ImageBasedEnvironment/3/problems.md`. No Remotion render or final MP4 has been produced for round 3.
