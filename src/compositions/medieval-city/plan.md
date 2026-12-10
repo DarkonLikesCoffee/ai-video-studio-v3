@@ -1,25 +1,30 @@
-# Medieval City — round 7 redesign plan
+# Medieval City — round 11 design plan
 
-- **Style:** 3D; selected for this environment benchmark because architectural massing, occlusion, and a continuous street-level camera move are central to the scene.
-- **Technique:** Deterministic procedural Three.js geometry in Remotion. Keep the environment in 3D; no SVG scenery or image-plane shortcut.
-- **Goal for this round:** Correct the structural composition revealed by round 6. The prior cathedral read as a shallow rectangular wall, while the approach still felt like a narrow street. Rebuild the landmark around a clear west front and make the square visibly open before adding fine decoration.
+- **Style:** 3D medieval European town, stylized but architecturally varied.
+- **Technique:** Deterministic procedural Three.js geometry in Remotion.
+- **Goal:** Break the repeated-house template and give the plaza a deliberate civic layout without disturbing the camera path or cathedral composition.
 
-## Scene 01 — Old town to cathedral square (450 frames / 15 seconds / 30 fps)
+## Architecture pass
 
-- **Story:** The camera leaves a close old-town street, passes the last façades and market stalls, then enters a broad stone square. A small fountain provides foreground scale while the cathedral's west front and long nave establish the destination.
-- **Architecture:** Orient the cathedral correctly toward the arriving camera. The nave extends behind the west front; side aisles, transept, roof ridges, buttresses, side lancets, central gable, twin towers, spires, portal and rose window must read as one coherent building. Avoid a single blank façade plane.
-- **Square:** Pull the final row of houses back from the plaza, widen the paved ground, use a restrained paving ring, and place market stalls at the square edges rather than in the camera's central path.
-- **Palette:** Warm limestone and weathered plaster; dark timber; muted terracotta roofs; aged slate; restrained burgundy and ochre fabric; cool blue-grey distance; late-afternoon amber key light.
-- **Camera:** Continuous forward dolly with a stronger rightward bend through the square. Hold the centre line until the final row of buildings is behind the camera, then move diagonally into the right side of the square. End slightly farther back and farther to the side, retaining the oblique view of the west front and long nave while widening the field of view enough to keep the near tower fully inside frame. No static hold.
-- **Motion:** Deterministic frame-driven camera movement; subtle movement in tower banners and market awnings. All procedural placement is seeded.
-- **Sound:** Silent environment benchmark; audio remains out of scope.
-- **Transition:** One uninterrupted shot.
+The eight houses use four distinct façade archetypes distributed across both sides rather than one shared façade with only random colour and dimensions:
+- **Merchant:** timber-framed façade with a projecting upper storey and balcony.
+- **Stone townhouse:** broader, heavier masonry frontage with a three-window rhythm.
+- **Narrow house:** taller, slimmer proportions and a single central window rhythm.
+- **Shop:** lower two-storey frontage with a projecting shop canopy.
 
-## Round 7 review gates
+The archetypes are mixed on both sides. Seeded variation remains for dimensions, wall and roof colours, placement, and window details. The goal is varied silhouettes and façade rhythms, not a left-side/right-side colour split.
 
-1. The cathedral must read as a three-dimensional church with a clear west front, nave, crossing and side articulation—not a flat box.
-2. The square must open spatially around the camera; no close house wall should continue to frame the final approach like a corridor.
-3. The fountain and market stalls should give the square scale without obscuring the cathedral entrance.
-4. The camera must travel forward into the square and keep the cathedral in view.
-5. Check frames 0, 90, 180, 270, 360 and 449 individually and in the contact sheet.
-6. Run the TypeScript check before visual review; judge the result only from the actual rendered PNGs.
+## Plaza layout
+
+- The fountain is fixed at (-4.5, 0, -37), near the civic centre but offset from the cathedral's central portal sightline.
+- The circular paving motif is moved to the same centre as the fountain so the feature belongs to the square rather than floating independently.
+- The direct approach to the cathedral remains open; market stalls stay on the outer edges.
+- The fountain is a secondary square landmark. The cathedral remains the primary visual destination.
+
+## Review gates
+
+1. Confirm the four house archetypes are visually distinguishable in the rendered frames.
+2. Check both sides contain a mixture of forms; avoid mirrored or repeated sequences.
+3. Confirm the fountain aligns with the paving motif and does not obstruct the cathedral portal.
+4. Preserve the successful round 10 camera path and cathedral framing.
+5. Run the TypeScript check, render frames 0, 90, 180, 270, 360 and 449, and inspect the actual PNGs/contact sheet before judging the round.
