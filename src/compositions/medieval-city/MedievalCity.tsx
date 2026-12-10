@@ -71,7 +71,7 @@ const makeHouses = (): HouseData[] => {
   const random = seeded(44102);
   const items: HouseData[] = [];
   for (let side of [-1,1]) {
-    for (let i=0;i<8;i++) {
+    for (let i=0;i<6;i++) {
       const z = 18 - i*7.4 + (random()-0.5)*1.5;
       const width = 4.1 + random()*1.7;
       const depth = 6.2 + random()*2.2;
@@ -126,7 +126,7 @@ const House: React.FC<{house:HouseData}> = ({house}) => {
 };
 
 const Cathedral: React.FC = () => (
-  <group position={[0,0,-43]}>
+  <group position={[0,0,-48]}>
     <mesh position={[0,7,0]} castShadow>
       <boxGeometry args={[15,14,9]}/>
       <meshStandardMaterial color="#b9b09d" roughness={0.94}/>
@@ -194,6 +194,10 @@ const Street: React.FC = () => {
       <boxGeometry args={[p.w,0.06,p.d]}/>
       <meshStandardMaterial color={new THREE.Color("#77746d").multiplyScalar(p.shade)} roughness={1}/>
     </mesh>)}
+    <mesh position={[0,-0.22,-37]}>
+      <boxGeometry args={[38,0.22,30]}/>
+      <meshStandardMaterial color="#898276" roughness={1}/>
+    </mesh>
   </group>;
 };
 
@@ -229,13 +233,13 @@ const CameraMove: React.FC = () => {
     new THREE.Vector3(-0.7,4.4,13),
     new THREE.Vector3(0.9,4.1,1),
     new THREE.Vector3(0,4.7,-12),
-    new THREE.Vector3(0,5.1,-28),
+    new THREE.Vector3(0,5.8,-28),
   ]),[]);
   const look=useMemo(()=>new THREE.CatmullRomCurve3([
     new THREE.Vector3(0,4,-5),
     new THREE.Vector3(0,4.3,-17),
     new THREE.Vector3(0,5,-31),
-    new THREE.Vector3(0,7,-46),
+    new THREE.Vector3(0,7.5,-51),
   ]),[]);
   const t=THREE.MathUtils.clamp(frame/Math.max(1,durationInFrames-1),0,1);
   camera.position.copy(path.getPoint(t));
@@ -246,7 +250,7 @@ const CameraMove: React.FC = () => {
 
 const CityWorld: React.FC = () => {
   const houses=useMemo(makeHouses,[]);
-  return <ThreeScene background="#9eafba" cameraFrom={[0,4.2,25]} cameraTo={[0,5.1,-28]} durationInFrames={450}>
+  return <ThreeScene background="#9eafba" cameraFrom={[0,4.2,25]} cameraTo={[0,5.8,-28]} durationInFrames={450}>
     <Street/>
     {houses.map((house,i)=><House key={i} house={house}/>)}
     <Market/>
