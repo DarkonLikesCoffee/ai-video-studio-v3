@@ -21,4 +21,6 @@ The camera continues travelling forward along the street toward the cathedral, w
 
 ## Technical checks
 
+The first architecture commit was followed by a placement correction: pitched roofs are positioned at the building eaves, and tower lancet openings are raised into the tower shafts.
+
 Pending round 4 type-check and six-frame render. Visual quality must be assessed from the resulting PNGs before further changes are selected.
