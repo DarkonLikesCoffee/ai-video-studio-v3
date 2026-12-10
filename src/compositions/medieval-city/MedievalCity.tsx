@@ -152,7 +152,7 @@ const CameraMove:React.FC=()=>{
 };
 const CityWorld:React.FC=()=>{
   const houses=useMemo(makeHouses,[]);
-  return <ThreeScene background="#b7c1c3" fog="#b7c1c3" cameraFrom={[0,4.2,25]} cameraTo={[0,5.8,-6]} durationInFrames={450}>
+  return <ThreeScene background="#b7c1c3" cameraFrom={[0,4.2,25]} cameraTo={[0,5.8,-6]} durationInFrames={450}>
     <hemisphereLight args={["#dce8e7","#78634d",0.85]}/>
     <directionalLight position={[-14,22,10]} intensity={1.65} color="#ffe0b4"/>
     <directionalLight position={[8,12,-30]} intensity={0.55} color="#b4c9d4"/>
