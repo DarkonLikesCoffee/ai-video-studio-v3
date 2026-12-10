@@ -76,22 +76,27 @@ const Window: React.FC<{x: number; y: number; z: number; flip?: boolean}> = ({x,
   </group>
 );
 
-type HouseData = {x: number; z: number; side: number; width: number; depth: number; height: number; floors: number; wall: string; roof: string; seed: number};
+type HouseArchetype = "merchant" | "stone" | "narrow" | "shop";
+type HouseData = {x: number; z: number; side: number; width: number; depth: number; height: number; floors: number; wall: string; roof: string; seed: number; archetype: HouseArchetype; jetty: number};
 const makeHouses = (): HouseData[] => {
   const random = seeded(44102);
   const items: HouseData[] = [];
+  const archetypes: HouseArchetype[] = ["merchant", "stone", "narrow", "shop", "shop", "narrow", "stone", "merchant"];
   for (const side of [-1, 1]) {
     for (let i = 0; i < 4; i++) {
-      const z = 17 - i * 9.5 + (random() - 0.5) * 1.6;
-      const width = 4.2 + random() * 1.5;
-      const depth = 6.4 + random() * 2.0;
+      const archetype = archetypes[(i * 3 + (side === 1 ? 1 : 0)) % archetypes.length]!;
+      const z = 17 - i * 9.5 + (random() - 0.5) * 2.4;
+      const width = archetype === "narrow" ? 3.4 + random() * 0.7 : archetype === "stone" ? 5.2 + random() * 1.1 : 4.0 + random() * 1.4;
+      const depth = 6.0 + random() * 2.7;
       items.push({
-        x: side * (7.5 + random() * 1.1), z, side, width, depth,
-        height: 6.1 + random() * 2.3,
-        floors: 2 + (random() > 0.55 ? 1 : 0),
-        wall: palette.plaster[Math.floor(random() * palette.plaster.length)]!,
+        x: side * (7.3 + random() * 1.7), z, side, width, depth,
+        height: (archetype === "narrow" ? 8.0 : archetype === "shop" ? 5.8 : 6.4) + random() * 2.0,
+        floors: archetype === "shop" ? 2 : archetype === "narrow" ? 3 : 2 + (random() > 0.45 ? 1 : 0),
+        wall: archetype === "stone" ? ["#aaa394", "#958d80", "#b8ad9b"][Math.floor(random() * 3)]! : palette.plaster[Math.floor(random() * palette.plaster.length)]!,
         roof: palette.roof[Math.floor(random() * palette.roof.length)]!,
         seed: Math.floor(random() * 100000),
+        archetype,
+        jetty: archetype === "merchant" ? 0.8 + random() * 0.55 : 0,
       });
     }
   }
@@ -102,19 +107,22 @@ const House: React.FC<{house: HouseData}> = ({house}) => {
   const floorH = house.height / house.floors;
   const random = seeded(house.seed);
   const windows = [];
+  const columns = house.archetype === "narrow" ? [-0.08] : house.archetype === "stone" ? [-0.31, 0, 0.31] : [-0.24, 0.24];
   for (let floor = 0; floor < house.floors; floor++) {
-    for (let col = 0; col < 2; col++) {
+    for (const col of columns) {
       windows.push({
-        x: (col === 0 ? -1 : 1) * house.width * 0.24,
-        y: 1.15 + floor * floorH,
+        x: col * house.width,
+        y: 1.05 + floor * floorH + (house.archetype === "shop" && floor === 0 ? 0.18 : 0),
         z: house.depth / 2 + 0.08,
         flip: random() > 0.5,
       });
     }
   }
-  const timber = house.seed % 3 !== 0;
+  const timber = house.archetype === "merchant" || (house.archetype === "shop" && house.seed % 2 === 0);
   return <group position={[house.x, 0, house.z]} rotation={[0, house.side === 1 ? -Math.PI / 2 : Math.PI / 2, 0]}>
     <mesh position={[0, house.height / 2, 0]} castShadow receiveShadow><boxGeometry args={[house.width, house.height, house.depth]}/><meshStandardMaterial color={house.wall} roughness={0.96}/></mesh>
+    {house.jetty > 0 && <mesh position={[0, house.height * 0.68, 0.18]} castShadow><boxGeometry args={[house.width + house.jetty, house.height * 0.34, house.depth + 0.35]}/><meshStandardMaterial color={house.wall} roughness={0.96}/></mesh>}
+    {house.archetype === "stone" && <mesh position={[0, house.height * 0.52, house.depth / 2 + 0.13]}><boxGeometry args={[house.width + 0.22, 0.16, 0.18]}/><meshStandardMaterial color="#81796d"/></mesh>}
     <mesh position={[0, 0.42, house.depth / 2 + 0.08]}><boxGeometry args={[house.width + 0.2, 0.84, 0.22]}/><meshStandardMaterial color="#82796b" roughness={1}/></mesh>
     {windows.map((w, i) => <Window key={i} {...w}/>)}
     <mesh position={[0, 1.1, house.depth / 2 + 0.13]}><boxGeometry args={[1.08, 2.05, 0.2]}/><meshStandardMaterial color="#49372b"/></mesh>
@@ -131,10 +139,14 @@ const House: React.FC<{house: HouseData}> = ({house}) => {
       <mesh position={[0, house.width * 0.34 + 0.08, 0]}><boxGeometry args={[0.16, 0.16, house.depth + 0.9]}/><meshStandardMaterial color="#53463a"/></mesh>
     </group>
     <mesh position={[house.width * 0.34, house.height + house.width * 0.17, -house.depth * 0.18]}><boxGeometry args={[0.62, 1.8, 0.62]}/><meshStandardMaterial color="#85796b"/></mesh>
-    <group position={[0, Math.min(house.height - 0.5, house.height * 0.68), house.depth / 2 + 0.6]}>
-      <mesh position={[0, 0, 0.28]}><boxGeometry args={[1.7, 0.14, 0.65]}/><meshStandardMaterial color="#76533b"/></mesh>
-      {[-0.72, 0.72].map(s => <mesh key={s} position={[s, -0.38, 0.52]}><boxGeometry args={[0.1, 0.78, 0.1]}/><meshStandardMaterial color="#49382d"/></mesh>)}
-    </group>
+    {house.archetype === "merchant" && <group position={[0, Math.min(house.height - 0.5, house.height * 0.68), house.depth / 2 + 0.6]}>
+      <mesh position={[0, 0, 0.28]}><boxGeometry args={[1.9, 0.14, 0.65]}/><meshStandardMaterial color="#76533b"/></mesh>
+      {[-0.82, 0.82].map(s => <mesh key={s} position={[s, -0.38, 0.52]}><boxGeometry args={[0.1, 0.78, 0.1]}/><meshStandardMaterial color="#49382d"/></mesh>)}
+    </group>}
+    {house.archetype === "shop" && <group position={[0, 2.65, house.depth / 2 + 0.58]}>
+      <mesh position={[0, 0, 0]} rotation={[-0.18, 0, 0]}><boxGeometry args={[house.width + 0.5, 0.12, 1.15]}/><meshStandardMaterial color="#9b7650"/></mesh>
+      {[-1, 1].map(side => <mesh key={side} position={[side * (house.width / 2 - 0.2), -0.35, 0.2]}><boxGeometry args={[0.12, 0.72, 0.12]}/><meshStandardMaterial color="#49382c"/></mesh>)}
+    </group>}
   </group>;
 };
 
@@ -259,7 +271,7 @@ const MarketStall: React.FC<{x: number; z: number; color: string; phase: number}
 };
 
 const Fountain: React.FC = () => (
-  <group position={[7, 0, -34]}>
+  <group position={[-4.5, 0, -37]}>
     <mesh position={[0, 0.35, 0]}><cylinderGeometry args={[2.65, 2.8, 0.7, 12]}/><meshStandardMaterial color="#9c927f" roughness={0.95}/></mesh>
     <mesh position={[0, 0.74, 0]}><cylinderGeometry args={[2.4, 2.4, 0.12, 12]}/><meshStandardMaterial color="#b8ad98"/></mesh>
     <mesh position={[0, 0.82, 0]}><cylinderGeometry args={[2.18, 2.18, 0.08, 16]}/><meshStandardMaterial color="#6f8989" roughness={0.28} metalness={0.12}/></mesh>
@@ -287,8 +299,8 @@ const Street: React.FC = () => {
   return <group>
     <mesh position={[0, -0.24, -16]} receiveShadow><boxGeometry args={[48, 0.38, 78]}/><meshStandardMaterial color="#827d73" roughness={1}/></mesh>
     <mesh position={[0, -0.02, -37]}><boxGeometry args={[48, 0.08, 44]}/><meshStandardMaterial color="#948b7c" roughness={1}/></mesh>
-    <mesh position={[0, 0.035, -37]} rotation={[-Math.PI / 2, 0, 0]}><ringGeometry args={[11.8, 12.25, 48]}/><meshStandardMaterial color="#b2a791" roughness={1}/></mesh>
-    <mesh position={[0, 0.04, -37]} rotation={[-Math.PI / 2, 0, 0]}><ringGeometry args={[13.5, 13.72, 48]}/><meshStandardMaterial color="#716b60" roughness={1}/></mesh>
+    <mesh position={[-4.5, 0.035, -37]} rotation={[-Math.PI / 2, 0, 0]}><ringGeometry args={[11.8, 12.25, 48]}/><meshStandardMaterial color="#b2a791" roughness={1}/></mesh>
+    <mesh position={[-4.5, 0.04, -37]} rotation={[-Math.PI / 2, 0, 0]}><ringGeometry args={[13.5, 13.72, 48]}/><meshStandardMaterial color="#716b60" roughness={1}/></mesh>
     {stones.map((p, i) => <mesh key={i} position={[p.x, 0.025, p.z]} rotation={[0, (i % 3) * 0.08, 0]}><boxGeometry args={[p.w, 0.06, p.d]}/><meshStandardMaterial color={new THREE.Color("#77746d").multiplyScalar(p.shade)} roughness={1}/></mesh>)}
   </group>;
 };
