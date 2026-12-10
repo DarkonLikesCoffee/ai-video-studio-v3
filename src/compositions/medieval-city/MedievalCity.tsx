@@ -132,7 +132,7 @@ const Market:React.FC=()=>(
       {[-1,1].map(s=><mesh key={s} position={[s*1.1,2.1,0]}><cylinderGeometry args={[0.07,0.07,1.5,6]}/><meshStandardMaterial color="#49382d"/></mesh>)}
       <mesh position={[0,2.85,0]} rotation={[0,0.04,0]}><boxGeometry args={[3.05,0.12,2.25]}/><meshStandardMaterial color={i===0?"#9a5945":"#a68a50"}/></mesh>
       <mesh position={[0,2.5,0]}><boxGeometry args={[2.8,0.14,2]}/><meshStandardMaterial color={i===0?"#9a5945":"#a68a50"}/></mesh>
-      {Array.from({length:5},(_,j)=><mesh key={j} position={[-0.9+j*0.42,1.55,0.1]}><sphereGeometry args={[0.16,8,6]}/><meshStandardMaterial color={["#a64f3d","#c28a36","#71834f"][j%3]}/></mesh>)}
+      {Array.from({length:5},(_,j)=><mesh key={j} position={[-0.9+j*0.42,1.55,0.1]}><sphereGeometry args={[0.16,8,6]}/><meshStandardMaterial color={(["#a64f3d","#c28a36","#71834f"] as const)[j%3]}/></mesh>)}
     </group>)}
   </group>
 );
