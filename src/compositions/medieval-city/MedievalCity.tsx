@@ -150,7 +150,7 @@ const TowerBanner: React.FC<{side: number}> = ({side}) => {
     return new THREE.ShapeGeometry(shape);
   }, []);
   const sway = Math.sin(frame / 13 + side) * 0.045;
-  return <group position={[side * 9.1, 17.4, 4.25]} rotation={[0, 0, sway]}>
+  return <group position={[0, 17.4, 3.1]} rotation={[0, 0, sway]}>
     <mesh position={[0, 0.55, 0]}><boxGeometry args={[0.08, 1.8, 0.08]}/><meshStandardMaterial color="#49382c"/></mesh>
     <mesh geometry={geometry} position={[0.04, 1.25, 0.04]}><meshStandardMaterial color={side < 0 ? "#8f473b" : "#a18a50"} side={THREE.DoubleSide} roughness={0.98}/></mesh>
   </group>;
@@ -178,7 +178,7 @@ const Cathedral: React.FC = () => (
   <group position={[0, 0, -55]}>
     {/* The building is oriented around a real front crossing: a tall nave recedes behind a stepped west front. */}
     <mesh position={[0, 8.1, -15.2]} castShadow receiveShadow><boxGeometry args={[14.2, 16.2, 34]}/><meshStandardMaterial color="#bdb39f" roughness={0.96}/></mesh>
-    {[-1, 1].map(side => <mesh key={side} position={[side * 8.9, 4.2, -15.0]} castShadow><boxGeometry args={[4.0, 8.4, 31]}/><meshStandardMaterial color="#a99e8a" roughness={0.97}/></mesh>)}
+    {[-1, 1].map(side => <React.Fragment key={side}><mesh position={[side * 8.9, 4.2, -15.0]} castShadow><boxGeometry args={[4.0, 8.4, 31]}/><meshStandardMaterial color="#a99e8a" roughness={0.97}/></mesh><group position={[side * 8.9, 8.35, -15.0]}><GableRoof width={4.8} depth={32.2} height={1.7} color="#696862"/></group></React.Fragment>)}
     <mesh position={[0, 6.2, -15.0]} castShadow><boxGeometry args={[23.5, 12.4, 10.5]}/><meshStandardMaterial color="#c1b59f" roughness={0.95}/></mesh>
     <group position={[0, 16.1, -15.2]}><GableRoof width={15.6} depth={35.4} height={5.2} color="#555955"/></group>
     <group position={[0, 12.5, -15.0]}><GableRoof width={24.2} depth={11.4} height={4.1} color="#615f58"/></group>
@@ -225,15 +225,15 @@ const Cathedral: React.FC = () => (
 
     {/* Side windows, vertical piers and flying buttresses expose the nave's depth. */}
     {[-1, 1].map(side => <React.Fragment key={side}>
-      {[-4, -11, -18, -25].map(z => <group key={z} position={[side * 7.15, 5.8, z]} rotation={[0, side * Math.PI / 2, 0]}>
+      {[-4, -11, -18, -25].map(z => <group key={z} position={[side * 10.92, 3.9, z]} rotation={[0, side * Math.PI / 2, 0]}>
         <PointedArch width={1.75} height={3.8} color="#716b5e" z={0.08}/>
         <PointedArch width={1.18} height={3.2} color={palette.glass} z={0.14}/>
         <mesh position={[0, 1.45, 0.2]}><boxGeometry args={[0.09, 2.9, 0.08]}/><meshStandardMaterial color="#c7baa3"/></mesh>
       </group>)}
-      {[-5, -13, -21, -29].map(z => <group key={z} position={[side * 9.9, 0, z]}>
-        <mesh position={[0, 5.2, 0]}><boxGeometry args={[1.25, 10.4, 1.7]}/><meshStandardMaterial color="#a49a87"/></mesh>
+      {[-5, -13, -21, -29].map(z => <group key={z} position={[side * 12.1, 0, z]}>
+        <mesh position={[0, 6.0, 0]}><boxGeometry args={[1.25, 12.0, 1.7]}/><meshStandardMaterial color="#a49a87"/></mesh>
         <mesh position={[0, 10.55, 0]}><boxGeometry args={[1.8, 0.65, 2.2]}/><meshStandardMaterial color="#c9bda7"/></mesh>
-        <mesh position={[side * -0.95, 11.2, 0]} rotation={[0, 0, side * 0.35]}><boxGeometry args={[1.0, 7.4, 1.25]}/><meshStandardMaterial color="#b5aa95"/></mesh>
+        <mesh position={[side * -1.05, 11.5, 0]} rotation={[0, 0, side * 0.48]}><boxGeometry args={[1.15, 8.8, 1.45]}/><meshStandardMaterial color="#b5aa95"/></mesh>
       </group>)}
     </React.Fragment>)}
   </group>
@@ -289,7 +289,7 @@ const Street: React.FC = () => {
     <mesh position={[0, -0.02, -37]}><boxGeometry args={[48, 0.08, 44]}/><meshStandardMaterial color="#948b7c" roughness={1}/></mesh>
     <mesh position={[0, 0.035, -37]} rotation={[-Math.PI / 2, 0, 0]}><ringGeometry args={[11.8, 12.25, 48]}/><meshStandardMaterial color="#b2a791" roughness={1}/></mesh>
     <mesh position={[0, 0.04, -37]} rotation={[-Math.PI / 2, 0, 0]}><ringGeometry args={[13.5, 13.72, 48]}/><meshStandardMaterial color="#716b60" roughness={1}/></mesh>
-    {stones.map((p, i) => <mesh key={i} position={[p.x, 0.025, p.z]} rotation={[-Math.PI / 2, 0, (i % 3) * 0.08]}><boxGeometry args={[p.w, 0.06, p.d]}/><meshStandardMaterial color={new THREE.Color("#77746d").multiplyScalar(p.shade)} roughness={1}/></mesh>)}
+    {stones.map((p, i) => <mesh key={i} position={[p.x, 0.025, p.z]} rotation={[0, (i % 3) * 0.08, 0]}><boxGeometry args={[p.w, 0.06, p.d]}/><meshStandardMaterial color={new THREE.Color("#77746d").multiplyScalar(p.shade)} roughness={1}/></mesh>)}
   </group>;
 };
 
