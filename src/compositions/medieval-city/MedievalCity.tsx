@@ -66,7 +66,7 @@ const Window: React.FC<{x:number;y:number;z:number;flip?:boolean}> = ({x,y,z,fli
   </group>
 );
 
-type HouseData = {x:number;z:number;width:number;depth:number;height:number;floors:number;wall:string;roof:string;seed:number;};
+type HouseData = {x:number;z:number;side:number;width:number;depth:number;height:number;floors:number;wall:string;roof:string;seed:number;};
 const makeHouses = (): HouseData[] => {
   const random = seeded(44102);
   const items: HouseData[] = [];
@@ -76,7 +76,7 @@ const makeHouses = (): HouseData[] => {
       const width = 4.1 + random()*1.7;
       const depth = 6.2 + random()*2.2;
       items.push({
-        x: side*(6.4 + random()*0.8), z, width, depth,
+        x: side*(6.4 + random()*0.8), z, side, width, depth,
         height: 5.2 + random()*2.2, floors: 2 + (random()>0.55 ? 1:0),
         wall: palette.plaster[Math.floor(random()*palette.plaster.length)]!,
         roof: palette.roof[Math.floor(random()*palette.roof.length)]!,
@@ -97,7 +97,7 @@ const House: React.FC<{house:HouseData}> = ({house}) => {
       windows.push({x,y:1.15+floor*floorH,z:house.depth/2+0.07,flip:random()>0.5});
     }
   }
-  return <group position={[house.x,0,house.z]}>
+  return <group position={[house.x,0,house.z]} rotation={[0,house.side===1 ? -Math.PI/2 : Math.PI/2,0]}>
     <mesh position={[0,house.height/2,0]} castShadow receiveShadow>
       <boxGeometry args={[house.width,house.height,house.depth]}/>
       <meshStandardMaterial color={house.wall} roughness={0.96}/>
