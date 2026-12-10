@@ -1,0 +1,24 @@
+# MedievalCity — review round 4
+
+## Round 3 assessment
+
+The six-frame render confirms the revised camera endpoint preserves the cathedral silhouette much better. The composition is now adequate to stop spending another round on camera distance.
+
+The three largest remaining aesthetic problems are:
+1. The cathedral reads as a shallow front elevation; it needs a longitudinal nave, crossing mass, articulated side walls, buttresses, and a more deeply modelled entrance.
+2. The houses remain generic plaster boxes with simple roof slabs and attached rectangular windows; they need selective timber framing, pointed window openings, stone plinths, and small façade projections to establish medieval character.
+3. The market stalls are bare tables with flat tops; they need a more legible canopy/merchandise silhouette and better integration into the square.
+
+## Round 4 changes
+
+- Added selective exposed timber framing, pointed-arch window surrounds, stone plinths, and projecting balcony details to the house façades.
+- Rebuilt the cathedral massing with a long nave, crossing, twin tower details, nested pointed portal, rose-window tracery, and side buttresses.
+- Added simple produce forms to the market stalls to improve their read at street level.
+
+## Motion check
+
+The camera continues travelling forward along the street toward the cathedral, with a slight lateral bend and rise. The landmark remains the forward-facing focal subject throughout the sampled sequence. This round changes static architecture, not the camera path.
+
+## Technical checks
+
+Pending round 4 type-check and six-frame render. Visual quality must be assessed from the resulting PNGs before further changes are selected.
