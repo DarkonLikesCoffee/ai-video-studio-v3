@@ -259,7 +259,7 @@ const MarketStall: React.FC<{x: number; z: number; color: string; phase: number}
 };
 
 const Fountain: React.FC = () => (
-  <group position={[-7.5, 0, -33]}>
+  <group position={[7, 0, -34]}>
     <mesh position={[0, 0.35, 0]}><cylinderGeometry args={[2.65, 2.8, 0.7, 12]}/><meshStandardMaterial color="#9c927f" roughness={0.95}/></mesh>
     <mesh position={[0, 0.74, 0]}><cylinderGeometry args={[2.4, 2.4, 0.12, 12]}/><meshStandardMaterial color="#b8ad98"/></mesh>
     <mesh position={[0, 0.82, 0]}><cylinderGeometry args={[2.18, 2.18, 0.08, 16]}/><meshStandardMaterial color="#6f8989" roughness={0.28} metalness={0.12}/></mesh>
@@ -301,14 +301,14 @@ const CameraMove: React.FC = () => {
     new THREE.Vector3(0, 4.2, 27),
     new THREE.Vector3(-0.9, 4.5, 14),
     new THREE.Vector3(0.9, 4.65, 1),
-    new THREE.Vector3(7, 5.4, -11),
-    new THREE.Vector3(12.5, 6.1, -21),
+    new THREE.Vector3(0.2, 5.1, -15),
+    new THREE.Vector3(16, 6.3, -29),
   ]), []);
   const look = useMemo(() => new THREE.CatmullRomCurve3([
     new THREE.Vector3(0, 4.5, -5),
     new THREE.Vector3(0, 5.6, -19),
     new THREE.Vector3(0, 9.0, -37),
-    new THREE.Vector3(0, 11.0, -55),
+    new THREE.Vector3(0, 13.0, -55),
   ]), []);
   const t = THREE.MathUtils.clamp(frame / Math.max(1, durationInFrames - 1), 0, 1);
   camera.position.copy(path.getPoint(t));
@@ -319,14 +319,14 @@ const CameraMove: React.FC = () => {
 
 const CityWorld: React.FC = () => {
   const houses = useMemo(makeHouses, []);
-  return <ThreeScene background="#b7c0c1" cameraFrom={[0, 4.2, 27]} cameraTo={[12.5, 6.1, -21]} cameraFov={54} durationInFrames={450}>
+  return <ThreeScene background="#b7c0c1" cameraFrom={[0, 4.2, 27]} cameraTo={[16, 6.3, -29]} cameraFov={54} durationInFrames={450}>
     <hemisphereLight args={["#e2e8e4", "#77614d", 0.72]}/>
     <directionalLight position={[-18, 24, 14]} intensity={1.9} color="#ffe0bd"/>
     <directionalLight position={[12, 14, -30]} intensity={0.62} color="#b9cbd5"/>
     <Street/>
     {houses.map((house, i) => <House key={i} house={house}/>)}
-    <MarketStall x={-18} z={-33} color="#8b4639" phase={0.4}/>
-    <MarketStall x={19} z={-39} color="#ad8c4e" phase={1.3}/>
+    <MarketStall x={-18} z={-39} color="#8b4639" phase={0.4}/>
+    <MarketStall x={22} z={-40} color="#ad8c4e" phase={1.3}/>
     <Fountain/>
     <Cathedral/>
     <CameraMove/>
