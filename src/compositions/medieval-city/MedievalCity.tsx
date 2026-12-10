@@ -77,7 +77,7 @@ const Window: React.FC<{x: number; y: number; z: number; flip?: boolean}> = ({x,
 );
 
 type HouseArchetype = "merchant" | "stone" | "narrow" | "shop";
-type HouseData = {x: number; z: number; side: number; width: number; depth: number; height: number; floors: number; wall: string; roof: string; seed: number; archetype: HouseArchetype; jetty: number};
+type HouseData = {x: number; z: number; side: number; width: number; depth: number; height: number; floors: number; wall: string; roof: string; seed: number; archetype: HouseArchetype};
 const makeHouses = (): HouseData[] => {
   const random = seeded(44102);
   const items: HouseData[] = [];
@@ -96,7 +96,6 @@ const makeHouses = (): HouseData[] => {
         roof: palette.roof[Math.floor(random() * palette.roof.length)]!,
         seed: Math.floor(random() * 100000),
         archetype,
-        jetty: archetype === "merchant" ? 0.8 + random() * 0.55 : 0,
       });
     }
   }
@@ -121,7 +120,6 @@ const House: React.FC<{house: HouseData}> = ({house}) => {
   const timber = house.archetype === "merchant" || (house.archetype === "shop" && house.seed % 2 === 0);
   return <group position={[house.x, 0, house.z]} rotation={[0, house.side === 1 ? -Math.PI / 2 : Math.PI / 2, 0]}>
     <mesh position={[0, house.height / 2, 0]} castShadow receiveShadow><boxGeometry args={[house.width, house.height, house.depth]}/><meshStandardMaterial color={house.wall} roughness={0.96}/></mesh>
-    {house.jetty > 0 && <mesh position={[0, house.height * 0.68, 0.18]} castShadow><boxGeometry args={[house.width + house.jetty, house.height * 0.34, house.depth + 0.35]}/><meshStandardMaterial color={house.wall} roughness={0.96}/></mesh>}
     {house.archetype === "stone" && <mesh position={[0, house.height * 0.52, house.depth / 2 + 0.13]}><boxGeometry args={[house.width + 0.22, 0.16, 0.18]}/><meshStandardMaterial color="#81796d"/></mesh>}
     <mesh position={[0, 0.42, house.depth / 2 + 0.08]}><boxGeometry args={[house.width + 0.2, 0.84, 0.22]}/><meshStandardMaterial color="#82796b" roughness={1}/></mesh>
     {windows.map((w, i) => <Window key={i} {...w}/>)}
@@ -188,6 +186,9 @@ const CathedralTower: React.FC<{side: number}> = ({side}) => (
 
 const Cathedral: React.FC = () => (
   <group position={[0, 0, -55]}>
+    <mesh position={[0,0.42,-14]} castShadow receiveShadow><boxGeometry args={[27,0.84,39]}/><meshStandardMaterial color="#918775" roughness={1}/></mesh>
+    <mesh position={[0,0.92,-14]} castShadow><boxGeometry args={[25.5,0.22,37.5]}/><meshStandardMaterial color="#c0b49e" roughness={0.96}/></mesh>
+    {Array.from({length:5},(_,i)=><mesh key={i} position={[0,0.18+i*0.24,5.0-i*0.78]} castShadow><boxGeometry args={[14.2-i*1.35,0.36,1.2]}/><meshStandardMaterial color={i%2?"#b7aa94":"#c9bda8"} roughness={0.95}/></mesh>)}
     {/* The building is oriented around a real front crossing: a tall nave recedes behind a stepped west front. */}
     <mesh position={[0, 8.1, -15.2]} castShadow receiveShadow><boxGeometry args={[14.2, 16.2, 34]}/><meshStandardMaterial color="#bdb39f" roughness={0.96}/></mesh>
     {[-1, 1].map(side => <React.Fragment key={side}><mesh position={[side * 8.9, 4.2, -15.0]} castShadow><boxGeometry args={[4.0, 8.4, 31]}/><meshStandardMaterial color="#a99e8a" roughness={0.97}/></mesh><group position={[side * 8.9, 8.35, -15.0]}><GableRoof width={4.8} depth={32.2} height={1.7} color="#696862"/></group></React.Fragment>)}
@@ -271,7 +272,7 @@ const MarketStall: React.FC<{x: number; z: number; color: string; phase: number}
 };
 
 const Fountain: React.FC = () => (
-  <group position={[-4.5, 0, -37]}>
+  <group position={[4.5, 0, -37]}>
     <mesh position={[0, 0.35, 0]}><cylinderGeometry args={[2.65, 2.8, 0.7, 12]}/><meshStandardMaterial color="#9c927f" roughness={0.95}/></mesh>
     <mesh position={[0, 0.74, 0]}><cylinderGeometry args={[2.4, 2.4, 0.12, 12]}/><meshStandardMaterial color="#b8ad98"/></mesh>
     <mesh position={[0, 0.82, 0]}><cylinderGeometry args={[2.18, 2.18, 0.08, 16]}/><meshStandardMaterial color="#6f8989" roughness={0.28} metalness={0.12}/></mesh>
@@ -280,6 +281,44 @@ const Fountain: React.FC = () => (
     <mesh position={[0, 2.4, 0]}><sphereGeometry args={[0.24, 10, 8]}/><meshStandardMaterial color="#6f8989" roughness={0.24}/></mesh>
   </group>
 );
+
+const Sky: React.FC = () => {
+  const geometry = useMemo(() => {
+    const g = new THREE.SphereGeometry(220, 48, 24);
+    const positions = g.getAttribute("position");
+    const colors = new Float32Array(positions.count * 3);
+    const bottom = new THREE.Color("#d8b8a0"), middle = new THREE.Color("#a9c2cf"), top = new THREE.Color("#526f91");
+    for (let i = 0; i < positions.count; i++) {
+      const t = THREE.MathUtils.clamp((positions.getY(i) / 220 + 0.08) / 1.08, 0, 1);
+      const c = t < 0.48 ? bottom.clone().lerp(middle, t / 0.48) : middle.clone().lerp(top, (t - 0.48) / 0.52);
+      colors[i * 3] = c.r; colors[i * 3 + 1] = c.g; colors[i * 3 + 2] = c.b;
+    }
+    g.setAttribute("color", new THREE.BufferAttribute(colors, 3));
+    return g;
+  }, []);
+  return <mesh geometry={geometry} position={[0, 20, -35]}><meshBasicMaterial vertexColors side={THREE.BackSide} depthWrite={false}/></mesh>;
+};
+
+const CathedralQuarter: React.FC = () => {
+  const buildings = [
+    {x:-20,z:-49,w:6.5,d:8,h:7.5,c:"#a99a82",r:"#765044"},
+    {x:20,z:-48,w:7.0,d:8.5,h:8.2,c:"#b6a58e",r:"#655d55"},
+    {x:-22,z:-65,w:7.5,d:9,h:6.4,c:"#b8a58d",r:"#8b5a45"},
+    {x:22,z:-66,w:6.2,d:8,h:7.2,c:"#9d998c",r:"#665e55"},
+  ];
+  return <group>
+    {buildings.map((b,i) => <group key={i} position={[b.x,0,b.z]}>
+      <mesh position={[0,b.h/2,0]} castShadow><boxGeometry args={[b.w,b.h,b.d]}/><meshStandardMaterial color={b.c} roughness={0.96}/></mesh>
+      <group position={[0,b.h,0]}><GableRoof width={b.w+0.7} depth={b.d+0.7} height={b.w*0.3} color={b.r}/></group>
+      <mesh position={[0,1.8,b.d/2+0.08]}><boxGeometry args={[1.0,2.4,0.12]}/><meshStandardMaterial color="#493a30"/></mesh>
+      {[-1,1].map(side=><mesh key={side} position={[side*b.w*0.27,b.h*0.58,b.d/2+0.1]}><boxGeometry args={[0.8,1.3,0.1]}/><meshStandardMaterial color="#435967"/></mesh>)}
+    </group>)}
+    {Array.from({length:9},(_,i)=><group key={i} position={[-38+i*9,0,-94-(i%3)*3]}>
+      <mesh position={[0,5+(i%3),0]}><boxGeometry args={[7,10+(i%3)*2,6]}/><meshStandardMaterial color={i%2?"#78858a":"#87908e"} roughness={1}/></mesh>
+      <mesh position={[0,11+(i%3),0]}><coneGeometry args={[5,4,4]}/><meshStandardMaterial color="#5e6667" roughness={1}/></mesh>
+    </group>)}
+  </group>;
+};
 
 const Street: React.FC = () => {
   const stones = useMemo(() => {
@@ -299,8 +338,8 @@ const Street: React.FC = () => {
   return <group>
     <mesh position={[0, -0.24, -16]} receiveShadow><boxGeometry args={[48, 0.38, 78]}/><meshStandardMaterial color="#827d73" roughness={1}/></mesh>
     <mesh position={[0, -0.02, -37]}><boxGeometry args={[48, 0.08, 44]}/><meshStandardMaterial color="#948b7c" roughness={1}/></mesh>
-    <mesh position={[-4.5, 0.035, -37]} rotation={[-Math.PI / 2, 0, 0]}><ringGeometry args={[11.8, 12.25, 48]}/><meshStandardMaterial color="#b2a791" roughness={1}/></mesh>
-    <mesh position={[-4.5, 0.04, -37]} rotation={[-Math.PI / 2, 0, 0]}><ringGeometry args={[13.5, 13.72, 48]}/><meshStandardMaterial color="#716b60" roughness={1}/></mesh>
+    <mesh position={[4.5, 0.035, -37]} rotation={[-Math.PI / 2, 0, 0]}><ringGeometry args={[11.8, 12.25, 48]}/><meshStandardMaterial color="#b2a791" roughness={1}/></mesh>
+    <mesh position={[4.5, 0.04, -37]} rotation={[-Math.PI / 2, 0, 0]}><ringGeometry args={[13.5, 13.72, 48]}/><meshStandardMaterial color="#716b60" roughness={1}/></mesh>
     {stones.map((p, i) => <mesh key={i} position={[p.x, 0.025, p.z]} rotation={[0, (i % 3) * 0.08, 0]}><boxGeometry args={[p.w, 0.06, p.d]}/><meshStandardMaterial color={new THREE.Color("#77746d").multiplyScalar(p.shade)} roughness={1}/></mesh>)}
   </group>;
 };
@@ -333,9 +372,11 @@ const CityWorld: React.FC = () => {
   const houses = useMemo(makeHouses, []);
   return <ThreeScene background="#b7c0c1" cameraFrom={[0, 4.2, 27]} cameraTo={[18, 6.3, -27]} cameraFov={60} durationInFrames={450}>
     <hemisphereLight args={["#e2e8e4", "#77614d", 0.72]}/>
-    <directionalLight position={[-18, 24, 14]} intensity={1.9} color="#ffe0bd"/>
-    <directionalLight position={[12, 14, -30]} intensity={0.62} color="#b9cbd5"/>
+    <directionalLight position={[-18, 24, 14]} intensity={2.2} color="#ffe0bd" castShadow/>
+    <directionalLight position={[12, 14, -30]} intensity={0.78} color="#b9cbd5"/>
+    <Sky/>
     <Street/>
+    <CathedralQuarter/>
     {houses.map((house, i) => <House key={i} house={house}/>)}
     <MarketStall x={-18} z={-39} color="#8b4639" phase={0.4}/>
     <MarketStall x={22} z={-40} color="#ad8c4e" phase={1.3}/>
