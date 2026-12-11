@@ -11,7 +11,7 @@
 
 Move AI Video Studio from hand-authoring each procedural 3D composition as a largely self-contained implementation toward a reliable system of reusable environment capabilities.
 
-The immediate objective is **not** to create a universal procedural engine or to refactor both finished compositions. It is to define stable boundaries between:
+The immediate objective is **not** to create a universal procedural engine or to refactor the finished benchmark compositions. It is to define stable boundaries between:
 
 1. the rendering/runtime foundation;
 2. reusable procedural and cinematic capabilities;
@@ -143,13 +143,13 @@ Candidate utilities:
 
 | Utility | Responsibility | Reuse evidence |
 |---|---|---|
-| Seeded random | Deterministic random values and seed derivation | Both environments |
-| Placement helpers | Deterministic sampling, transforms and placement records | Both environments; constraints differ |
-| Geometry helpers | Common buffer-geometry setup, bounds and mesh batching | Both environments |
-| Instancing helpers | Populate and update repeated instances efficiently | Both environments |
-| Material helpers | Texture creation, colour-space conventions and resource ownership | Both environments, with different material models |
-| Camera path utilities | Frame-to-path progress, easing and look-target evaluation | Both environments |
-| Frame animation helpers | Map frame/time to deterministic motion values | Both environments |
+| Seeded random | Deterministic random values and seed derivation | Forest Valley and Medieval City share the original pattern; PR #26 extracts the utility and Forest Valley consumes it |
+| Placement helpers | Deterministic sampling, transforms and placement records | All three use placements, but their constraints and data models differ |
+| Geometry helpers | Common buffer-geometry setup, bounds and mesh batching | All three use Three.js geometry; algorithms remain domain-specific |
+| Instancing helpers | Populate and update repeated instances efficiently | All three use instancing, but creation and ownership patterns differ |
+| Material helpers | Texture creation, colour-space conventions and resource ownership | Three distinct material treatments: vertex colours, DataTextures, and metallic/emissive PBR |
+| Camera path utilities | Frame-to-path progress, easing and look-target evaluation | All three consume the shared evaluator from PR #27 |
+| Frame animation helpers | Map frame/time to deterministic motion values | All three use frame-derived motion; no separate shared helper yet |
 
 These helpers should stay low-level. They should not know what a medieval house, pine tree, river or mountain is.
 
@@ -185,6 +185,8 @@ A capability becomes shared only when its API is stable and its use in a second 
 
 ### Layer 4 — Prompt-to-scene orchestration (future)
 
+The first typed configuration boundary is now prototyped in PR #29: `src/shared/scene-recipe/`. It defines a versioned recipe shape and validation for the three known benchmark profiles. This is not yet a prompt interpreter, composition adapter or renderer.
+
 Long-term flow:
 
 1. interpret a natural-language request;
@@ -199,7 +201,7 @@ The prompt layer should produce declarative configuration, not arbitrary TypeScr
 
 ## 5. Proposed capability contracts
 
-The following are conceptual TypeScript contracts to guide implementation. They are not existing APIs and should not be implemented wholesale before the relevant extraction task.
+The following contracts record both implemented APIs and future boundaries. Each subsection states its current status; do not implement conceptual contracts wholesale before a real consumer requires them.
 
 ### 5.1 Deterministic generation context
 
@@ -261,13 +263,26 @@ The implementation should validate point counts and duration, clamp progress, an
 
 The first shared implementation is in `src/shared/three/core/camera-path.ts`. It exposes `createCameraPath` and `evaluateCameraPath` as a pure frame-to-pose API: it returns a position and look target but never writes to the active camera. A thin scene controller applies that pose. This keeps camera ownership with the composition and avoids hidden writes from the scene wrapper.
 
-The initial evaluator supports `linear` and `smoothstep`, matching the two benchmark environments. Custom easing is deliberately deferred until a real composition requires it. Medieval City opts out of the wrapper's default linear camera rig because its composition-level controller owns the spline.
+The initial evaluator supports `linear` and `smoothstep`, matching Forest Valley and Medieval City; OrbitalHangar also consumes the same evaluator. Custom easing is deliberately deferred until a real composition requires it. Medieval City opts out of the wrapper's default linear camera rig because its composition-level controller owns the spline.
 
 ### 5.5 Environment composition
 
 An environment composition is responsible for combining capabilities and making deliberate artistic decisions. It should not be reduced to a giant generic configuration object that attempts to describe every possible world.
 
 The first useful implementation should be small: compose one terrain capability with vegetation placement, or one building generator with urban placement, while leaving the existing finished benchmarks intact.
+
+### 5.6 Declarative scene recipe
+
+The first recipe contract is implemented in `src/shared/scene-recipe/types.ts` and `validate.ts` (PR #29). Version 1 records:
+
+- one of the known environment domain/profile pairs (Forest Valley, Medieval City or Orbital Hangar);
+- a stable ID, display title and optional original prompt;
+- FPS, duration in frames and output dimensions;
+- an optional unsigned 32-bit seed and optional shared camera-path definition.
+
+The validator accepts untrusted input, checks nested values and camera control points, enforces profile/domain compatibility, and rejects unknown properties. Example recipes include the real camera control points and timeline values from the three benchmark compositions.
+
+**Scope limit:** this contract validates configuration shape only. Existing compositions still own their settings and do not yet consume `SceneRecipe` objects. A future adapter must report unsupported seed or camera overrides instead of silently ignoring them. The contract does not parse natural language, load assets, generate source code or render a scene.
 
 ## 6. Proposed repository structure
 
@@ -320,28 +335,30 @@ Existing source files should not be moved simply to match this proposed layout. 
 
 | Candidate | Decision now | Reason |
 |---|---|---|
-| Seeded randomness | Extract first | Clear repeated mechanism in both environments |
-| Camera path evaluation | Extract early | Both have spline paths; centralise frame/easing semantics and one-camera ownership |
+| Seeded randomness | Extracted in PR #26 | Same deterministic pattern in the original natural and architectural benchmarks; City-side consolidation remains a follow-up |
+| Camera path evaluation | Extracted in PR #27 | Pixel-identical before/after samples in Forest Valley and Medieval City; also consumed by OrbitalHangar |
 | Generic instancing setup | Defer a common wrapper | Current consumers share low-level uploads, but not a common creation lifecycle or placement-data contract. See the instancing audit below. |
 | Geometry construction helpers | Extract selectively | Repeated buffer-geometry setup is common, but geometry algorithms differ |
 | Material/texture helpers | Extract only the common lifecycle/configuration | Forest vertex colours and City DataTextures are not the same material generator |
 | Terrain generation | Keep in natural domain | Only Forest Valley currently validates it |
 | Vegetation distribution | Keep in natural domain | Only Forest Valley currently validates it |
 | Building generation | Keep in architectural domain | Only Medieval City currently validates it |
-| Lighting presets | Define a small contract | Lighting designs differ, but both need consistent configuration |
+| Industrial structure and machinery | Keep in industrial domain | Only OrbitalHangar currently validates it |
+| Lighting presets | Define a small contract when adapters need it | All three lighting designs differ; no shared preset API is proven yet |
 | Atmosphere/sky | Keep effects modular and specialised | Fog, clouds, sky shaders and sun glow have different visual models |
 
 
 ### Instancing audit — 11 December 2026
 
-A direct comparison of the two implementations found repeated Three.js operations, but not yet a useful shared instancing API:
+A comparison of all three benchmark implementations found repeated Three.js operations, but not yet a useful shared instancing API:
 
 - **Forest Valley** uses React Three Fiber-managed `InstancedMesh` refs populated in `useLayoutEffect`. It builds several batches (tree parts, grass, flower stems and flower heads), each with its own placement transforms and tinting.
 - **Medieval City** constructs one cobblestone `InstancedMesh` imperatively inside `useMemo`, writes a transform and colour for each stone, then updates its instance buffers and bounding sphere.
+- **OrbitalHangar** uses a composition-local `makeBatch` function inside `useMemo` to create several structural, light-strip and blast-door batches, then returns the meshes to the scene.
 
-Both use `setMatrixAt` and mark instance buffers for upload. However, object ownership, population timing and placement-record shapes differ. A shared helper today would mostly wrap a few Three.js bookkeeping calls rather than provide a stable capability contract.
+All three use `setMatrixAt` and instance-buffer updates, but ownership and population timing differ: React refs plus `useLayoutEffect`, one imperatively created cobblestone mesh, and a local multi-batch builder. Their placement-record shapes and responsibilities also differ.
 
-**Decision:** keep both implementations local for now. Reassess instancing after a third, materially different benchmark demonstrates a repeated creation/update lifecycle. Do not extract a wrapper merely to reduce a handful of repeated lines.
+**Decision:** keep the implementations local. The third benchmark did not demonstrate a shared creation/update lifecycle; it strengthened the case against a generic wrapper. Revisit only when a real consumer needs a reusable, testable ownership contract.
 
 ## 8. Quality, determinism and performance gates
 
@@ -399,13 +416,13 @@ Extract and test the clearest cross-scene mechanisms:
 
 Keep the old implementations available until the new helpers pass comparison tests.
 
-### Step 3 — Validate against both benchmarks
+### Step 3 — Validate across the three benchmarks
 
-Use Forest Valley and Medieval City as regression consumers where the capability applies. Compare representative frames before and after each extraction. A refactor is not successful merely because TypeScript passes; it must preserve the intended visual result.
+Use Forest Valley, Medieval City and OrbitalHangar as regression consumers where the capability applies. Compare representative frames before and after each extraction. A refactor is not successful merely because TypeScript passes; it must preserve the intended visual result.
 
 ### Step 4 — Extract domain capabilities
 
-Develop natural and architectural capabilities separately. Extract the terrain/vegetation/water family from the forest only when their input/output boundaries are clear. Extract building/archetype/material capabilities from the city independently.
+Develop natural, architectural and industrial capabilities separately. Extract the terrain/vegetation/water family from the forest only when its input/output boundaries are clear; extract building/archetype/material capabilities from the city independently; keep hangar structure and machinery in the industrial domain.
 
 ### Step 5 — Third benchmark: prototype completed
 
@@ -417,7 +434,9 @@ Use the result to identify the next untested capability. Prefer a fourth benchma
 
 ### Step 6 — Prompt-to-scene prototype
 
-Only after a few capabilities have stable contracts, define a validated declarative scene schema and a small prompt-to-configuration workflow. Begin with a limited set of supported environment types and options.
+The first part is implemented in PR #29: a versioned, validated `SceneRecipe` contract with examples for all three benchmark profiles. It is intentionally not connected to the environment renderers.
+
+The next increment is to define explicit adapters/capability declarations for the supported profiles, then wire one environment at a time. Each adapter must declare which recipe fields it supports and return validation issues for unsupported controls. Only after that boundary is proven should a natural-language prompt be mapped to a recipe. The prompt layer must never generate arbitrary executable source.
 
 ## 10. Explicit non-goals
 
@@ -437,7 +456,7 @@ This specification does not propose:
 1. Should the shared camera API be a React component, a pure frame-to-pose function, or both (pure evaluator plus thin controller)?
 2. Should environment capabilities return React Three Fiber elements, Three.js objects, typed placement data, or a deliberate combination? Prefer data/geometry separation where it improves determinism and testing.
 3. What baseline metrics can the current render pipeline expose reliably for draw calls, geometry and render time?
-4. Which third environment would test the largest remaining gap after the first utility extractions?
+4. Which environment adapter should consume the initial SceneRecipe contract first?
 
 These are implementation decisions. They do not block the architectural direction above.
 
@@ -445,7 +464,7 @@ These are implementation decisions. They do not block the architectural directio
 
 ## Final recommendation
 
-Treat Forest Valley and Medieval City as two benchmark compositions, not as the first version of a universal engine.
+Treat Forest Valley, Medieval City and OrbitalHangar as three benchmark compositions, not as the first version of a universal engine.
 
 Start with the genuinely cross-cutting mechanisms—seeded generation, camera evaluation, geometry/instancing support and resource conventions. Keep terrain, vegetation and building generation in their respective domains until each has a clear contract and evidence of reuse.
 
