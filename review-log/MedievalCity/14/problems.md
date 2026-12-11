@@ -17,3 +17,8 @@ The square and surrounding town now read more coherently than in rounds 11–12.
 ## Technical and visual review
 
 Pending: TypeScript validation, six still renders, contact sheet inspection, shader compilation, and confirmation that the sun/cloud layers are visible and soft, the lighting creates a warm late-afternoon tone, and shadows add depth without making the plaza too dark.
+
+
+## Initial validation correction
+
+The first review workflow stopped at TypeScript parsing because the GLSL template-string delimiters had been written with literal escape characters. The delimiters have been corrected; that first run did not reach shader compilation or still rendering. A corrected run is required before visual review.
