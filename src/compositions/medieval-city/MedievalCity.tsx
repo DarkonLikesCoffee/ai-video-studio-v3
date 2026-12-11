@@ -253,7 +253,7 @@ const MarketStall: React.FC<{x: number; z: number; color: string; phase: number}
   const frame = useCurrentFrame();
   const awningSway = Math.sin(frame / 16 + phase) * 0.018;
   return <group position={[x, 0, z]}>
-    <mesh position={[0, 1.45, 0]}><boxGeometry args={[3.5, 0.28, 2.3]}/><meshStandardMaterial color="#76533b" roughness={0.95}/></mesh>
+    <mesh position={[0, 1.45, 0]} castShadow receiveShadow><boxGeometry args={[3.5, 0.28, 2.3]}/><meshStandardMaterial color="#76533b" roughness={0.95}/></mesh>
     {[-1, 1].map(s => <React.Fragment key={s}>
       <mesh position={[s * 1.55, 1.65, 0]}><boxGeometry args={[0.13, 3.3, 0.13]}/><meshStandardMaterial color="#49382c"/></mesh>
       <mesh position={[s * 1.55, 3.05, -0.9]}><boxGeometry args={[0.13, 0.13, 0.13]}/><meshStandardMaterial color="#49382c"/></mesh>
@@ -270,10 +270,10 @@ const MarketStall: React.FC<{x: number; z: number; color: string; phase: number}
 
 const Fountain: React.FC = () => (
   <group position={[4.5, 0, -37]}>
-    <mesh position={[0, 0.35, 0]}><cylinderGeometry args={[2.65, 2.8, 0.7, 12]}/><meshStandardMaterial color="#9c927f" roughness={0.95}/></mesh>
-    <mesh position={[0, 0.74, 0]}><cylinderGeometry args={[2.4, 2.4, 0.12, 12]}/><meshStandardMaterial color="#b8ad98"/></mesh>
+    <mesh position={[0, 0.35, 0]} castShadow receiveShadow><cylinderGeometry args={[2.65, 2.8, 0.7, 12]}/><meshStandardMaterial color="#9c927f" roughness={0.95}/></mesh>
+    <mesh position={[0, 0.74, 0]} castShadow><cylinderGeometry args={[2.4, 2.4, 0.12, 12]}/><meshStandardMaterial color="#b8ad98"/></mesh>
     <mesh position={[0, 0.82, 0]}><cylinderGeometry args={[2.18, 2.18, 0.08, 16]}/><meshStandardMaterial color="#6f8989" roughness={0.28} metalness={0.12}/></mesh>
-    <mesh position={[0, 1.35, 0]}><cylinderGeometry args={[0.55, 0.8, 1.15, 8]}/><meshStandardMaterial color="#a79c88"/></mesh>
+    <mesh position={[0, 1.35, 0]} castShadow><cylinderGeometry args={[0.55, 0.8, 1.15, 8]}/><meshStandardMaterial color="#a79c88"/></mesh>
     <mesh position={[0, 2.0, 0]}><cylinderGeometry args={[0.85, 0.95, 0.22, 10]}/><meshStandardMaterial color="#c3b8a2"/></mesh>
     <mesh position={[0, 2.4, 0]}><sphereGeometry args={[0.24, 10, 8]}/><meshStandardMaterial color="#6f8989" roughness={0.24}/></mesh>
   </group>
@@ -353,7 +353,7 @@ const Street: React.FC = () => {
   }, []);
   return <group>
     <mesh position={[0, -0.24, -16]} receiveShadow><boxGeometry args={[48, 0.38, 78]}/><meshStandardMaterial color="#827d73" roughness={1}/></mesh>
-    <mesh position={[0, -0.02, -37]}><boxGeometry args={[48, 0.08, 44]}/><meshStandardMaterial color="#948b7c" roughness={1}/></mesh>
+    <mesh position={[0, -0.02, -37]} receiveShadow><boxGeometry args={[48, 0.08, 44]}/><meshStandardMaterial color="#948b7c" roughness={1}/></mesh>
     <mesh position={[4.5, 0.035, -37]} rotation={[-Math.PI / 2, 0, 0]}><ringGeometry args={[11.8, 12.25, 48]}/><meshStandardMaterial color="#b2a791" roughness={1}/></mesh>
     <mesh position={[4.5, 0.04, -37]} rotation={[-Math.PI / 2, 0, 0]}><ringGeometry args={[13.5, 13.72, 48]}/><meshStandardMaterial color="#716b60" roughness={1}/></mesh>
     {stones.map((p, i) => <mesh key={i} position={[p.x, 0.025, p.z]} rotation={[0, (i % 3) * 0.08, 0]}><boxGeometry args={[p.w, 0.06, p.d]}/><meshStandardMaterial color={new THREE.Color("#77746d").multiplyScalar(p.shade)} roughness={1}/></mesh>)}
@@ -424,7 +424,7 @@ varying vec2 vUv;
 void main() {
   vec2 q = (vUv - 0.5) * 2.0; float r = length(q);
   float halo = exp(-r*r*4.2); float core = exp(-r*r*19.0);
-  float rays = pow(max(0.0,cos(atan(q.y,q.x)*16.0+r*5.0)),22.0) * smoothstep(1.0,0.12,r);
+  float rays = pow(max(0.0,cos(atan(q.y,q.x)*16.0+r*5.0)),22.0) * (1.0 - smoothstep(0.12,1.0,r));
   float alpha = halo*0.20 + core*0.34 + rays*0.055;
   vec3 color = mix(vec3(1.0,0.48,0.20),vec3(1.0,0.82,0.57),core);
   gl_FragColor = vec4(color,alpha);
