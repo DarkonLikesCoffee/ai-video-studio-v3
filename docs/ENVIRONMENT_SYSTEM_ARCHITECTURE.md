@@ -185,7 +185,7 @@ A capability becomes shared only when its API is stable and its use in a second 
 
 ### Layer 4 — Prompt-to-scene orchestration (future)
 
-The first typed configuration boundary is now prototyped in PR #29: `src/shared/scene-recipe/`. It defines a versioned recipe shape and validation for the three known benchmark profiles. This is not yet a prompt interpreter, composition adapter or renderer.
+The first typed configuration boundary is prototyped in PR #29 (`src/shared/scene-recipe/`), and the first environment adapter is in PR #30. OrbitalHangar consumes a validated recipe camera path; this is not yet a prompt interpreter or generalized scene composer.
 
 Long-term flow:
 
@@ -282,7 +282,7 @@ The first recipe contract is implemented in `src/shared/scene-recipe/types.ts` a
 
 The validator accepts untrusted input, checks nested values and camera control points, enforces profile/domain compatibility, and rejects unknown properties. Example recipes include the real camera control points and timeline values from the three benchmark compositions.
 
-**Scope limit:** this contract validates configuration shape only. Existing compositions still own their settings and do not yet consume `SceneRecipe` objects. A future adapter must report unsupported seed or camera overrides instead of silently ignoring them. The contract does not parse natural language, load assets, generate source code or render a scene.
+**Scope limit:** the schema validates configuration shape; it does not parse natural language, load assets or generate source code. PR #30 adds the first adapter for OrbitalHangar only: it accepts the industrial profile, fixed 30 FPS / 450-frame / 1920×1080 output, and a camera-path override. It rejects seed overrides because this composition has no seed-driven variation. Forest Valley and Medieval City still own their settings and do not yet consume recipes. Unsupported controls must be surfaced rather than silently ignored.
 
 ## 6. Proposed repository structure
 
@@ -434,9 +434,9 @@ Use the result to identify the next untested capability. Prefer a fourth benchma
 
 ### Step 6 — Prompt-to-scene prototype
 
-The first part is implemented in PR #29: a versioned, validated `SceneRecipe` contract with examples for all three benchmark profiles. It is intentionally not connected to the environment renderers.
+The versioned, validated `SceneRecipe` contract is implemented in PR #29. The first adapter is implemented in PR #30: OrbitalHangar consumes the recipe's camera path, while unsupported profile, timeline, output and seed controls are rejected. The default OrbitalHangar output passed a seven-frame, pixel-identical replay against its frozen round-3 baseline.
 
-The next increment is to define explicit adapters/capability declarations for the supported profiles, then wire one environment at a time. Each adapter must declare which recipe fields it supports and return validation issues for unsupported controls. Only after that boundary is proven should a natural-language prompt be mapped to a recipe. The prompt layer must never generate arbitrary executable source.
+The next increment is to add adapters for the other supported profiles, one environment at a time. Each adapter must declare which recipe fields it supports and return validation issues for unsupported controls. Only after more than one adapter demonstrates a stable contract should natural-language prompts be mapped to recipes. The prompt layer must never generate arbitrary executable source.
 
 ## 10. Explicit non-goals
 
