@@ -282,7 +282,7 @@ The first recipe contract is implemented in `src/shared/scene-recipe/types.ts` a
 
 The validator accepts untrusted input, checks nested values and camera control points, enforces profile/domain compatibility, and rejects unknown properties. Example recipes include the real camera control points and timeline values from the three benchmark compositions.
 
-**Scope limit:** the schema validates configuration shape; it does not parse natural language, load assets or generate source code. All three profiles now have environment adapters: PR #30 for OrbitalHangar, PR #32 for Medieval City and PR #33 for Forest Valley. Each accepts its own domain/profile, enforces 30 FPS / 450 frames / 1920×1080, and allows camera-path overrides. Each currently rejects seed overrides rather than silently ignoring them: OrbitalHangar has no seed-driven variation; the natural and architectural environments still use fixed procedural seed values. Unsupported controls must be surfaced as validation issues.
+**Scope limit:** the schema validates configuration shape; it does not parse natural language, load assets or generate source code. All three profiles have environment adapters: PR #30 for OrbitalHangar, PR #32 for Medieval City and PR #33 for Forest Valley. PR #34 adds the unified Remotion `SceneRecipe` composition and `routeSceneRecipe()` boundary, which validates input and selects the matching adapter. It also forwards Remotion CLI `--props` through the render/still scripts. Each adapter accepts its own domain/profile, enforces 30 FPS / 450 frames / 1920×1080, allows camera-path overrides and currently rejects seed overrides rather than silently ignoring them. Unsupported controls must be surfaced as validation issues.
 
 ## 6. Proposed repository structure
 
@@ -439,7 +439,9 @@ The versioned, validated `SceneRecipe` contract is implemented in PR #29. All th
 - PR #32: Medieval City accepts its architectural recipe and camera-path override, rejects unsupported timeline/output/seed controls, and passed a six-frame pixel-identical replay against the frozen round-21 baseline.
 - PR #33: Forest Valley accepts its natural recipe and camera-path override, rejects unsupported timeline/output/seed controls, and passed a six-frame pixel-identical replay against the frozen round-8 baseline.
 
-The next increment is the constrained prompt-to-recipe planner. It should map a natural-language request into a declarative `SceneRecipe` using only the supported profile and capability vocabulary, validate the result, and route it to the matching adapter. It must not emit or execute TypeScript/JavaScript. Unsupported visual controls should become explicit validation issues rather than fabricated support. Seed overrides remain disabled until named sub-seed semantics are specified and tested.
+PR #34 adds the unified `SceneRecipe` composition: it validates the input, resolves one of the three supported environment profiles, and routes the recipe to the corresponding adapter. The default Forest Valley recipe passed a six-frame pixel-identical replay through this unified path. The render and still scripts now forward Remotion CLI props, so a JSON recipe props file can be supplied directly.
+
+The next increment is the constrained prompt-to-recipe planner. It should map a natural-language request into a declarative `SceneRecipe` using only the supported profile and capability vocabulary, validate the result, and send it to the unified composition. It must not emit or execute TypeScript/JavaScript. Unsupported visual controls should become explicit validation issues rather than fabricated support. Seed overrides remain disabled until named sub-seed semantics are specified and tested.
 
 ## 10. Explicit non-goals
 
