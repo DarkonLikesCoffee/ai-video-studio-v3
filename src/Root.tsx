@@ -6,6 +6,7 @@ import { ImageSmoke } from "./compositions/render-technique-smoke/ImageSmoke";
 import { NightTrainThree } from "./compositions/night-train-three";
 import { DawnBalloon } from "./compositions/dawn-balloon";
 import { ProceduralForestValley } from "./compositions/procedural-forest-valley";
+import { MedievalCity } from "./compositions/medieval-city/MedievalCity";
 
 export const RemotionRoot = () => (
  <>
@@ -16,5 +17,6 @@ export const RemotionRoot = () => (
   <Composition id="NightTrainThree" component={NightTrainThree} durationInFrames={600} fps={30} width={1920} height={1080}/>
   <Composition id="DawnBalloon" component={DawnBalloon} durationInFrames={600} fps={30} width={1920} height={1080}/>
   <Composition id="ProceduralForestValley" component={ProceduralForestValley} durationInFrames={450} fps={30} width={1920} height={1080}/>
+  <Composition id="MedievalCity" component={MedievalCity} durationInFrames={450} fps={30} width={1920} height={1080}/>
  </>
 );
