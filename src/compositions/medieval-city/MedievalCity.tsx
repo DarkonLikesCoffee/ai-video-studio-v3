@@ -13,6 +13,83 @@ const palette = {
   glass: "#435d68",
 };
 
+
+type SurfaceKind = "masonry" | "plaster" | "roof" | "cobble";
+type SurfacePair = {map: THREE.DataTexture; bump: THREE.DataTexture};
+type CityMaterials = {masonry: SurfacePair; plaster: SurfacePair; roof: SurfacePair; cobble: SurfacePair};
+
+const createSurfacePair = (kind: SurfaceKind, repeat: [number, number]): SurfacePair => {
+  const size = 128;
+  const colorData = new Uint8Array(size * size * 4);
+  const bumpData = new Uint8Array(size * size * 4);
+  const stoneTones = [[153, 143, 125], [174, 162, 142], [137, 130, 116], [188, 176, 154]];
+  const hash = (x: number, y: number, seed: number) => {
+    const value = Math.sin(x * 127.1 + y * 311.7 + seed * 74.7) * 43758.5453;
+    return value - Math.floor(value);
+  };
+  for (let y = 0; y < size; y++) {
+    for (let x = 0; x < size; x++) {
+      const index = (y * size + x) * 4;
+      const grain = hash(x, y, kind === "roof" ? 11 : kind === "plaster" ? 23 : 37);
+      const broad = hash(Math.floor(x / 8), Math.floor(y / 8), 59) - 0.5;
+      let rgb: [number, number, number] = [157, 145, 127];
+      let relief = 128;
+      if (kind === "masonry") {
+        const course = Math.floor(y / 32);
+        const rowShift = course % 2 === 0 ? 0 : 21;
+        const localY = y % 32;
+        const localX = (x + rowShift) % 42;
+        const mortar = localY < 2 || localX < 2;
+        const tone = stoneTones[Math.floor(hash(Math.floor((x + rowShift) / 42), course, 71) * stoneTones.length)]!;
+        const variation = (grain - 0.5) * 15 + broad * 13;
+        rgb = mortar ? [105 + grain * 15, 99 + grain * 14, 88 + grain * 13] : [tone[0] + variation, tone[1] + variation, tone[2] + variation];
+        relief = mortar ? 72 + grain * 14 : 130 + broad * 30 + (grain - 0.5) * 24;
+      } else if (kind === "plaster") {
+        const mottling = broad * 12 + (grain - 0.5) * 10;
+        rgb = [192 + mottling, 176 + mottling, 150 + mottling];
+        relief = 126 + broad * 19 + (grain - 0.5) * 13;
+      } else if (kind === "roof") {
+        const row = Math.floor(y / 16);
+        const localY = y % 16;
+        const localX = (x + (row % 2) * 12) % 24;
+        const joint = localY < 2 || localX < 2;
+        const tileShade = Math.sin((localY / 16) * Math.PI) * 9;
+        const variation = (grain - 0.5) * 16 + broad * 8;
+        rgb = joint ? [78 + grain * 13, 61 + grain * 11, 51 + grain * 10] : [155 + tileShade + variation, 84 + tileShade * 0.55 + variation * 0.6, 65 + tileShade * 0.45 + variation * 0.5];
+        relief = joint ? 54 + grain * 12 : 142 + tileShade * 2 + broad * 18;
+      } else {
+        const pitted = Math.pow(grain, 3) * 30;
+        rgb = [142 + broad * 20 - pitted, 134 + broad * 18 - pitted, 119 + broad * 16 - pitted];
+        relief = 116 + broad * 26 + (grain - 0.5) * 24 - pitted;
+      }
+      colorData[index] = Math.max(0, Math.min(255, Math.round(rgb[0])));
+      colorData[index + 1] = Math.max(0, Math.min(255, Math.round(rgb[1])));
+      colorData[index + 2] = Math.max(0, Math.min(255, Math.round(rgb[2])));
+      colorData[index + 3] = 255;
+      const h = Math.max(0, Math.min(255, Math.round(relief)));
+      bumpData[index] = h; bumpData[index + 1] = h; bumpData[index + 2] = h; bumpData[index + 3] = 255;
+    }
+  }
+  const makeTexture = (data: Uint8Array, color: boolean) => {
+    const texture = new THREE.DataTexture(data, size, size, THREE.RGBAFormat);
+    texture.wrapS = THREE.RepeatWrapping; texture.wrapT = THREE.RepeatWrapping;
+    texture.magFilter = THREE.LinearFilter; texture.minFilter = THREE.LinearMipmapLinearFilter;
+    texture.generateMipmaps = true; texture.anisotropy = 4;
+    texture.repeat.set(repeat[0], repeat[1]);
+    texture.colorSpace = color ? THREE.SRGBColorSpace : THREE.NoColorSpace;
+    texture.needsUpdate = true;
+    return texture;
+  };
+  return {map: makeTexture(colorData, true), bump: makeTexture(bumpData, false)};
+};
+
+const useCityMaterials = (): CityMaterials => useMemo(() => ({
+  masonry: createSurfacePair("masonry", [4, 3]),
+  plaster: createSurfacePair("plaster", [3, 3]),
+  roof: createSurfacePair("roof", [5, 8]),
+  cobble: createSurfacePair("cobble", [1, 1]),
+}), []);
+
 const seeded = (seed: number) => {
   let n = seed >>> 0;
   return () => {
@@ -21,7 +98,7 @@ const seeded = (seed: number) => {
   };
 };
 
-const GableRoof: React.FC<{width: number; depth: number; height: number; color: string}> = ({width, depth, height, color}) => {
+const GableRoof: React.FC<{width: number; depth: number; height: number; color: string; surface?: SurfacePair}> = ({width, depth, height, color, surface}) => {
   const geometry = useMemo(() => {
     const w = width / 2;
     const d = depth / 2;
@@ -30,11 +107,12 @@ const GableRoof: React.FC<{width: number; depth: number; height: number; color: 
       -w, 0, -d, w, 0, -d, 0, height, -d,
       -w, 0, d, w, 0, d, 0, height, d,
     ], 3));
+    g.setAttribute("uv", new THREE.Float32BufferAttribute([0,0, 1,0, 0.5,0, 0,1, 1,1, 0.5,1], 2));
     g.setIndex([0, 2, 1, 3, 4, 5, 0, 3, 5, 0, 5, 2, 1, 2, 5, 1, 5, 4, 0, 1, 4, 0, 4, 3]);
     g.computeVertexNormals();
     return g;
   }, [width, depth, height]);
-  return <mesh geometry={geometry} castShadow><meshStandardMaterial color={color} roughness={0.9} side={THREE.DoubleSide}/></mesh>;
+  return <mesh geometry={geometry} castShadow><meshStandardMaterial color={color} map={surface?.map} bumpMap={surface?.bump} bumpScale={surface ? 0.035 : 0} roughness={0.9} side={THREE.DoubleSide}/></mesh>;
 };
 
 const PointedArch: React.FC<{width: number; height: number; color: string; z?: number}> = ({width, height, color, z = 0}) => {
@@ -53,7 +131,7 @@ const PointedArch: React.FC<{width: number; height: number; color: string; z?: n
   return <mesh geometry={geometry} position={[0, 0, z]}><meshStandardMaterial color={color} side={THREE.DoubleSide} roughness={0.88}/></mesh>;
 };
 
-const TriangleGable: React.FC<{width: number; height: number; color: string; z: number}> = ({width, height, color, z}) => {
+const TriangleGable: React.FC<{width: number; height: number; color: string; z: number; surface?: SurfacePair}> = ({width, height, color, z, surface}) => {
   const geometry = useMemo(() => {
     const shape = new THREE.Shape();
     shape.moveTo(-width / 2, 0);
@@ -62,7 +140,7 @@ const TriangleGable: React.FC<{width: number; height: number; color: string; z: 
     shape.closePath();
     return new THREE.ShapeGeometry(shape);
   }, [width, height]);
-  return <mesh geometry={geometry} position={[0, 0, z]}><meshStandardMaterial color={color} side={THREE.DoubleSide} roughness={0.92}/></mesh>;
+  return <mesh geometry={geometry} position={[0, 0, z]}><meshStandardMaterial color={color} map={surface?.map} bumpMap={surface?.bump} bumpScale={surface ? 0.035 : 0} side={THREE.DoubleSide} roughness={0.92}/></mesh>;
 };
 
 const Window: React.FC<{x: number; y: number; z: number; flip?: boolean}> = ({x, y, z, flip = false}) => (
@@ -102,7 +180,7 @@ const makeHouses = (): HouseData[] => {
   return items;
 };
 
-const House: React.FC<{house: HouseData}> = ({house}) => {
+const House: React.FC<{house: HouseData; materials: CityMaterials}> = ({house, materials}) => {
   const floorH = house.height / house.floors;
   const random = seeded(house.seed);
   const windows = [];
@@ -120,7 +198,7 @@ const House: React.FC<{house: HouseData}> = ({house}) => {
   const timber = house.archetype === "merchant" || (house.archetype === "shop" && house.seed % 2 === 0);
   return <group position={[house.x, 0, house.z]} rotation={[0, house.side === 1 ? -Math.PI / 2 : Math.PI / 2, 0]}>
     <mesh position={[0, 0.045, 0]} castShadow receiveShadow><boxGeometry args={[house.width + 0.7, 0.19, house.depth + 0.7]}/><meshStandardMaterial color="#8f8574" roughness={1}/></mesh>
-    <mesh position={[0, house.height / 2, 0]} castShadow receiveShadow><boxGeometry args={[house.width, house.height, house.depth]}/><meshStandardMaterial color={house.wall} roughness={0.96}/></mesh>
+    <mesh position={[0, house.height / 2, 0]} castShadow receiveShadow><boxGeometry args={[house.width, house.height, house.depth]}/><meshStandardMaterial color={house.wall} map={house.archetype === "stone" ? materials.masonry.map : materials.plaster.map} bumpMap={house.archetype === "stone" ? materials.masonry.bump : materials.plaster.bump} bumpScale={house.archetype === "stone" ? 0.055 : 0.018} roughness={0.96}/></mesh>
     {house.archetype === "stone" && <mesh position={[0, house.height * 0.52, house.depth / 2 + 0.13]}><boxGeometry args={[house.width + 0.22, 0.16, 0.18]}/><meshStandardMaterial color="#81796d"/></mesh>}
     <mesh position={[0, 0.42, house.depth / 2 + 0.08]}><boxGeometry args={[house.width + 0.2, 0.84, 0.22]}/><meshStandardMaterial color="#82796b" roughness={1}/></mesh>
     {windows.map((w, i) => <Window key={i} {...w}/>)}
@@ -132,7 +210,7 @@ const House: React.FC<{house: HouseData}> = ({house}) => {
       {[-1, 1].map(s => <mesh key={s} position={[s * (house.width / 2 - 0.12), house.height / 2, house.depth / 2 + 0.12]}><boxGeometry args={[0.14, house.height, 0.14]}/><meshStandardMaterial color={palette.timber}/></mesh>)}
     </group>}
     <group position={[0, house.height, 0]}>
-      <GableRoof width={house.width + 0.8} depth={house.depth + 0.8} height={house.width * 0.34} color={house.roof}/>
+      <GableRoof width={house.width + 0.8} depth={house.depth + 0.8} height={house.width * 0.34} color={house.roof} surface={materials.roof}/>
       <mesh position={[0, house.width * 0.34 + 0.08, 0]}><boxGeometry args={[0.16, 0.16, house.depth + 0.9]}/><meshStandardMaterial color="#53463a"/></mesh>
     </group>
     <mesh position={[house.width * 0.34, house.height + house.width * 0.17, -house.depth * 0.18]}><boxGeometry args={[0.62, 1.8, 0.62]}/><meshStandardMaterial color="#85796b"/></mesh>
@@ -165,9 +243,9 @@ const TowerBanner: React.FC<{side: number}> = ({side}) => {
   </group>;
 };
 
-const CathedralTower: React.FC<{side: number}> = ({side}) => (
+const CathedralTower: React.FC<{side: number; materials: CityMaterials}> = ({side, materials}) => (
   <group position={[side * 8.55, 0, 1.4]}>
-    <mesh position={[0, 10.4, 0]} castShadow><boxGeometry args={[5.0, 20.8, 5.8]}/><meshStandardMaterial color="#c2b69f" roughness={0.94}/></mesh>
+    <mesh position={[0, 10.4, 0]} castShadow><boxGeometry args={[5.0, 20.8, 5.8]}/><meshStandardMaterial color="#ffffff" map={materials.masonry.map} bumpMap={materials.masonry.bump} bumpScale={0.05} roughness={0.94}/></mesh>
     <mesh position={[0, 18.3, 3.0]}><boxGeometry args={[4.5, 0.38, 0.18]}/><meshStandardMaterial color="#9b907e"/></mesh>
     <mesh position={[0, 21.1, 0]}><boxGeometry args={[5.5, 0.75, 6.2]}/><meshStandardMaterial color="#a99d88"/></mesh>
     <mesh position={[0, 24.7, 0]}><coneGeometry args={[2.85, 6.4, 8]}/><meshStandardMaterial color="#575b59" roughness={0.88} flatShading/></mesh>
@@ -211,30 +289,30 @@ const GableTrim: React.FC<{width: number; height: number; z: number}> = ({width,
   </group>;
 };
 
-const Cathedral: React.FC = () => (
+const Cathedral: React.FC<{materials: CityMaterials}> = ({materials}) => (
   <group position={[0, 0, -55]}>
     <mesh position={[0,0.25,-14]} castShadow receiveShadow><boxGeometry args={[24,0.6,36]}/><meshStandardMaterial color="#918775" roughness={1}/></mesh>
     <mesh position={[0,0.68,-14]} castShadow><boxGeometry args={[22.5,0.22,34.5]}/><meshStandardMaterial color="#c0b49e" roughness={0.96}/></mesh>
     {Array.from({length:5},(_,i)=><mesh key={i} position={[0,0.14+i*0.12,5.0-i*0.65]} castShadow><boxGeometry args={[8.2-i*0.7,0.24,0.88]}/><meshStandardMaterial color={i%2?"#b7aa94":"#c9bda8"} roughness={0.95}/></mesh>)}
     {/* The building is oriented around a real front crossing: a tall nave recedes behind a stepped west front. */}
-    <mesh position={[0, 8.1, -15.2]} castShadow receiveShadow><boxGeometry args={[14.2, 16.2, 34]}/><meshStandardMaterial color="#bdb39f" roughness={0.96}/></mesh>
-    {[-1, 1].map(side => <React.Fragment key={side}><mesh position={[side * 8.9, 4.2, -15.0]} castShadow><boxGeometry args={[4.0, 8.4, 31]}/><meshStandardMaterial color="#a99e8a" roughness={0.97}/></mesh><group position={[side * 8.9, 8.35, -15.0]}><GableRoof width={4.8} depth={32.2} height={1.7} color="#696862"/></group></React.Fragment>)}
+    <mesh position={[0, 8.1, -15.2]} castShadow receiveShadow><boxGeometry args={[14.2, 16.2, 34]}/><meshStandardMaterial color="#ffffff" map={materials.masonry.map} bumpMap={materials.masonry.bump} bumpScale={0.06} roughness={0.96}/></mesh>
+    {[-1, 1].map(side => <React.Fragment key={side}><mesh position={[side * 8.9, 4.2, -15.0]} castShadow><boxGeometry args={[4.0, 8.4, 31]}/><meshStandardMaterial color="#ffffff" map={materials.masonry.map} bumpMap={materials.masonry.bump} bumpScale={0.05} roughness={0.97}/></mesh><group position={[side * 8.9, 8.35, -15.0]}><GableRoof width={4.8} depth={32.2} height={1.7} color="#696862" surface={materials.roof}/></group></React.Fragment>)}
     <mesh position={[0, 6.2, -15.0]} castShadow><boxGeometry args={[23.5, 12.4, 10.5]}/><meshStandardMaterial color="#c1b59f" roughness={0.95}/></mesh>
-    <group position={[0, 16.1, -15.2]}><GableRoof width={15.6} depth={35.4} height={5.2} color="#555955"/></group>
-    <group position={[0, 12.5, -15.0]}><GableRoof width={24.2} depth={11.4} height={4.1} color="#615f58"/></group>
+    <group position={[0, 16.1, -15.2]}><GableRoof width={15.6} depth={35.4} height={5.2} color="#555955" surface={materials.roof}/></group>
+    <group position={[0, 12.5, -15.0]}><GableRoof width={24.2} depth={11.4} height={4.1} color="#615f58" surface={materials.roof}/></group>
 
     {/* Broad west front, made from several stepped planes rather than one blank slab. */}
-    <mesh position={[0, 8.5, 1.7]} castShadow><boxGeometry args={[17.3, 17, 2.7]}/><meshStandardMaterial color="#c8bda7" roughness={0.94}/></mesh>
+    <mesh position={[0, 8.5, 1.7]} castShadow><boxGeometry args={[17.3, 17, 2.7]}/><meshStandardMaterial color="#ffffff" map={materials.masonry.map} bumpMap={materials.masonry.bump} bumpScale={0.055} roughness={0.94}/></mesh>
     <group position={[0, 16.15, 0]}>
-      <TriangleGable width={15.6} height={5.2} color="#b9ad97" z={3.42}/>
+      <TriangleGable width={15.6} height={5.2} color="#ffffff" z={3.42} surface={materials.masonry}/>
       <GableTrim width={15.6} height={5.2} z={3.60}/>
     </group>
     <mesh position={[0, 17.05, 3.72]}><boxGeometry args={[10.8, 0.34, 0.25]}/><meshStandardMaterial color="#a99b84" roughness={0.94}/></mesh>
     <mesh position={[0, 22.0, 3.76]}><boxGeometry args={[0.18, 2.2, 0.18]}/><meshStandardMaterial color="#ded0b6"/></mesh>
     <mesh position={[0, 22.45, 3.76]}><boxGeometry args={[1.3, 0.18, 0.18]}/><meshStandardMaterial color="#ded0b6"/></mesh>
 
-    <CathedralTower side={-1}/>
-    <CathedralTower side={1}/>
+    <CathedralTower side={-1} materials={materials}/>
+    <CathedralTower side={1} materials={materials}/>
 
     {/* Deep central portal with multiple stone archivolts and a recessed double door. */}
     <group position={[0, 1.1, 3.16]}>
@@ -390,7 +468,7 @@ const Sky: React.FC = () => {
   return <mesh position={[0,20,-35]}><sphereGeometry args={[220,64,32]}/><primitive object={material} attach="material"/></mesh>;
 };
 
-const CathedralQuarter: React.FC = () => {
+const CathedralQuarter: React.FC<{materials: CityMaterials}> = ({materials}) => {
   const sideBuildings = [
     {x:-27,z:-37,w:5.8,d:8.2,h:6.8,c:"#b7a58d",r:"#805544"},
     {x:27,z:-38,w:6.4,d:8.5,h:7.7,c:"#a89c87",r:"#605c55"},
@@ -415,9 +493,9 @@ const CathedralQuarter: React.FC = () => {
       const side = b.x < 0 ? -1 : 1;
       return <group key={i} position={[b.x,0,b.z]} rotation={[0,side < 0 ? Math.PI/2 : -Math.PI/2,0]}>
         <mesh position={[0,0.045,0]} castShadow receiveShadow><boxGeometry args={[b.w+0.72,0.19,b.d+0.72]}/><meshStandardMaterial color="#81796b" roughness={1}/></mesh>
-        <mesh position={[0,b.h/2,0]} castShadow receiveShadow><boxGeometry args={[b.w,b.h,b.d]}/><meshStandardMaterial color={b.c} roughness={0.96}/></mesh>
+        <mesh position={[0,b.h/2,0]} castShadow receiveShadow><boxGeometry args={[b.w,b.h,b.d]}/><meshStandardMaterial color="#ffffff" map={i % 3 === 0 ? materials.masonry.map : materials.plaster.map} bumpMap={i % 3 === 0 ? materials.masonry.bump : materials.plaster.bump} bumpScale={i % 3 === 0 ? 0.045 : 0.018} roughness={0.96}/></mesh>
         <mesh position={[0,0.42,b.d/2+0.08]}><boxGeometry args={[b.w+0.18,0.84,0.18]}/><meshStandardMaterial color="#82796b" roughness={1}/></mesh>
-        <group position={[0,b.h,0]}><GableRoof width={b.w+0.7} depth={b.d+0.7} height={b.w*0.29} color={b.r}/></group>
+        <group position={[0,b.h,0]}><GableRoof width={b.w+0.7} depth={b.d+0.7} height={b.w*0.29} color={b.r} surface={materials.roof}/></group>
         {[-1,1].map(side => <mesh key={side} position={[side*b.w*0.24,b.h*0.58,b.d/2+0.12]}><boxGeometry args={[0.82,1.35,0.12]}/><meshStandardMaterial color="#405765" roughness={0.8}/></mesh>)}
         <mesh position={[0,1.15,b.d/2+0.13]}><boxGeometry args={[1.0,2.1,0.12]}/><meshStandardMaterial color="#493a30"/></mesh>
         <mesh position={[0,2.25,b.d/2+0.2]}><boxGeometry args={[1.2,0.14,0.18]}/><meshStandardMaterial color="#6e5a46"/></mesh>
@@ -425,14 +503,14 @@ const CathedralQuarter: React.FC = () => {
     })}
     {rearBuildings.map((b,i) => <group key={i} position={[b.x,0,b.z]}>
       <mesh position={[0,0.045,0]} castShadow receiveShadow><boxGeometry args={[b.w+0.72,0.19,b.d+0.72]}/><meshStandardMaterial color="#777a76" roughness={1}/></mesh>
-      <mesh position={[0,b.h/2,0]} castShadow><boxGeometry args={[b.w,b.h,b.d]}/><meshStandardMaterial color={b.c} roughness={1}/></mesh>
-      <group position={[0,b.h,0]}><GableRoof width={b.w+0.5} depth={b.d+0.6} height={2.2+(i%3)*0.35} color={b.r}/></group>
+      <mesh position={[0,b.h/2,0]} castShadow><boxGeometry args={[b.w,b.h,b.d]}/><meshStandardMaterial color="#ffffff" map={materials.masonry.map} bumpMap={materials.masonry.bump} bumpScale={0.04} roughness={1}/></mesh>
+      <group position={[0,b.h,0]}><GableRoof width={b.w+0.5} depth={b.d+0.6} height={2.2+(i%3)*0.35} color={b.r} surface={materials.roof}/></group>
       <mesh position={[0,1.8,b.d/2+0.08]}><boxGeometry args={[0.9,2.3,0.12]}/><meshStandardMaterial color="#403b35"/></mesh>
     </group>)}
   </group>;
 };
 
-const Street: React.FC = () => {
+const Street: React.FC<{materials: CityMaterials}> = ({materials}) => {
   const cobblestones = useMemo(() => {
     const random = seeded(17017);
     const placements: Array<{x: number; z: number; sx: number; sz: number; rotation: number; color: THREE.Color}> = [];
@@ -463,7 +541,7 @@ const Street: React.FC = () => {
       }
     }
     const geometry = new THREE.CylinderGeometry(0.30, 0.34, 0.055, 9, 1, false);
-    const material = new THREE.MeshStandardMaterial({color: "#ffffff", roughness: 0.94});
+    const material = new THREE.MeshStandardMaterial({color: "#ffffff", map: materials.cobble.map, bumpMap: materials.cobble.bump, bumpScale: 0.012, roughness: 0.94});
     const mesh = new THREE.InstancedMesh(geometry, material, placements.length);
     mesh.name = "MedievalCityCobblestones";
     mesh.receiveShadow = true;
@@ -485,7 +563,7 @@ const Street: React.FC = () => {
     {/* One uninterrupted terrain slab reaches beneath the rear quarter and distant houses. */}
     <mesh position={[0, -0.26, -42]} receiveShadow><boxGeometry args={[104, 0.42, 164]}/><meshStandardMaterial color="#827d73" roughness={1}/></mesh>
     {/* The paved precinct and approach road are bedded into the substrate. */}
-    <mesh position={[0, -0.01, -66]} receiveShadow><boxGeometry args={[48, 0.08, 104]}/><meshStandardMaterial color="#948b7c" roughness={1}/></mesh>
+    <mesh position={[0, -0.01, -66]} receiveShadow><boxGeometry args={[48, 0.08, 104]}/><meshStandardMaterial color="#ffffff" map={materials.masonry.map} bumpMap={materials.masonry.bump} bumpScale={0.018} roughness={1}/></mesh>
     <mesh position={[0, -0.01, -42]} receiveShadow><boxGeometry args={[14, 0.08, 164]}/><meshStandardMaterial color="#8d877b" roughness={1}/></mesh>
     <mesh position={[4.5, 0.036, -37]} rotation={[-Math.PI / 2, 0, 0]}><ringGeometry args={[11.8, 12.25, 48]}/><meshStandardMaterial color="#b2a791" roughness={1}/></mesh>
     <mesh position={[4.5, 0.036, -37]} rotation={[-Math.PI / 2, 0, 0]}><ringGeometry args={[13.5, 13.72, 48]}/><meshStandardMaterial color="#716b60" roughness={1}/></mesh>
@@ -550,6 +628,7 @@ const Atmosphere: React.FC = () => (
 
 const CityWorld: React.FC = () => {
   const houses = useMemo(makeHouses, []);
+  const materials = useCityMaterials();
   return <ThreeScene background="#b7c0c1" defaultLighting={false} cameraFrom={[0, 4.2, 27]} cameraTo={[7.2, 6.4, -19]} cameraFov={70} shadows durationInFrames={450}>
     <hemisphereLight args={["#e7ece8", "#81705e", 0.90]}/>
     <directionalLight position={[-42, 52, -92]} intensity={2.55} color="#ffd09a" castShadow shadow-mapSize-width={2048} shadow-mapSize-height={2048} shadow-radius={4.5} shadow-camera-left={-72} shadow-camera-right={72} shadow-camera-top={72} shadow-camera-bottom={-72} shadow-camera-near={1} shadow-camera-far={240} shadow-bias={-0.00015}/>
@@ -557,13 +636,13 @@ const CityWorld: React.FC = () => {
     <directionalLight position={[0, 18, 38]} intensity={1.32} color="#e7d8c6"/>
     <Sky/>
     <Atmosphere/>
-    <Street/>
-    <CathedralQuarter/>
-    {houses.map((house, i) => <House key={i} house={house}/>)}
+    <Street materials={materials}/>
+    <CathedralQuarter materials={materials}/>
+    {houses.map((house, i) => <House key={i} house={house} materials={materials}/>)}
     <MarketStall x={-18} z={-39} color="#8b4639" phase={0.4}/>
     <MarketStall x={22} z={-40} color="#ad8c4e" phase={1.3}/>
     <Fountain/>
-    <Cathedral/>
+    <Cathedral materials={materials}/>
     <CameraMove/>
   </ThreeScene>;
 };
