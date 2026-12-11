@@ -126,7 +126,7 @@ const makeRiverSurface = () => {
 
 const RiverShore: React.FC = () => {
   const stones = useMemo(() => {
-    const random = seeded(7721);
+    const random = createSeededRandom(7721);
     return Array.from({length: 190}, () => {
       const z = -142 + random() * 176;
       const center = riverCenter(z);
@@ -169,7 +169,7 @@ const Terrain: React.FC = () => {
 
 type TreePoint = {x: number; y: number; z: number; scale: number; rotation: number; tint: string};
 const makeTrees = (): TreePoint[] => {
-  const random = seeded(4317);
+  const random = createSeededRandom(4317);
   const palette = ["#294638", "#34533f", "#3d5b45", "#48634b"];
   return Array.from({length: 460}, () => {
     const side = random() > 0.5 ? 1 : -1;
@@ -235,7 +235,7 @@ const Forest: React.FC = () => {
 
 type GroundDetail = {x: number; y: number; z: number; scale: number; rotation: number; color: string};
 const makeGroundDetails = () => {
-  const random = seeded(1818);
+  const random = createSeededRandom(1818);
   const grass: GroundDetail[] = [];
   const flowers: GroundDetail[] = [];
   const grassColors = ["#6e9b50", "#83a95b", "#9ab768", "#5f8748"];
@@ -304,7 +304,7 @@ const GrassAndFlowers: React.FC = () => {
 };
 
 const makeMountainGeometry = (seed: number, centerX: number, centerZ: number, width: number, height: number, depth: number) => {
-  const random = seeded(seed);
+  const random = createSeededRandom(seed);
   const baseCount = 9;
   const ridgeCount = 7;
   const vertices: number[] = [];
@@ -350,7 +350,7 @@ const makeMountainGeometry = (seed: number, centerX: number, centerZ: number, wi
 
 const Mountains: React.FC = () => {
   const peaks = useMemo(() => {
-    const random = seeded(9821);
+    const random = createSeededRandom(9821);
     return Array.from({length: 14}, (_, i) => {
       const side = i % 2 === 0 ? -1 : 1;
       const x = side * (19 + random() * 21);
@@ -377,7 +377,7 @@ const Mountains: React.FC = () => {
 
 const BoulderField: React.FC = () => {
   const rocks = useMemo(() => {
-    const random = seeded(772);
+    const random = createSeededRandom(772);
     return Array.from({length: 38}, () => {
       const side = random() > 0.5 ? 1 : -1;
       const x = side * (3.4 + random() * 4.8);
@@ -395,7 +395,7 @@ const BoulderField: React.FC = () => {
 
 const CloudBank: React.FC = () => {
   const clouds = useMemo(() => {
-    const random = seeded(6061);
+    const random = createSeededRandom(6061);
     return [-38, -5, 19, 42].map((x, cluster) => ({
       x,
       y: 19 + random() * 4,
