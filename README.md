@@ -61,14 +61,30 @@ Create a JSON props file whose top-level shape is:
 }
 ```
 
-Render it with:
+A planner/provider can return a constrained intermediate plan file containing the original prompt and the small plan object:
 
-```bash
-npm run render -- SceneRecipe --props=./path/to/recipe-props.json
-npm run still -- SceneRecipe 0,90,180 --props=./path/to/recipe-props.json
+```json
+{
+  "prompt": "A slow cinematic approach through a medieval market street toward a cathedral square.",
+  "plan": {
+    "schemaVersion": 1,
+    "title": "Medieval Cathedral Approach",
+    "environment": {"domain": "architectural", "profile": "medieval-city"}
+  }
+}
 ```
 
-All three current adapters require 30 FPS, 450 frames and 1920×1080. Camera-path overrides are supported. Seed overrides are currently rejected by all adapters; environment defaults remain fixed. The optional `prompt` property is metadata only: natural-language prompt interpretation is a separate future planning step.
+Assemble and render it:
+
+```bash
+npm run recipe:assemble -- ./prompt-plan.json ./recipe-props.json
+npm run render -- SceneRecipe --props=./recipe-props.json
+npm run still -- SceneRecipe 0,90,180 --props=./recipe-props.json
+```
+
+The assembler supplies canonical camera, timeline and output defaults for the selected profile, preserves the original prompt, validates the completed recipe and rejects unsupported or unknown plan fields. A camera-path override is optional. Seed overrides are not part of the plan format.
+
+All three current adapters require 30 FPS, 450 frames and 1920×1080. Seed overrides are currently rejected by all adapters; environment defaults remain fixed. The planner/provider itself is not integrated yet: this code validates and assembles structured plan output, it does not interpret natural language or call an AI model.
 
 ## Audio and narration
 
