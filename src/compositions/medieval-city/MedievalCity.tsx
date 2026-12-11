@@ -516,14 +516,14 @@ const Street: React.FC<{materials: CityMaterials}> = ({materials}) => {
     const placements: Array<{x: number; z: number; sx: number; sz: number; rotation: number; color: THREE.Color}> = [];
     const colors = ["#77736c", "#878176", "#958b7b", "#6e6c65", "#a19785", "#827b70"];
     for (let row = 0; row < 226; row++) {
-      const zBase = 27.5 - row * 0.66;
+      const zBase = 27.5 - row * 0.62;
       const plaza = zBase < -14;
       const width = plaza ? 46.5 : 13.2;
-      const columns = Math.ceil(width / 0.70);
-      const offset = row % 2 === 0 ? 0 : 0.35;
+      const columns = Math.ceil(width / 0.66);
+      const offset = row % 2 === 0 ? 0 : 0.33;
       for (let column = 0; column <= columns; column++) {
-        const x = -width / 2 + column * 0.70 + offset + (random() - 0.5) * 0.045;
-        const z = zBase + (random() - 0.5) * 0.045;
+        const x = -width / 2 + column * 0.66 + offset + (random() - 0.5) * 0.04;
+        const z = zBase + (random() - 0.5) * 0.04;
         if (x < -23.6 || x > 23.6) continue;
         if (plaza) {
           const dx = x - 4.5;
@@ -533,23 +533,23 @@ const Street: React.FC<{materials: CityMaterials}> = ({materials}) => {
         }
         placements.push({
           x, z,
-          sx: 0.90 + random() * 0.20,
-          sz: 0.90 + random() * 0.20,
+          sx: 0.92 + random() * 0.16,
+          sz: 0.92 + random() * 0.16,
           rotation: (random() - 0.5) * 0.62,
           color: new THREE.Color(colors[Math.floor(random() * colors.length)]!),
         });
       }
     }
-    const geometry = new THREE.IcosahedronGeometry(0.36, 0);
-    const material = new THREE.MeshStandardMaterial({color: "#ffffff", bumpMap: materials.cobble.bump, bumpScale: 0.012, roughness: 0.94});
+    const geometry = new THREE.SphereGeometry(0.34, 8, 6);
+    const material = new THREE.MeshStandardMaterial({color: "#ffffff", bumpMap: materials.cobble.bump, bumpScale: 0.012, roughness: 0.94, flatShading: true});
     const mesh = new THREE.InstancedMesh(geometry, material, placements.length);
     mesh.name = "MedievalCityCobblestones";
     mesh.receiveShadow = true;
     const transform = new THREE.Object3D();
     placements.forEach((stone, index) => {
-      transform.position.set(stone.x, 0.115, stone.z);
+      transform.position.set(stone.x, 0.102, stone.z);
       transform.rotation.set(0, stone.rotation, 0);
-      transform.scale.set(stone.sx, 0.32, stone.sz);
+      transform.scale.set(stone.sx, 0.30, stone.sz);
       transform.updateMatrix();
       mesh.setMatrixAt(index, transform.matrix);
       mesh.setColorAt(index, stone.color);
