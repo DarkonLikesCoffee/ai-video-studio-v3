@@ -1,5 +1,5 @@
 composition=MedievalCity
 frames=0,90,180,270,360,449
-round=18
+round=19
 final=false
-# finer cobblestones, moulded cathedral gable and lifted plaza fill
+# procedural masonry, plaster, terracotta roofing and cobble relief
