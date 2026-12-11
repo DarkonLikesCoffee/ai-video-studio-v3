@@ -1,5 +1,8 @@
-import React from "react";
+import React, {useMemo} from "react";
 import {AbsoluteFill, useCurrentFrame} from "remotion";
+import {orbitalHangarRecipe} from "../../shared/scene-recipe/examples";
+import type {SceneRecipe} from "../../shared/scene-recipe/types";
+import {adaptOrbitalHangarRecipe} from "./recipe-adapter";
 import {HangarWorld} from "./scenes/HangarWorld";
 
 const HangarHUD: React.FC = () => {
@@ -43,7 +46,19 @@ const HangarHUD: React.FC = () => {
   </AbsoluteFill>;
 };
 
-export const OrbitalHangar: React.FC = () => <AbsoluteFill style={{background: "#07121c"}}>
-  <HangarWorld/>
-  <HangarHUD/>
-</AbsoluteFill>;
+export type OrbitalHangarProps = {
+  recipe?: SceneRecipe;
+};
+
+export const OrbitalHangar: React.FC<OrbitalHangarProps> = ({recipe = orbitalHangarRecipe}) => {
+  const adapted = useMemo(() => adaptOrbitalHangarRecipe(recipe), [recipe]);
+  if (!adapted.success) {
+    const details = adapted.issues.map(issue => `${issue.path}: ${issue.message}`).join("\\n");
+    throw new Error(`Invalid Orbital Hangar recipe:\\n${details}`);
+  }
+
+  return <AbsoluteFill style={{background: "#07121c"}}>
+    <HangarWorld cameraPath={adapted.value.cameraPath}/>
+    <HangarHUD/>
+  </AbsoluteFill>;
+};
