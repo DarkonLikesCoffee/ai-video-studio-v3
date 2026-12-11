@@ -497,7 +497,8 @@ const CityWorld: React.FC = () => {
   return <ThreeScene background="#b7c0c1" defaultLighting={false} cameraFrom={[0, 4.2, 27]} cameraTo={[10, 6.3, -27]} cameraFov={66} shadows durationInFrames={450}>
     <hemisphereLight args={["#e2e8e4", "#77614d", 0.72]}/>
     <directionalLight position={[-42, 52, -92]} intensity={2.8} color="#ffd09a" castShadow shadow-mapSize-width={2048} shadow-mapSize-height={2048} shadow-camera-left={-72} shadow-camera-right={72} shadow-camera-top={72} shadow-camera-bottom={-72} shadow-camera-near={1} shadow-camera-far={240} shadow-bias={-0.00015}/>
-    <directionalLight position={[18, 20, 10]} intensity={0.58} color="#9bbbd4"/>
+    <directionalLight position={[18, 20, 10]} intensity={0.68} color="#a8c6de"/>
+    <directionalLight position={[0, 18, 38]} intensity={1.0} color="#e7d8c6"/>
     <Sky/>
     <Atmosphere/>
     <Street/>
