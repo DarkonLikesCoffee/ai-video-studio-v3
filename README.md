@@ -37,6 +37,39 @@ Create each task branch from `main` using the name `review/<slug>`. Push ordinar
 
 The metadata identifies the composition and frames to inspect, the review round, and whether to render a final MP4. Commits without `composition=` skip the review-render job. Once the work is approved, merge the review branch into `main` through a pull request.
 
+## Rendering a validated scene recipe
+
+The `SceneRecipe` Remotion composition is a single entry point for the three supported environments: `forest-valley`, `medieval-city` and `orbital-hangar`. It validates the supplied recipe and routes it to the matching environment adapter.
+
+Create a JSON props file whose top-level shape is:
+
+```json
+{
+  "recipe": {
+    "schemaVersion": 1,
+    "id": "forest-valley-establishing-flight",
+    "title": "Forest Valley",
+    "environment": {"domain": "natural", "profile": "forest-valley"},
+    "timeline": {"fps": 30, "durationInFrames": 450},
+    "output": {"width": 1920, "height": 1080},
+    "cameraPath": {
+      "positionPoints": [[18,14,28],[12,9,13],[5,6.8,-4],[-5,6.2,-23]],
+      "lookAtPoints": [[0,2.5,-8],[0,2.2,-13],[0,2.8,-24],[0,4.5,-39]],
+      "easing": "linear"
+    }
+  }
+}
+```
+
+Render it with:
+
+```bash
+npm run render -- SceneRecipe --props=./path/to/recipe-props.json
+npm run still -- SceneRecipe 0,90,180 --props=./path/to/recipe-props.json
+```
+
+All three current adapters require 30 FPS, 450 frames and 1920×1080. Camera-path overrides are supported. Seed overrides are currently rejected by all adapters; environment defaults remain fixed. The optional `prompt` property is metadata only: natural-language prompt interpretation is a separate future planning step.
+
 ## Audio and narration
 
 Compositions can use the shared `AudioSystem` from `src/shared/audio/AudioSystem.tsx`.
