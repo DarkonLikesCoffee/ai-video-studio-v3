@@ -1,5 +1,5 @@
-import {sceneRecipeExamples} from "./examples";
-import {routeSceneRecipe} from "./route";
+import {sceneRecipeExamples} from "./examples.ts";
+import {routeSceneRecipe} from "./route.ts";
 import type {
   EnvironmentSelection,
   SceneRecipe,
