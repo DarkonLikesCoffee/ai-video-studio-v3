@@ -3,6 +3,7 @@ import {ThreeCanvas} from "@remotion/three";
 import {useCurrentFrame, useVideoConfig} from "remotion";
 import {useThree} from "@react-three/fiber";
 import * as THREE from "three";
+import {createSeededRandom} from "../../../shared/three/core/seeded-random";
 
 const smoothstep = (a: number, b: number, x: number) => {
   const t = THREE.MathUtils.clamp((x - a) / (b - a), 0, 1);
@@ -15,14 +16,6 @@ const terrainHeight = (x: number, z: number) => {
   const ridges = Math.sin(x * 0.17 + z * 0.055) * 0.34 + Math.sin(z * 0.13 - x * 0.09) * 0.22;
   const foregroundRoll = Math.sin(z * 0.075 + x * 0.045) * 0.22;
   return 0.12 + shoulder + ridges * (0.25 + shoulder * 0.08) + foregroundRoll;
-};
-
-const seeded = (seed: number) => {
-  let value = seed >>> 0;
-  return () => {
-    value = (value * 1664525 + 1013904223) >>> 0;
-    return value / 4294967296;
-  };
 };
 
 const makeTerrain = () => {
