@@ -50,6 +50,30 @@ npm run still -- SceneRecipe 0,90,180 --props=./path/to/recipe-props.json
 
 All three current adapters require 30 FPS, 450 frames and 1920×1080. Camera-path overrides are supported. Seed overrides are currently rejected; environment defaults remain fixed. The optional `prompt` property is metadata only: natural-language prompt interpretation is a separate planning step.
 
+## Prompt-plan assembly and model integration
+
+A structured plan can be converted into a complete, validated recipe:
+
+```json
+{
+  "prompt": "A slow cinematic approach through a medieval market street toward a cathedral square.",
+  "plan": {
+    "schemaVersion": 1,
+    "title": "Medieval Cathedral Approach",
+    "environment": {"domain": "architectural", "profile": "medieval-city"}
+  }
+}
+```
+
+Assemble and render:
+
+```bash
+npm run recipe:assemble -- ./prompt-plan.json ./recipe-props.json
+npm run render -- SceneRecipe --props=./recipe-props.json
+```
+
+The assembler supplies canonical timeline, output and camera defaults, preserves the original prompt, and rejects unknown fields. The provider-neutral planner in `src/shared/scene-recipe/planner.ts` accepts an injected model-provider function and validates its untrusted structured response. No vendor SDK, API key, external request or live model provider is included yet; connecting one is a separate integration.
+
 ## Audio and narration
 
 Compositions can use the shared `AudioSystem` from `src/shared/audio/AudioSystem.tsx`.
