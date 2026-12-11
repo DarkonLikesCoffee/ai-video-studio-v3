@@ -4,6 +4,7 @@ import {useCurrentFrame, useVideoConfig} from "remotion";
 import {useThree} from "@react-three/fiber";
 import * as THREE from "three";
 import {createCameraPath, evaluateCameraPath} from "../../../shared/three/core/camera-path";
+import type {CameraPathDefinition} from "../../../shared/three/core/camera-path";
 
 const smoothstep = (a: number, b: number, x: number) => {
   const t = THREE.MathUtils.clamp((x - a) / (b - a), 0, 1);
@@ -433,25 +434,11 @@ const CloudBank: React.FC = () => {
   </group>;
 };
 
-const CameraFlight: React.FC = () => {
+const CameraFlight: React.FC<{cameraPath: CameraPathDefinition}> = ({cameraPath}) => {
   const frame = useCurrentFrame();
   const {durationInFrames} = useVideoConfig();
   const {camera} = useThree();
-  const path = useMemo(() => createCameraPath({
-    positionPoints: [
-      [18, 14, 28],
-      [12, 9, 13],
-      [5, 6.8, -4],
-      [-5, 6.2, -23],
-    ],
-    lookAtPoints: [
-      [0, 2.5, -8],
-      [0, 2.2, -13],
-      [0, 2.8, -24],
-      [0, 4.5, -39],
-    ],
-    easing: "linear",
-  }), []);
+  const path = useMemo(() => createCameraPath(cameraPath), [cameraPath]);
   const pose = evaluateCameraPath(path, frame, durationInFrames);
   camera.position.copy(pose.position);
   camera.lookAt(pose.lookAt);
@@ -459,8 +446,10 @@ const CameraFlight: React.FC = () => {
   return null;
 };
 
-export const ForestValleyWorld: React.FC = () => <>
-  <ThreeCanvas width={1920} height={1080} camera={{position: [18, 14, 28], fov: 47, near: 0.1, far: 180}}>
+export const ForestValleyWorld: React.FC<{cameraPath: CameraPathDefinition}> = ({cameraPath}) => {
+  const cameraFrom = [...cameraPath.positionPoints[0]!] as [number, number, number];
+  return <>
+  <ThreeCanvas width={1920} height={1080} camera={{position: cameraFrom, fov: 47, near: 0.1, far: 180}}>
     <color attach="background" args={["#a9d5ee"]} />
     <fog attach="fog" args={["#b9d9e8", 48, 165]} />
     <hemisphereLight args={["#e2f3ff", "#82965d", 2.05]} />
@@ -488,6 +477,6 @@ export const ForestValleyWorld: React.FC = () => <>
     <GrassAndFlowers />
     <Forest />
     <CloudBank />
-    <CameraFlight />
+    <CameraFlight cameraPath={cameraPath}/>
   </ThreeCanvas>
 </>;
