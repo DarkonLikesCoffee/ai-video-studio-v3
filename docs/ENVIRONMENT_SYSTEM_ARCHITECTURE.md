@@ -245,7 +245,7 @@ type Placement = {
 };
 ```
 
-Domain-specific generators should produce placement records after applying their own masks and constraints. A forest distribution and a city-block layout should not be forced into the same distribution algorithm merely because both return positions.
+Domain-specific generators should produce placement records after applying their own masks and constraints. A forest distribution, a city-block layout and an industrial structural kit should not be forced into the same generator merely because all place objects in 3D space.
 
 ### 5.4 Camera definition
 
@@ -255,7 +255,7 @@ A camera path should be described as data/configuration and evaluated using the 
 type CameraPathDefinition = {
   positionPoints: Array<[number, number, number]>;
   lookAtPoints: Array<[number, number, number]>;
-  easing: "linear" | "smoothstep" | "custom";
+  easing: "linear" | "smoothstep";
 };
 ```
 
@@ -263,7 +263,7 @@ The implementation should validate point counts and duration, clamp progress, an
 
 The first shared implementation is in `src/shared/three/core/camera-path.ts`. It exposes `createCameraPath` and `evaluateCameraPath` as a pure frame-to-pose API: it returns a position and look target but never writes to the active camera. A thin scene controller applies that pose. This keeps camera ownership with the composition and avoids hidden writes from the scene wrapper.
 
-The initial evaluator supports `linear` and `smoothstep`, matching Forest Valley and Medieval City; OrbitalHangar also consumes the same evaluator. Custom easing is deliberately deferred until a real composition requires it. Medieval City opts out of the wrapper's default linear camera rig because its composition-level controller owns the spline.
+The evaluator supports `linear` and `smoothstep`, matching Forest Valley and Medieval City; OrbitalHangar also consumes the same evaluator. Custom easing remains unsupported until a real composition requires it. Custom easing is deliberately deferred until a real composition requires it. Medieval City opts out of the wrapper's default linear camera rig because its composition-level controller owns the spline.
 
 ### 5.5 Environment composition
 
@@ -412,7 +412,7 @@ Extract and test the clearest cross-scene mechanisms:
 
 1. seeded random utilities with stable named sub-seeds;
 2. deterministic camera-path evaluation and a single-owner camera controller;
-3. small geometry/instancing helpers only where both current implementations demonstrate the same need.
+3. small geometry/instancing helpers only where a common need and lifecycle are demonstrated across benchmark implementations.
 
 Keep the old implementations available until the new helpers pass comparison tests.
 
@@ -453,7 +453,7 @@ This specification does not propose:
 
 ## 11. Decisions to resolve before implementation
 
-1. Should the shared camera API be a React component, a pure frame-to-pose function, or both (pure evaluator plus thin controller)?
+1. Which environment adapter should consume the initial SceneRecipe contract first?
 2. Should environment capabilities return React Three Fiber elements, Three.js objects, typed placement data, or a deliberate combination? Prefer data/geometry separation where it improves determinism and testing.
 3. What baseline metrics can the current render pipeline expose reliably for draw calls, geometry and render time?
 4. Which environment adapter should consume the initial SceneRecipe contract first?
@@ -466,6 +466,6 @@ These are implementation decisions. They do not block the architectural directio
 
 Treat Forest Valley, Medieval City and OrbitalHangar as three benchmark compositions, not as the first version of a universal engine.
 
-Start with the genuinely cross-cutting mechanisms—seeded generation, camera evaluation, geometry/instancing support and resource conventions. Keep terrain, vegetation and building generation in their respective domains until each has a clear contract and evidence of reuse.
+Continue strengthening the genuinely cross-cutting mechanisms—seeded generation, camera evaluation, geometry support and resource conventions. Keep terrain, vegetation, building and industrial-structure generation in their respective domains until each has a clear contract and evidence of reuse.
 
 The guiding rule remains: **prove a capability in real compositions, then extract it; do not build abstractions ahead of evidence.**
