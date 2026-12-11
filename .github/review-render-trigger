@@ -2,3 +2,4 @@ composition=MedievalCity
 frames=0,90,180,270,360,449
 round=15
 final=false
+# rerender after lighting balance correction
