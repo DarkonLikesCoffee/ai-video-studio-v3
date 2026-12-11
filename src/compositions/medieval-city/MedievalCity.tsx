@@ -183,6 +183,34 @@ const CathedralTower: React.FC<{side: number}> = ({side}) => (
   </group>
 );
 
+const GableTrim: React.FC<{width: number; height: number; z: number}> = ({width, height, z}) => {
+  const half = width / 2;
+  const angle = Math.atan2(height, half);
+  const length = Math.sqrt(half * half + height * height);
+  return <group>
+    <mesh position={[-half / 2, height / 2, z]} rotation={[0, 0, angle]} castShadow>
+      <boxGeometry args={[length + 0.12, 0.28, 0.24]}/>
+      <meshStandardMaterial color="#d5c9b2" roughness={0.94}/>
+    </mesh>
+    <mesh position={[half / 2, height / 2, z]} rotation={[0, 0, -angle]} castShadow>
+      <boxGeometry args={[length + 0.12, 0.28, 0.24]}/>
+      <meshStandardMaterial color="#d5c9b2" roughness={0.94}/>
+    </mesh>
+    <mesh position={[0, 0.10, z]} castShadow>
+      <boxGeometry args={[width + 0.38, 0.32, 0.30]}/>
+      <meshStandardMaterial color="#c5b99f" roughness={0.96}/>
+    </mesh>
+    <mesh position={[0, height * 0.62, z + 0.02]}>
+      <boxGeometry args={[0.78, 0.78, 0.16]}/>
+      <meshStandardMaterial color="#9b8e79" roughness={0.95}/>
+    </mesh>
+    <mesh position={[0, height * 0.62, z + 0.115]}>
+      <circleGeometry args={[0.25, 12]}/>
+      <meshStandardMaterial color="#d8cbb3" roughness={0.9}/>
+    </mesh>
+  </group>;
+};
+
 const Cathedral: React.FC = () => (
   <group position={[0, 0, -55]}>
     <mesh position={[0,0.25,-14]} castShadow receiveShadow><boxGeometry args={[24,0.6,36]}/><meshStandardMaterial color="#918775" roughness={1}/></mesh>
@@ -199,10 +227,11 @@ const Cathedral: React.FC = () => (
     <mesh position={[0, 8.5, 1.7]} castShadow><boxGeometry args={[17.3, 17, 2.7]}/><meshStandardMaterial color="#c8bda7" roughness={0.94}/></mesh>
     <group position={[0, 16.15, 0]}>
       <TriangleGable width={15.6} height={5.2} color="#b9ad97" z={3.42}/>
+      <GableTrim width={15.6} height={5.2} z={3.60}/>
     </group>
-    <mesh position={[0, 17.05, 3.54]}><boxGeometry args={[10.8, 0.5, 0.22]}/><meshStandardMaterial color="#a99b84" roughness={0.94}/></mesh>
-    <mesh position={[0, 22.0, 3.56]}><boxGeometry args={[0.18, 2.2, 0.18]}/><meshStandardMaterial color="#ded0b6"/></mesh>
-    <mesh position={[0, 22.45, 3.56]}><boxGeometry args={[1.3, 0.18, 0.18]}/><meshStandardMaterial color="#ded0b6"/></mesh>
+    <mesh position={[0, 17.05, 3.72]}><boxGeometry args={[10.8, 0.34, 0.25]}/><meshStandardMaterial color="#a99b84" roughness={0.94}/></mesh>
+    <mesh position={[0, 22.0, 3.76]}><boxGeometry args={[0.18, 2.2, 0.18]}/><meshStandardMaterial color="#ded0b6"/></mesh>
+    <mesh position={[0, 22.45, 3.76]}><boxGeometry args={[1.3, 0.18, 0.18]}/><meshStandardMaterial color="#ded0b6"/></mesh>
 
     <CathedralTower side={-1}/>
     <CathedralTower side={1}/>
@@ -408,15 +437,15 @@ const Street: React.FC = () => {
     const random = seeded(17017);
     const placements: Array<{x: number; z: number; sx: number; sz: number; rotation: number; color: THREE.Color}> = [];
     const colors = ["#77736c", "#878176", "#958b7b", "#6e6c65", "#a19785", "#827b70"];
-    for (let row = 0; row < 188; row++) {
-      const zBase = 27.5 - row * 0.78;
+    for (let row = 0; row < 226; row++) {
+      const zBase = 27.5 - row * 0.66;
       const plaza = zBase < -14;
       const width = plaza ? 46.5 : 13.2;
-      const columns = Math.ceil(width / 0.82);
-      const offset = row % 2 === 0 ? 0 : 0.41;
+      const columns = Math.ceil(width / 0.70);
+      const offset = row % 2 === 0 ? 0 : 0.35;
       for (let column = 0; column <= columns; column++) {
-        const x = -width / 2 + column * 0.82 + offset + (random() - 0.5) * 0.055;
-        const z = zBase + (random() - 0.5) * 0.055;
+        const x = -width / 2 + column * 0.70 + offset + (random() - 0.5) * 0.045;
+        const z = zBase + (random() - 0.5) * 0.045;
         if (x < -23.6 || x > 23.6) continue;
         if (plaza) {
           const dx = x - 4.5;
@@ -426,14 +455,14 @@ const Street: React.FC = () => {
         }
         placements.push({
           x, z,
-          sx: 0.88 + random() * 0.18,
-          sz: 0.88 + random() * 0.16,
-          rotation: (random() - 0.5) * 0.48,
+          sx: 0.90 + random() * 0.20,
+          sz: 0.90 + random() * 0.20,
+          rotation: (random() - 0.5) * 0.62,
           color: new THREE.Color(colors[Math.floor(random() * colors.length)]!),
         });
       }
     }
-    const geometry = new THREE.CylinderGeometry(0.44, 0.46, 0.05, 7, 1, false);
+    const geometry = new THREE.CylinderGeometry(0.30, 0.34, 0.055, 9, 1, false);
     const material = new THREE.MeshStandardMaterial({color: "#ffffff", roughness: 0.94});
     const mesh = new THREE.InstancedMesh(geometry, material, placements.length);
     mesh.name = "MedievalCityCobblestones";
@@ -522,10 +551,10 @@ const Atmosphere: React.FC = () => (
 const CityWorld: React.FC = () => {
   const houses = useMemo(makeHouses, []);
   return <ThreeScene background="#b7c0c1" defaultLighting={false} cameraFrom={[0, 4.2, 27]} cameraTo={[7.2, 6.4, -19]} cameraFov={70} shadows durationInFrames={450}>
-    <hemisphereLight args={["#e2e8e4", "#77614d", 0.72]}/>
-    <directionalLight position={[-42, 52, -92]} intensity={2.8} color="#ffd09a" castShadow shadow-mapSize-width={2048} shadow-mapSize-height={2048} shadow-radius={4.5} shadow-camera-left={-72} shadow-camera-right={72} shadow-camera-top={72} shadow-camera-bottom={-72} shadow-camera-near={1} shadow-camera-far={240} shadow-bias={-0.00015}/>
-    <directionalLight position={[18, 20, 10]} intensity={0.68} color="#a8c6de"/>
-    <directionalLight position={[0, 18, 38]} intensity={1.0} color="#e7d8c6"/>
+    <hemisphereLight args={["#e7ece8", "#81705e", 0.90]}/>
+    <directionalLight position={[-42, 52, -92]} intensity={2.55} color="#ffd09a" castShadow shadow-mapSize-width={2048} shadow-mapSize-height={2048} shadow-radius={4.5} shadow-camera-left={-72} shadow-camera-right={72} shadow-camera-top={72} shadow-camera-bottom={-72} shadow-camera-near={1} shadow-camera-far={240} shadow-bias={-0.00015}/>
+    <directionalLight position={[18, 20, 10]} intensity={0.82} color="#a8c6de"/>
+    <directionalLight position={[0, 18, 38]} intensity={1.32} color="#e7d8c6"/>
     <Sky/>
     <Atmosphere/>
     <Street/>
