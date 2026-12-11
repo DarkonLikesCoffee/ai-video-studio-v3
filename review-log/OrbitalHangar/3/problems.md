@@ -28,3 +28,11 @@ Rendered at 1920×1080 with WebGL/swangle. Inspected frames 0, 45, 90, 180, 270,
 The three primary round-1 problems have been addressed: the shuttle now reads at an oblique angle and grows into a clear focal subject; the late camera framing remains directed at the craft; and the structure has a more balanced lighting rhythm. The added cargo and wall details also make the environment read as an industrial maintenance bay.
 
 This benchmark is acceptable for the next architecture step. Keep the environment design frozen; future work should focus on extracting and testing capabilities rather than adding more decorative detail.
+
+## Final MP4 verification
+
+- Full 15-second render completed successfully in GitHub Actions run 367: https://github.com/DarkonLikesCoffee/ai-video-studio-v3/actions/runs/48845092780
+- Measured render time: **313.77 seconds**.
+- Encoded output: H.264, 1920×1080, 30 fps, 450 frames, exactly 15.0 seconds; file size 4,903,611 bytes.
+- Extracted frames from the encoded MP4 at opening, middle and ending points were inspected; the final composition matches the accepted round-3 framing.
+- The composition is silent; media inspection completed successfully and audio mastering was correctly skipped.
