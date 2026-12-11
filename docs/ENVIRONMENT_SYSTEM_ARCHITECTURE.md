@@ -1,0 +1,414 @@
+# 3D Environment System — Architecture Specification
+
+**Status:** Proposed architecture, documentation only  
+**Scope:** AI Video Studio v3, Three.js / React Three Fiber / Remotion environment generation  
+**Baseline:** Three.js 0.180, React Three Fiber 9.8, Remotion 4, WebGL  
+**Evidence reviewed:** `ProceduralForestValley` on `main`; `MedievalCity` on `review/medieval-city-environment` (PR #24)
+
+---
+
+## 1. Purpose
+
+Move AI Video Studio from hand-authoring each procedural 3D composition as a largely self-contained implementation toward a reliable system of reusable environment capabilities.
+
+The immediate objective is **not** to create a universal procedural engine or to refactor both finished compositions. It is to define stable boundaries between:
+
+1. the rendering/runtime foundation;
+2. reusable procedural and cinematic capabilities;
+3. environment-specific composition logic; and
+4. the future prompt-to-scene layer.
+
+The system must preserve the code-first Remotion workflow and its deterministic rendering requirements.
+
+### Success criteria
+
+The architecture is successful when:
+
+- a composition can combine capabilities without reimplementing their underlying mechanics;
+- procedural output is repeatable for a given seed and configuration;
+- camera, object and shader animation is reproducible for any requested frame;
+- environment-specific rules remain explicit rather than being hidden in a generic abstraction;
+- shared capabilities are validated in materially different scenes before being treated as reusable;
+- rendering cost and visual quality can be measured and reviewed;
+- a future prompt interpreter can produce a validated scene description using supported capabilities, without generating arbitrary executable code.
+
+## 2. Evidence and current-state audit
+
+### 2.1 ProceduralForestValley
+
+Primary implementation: `src/compositions/procedural-forest-valley/scenes/ForestValleyWorld.tsx`.
+
+The scene contains a procedural height field, a custom riverbed and multi-lane water surface, terrain-conforming irregular mountain meshes, seeded placement, instanced trees, instanced grass and flowers, rocks, clouds, lighting, fog, a sun and a spline camera flight.
+
+Notable implementation details:
+
+- `terrainHeight(x, z)` is the shared world-space height calculation used by the ground and placed natural features.
+- The scene has a seeded pseudo-random generator and separate seeds for trees, ground details, mountains, rocks and clouds.
+- Repeated tree, grass and flower geometry is populated through `InstancedMesh`.
+- Terrain and river surfaces are authored with geometry and vertex colours.
+- Camera and look-target paths use `CatmullRomCurve3`, with progress derived from the Remotion frame.
+
+The review history is useful evidence of practical failure modes: the mountain silhouette and camera clearance required several iterations; terrain normals created dark bands; and the river initially read as a flat ribbon. Round 8 addressed the terrain shading and water treatment.
+
+**Assessment:** strongest evidence for natural terrain, vegetation, water, seeded placement and instancing. These systems are still authored specifically for this valley; they are not yet configurable general-purpose generators.
+
+### 2.2 MedievalCity
+
+Primary implementation: `src/compositions/medieval-city/MedievalCity.tsx` on `review/medieval-city-environment` (PR #24).
+
+The scene contains seeded house placement and four house archetypes, procedural roofs and pointed arches, custom cathedral geometry, procedural DataTexture material pairs, instanced cobblestones, a fountain, a procedural sky shader, a sun-glow effect, a custom lighting setup, frame-driven banners and awnings, and a spline camera move.
+
+Notable implementation details:
+
+- `makeHouses()` creates deterministic building records with dimensions, palette choices, seeds and archetypes.
+- `House`, `Cathedral`, `Fountain` and related components build architecture from reusable pieces inside this composition.
+- `createSurfacePair()` generates albedo and bump DataTextures for masonry, plaster, roofing and cobbles.
+- `Street` batches cobblestones into an `InstancedMesh`.
+- The sky shader derives its time uniform from `useCurrentFrame()`.
+- The camera path and look path are explicit Catmull-Rom curves, with smoothstep easing applied to path progress.
+
+The 21-round review history documents useful lessons about architecture readability, material scale, paving density, lighting balance, atmosphere and camera framing.
+
+**Assessment:** strongest evidence for architectural composition, building archetypes, procedural surface materials, dense urban placement and cinematic urban reveals. The building generator and city layout remain composition-specific.
+
+### 2.3 Shared patterns and current separation
+
+Both environments independently use seeded randomness, generated geometry, instancing, materials, lighting and frame-driven camera movement. This repetition identifies possible shared boundaries, but does not prove that the two implementations should become one universal generator.
+
+The implementations also solve different domain problems:
+
+- a terrain height field and its surface-following vegetation are not the same abstraction as a building footprint and façade layout;
+- Forest Valley's vertex-colour approach and Medieval City's DataTexture material approach serve different surface needs;
+- natural vegetation distribution and urban building placement require different constraints and spatial rules.
+
+The current shared Three.js scene wrapper introduced with PR #24 is a useful starting point, but scene setup and camera ownership need a clearer contract. A scene should have one authoritative camera controller. Generic canvas, background, fog and optional lighting setup should not silently compete with a composition-specific camera path.
+
+## 3. Architectural principles
+
+1. **Composition-first, abstraction-second.** Keep authored compositions readable. Extract only a capability with a demonstrated second use or a clearly testable independent contract.
+2. **Domain-specific generators remain domain-specific.** Terrain, vegetation, buildings and water should have separate models and constraints.
+3. **Determinism is a runtime contract.** All procedural randomness is seeded. Animation derives from the requested Remotion frame, never elapsed wall-clock time.
+4. **Separate data generation from rendering.** Prefer pure functions that produce typed geometry inputs, placement records or configuration; React Three Fiber components render those results.
+5. **Explicit coordinate and sampling contracts.** Features that sit on a surface must use the same coordinate transforms and surface sampler as that surface.
+6. **Performance is designed in.** Use instancing, merged geometry, shared materials and bounded detail. Measure real render cost before changing visual quality.
+7. **One owner per responsibility.** In particular, camera motion, resource disposal and scene-level lighting must have clear ownership.
+8. **Stay within the pinned runtime.** Current target is Three.js r180 with WebGL through Remotion. WebGPU/TSL-only APIs are out of scope unless the renderer/runtime is deliberately upgraded and separately reviewed.
+9. **Do not refactor working benchmarks just to make them look generic.** Existing compositions remain visual regression examples and should continue to render.
+
+## 4. Target architecture
+
+The system is divided into four layers. The first three are the immediate architecture concern; the fourth is a later product capability.
+
+### Layer 1 — Rendering and timeline foundation
+
+Responsibilities:
+
+- create and configure the Remotion-compatible Three.js canvas;
+- establish renderer, camera defaults, background and fog;
+- expose explicit lighting configuration or named lighting presets;
+- provide frame and video configuration to deterministic animation;
+- establish resource ownership and disposal conventions;
+- enforce compatibility with the pinned WebGL stack.
+
+Proposed boundary:
+
+- A scene shell owns the canvas and global renderer-facing configuration.
+- Camera motion is opt-in and supplied by exactly one camera controller per scene.
+- The shell must not also move a camera that a child composition controller is moving.
+- Lighting should be configurable; a default rig may exist, but compositions must be able to replace or disable it predictably.
+
+This layer should remain small. It is not a place for terrain, buildings, vegetation or scene-specific layout.
+
+### Layer 2 — Reusable core utilities
+
+Candidate utilities:
+
+| Utility | Responsibility | Reuse evidence |
+|---|---|---|
+| Seeded random | Deterministic random values and seed derivation | Both environments |
+| Placement helpers | Deterministic sampling, transforms and placement records | Both environments; constraints differ |
+| Geometry helpers | Common buffer-geometry setup, bounds and mesh batching | Both environments |
+| Instancing helpers | Populate and update repeated instances efficiently | Both environments |
+| Material helpers | Texture creation, colour-space conventions and resource ownership | Both environments, with different material models |
+| Camera path utilities | Frame-to-path progress, easing and look-target evaluation | Both environments |
+| Frame animation helpers | Map frame/time to deterministic motion values | Both environments |
+
+These helpers should stay low-level. They should not know what a medieval house, pine tree, river or mountain is.
+
+### Layer 3 — Environment capabilities
+
+Capabilities are domain modules with their own typed inputs and outputs. A composition chooses and configures them.
+
+**Natural environment capabilities**
+
+- terrain surface generation and height/normal sampling;
+- vegetation distribution and vegetation renderers;
+- rocks, boulders and other ground-detail placement;
+- watercourse, shoreline and water-surface generation;
+- natural atmospheric elements such as clouds and distance fog.
+
+**Architectural environment capabilities**
+
+- building footprint and placement rules;
+- building archetypes and configurable architectural parts;
+- roof, window, door and façade generators;
+- road, plaza and paving layout;
+- procedural masonry, plaster, roofing and paving materials;
+- urban props and landmarks.
+
+**Cross-environment cinematic capabilities**
+
+- camera path and look-target definitions;
+- lighting presets and light-rig configuration;
+- atmospheric and sky effects;
+- frame-driven environmental animation.
+
+A capability becomes shared only when its API is stable and its use in a second materially different composition has been demonstrated. A shared module can expose a common mechanism while retaining domain-specific configuration.
+
+### Layer 4 — Prompt-to-scene orchestration (future)
+
+Long-term flow:
+
+1. interpret a natural-language request;
+2. create a typed, validated scene description;
+3. select only supported environment capabilities;
+4. configure environment, assets, camera, lighting and motion;
+5. compose the selected capabilities into a Remotion composition;
+6. attach narration, music and sound effects when requested;
+7. render and run the existing visual/technical quality gates.
+
+The prompt layer should produce declarative configuration, not arbitrary TypeScript or unrestricted executable code. Unknown or unsupported requirements should be surfaced rather than silently approximated.
+
+## 5. Proposed capability contracts
+
+The following are conceptual TypeScript contracts to guide implementation. They are not existing APIs and should not be implemented wholesale before the relevant extraction task.
+
+### 5.1 Deterministic generation context
+
+Every procedural capability should receive an explicit context rather than reaching into global randomness.
+
+```ts
+type GenerationContext = {
+  seed: number;
+};
+```
+
+A capability may derive stable sub-seeds from the context and a named purpose (for example, `"trees"`, `"rocks"` or `"buildings"`). Adding a new feature should not unpredictably reshuffle unrelated placement.
+
+### 5.2 Surface sampling
+
+Any generated feature that must rest on a surface should consume the same surface sampler used to create that surface.
+
+```ts
+type SurfaceSample = {
+  height: number;
+  normal: [number, number, number];
+};
+
+type SurfaceSampler = {
+  sample(x: number, z: number): SurfaceSample;
+};
+```
+
+A terrain capability can expose a sampler alongside its renderable geometry. Vegetation, rocks, river banks and other dependent features can use it without duplicating terrain equations.
+
+### 5.3 Placement data
+
+Placement generation should be separable from mesh rendering.
+
+```ts
+type Placement = {
+  position: [number, number, number];
+  rotation: [number, number, number];
+  scale: [number, number, number];
+  variant?: string;
+};
+```
+
+Domain-specific generators should produce placement records after applying their own masks and constraints. A forest distribution and a city-block layout should not be forced into the same distribution algorithm merely because both return positions.
+
+### 5.4 Camera definition
+
+A camera path should be described as data/configuration and evaluated using the current Remotion frame.
+
+```ts
+type CameraPathDefinition = {
+  positionPoints: Array<[number, number, number]>;
+  lookAtPoints: Array<[number, number, number]>;
+  easing: "linear" | "smoothstep" | "custom";
+};
+```
+
+The implementation should validate point counts and duration, clamp progress, and update the camera deterministically. Each scene must select one camera controller.
+
+### 5.5 Environment composition
+
+An environment composition is responsible for combining capabilities and making deliberate artistic decisions. It should not be reduced to a giant generic configuration object that attempts to describe every possible world.
+
+The first useful implementation should be small: compose one terrain capability with vegetation placement, or one building generator with urban placement, while leaving the existing finished benchmarks intact.
+
+## 6. Proposed repository structure
+
+This is a target direction, not a request to create all these directories immediately.
+
+```text
+src/
+  shared/
+    three/
+      SceneCanvas.tsx
+      camera/
+        CameraPath.tsx
+      core/
+        seededRandom.ts
+        placement.ts
+        geometry.ts
+        instancing.ts
+        materials.ts
+      lighting/
+        presets.ts
+      atmosphere/
+        ...
+  environments/
+    natural/
+      terrain/
+      vegetation/
+      water/
+      rocks/
+    architectural/
+      buildings/
+      streets/
+      materials/
+  compositions/
+    procedural-forest-valley/
+    medieval-city/
+    ...
+```
+
+The exact folder names can change during implementation. The important rule is dependency direction:
+
+- core utilities do not depend on compositions;
+- environment capabilities may depend on core utilities;
+- compositions may depend on capabilities and core utilities;
+- the future prompt layer may configure approved capabilities;
+- shared modules must not import from individual composition folders.
+
+Existing source files should not be moved simply to match this proposed layout. Migrations should happen incrementally when an extraction is justified.
+
+## 7. Extraction decisions
+
+| Candidate | Decision now | Reason |
+|---|---|---|
+| Seeded randomness | Extract first | Clear repeated mechanism in both environments |
+| Camera path evaluation | Extract early | Both have spline paths; centralise frame/easing semantics and one-camera ownership |
+| Generic instancing setup | Extract selectively | Common rendering mechanism; keep placement rules in each domain |
+| Geometry construction helpers | Extract selectively | Repeated buffer-geometry setup is common, but geometry algorithms differ |
+| Material/texture helpers | Extract only the common lifecycle/configuration | Forest vertex colours and City DataTextures are not the same material generator |
+| Terrain generation | Keep in natural domain | Only Forest Valley currently validates it |
+| Vegetation distribution | Keep in natural domain | Only Forest Valley currently validates it |
+| Building generation | Keep in architectural domain | Only Medieval City currently validates it |
+| Lighting presets | Define a small contract | Lighting designs differ, but both need consistent configuration |
+| Atmosphere/sky | Keep effects modular and specialised | Fog, clouds, sky shaders and sun glow have different visual models |
+
+## 8. Quality, determinism and performance gates
+
+Every extracted capability must have explicit acceptance criteria.
+
+### Determinism
+
+- Same input configuration and seed produce the same placement and geometry data.
+- Rendering a frame directly produces the same result as reaching that frame through a full render.
+- No unseeded `Math.random()`, wall-clock timers, independent animation loops or accumulated real-time deltas.
+- Shader time and motion are derived from the Remotion frame.
+
+### Geometry and resource ownership
+
+- Recompute geometry normals and bounds after modifying vertex data.
+- Surface-dependent objects use the surface's sampler and coordinate transforms.
+- Repeated objects use instancing or merged geometry where appropriate.
+- Textures, geometries, materials and render targets have documented ownership and disposal.
+- Albedo textures use sRGB colour space; data maps remain non-colour data.
+
+### Visual review
+
+- Run `npm run check`.
+- Render opening, middle, ending and intermediate motion samples.
+- Inspect individual rendered PNGs and the contact sheet before making visual claims.
+- Preserve the existing review-log convention and motion checks.
+- Run a complete MP4 render when the change affects a deliverable composition.
+
+### Performance
+
+Measure rather than guess. Record, where available:
+
+- draw calls;
+- mesh/instance counts;
+- triangle and vertex counts;
+- texture memory;
+- shadow-map cost;
+- render time and output size.
+
+Do not set arbitrary universal budgets before collecting a baseline. Establish per-capability or per-scene budgets from measured results.
+
+## 9. Implementation roadmap
+
+### Step 1 — Architecture agreed
+
+Use this document to agree the boundaries and the first extraction candidates. No environment implementation changes are required at this step.
+
+### Step 2 — Core utilities prototype
+
+Extract and test the clearest cross-scene mechanisms:
+
+1. seeded random utilities with stable named sub-seeds;
+2. deterministic camera-path evaluation and a single-owner camera controller;
+3. small geometry/instancing helpers only where both current implementations demonstrate the same need.
+
+Keep the old implementations available until the new helpers pass comparison tests.
+
+### Step 3 — Validate against both benchmarks
+
+Use Forest Valley and Medieval City as regression consumers where the capability applies. Compare representative frames before and after each extraction. A refactor is not successful merely because TypeScript passes; it must preserve the intended visual result.
+
+### Step 4 — Extract domain capabilities
+
+Develop natural and architectural capabilities separately. Extract the terrain/vegetation/water family from the forest only when their input/output boundaries are clear. Extract building/archetype/material capabilities from the city independently.
+
+### Step 5 — Design a third benchmark
+
+Choose a materially different environment based on the capabilities still untested. Its purpose should be to challenge the interfaces and expose missing requirements—not to generate another showcase that repeats the same tricks.
+
+### Step 6 — Prompt-to-scene prototype
+
+Only after a few capabilities have stable contracts, define a validated declarative scene schema and a small prompt-to-configuration workflow. Begin with a limited set of supported environment types and options.
+
+## 10. Explicit non-goals
+
+This specification does not propose:
+
+- rewriting either completed composition;
+- turning every mesh or React component into a generic framework;
+- making one terrain algorithm support buildings or vice versa;
+- introducing WebGPU, TSL or a renderer upgrade;
+- introducing a large asset-management pipeline before a composition needs it;
+- generating arbitrary source code from prompts;
+- building a universal editor or real-time game engine;
+- extracting an abstraction solely to reduce line count.
+
+## 11. Decisions to resolve before implementation
+
+1. Should the shared camera API be a React component, a pure frame-to-pose function, or both (pure evaluator plus thin controller)?
+2. Should environment capabilities return React Three Fiber elements, Three.js objects, typed placement data, or a deliberate combination? Prefer data/geometry separation where it improves determinism and testing.
+3. What baseline metrics can the current render pipeline expose reliably for draw calls, geometry and render time?
+4. Which third environment would test the largest remaining gap after the first utility extractions?
+
+These are implementation decisions. They do not block the architectural direction above.
+
+---
+
+## Final recommendation
+
+Treat Forest Valley and Medieval City as two benchmark compositions, not as the first version of a universal engine.
+
+Start with the genuinely cross-cutting mechanisms—seeded generation, camera evaluation, geometry/instancing support and resource conventions. Keep terrain, vegetation and building generation in their respective domains until each has a clear contract and evidence of reuse.
+
+The guiding rule remains: **prove a capability in real compositions, then extract it; do not build abstractions ahead of evidence.**
