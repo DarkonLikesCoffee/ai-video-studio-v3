@@ -99,3 +99,29 @@ test("environment adapters reject unsupported seed overrides", () => {
     assert.equal(adapter({...recipe, seed: 123}).success, false);
   }
 });
+
+import {routeSceneRecipe} from "../src/shared/scene-recipe/route.ts";
+
+test("scene recipe router selects the matching adapter profile for every example", () => {
+  const expected = ["forest-valley", "medieval-city", "orbital-hangar"];
+  sceneRecipeExamples.forEach((recipe, index) => {
+    const routed = routeSceneRecipe(recipe);
+    assert.equal(routed.success, true);
+    if (routed.success) {
+      assert.equal(routed.profile, expected[index]);
+      assert.deepEqual(routed.recipe, recipe);
+    }
+  });
+});
+
+test("scene recipe router rejects invalid input before selecting an environment", () => {
+  const input = {
+    ...sceneRecipeExamples[0],
+    environment: {domain: "natural", profile: "unknown-world"},
+  };
+  const routed = routeSceneRecipe(input);
+  assert.equal(routed.success, false);
+  if (!routed.success) {
+    assert.ok(routed.issues.some(issue => issue.path === "environment.profile"));
+  }
+});
