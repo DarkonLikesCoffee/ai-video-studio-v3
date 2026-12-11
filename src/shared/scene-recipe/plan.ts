@@ -97,18 +97,19 @@ export const createSceneRecipeFromPlan = (
   }
 
   let canonical: SceneRecipe | undefined;
-  if (!isRecord(planInput.environment)) {
+  const environmentInput = planInput.environment;
+  if (!isRecord(environmentInput)) {
     issues.push({path: "plan.environment", message: "Expected an environment object."});
   } else {
     addUnknownKeyIssues(
-      planInput.environment,
+      environmentInput,
       ["domain", "profile"],
       "plan.environment",
       issues,
     );
     canonical = sceneRecipeExamples.find(example =>
-      example.environment.domain === planInput.environment.domain &&
-      example.environment.profile === planInput.environment.profile,
+      example.environment.domain === environmentInput.domain &&
+      example.environment.profile === environmentInput.profile,
     );
 
     if (!canonical) {
