@@ -5,7 +5,7 @@ import type {SceneRecipe} from "./types";
  * These are configuration examples, not renderer adapters: the current
  * compositions still own their environment-specific defaults.
  */
-export const sceneRecipeExamples = [
+export const forestValleyRecipe = {
   {
     schemaVersion: 1,
     id: "forest-valley-establishing-flight",
@@ -29,8 +29,9 @@ export const sceneRecipeExamples = [
       ],
       easing: "linear",
     },
-  },
-  {
+  } as const satisfies SceneRecipe;
+
+export const medievalCityRecipe = {
     schemaVersion: 1,
     id: "medieval-city-cathedral-approach",
     title: "Medieval City",
@@ -54,8 +55,9 @@ export const sceneRecipeExamples = [
       ],
       easing: "smoothstep",
     },
-  },
-  {
+  } as const satisfies SceneRecipe;
+
+export const orbitalHangarRecipe = {
     schemaVersion: 1,
     id: "orbital-hangar-inspection",
     title: "Orbital Hangar",
@@ -80,5 +82,6 @@ export const sceneRecipeExamples = [
       ],
       easing: "linear",
     },
-  },
-] as const satisfies readonly SceneRecipe[];
+  } as const satisfies SceneRecipe;
+
+export const sceneRecipeExamples = [forestValleyRecipe, medievalCityRecipe, orbitalHangarRecipe] as const;
