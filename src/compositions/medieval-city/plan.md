@@ -42,3 +42,16 @@
 - **Lighting:** slightly reduce the warm key and strengthen hemisphere and frontal fill to lift the plaza shadow while retaining late-afternoon direction and colour.
 - **Motion and continuity:** preserve the existing camera path, fountain placement, cloud drift and overall composition. All procedural choices remain deterministic; no wall-clock animation is introduced.
 - **Review:** check frames 0, 90, 180, 270, 360 and 449 for paving scale, gable silhouette, shadow contrast, framing and scene continuity.
+
+
+# Round 19 — procedural surface materials
+
+- **Style:** retain the current stylized architectural realism; do not redesign the city layout.
+- **Technique:** deterministic 128×128 DataTexture albedo and bump maps created once with useMemo, used with MeshStandardMaterial in Three.js r180 WebGL.
+- **Masonry:** staggered block courses with mortar joints, subdued stone-colour variation and shallow relief on the cathedral, tower, stone houses, rear quarter and fountain.
+- **Plaster:** low-contrast mottling and fine surface relief for rendered plaster houses and selected quarter façades. Preserve each building's palette tint.
+- **Roofing:** a staggered terracotta tile pattern with darker joints and subtle relief, applied to the pitched roof planes through explicit geometry UVs.
+- **Paving:** retain the instanced cobbles and add a restrained procedural bump only, avoiding a second strong colour tint on top of the seeded stone colours.
+- **Texture handling:** albedo textures use SRGBColorSpace; bump textures remain non-colour data. Texture generation is seeded and occurs once, not per Remotion frame.
+- **Composition:** preserve the existing ground, cathedral gable trim, fountain placement, camera path, and sky treatment.
+- **Review:** compare frames 0, 90, 180, 270, 360 and 449 for texture scale, tiling, colour balance, excessive bump, roof readability and distance from the camera.
