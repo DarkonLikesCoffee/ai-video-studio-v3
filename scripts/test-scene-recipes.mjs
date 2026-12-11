@@ -11,6 +11,7 @@ import {adaptOrbitalHangarRecipe} from "../src/compositions/orbital-hangar/recip
 import {validateSceneRecipe} from "../src/shared/scene-recipe/validate.ts";
 import {routeSceneRecipe} from "../src/shared/scene-recipe/route.ts";
 import {createSceneRecipeFromPlan} from "../src/shared/scene-recipe/plan.ts";
+import {createSceneRecipePlanner, SCENE_RECIPE_PLAN_JSON_SCHEMA} from "../src/shared/scene-recipe/planner.ts";
 
 test("all three benchmark recipe examples validate", () => {
   for (const recipe of sceneRecipeExamples) {
@@ -352,5 +353,79 @@ test("recipe assembly CLI writes validated Remotion props", async () => {
     assert.equal(props.recipe.timeline.durationInFrames, 450);
   } finally {
     await rm(directory, {recursive: true, force: true});
+  }
+});
+
+
+test("provider-neutral scene planner sends a constrained schema and assembles the provider plan", async () => {
+  let received;
+  const planner = createSceneRecipePlanner(async request => {
+    received = request;
+    return {
+      schemaVersion: 1,
+      title: "Orbital maintenance bay",
+      environment: {domain: "industrial", profile: "orbital-hangar"},
+    };
+  });
+
+  const prompt = "Create an orbital hangar inspection shot.";
+  const result = await planner(prompt);
+
+  assert.equal(result.success, true);
+  assert.equal(received.userPrompt, prompt);
+  assert.equal(received.systemPrompt.includes("Never generate executable JavaScript or TypeScript."), true);
+  assert.deepEqual(received.responseSchema, SCENE_RECIPE_PLAN_JSON_SCHEMA);
+  assert.equal(received.responseSchema.additionalProperties, false);
+  if (result.success) {
+    assert.equal(result.recipe.environment.profile, "orbital-hangar");
+    assert.equal(result.recipe.prompt, prompt);
+  }
+});
+
+test("provider-neutral scene planner rejects unsupported provider fields", async () => {
+  const planner = createSceneRecipePlanner(async () => ({
+    schemaVersion: 1,
+    title: "Unsafe plan",
+    environment: {domain: "natural", profile: "forest-valley"},
+    seed: 123,
+    sourceCode: "process.exit(1)",
+  }));
+
+  const result = await planner("A forest valley flight.");
+  assert.equal(result.success, false);
+  if (!result.success) {
+    assert.ok(result.issues.some(issue => issue.path === "plan.seed"));
+    assert.ok(result.issues.some(issue => issue.path === "plan.sourceCode"));
+  }
+});
+
+test("provider-neutral scene planner does not call the provider for invalid prompts", async () => {
+  let called = false;
+  const planner = createSceneRecipePlanner(async () => {
+    called = true;
+    return {};
+  });
+
+  const result = await planner("   ");
+  assert.equal(result.success, false);
+  assert.equal(called, false);
+  if (!result.success) {
+    assert.ok(result.issues.some(issue => issue.path === "prompt"));
+  }
+});
+
+test("provider-neutral scene planner converts provider failures into validation issues", async () => {
+  const planner = createSceneRecipePlanner(async () => {
+    throw new Error("provider internal detail");
+  });
+
+  const result = await planner("A medieval cathedral approach.");
+  assert.equal(result.success, false);
+  if (!result.success) {
+    assert.ok(result.issues.some(issue => issue.path === "planner.provider"));
+    assert.equal(
+      result.issues.some(issue => issue.message.includes("provider internal detail")),
+      false,
+    );
   }
 });
