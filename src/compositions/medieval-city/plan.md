@@ -1,34 +1,33 @@
-# Medieval City — round 14 atmosphere and lighting pass
+# Medieval City — round 15 sunset lighting and atmospheric shaders
 
 - **Style:** 3D medieval European town, stylized architectural realism.
-- **Technique:** Procedural Three.js environment with GLSL/WebGL shaders, frame-deterministic animation, and selective real-time shadows. This composition remains on the repository's pinned Three.js r180 WebGL stack.
-- **Goal:** Keep the urban structure established in round 13, but give it a distinct late-afternoon mood: visible sun, soft moving clouds, warm directional light, cool sky fill, atmospheric horizon and readable contact shadows.
+- **Technique:** Three.js r180 WebGL with GLSL fragment shaders, frame-deterministic cloud drift, and selective shadow maps.
+- **Goal:** Preserve the urban layout and improve its visual mood. The prior pass introduced a visible sun and clouds, but they were too subtle and the general lighting remained pale and flat.
 
-## Atmosphere
+## Sky and atmosphere
 
-- Keep the existing vertex-coloured sky dome as the base.
-- Add a visible warm sun disc with a subtle radial halo and restrained radial rays, implemented with a GLSL fragment shader.
-- Add three broad cloud layers using a deterministic fractal-noise GLSL shader. Cloud drift is driven directly by the Remotion frame; no real-time animation loop.
-- Add a restrained warm horizon haze layer behind the distant town skyline.
-- Keep the clouds high and behind the cathedral silhouette so they frame rather than obscure the landmark.
+- Replace the simple vertex-colour gradient with a GLSL sky shader that blends warm horizon scattering into a deeper blue zenith and adds a broad solar aureole aligned with the visible sun.
+- Refine the cloud noise shader with larger billow shapes, more visible soft edges and slightly higher opacity.
+- Keep three cloud layers at different depths and elevations. Drive horizontal drift from the Remotion frame only.
+- Keep the sun disc and radial glow in the same position; avoid making the sun an oversized graphic element.
 
-## Lighting and materials
+## Lighting
 
-- Align a warm low-angle directional key with the visible sun; enable shadow maps only for this composition through an optional ThreeScene prop.
-- Keep a cool, low-intensity fill and subdued hemisphere contribution to preserve shadow colour and detail.
-- Enable the plaza to receive shadows and the fountain/market structures to cast them.
-- Use broad, soft-looking shadow coverage with a large shadow-camera frustum; avoid excessive shadow contrast.
-- Preserve rough stone, plaster and roof materials; let the lighting and shader atmosphere provide the colour mood rather than recolouring every asset.
+- Disable the shared default light rig for this composition only. It was washing out the intended sun/fill relationship.
+- Use one warm directional key aligned with the sun and a cooler, lower-intensity fill.
+- Keep the hemisphere contribution low enough to preserve shadow shape without crushing unlit façades.
+- Retain the selective shadow-map configuration from round 14.
 
-## Camera
+## Composition
 
-- Keep the round 13 urban layout and camera path. A small field-of-view increase and a slightly lower final look target give the near tower and foreground square more breathing room.
+- Preserve the round 13 town layout and round 14 camera framing.
+- Do not alter the fountain or city blocks in this atmosphere-focused pass.
 
 ## Review gates
 
-1. Sun disc and halo are visible but do not compete with the cathedral.
-2. Clouds have soft, broken silhouettes and drift subtly across the shot; they must not look like opaque flat cards.
-3. Warm key and cool fill produce a readable late-afternoon mood.
-4. Plaza receives contact shadows, especially around the fountain, stalls and buildings.
-5. The cathedral silhouette remains unobstructed against the sky.
-6. TypeScript validation and actual inspection of frames 0, 90, 180, 270, 360 and 449.
+1. The sky has a clearly readable warm-to-cool gradient and solar scattering.
+2. Sun disc and glow are visible during the plaza reveal and do not overpower the cathedral.
+3. Clouds read as soft cumulus-like forms, move subtly, and do not obscure the skyline.
+4. The warm key/cool fill relationship gives buildings and paving a consistent late-afternoon mood.
+5. Existing shadow quality and urban composition remain stable.
+6. TypeScript check, shader compilation, and inspection of frames 0, 90, 180, 270, 360 and 449.
