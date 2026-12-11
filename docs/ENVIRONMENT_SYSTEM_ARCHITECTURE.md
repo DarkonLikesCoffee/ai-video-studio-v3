@@ -282,7 +282,7 @@ The first recipe contract is implemented in `src/shared/scene-recipe/types.ts` a
 
 The validator accepts untrusted input, checks nested values and camera control points, enforces profile/domain compatibility, and rejects unknown properties. Example recipes include the real camera control points and timeline values from the three benchmark compositions.
 
-**Scope limit:** the schema validates configuration shape; it does not parse natural language, load assets or generate source code. PR #30 adds the first adapter for OrbitalHangar; PR #32 adds a second for Medieval City. Both accept their own domain/profile, enforce fixed 30 FPS / 450-frame / 1920×1080 settings, and allow camera-path overrides. Both currently reject seed overrides: OrbitalHangar has no seed-driven variation, while Medieval City retains its fixed procedural seeds. Forest Valley remains the only benchmark not yet wired to consume recipes. Unsupported controls must be surfaced rather than silently ignored.
+**Scope limit:** the schema validates configuration shape; it does not parse natural language, load assets or generate source code. All three profiles now have environment adapters: PR #30 for OrbitalHangar, PR #32 for Medieval City and PR #33 for Forest Valley. Each accepts its own domain/profile, enforces 30 FPS / 450 frames / 1920×1080, and allows camera-path overrides. Each currently rejects seed overrides rather than silently ignoring them: OrbitalHangar has no seed-driven variation; the natural and architectural environments still use fixed procedural seed values. Unsupported controls must be surfaced as validation issues.
 
 ## 6. Proposed repository structure
 
@@ -433,9 +433,13 @@ Use the result to identify the next untested capability. Prefer a fourth benchma
 
 ### Step 6 — Prompt-to-scene prototype
 
-The versioned, validated `SceneRecipe` contract is implemented in PR #29. PR #30 adds the first adapter: OrbitalHangar consumes the recipe's camera path, while unsupported profile, timeline, output and seed controls are rejected. Its default output passed a seven-frame, pixel-identical replay against the frozen round-3 baseline. PR #32 adds the second adapter: Medieval City consumes its canonical recipe and optional camera-path overrides, rejects unsupported timeline/output settings and seed overrides, and passes a six-frame pixel-identical replay against the frozen round-21 baseline.
+The versioned, validated `SceneRecipe` contract is implemented in PR #29. All three benchmark environments now consume it through profile-specific adapters:
 
-The next increment is the Forest Valley adapter. Each adapter must declare which recipe fields it supports and return validation issues for unsupported controls. Forest Valley's deterministic generation should not accept a seed override until named sub-seed semantics are defined and tested. Only after all three materially different environments consume the recipe contract should natural-language prompts be mapped to recipes. The prompt layer must never generate arbitrary executable source.
+- PR #30: OrbitalHangar accepts its industrial recipe and camera-path override, rejects unsupported controls, and passed a seven-frame pixel-identical replay against the frozen round-3 baseline.
+- PR #32: Medieval City accepts its architectural recipe and camera-path override, rejects unsupported timeline/output/seed controls, and passed a six-frame pixel-identical replay against the frozen round-21 baseline.
+- PR #33: Forest Valley accepts its natural recipe and camera-path override, rejects unsupported timeline/output/seed controls, and passed a six-frame pixel-identical replay against the frozen round-8 baseline.
+
+The next increment is the constrained prompt-to-recipe planner. It should map a natural-language request into a declarative `SceneRecipe` using only the supported profile and capability vocabulary, validate the result, and route it to the matching adapter. It must not emit or execute TypeScript/JavaScript. Unsupported visual controls should become explicit validation issues rather than fabricated support. Seed overrides remain disabled until named sub-seed semantics are specified and tested.
 
 ## 10. Explicit non-goals
 
