@@ -443,7 +443,9 @@ PR #34 adds the unified `SceneRecipe` composition: it validates the input, resol
 
 PR #35 establishes the provider-independent plan-to-recipe assembly boundary. A structured plan contains only schema version, title, environment domain/profile and optional camera path; the original prompt is passed separately. The assembler supplies canonical defaults, validates the completed recipe and the `recipe:assemble` CLI writes a props file for the unified composition. Its CI passed all 27 schema/adapter/router/plan tests plus TypeScript and the 1080p `ThreeSmoke` render.
 
-The next increment is the actual constrained prompt planner/provider integration. It should interpret a natural-language request into the small `SceneRecipePlan` schema, not a full arbitrary recipe. The assembled `SceneRecipe` is then validated and sent to the unified composition. The planner must not emit or execute TypeScript/JavaScript. Unsupported visual controls should become explicit validation issues rather than fabricated support. Seed overrides remain disabled until named sub-seed semantics are specified and tested.
+PR #36 adds the provider-neutral planner interface. A vendor adapter receives the original user prompt, a system instruction and a strict JSON Schema for `SceneRecipePlan`, then returns an untrusted structured object. The planner validates the prompt, rejects unknown response fields through the assembly boundary, and returns a validated recipe or a controlled issue. CI passed all 31 schema/adapter/router/plan/planner tests, TypeScript and the 1080p `ThreeSmoke` render. No vendor SDK or live model call is included.
+
+The next increment is a concrete AI provider adapter. It should use structured output where available, pass the returned object through `createSceneRecipePlanner()`, and then send the validated recipe to the unified composition. The planner must not emit or execute TypeScript/JavaScript. Unsupported visual controls should become explicit validation issues rather than fabricated support. Seed overrides remain disabled until named sub-seed semantics are specified and tested.
 
 ## 10. Explicit non-goals
 
