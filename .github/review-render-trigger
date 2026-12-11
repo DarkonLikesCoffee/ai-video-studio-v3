@@ -1,5 +1,5 @@
-composition=ProceduralForestValley
+composition=MedievalCity
 frames=0,90,180,270,360,449
-round=99
+round=22
 final=false
 # temporary deterministic camera-path integration verification
