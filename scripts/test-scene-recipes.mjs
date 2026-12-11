@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import {sceneRecipeExamples} from "../src/shared/scene-recipe/examples.ts";
+import {orbitalHangarRecipe, sceneRecipeExamples} from "../src/shared/scene-recipe/examples.ts";
+import {adaptOrbitalHangarRecipe} from "../src/compositions/orbital-hangar/recipe-adapter.ts";
 import {validateSceneRecipe} from "../src/shared/scene-recipe/validate.ts";
 
 test("all three benchmark recipe examples validate", () => {
@@ -72,5 +73,45 @@ test("rejects unknown top-level properties rather than silently accepting them",
   assert.equal(result.success, false);
   if (!result.success) {
     assert.ok(result.issues.some(issue => issue.path === "executable"));
+  }
+});
+
+test("Orbital Hangar adapter consumes its supported recipe and camera path", () => {
+  const result = adaptOrbitalHangarRecipe(orbitalHangarRecipe);
+  assert.equal(result.success, true);
+  if (result.success) {
+    assert.deepEqual(result.value.cameraPath, orbitalHangarRecipe.cameraPath);
+  }
+});
+
+test("Orbital Hangar adapter rejects other environment profiles", () => {
+  const result = adaptOrbitalHangarRecipe(sceneRecipeExamples[1]);
+  assert.equal(result.success, false);
+  if (!result.success) {
+    assert.ok(result.issues.some(issue => issue.path === "environment.profile"));
+  }
+});
+
+test("Orbital Hangar adapter rejects unsupported timeline, output and seed controls", () => {
+  const recipe = structuredClone(orbitalHangarRecipe);
+  recipe.timeline.durationInFrames = 600;
+  recipe.output.width = 1280;
+  recipe.seed = 123;
+  const result = adaptOrbitalHangarRecipe(recipe);
+  assert.equal(result.success, false);
+  if (!result.success) {
+    assert.ok(result.issues.some(issue => issue.path === "timeline"));
+    assert.ok(result.issues.some(issue => issue.path === "output"));
+    assert.ok(result.issues.some(issue => issue.path === "seed"));
+  }
+});
+
+test("Orbital Hangar adapter passes through a supported camera-path override", () => {
+  const recipe = structuredClone(orbitalHangarRecipe);
+  recipe.cameraPath.positionPoints[0] = [9, 8, 20];
+  const result = adaptOrbitalHangarRecipe(recipe);
+  assert.equal(result.success, true);
+  if (result.success) {
+    assert.deepEqual(result.value.cameraPath.positionPoints[0], [9, 8, 20]);
   }
 });
