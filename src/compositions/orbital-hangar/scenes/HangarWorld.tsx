@@ -364,8 +364,8 @@ const StatusBeacons: React.FC = () => {
 
 const HangarWorld: React.FC<{cameraPath: CameraPathDefinition}> = ({cameraPath}) => {
   const frame = useCurrentFrame();
-  const cameraFrom = [...cameraPath.positionPoints[0]] as [number, number, number];
-  const cameraTo = [...cameraPath.positionPoints[cameraPath.positionPoints.length - 1]] as [number, number, number];
+  const cameraFrom = [...cameraPath.positionPoints[0]!] as [number, number, number];
+  const cameraTo = [...cameraPath.positionPoints[cameraPath.positionPoints.length - 1]!] as [number, number, number];
   return <ThreeScene
     background="#07121c"
     defaultLighting={false}
