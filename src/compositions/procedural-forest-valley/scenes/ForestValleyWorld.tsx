@@ -3,6 +3,7 @@ import {ThreeCanvas} from "@remotion/three";
 import {useCurrentFrame, useVideoConfig} from "remotion";
 import {useThree} from "@react-three/fiber";
 import * as THREE from "three";
+import {createCameraPath, evaluateCameraPath} from "../../../shared/three/core/camera-path";
 
 const smoothstep = (a: number, b: number, x: number) => {
   const t = THREE.MathUtils.clamp((x - a) / (b - a), 0, 1);
@@ -436,21 +437,24 @@ const CameraFlight: React.FC = () => {
   const frame = useCurrentFrame();
   const {durationInFrames} = useVideoConfig();
   const {camera} = useThree();
-  const cameraPath = useMemo(() => new THREE.CatmullRomCurve3([
-    new THREE.Vector3(18, 14, 28),
-    new THREE.Vector3(12, 9, 13),
-    new THREE.Vector3(5, 6.8, -4),
-    new THREE.Vector3(-5, 6.2, -23),
-  ]), []);
-  const lookPath = useMemo(() => new THREE.CatmullRomCurve3([
-    new THREE.Vector3(0, 2.5, -8),
-    new THREE.Vector3(0, 2.2, -13),
-    new THREE.Vector3(0, 2.8, -24),
-    new THREE.Vector3(0, 4.5, -39),
-  ]), []);
-  const progress = THREE.MathUtils.clamp(frame / Math.max(1, durationInFrames - 1), 0, 1);
-  camera.position.copy(cameraPath.getPoint(progress));
-  camera.lookAt(lookPath.getPoint(progress));
+  const path = useMemo(() => createCameraPath({
+    positionPoints: [
+      [18, 14, 28],
+      [12, 9, 13],
+      [5, 6.8, -4],
+      [-5, 6.2, -23],
+    ],
+    lookAtPoints: [
+      [0, 2.5, -8],
+      [0, 2.2, -13],
+      [0, 2.8, -24],
+      [0, 4.5, -39],
+    ],
+    easing: "linear",
+  }), []);
+  const pose = evaluateCameraPath(path, frame, durationInFrames);
+  camera.position.copy(pose.position);
+  camera.lookAt(pose.lookAt);
   camera.updateMatrixWorld();
   return null;
 };
