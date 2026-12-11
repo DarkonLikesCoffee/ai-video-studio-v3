@@ -16,7 +16,13 @@
 
 ## Verification and visual review
 
-- Pending: `npm run check`.
-- Pending: six WebGL still frames (0, 90, 180, 270, 360, 449).
-- Pending: contact-sheet inspection.
-- Pending: complete 15-second MP4 render and inspection.
+- `npm ci`: passed.
+- `npm run check`: passed in workflow run [48812144672](https://github.com/DarkonLikesCoffee/ai-video-studio-v3/actions/runs/48812144672).
+- Six requested WebGL still frames: rendered successfully.
+- Contact sheet: generated successfully from the six review stills; the script now reuses existing stills instead of rendering fifteen additional frames.
+- Complete 15-second MP4: render step started, but is not yet reported complete. Final video inspection remains pending.
+
+### Technical correction
+- The first Round 21 type-check caught TS2322 because a position object was passed where React Three Fiber expects a tuple/Vector3. The position is now explicitly passed as `[x, y, z]`; the subsequent type-check passed.
+- Side-elevation windows were simplified to two arch layers per opening to reduce draw-call overhead during WebGL review rendering.
+
