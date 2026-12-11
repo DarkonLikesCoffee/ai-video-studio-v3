@@ -241,6 +241,10 @@ type CameraPathDefinition = {
 
 The implementation should validate point counts and duration, clamp progress, and update the camera deterministically. Each scene must select one camera controller.
 
+The first shared implementation is in `src/shared/three/core/camera-path.ts`. It exposes `createCameraPath` and `evaluateCameraPath` as a pure frame-to-pose API: it returns a position and look target but never writes to the active camera. A thin scene controller applies that pose. This keeps camera ownership with the composition and avoids hidden writes from the scene wrapper.
+
+The initial evaluator supports `linear` and `smoothstep`, matching the two benchmark environments. Custom easing is deliberately deferred until a real composition requires it. Medieval City opts out of the wrapper's default linear camera rig because its composition-level controller owns the spline.
+
 ### 5.5 Environment composition
 
 An environment composition is responsible for combining capabilities and making deliberate artistic decisions. It should not be reduced to a giant generic configuration object that attempts to describe every possible world.
