@@ -385,13 +385,13 @@ const CameraMove: React.FC = () => {
 };
 
 
-const CLOUD_VERTEX = \`
+const CLOUD_VERTEX = `
 varying vec2 vUv;
 void main() {
   vUv = uv;
   gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
-}\`;
-const CLOUD_FRAGMENT = \`
+}`;
+const CLOUD_FRAGMENT = `
 precision highp float;
 varying vec2 vUv;
 uniform float uTime;
@@ -417,8 +417,8 @@ void main() {
   float alpha = billows * verticalFade * uOpacity;
   vec3 color = mix(uTint * 0.84, uTint * 1.08, smoothstep(0.42,0.78,vUv.y));
   gl_FragColor = vec4(color,alpha);
-}\`;
-const SUN_GLOW_FRAGMENT = \`
+}`;
+const SUN_GLOW_FRAGMENT = `
 precision highp float;
 varying vec2 vUv;
 void main() {
@@ -428,14 +428,14 @@ void main() {
   float alpha = halo*0.20 + core*0.34 + rays*0.055;
   vec3 color = mix(vec3(1.0,0.48,0.20),vec3(1.0,0.82,0.57),core);
   gl_FragColor = vec4(color,alpha);
-}\`;
-const HAZE_FRAGMENT = \`
+}`;
+const HAZE_FRAGMENT = `
 precision highp float;
 varying vec2 vUv;
 void main() {
   float horizon = 1.0 - smoothstep(0.0,1.0,vUv.y);
   gl_FragColor = vec4(vec3(0.83,0.66,0.54),horizon*0.18);
-}\`;
+}`;
 
 const CloudLayer: React.FC<{position: [number, number, number]; width: number; height: number; opacity: number; phase: number; tint: string}> = ({position,width,height,opacity,phase,tint}) => {
   const frame = useCurrentFrame();
