@@ -2,6 +2,7 @@ import React, {useMemo} from "react";
 import {useCurrentFrame, useVideoConfig} from "remotion";
 import {useThree} from "@react-three/fiber";
 import * as THREE from "three";
+import {createCameraPath, evaluateCameraPath} from "../../shared/three/core/camera-path";
 import {ThreeScene} from "../../shared/three-scene";
 
 const palette = {
@@ -626,23 +627,25 @@ const CameraMove: React.FC = () => {
   const frame = useCurrentFrame();
   const {durationInFrames} = useVideoConfig();
   const {camera} = useThree();
-  const path = useMemo(() => new THREE.CatmullRomCurve3([
-    new THREE.Vector3(0, 4.2, 27),
-    new THREE.Vector3(-0.9, 4.5, 14),
-    new THREE.Vector3(0.9, 4.65, 1),
-    new THREE.Vector3(0.2, 5.1, -15),
-    new THREE.Vector3(7.2, 6.4, -19),
-  ]), []);
-  const look = useMemo(() => new THREE.CatmullRomCurve3([
-    new THREE.Vector3(0, 4.5, -5),
-    new THREE.Vector3(0, 5.6, -19),
-    new THREE.Vector3(0, 9.0, -37),
-    new THREE.Vector3(0, 10.2, -55),
-  ]), []);
-  const linearT = THREE.MathUtils.clamp(frame / Math.max(1, durationInFrames - 1), 0, 1);
-  const t = linearT * linearT * (3 - 2 * linearT);
-  camera.position.copy(path.getPoint(t));
-  camera.lookAt(look.getPoint(t));
+  const path = useMemo(() => createCameraPath({
+    positionPoints: [
+      [0, 4.2, 27],
+      [-0.9, 4.5, 14],
+      [0.9, 4.65, 1],
+      [0.2, 5.1, -15],
+      [7.2, 6.4, -19],
+    ],
+    lookAtPoints: [
+      [0, 4.5, -5],
+      [0, 5.6, -19],
+      [0, 9.0, -37],
+      [0, 10.2, -55],
+    ],
+    easing: "smoothstep",
+  }), []);
+  const pose = evaluateCameraPath(path, frame, durationInFrames);
+  camera.position.copy(pose.position);
+  camera.lookAt(pose.lookAt);
   camera.updateMatrixWorld();
   return null;
 };
@@ -681,7 +684,7 @@ const Atmosphere: React.FC = () => (
 const CityWorld: React.FC = () => {
   const houses = useMemo(makeHouses, []);
   const materials = useCityMaterials();
-  return <ThreeScene background="#b7c0c1" defaultLighting={false} cameraFrom={[0, 4.2, 27]} cameraTo={[7.2, 6.4, -19]} cameraFov={70} shadows durationInFrames={450}>
+  return <ThreeScene background="#b7c0c1" defaultLighting={false} cameraFrom={[0, 4.2, 27]} cameraTo={[7.2, 6.4, -19]} cameraFov={70} cameraAnimation={false} shadows durationInFrames={450}>
     <hemisphereLight args={["#e7ece8", "#81705e", 0.90]}/>
     <directionalLight position={[-42, 52, -92]} intensity={2.55} color="#ffd09a" castShadow shadow-mapSize-width={2048} shadow-mapSize-height={2048} shadow-radius={4.5} shadow-camera-left={-72} shadow-camera-right={72} shadow-camera-top={72} shadow-camera-bottom={-72} shadow-camera-near={1} shadow-camera-far={240} shadow-bias={-0.00015}/>
     <directionalLight position={[18, 20, 10]} intensity={0.82} color="#a8c6de"/>
