@@ -71,15 +71,33 @@ The 21-round review history documents useful lessons about architecture readabil
 
 **Assessment:** strongest evidence for architectural composition, building archetypes, procedural surface materials, dense urban placement and cinematic urban reveals. The building generator and city layout remain composition-specific.
 
-### 2.3 Shared patterns and current separation
+### 2.3 OrbitalHangar
 
-Both environments independently use seeded randomness, generated geometry, instancing, materials, lighting and frame-driven camera movement. This repetition identifies possible shared boundaries, but does not prove that the two implementations should become one universal generator.
+Primary implementation: `src/compositions/orbital-hangar/scenes/HangarWorld.tsx` on `review/orbital-hangar` (the third benchmark PR is being prepared).
 
-The implementations also solve different domain problems:
+The scene is an enclosed orbital maintenance bay built with Three.js r180/WebGL. It contains a large cargo shuttle, repeated structural ribs and wall panels, emissive floor and wall strips, a segmented blast door, two articulated service arms, an overhead gantry, atmospheric fog and an animated diagnostic HUD.
 
-- a terrain height field and its surface-following vegetation are not the same abstraction as a building footprint and façade layout;
-- Forest Valley's vertex-colour approach and Medieval City's DataTexture material approach serve different surface needs;
-- natural vegetation distribution and urban building placement require different constraints and spatial rules.
+Notable implementation details:
+
+- Repeated structural elements are batched into `InstancedMesh` objects using a composition-local batch builder.
+- The shuttle and industrial machinery are authored as environment-specific geometry, not as generic asset or building generators.
+- Shuttle hover, service-arm movement, crane travel, warning beacons, HUD telemetry and camera motion are derived from the Remotion frame.
+- The camera consumes the shared `createCameraPath` / `evaluateCameraPath` API from PR #27.
+- Three visual review rounds were completed; the seven selected 1920×1080 checkpoints and contact sheet passed on round 3. The final 15-second MP4 render is a separate pending validation item.
+
+**Assessment:** adds evidence for enclosed hard-surface environments, modular structural repetition, emissive interior lighting, machinery animation and vehicle-focused camera movement. It does not validate natural surface sampling or urban building-layout generation. Hangar structure and vehicle design remain local to this composition.
+
+### 2.4 Shared patterns and current separation
+
+The three benchmark environments use seeded randomness, generated geometry, materials, lighting and frame-driven motion in different ways. Forest Valley and Medieval City provide the evidence for the initial random and camera-path extractions; OrbitalHangar now tests the camera contract in a third, enclosed environment. This repetition still does not justify one universal generator.
+
+The implementations solve distinct domain problems:
+
+- Forest Valley generates outdoor terrain, water and surface-following vegetation.
+- Medieval City generates an exterior street, building archetypes, façades and urban placement.
+- OrbitalHangar assembles an enclosed industrial structure, cargo vehicle and moving maintenance machinery.
+- Forest Valley's vertex-colour approach and Medieval City's DataTexture material approach serve different surface needs; OrbitalHangar primarily uses metallic and emissive hard-surface materials.
+- Natural vegetation distribution, urban building placement and modular hangar structure require different constraints and spatial rules.
 
 The current shared Three.js scene wrapper introduced with PR #24 is a useful starting point, but scene setup and camera ownership need a clearer contract. A scene should have one authoritative camera controller. Generic canvas, background, fog and optional lighting setup should not silently compete with a composition-specific camera path.
 
@@ -389,9 +407,13 @@ Use Forest Valley and Medieval City as regression consumers where the capability
 
 Develop natural and architectural capabilities separately. Extract the terrain/vegetation/water family from the forest only when their input/output boundaries are clear. Extract building/archetype/material capabilities from the city independently.
 
-### Step 5 — Design a third benchmark
+### Step 5 — Third benchmark: prototype completed
 
-Choose a materially different environment based on the capabilities still untested. Its purpose should be to challenge the interfaces and expose missing requirements—not to generate another showcase that repeats the same tricks.
+OrbitalHangar is the third benchmark, chosen to test an enclosed industrial interior rather than another outdoor or urban environment. Three visual review rounds are recorded on `review/orbital-hangar`; round 3 passed the selected still-frame review and `npm run check`. The final 15-second MP4 render is still being validated.
+
+The benchmark adds evidence for hard-surface structural modules, emissive interior lighting, machinery motion and camera reuse. It does not yet justify a general instancing wrapper: the composition-local batch builder is deliberately not extracted into the shared core.
+
+Use the result to identify the next untested capability. Prefer a fourth benchmark only where it probes a clear gap, rather than adding environments merely to increase the count.
 
 ### Step 6 — Prompt-to-scene prototype
 
