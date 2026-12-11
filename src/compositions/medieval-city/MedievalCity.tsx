@@ -375,7 +375,7 @@ const CameraMove: React.FC = () => {
     new THREE.Vector3(0, 4.5, -5),
     new THREE.Vector3(0, 5.6, -19),
     new THREE.Vector3(0, 9.0, -37),
-    new THREE.Vector3(0, 11.0, -55),
+    new THREE.Vector3(0, 10.2, -55),
   ]), []);
   const t = THREE.MathUtils.clamp(frame / Math.max(1, durationInFrames - 1), 0, 1);
   camera.position.copy(path.getPoint(t));
@@ -384,13 +384,99 @@ const CameraMove: React.FC = () => {
   return null;
 };
 
+
+const CLOUD_VERTEX = \`
+varying vec2 vUv;
+void main() {
+  vUv = uv;
+  gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+}\`;
+const CLOUD_FRAGMENT = \`
+precision highp float;
+varying vec2 vUv;
+uniform float uTime;
+uniform float uPhase;
+uniform float uOpacity;
+uniform vec3 uTint;
+float hash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453123); }
+float noise(vec2 p) {
+  vec2 i = floor(p); vec2 f = fract(p); f = f * f * (3.0 - 2.0 * f);
+  return mix(mix(hash(i), hash(i + vec2(1.0,0.0)), f.x), mix(hash(i + vec2(0.0,1.0)), hash(i + vec2(1.0,1.0)), f.x), f.y);
+}
+float fbm(vec2 p) {
+  float v = 0.0; float a = 0.5;
+  for (int i = 0; i < 5; i++) { v += noise(p) * a; p = p * 2.03 + vec2(13.7,7.1); a *= 0.5; }
+  return v;
+}
+void main() {
+  vec2 p = (vUv - 0.5) * vec2(5.2,2.0); p.x += uTime * 0.026 + uPhase;
+  float broad = fbm(p * 1.05); float detail = fbm(p * 2.45 + vec2(4.3,1.8));
+  float density = broad * 0.72 + detail * 0.28;
+  float billows = smoothstep(0.47,0.66,density);
+  float verticalFade = smoothstep(0.02,0.20,vUv.y) * (1.0 - smoothstep(0.78,0.99,vUv.y));
+  float alpha = billows * verticalFade * uOpacity;
+  vec3 color = mix(uTint * 0.84, uTint * 1.08, smoothstep(0.42,0.78,vUv.y));
+  gl_FragColor = vec4(color,alpha);
+}\`;
+const SUN_GLOW_FRAGMENT = \`
+precision highp float;
+varying vec2 vUv;
+void main() {
+  vec2 q = (vUv - 0.5) * 2.0; float r = length(q);
+  float halo = exp(-r*r*4.2); float core = exp(-r*r*19.0);
+  float rays = pow(max(0.0,cos(atan(q.y,q.x)*16.0+r*5.0)),22.0) * smoothstep(1.0,0.12,r);
+  float alpha = halo*0.20 + core*0.34 + rays*0.055;
+  vec3 color = mix(vec3(1.0,0.48,0.20),vec3(1.0,0.82,0.57),core);
+  gl_FragColor = vec4(color,alpha);
+}\`;
+const HAZE_FRAGMENT = \`
+precision highp float;
+varying vec2 vUv;
+void main() {
+  float horizon = 1.0 - smoothstep(0.0,1.0,vUv.y);
+  gl_FragColor = vec4(vec3(0.83,0.66,0.54),horizon*0.18);
+}\`;
+
+const CloudLayer: React.FC<{position: [number, number, number]; width: number; height: number; opacity: number; phase: number; tint: string}> = ({position,width,height,opacity,phase,tint}) => {
+  const frame = useCurrentFrame();
+  const material = useMemo(() => new THREE.ShaderMaterial({
+    uniforms: {uTime:{value:0},uPhase:{value:phase},uOpacity:{value:opacity},uTint:{value:new THREE.Color(tint)}},
+    vertexShader: CLOUD_VERTEX, fragmentShader: CLOUD_FRAGMENT, transparent:true, depthWrite:false, side:THREE.DoubleSide,
+  }), [phase,opacity,tint]);
+  material.uniforms.uTime.value = frame / 30;
+  return <mesh position={position} material={material} renderOrder={3}><planeGeometry args={[width,height]}/></mesh>;
+};
+
+const SunGlow: React.FC = () => (
+  <group position={[-38,42,-125]}>
+    <mesh position={[0,0,-0.4]}><planeGeometry args={[22,22]}/><shaderMaterial vertexShader={CLOUD_VERTEX} fragmentShader={SUN_GLOW_FRAGMENT} transparent depthWrite={false} blending={THREE.AdditiveBlending} side={THREE.DoubleSide}/></mesh>
+    <mesh><circleGeometry args={[4.1,64]}/><meshBasicMaterial color="#ffd18c"/></mesh>
+    <mesh position={[0,0,0.03]}><circleGeometry args={[3.55,64]}/><meshBasicMaterial color="#ffe7b6"/></mesh>
+  </group>
+);
+
+const HorizonHaze: React.FC = () => (
+  <mesh position={[0,20,-113]} renderOrder={2}><planeGeometry args={[190,38]}/><shaderMaterial vertexShader={CLOUD_VERTEX} fragmentShader={HAZE_FRAGMENT} transparent depthWrite={false} side={THREE.DoubleSide}/></mesh>
+);
+
+const Atmosphere: React.FC = () => (
+  <group>
+    <HorizonHaze/>
+    <SunGlow/>
+    <CloudLayer position={[-34,39,-119]} width={94} height={25} opacity={0.62} phase={0.2} tint="#f5d9bb"/>
+    <CloudLayer position={[30,45,-148]} width={102} height={26} opacity={0.48} phase={2.1} tint="#d9e3e7"/>
+    <CloudLayer position={[-2,56,-182]} width={120} height={24} opacity={0.34} phase={4.4} tint="#f4e3cf"/>
+  </group>
+);
+
 const CityWorld: React.FC = () => {
   const houses = useMemo(makeHouses, []);
-  return <ThreeScene background="#b7c0c1" cameraFrom={[0, 4.2, 27]} cameraTo={[10, 6.3, -27]} cameraFov={60} durationInFrames={450}>
+  return <ThreeScene background="#b7c0c1" cameraFrom={[0, 4.2, 27]} cameraTo={[10, 6.3, -27]} cameraFov={66} shadows durationInFrames={450}>
     <hemisphereLight args={["#e2e8e4", "#77614d", 0.72]}/>
-    <directionalLight position={[-18, 24, 14]} intensity={2.2} color="#ffe0bd" castShadow/>
-    <directionalLight position={[12, 14, -30]} intensity={0.78} color="#b9cbd5"/>
+    <directionalLight position={[-42, 52, -92]} intensity={2.45} color="#ffd5a1" castShadow shadow-mapSize-width={2048} shadow-mapSize-height={2048} shadow-camera-left={-72} shadow-camera-right={72} shadow-camera-top={72} shadow-camera-bottom={-72} shadow-camera-near={1} shadow-camera-far={240} shadow-bias={-0.00015}/>
+    <directionalLight position={[18, 20, 10]} intensity={0.72} color="#a9c7dc"/>
     <Sky/>
+    <Atmosphere/>
     <Street/>
     <CathedralQuarter/>
     {houses.map((house, i) => <House key={i} house={house}/>)}
