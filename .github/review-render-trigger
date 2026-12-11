@@ -1,4 +1,5 @@
 composition=MedievalCity
 frames=0,90,180,270,360,449
 round=21
-final=false
+final=true
+# final cinematic polish and full MP4 review — reduce side-window geometry overhead
