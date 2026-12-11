@@ -2,8 +2,8 @@ import React, {useMemo} from "react";
 import {useCurrentFrame, useVideoConfig} from "remotion";
 import {useThree} from "@react-three/fiber";
 import * as THREE from "three";
-import {createCameraPath, evaluateCameraPath} from "../../shared/three/core/camera-path";
-import {ThreeScene} from "../../shared/three-scene";
+import {createCameraPath, evaluateCameraPath} from "../../../shared/three/core/camera-path";
+import {ThreeScene} from "../../../shared/three-scene";
 
 type InstancePlacement = {
   position: [number, number, number];
