@@ -39,18 +39,18 @@ const CameraMove: React.FC = () => {
   const {camera} = useThree();
   const path = useMemo(() => createCameraPath({
     positionPoints: [
-      [0, 6.7, 24],
-      [-0.8, 6.4, 14],
-      [-1.4, 6.1, 3],
-      [-0.6, 5.85, -8],
-      [0.7, 5.55, -19],
-      [1.2, 5.4, -27],
+      [6.5, 8.0, 20],
+      [7.4, 7.6, 11],
+      [7.2, 7.2, 2],
+      [6.5, 6.8, -5],
+      [5.6, 6.2, -8],
+      [5.0, 6.0, -9],
     ],
     lookAtPoints: [
-      [0, 6.0, -20],
-      [0, 6.1, -22],
-      [0.2, 6.4, -25],
-      [0.3, 6.7, -27],
+      [0, 6.4, -21],
+      [0, 6.3, -21.5],
+      [0, 6.3, -22],
+      [0, 6.4, -22],
     ],
     easing: "linear",
   }), []);
@@ -86,9 +86,9 @@ const Structure: React.FC = () => {
       panelPlacements.push({position: [13.15, 5.4, z], color: i % 3 === 0 ? "#33434e" : "#202d38"});
     }
 
-    const ceilingLightGeometry = new THREE.BoxGeometry(2.6, 0.13, 3.8);
+    const ceilingLightGeometry = new THREE.BoxGeometry(1.8, 0.10, 2.55);
     const ceilingLightMaterial = new THREE.MeshStandardMaterial({
-      color: "#bfeef1", emissive: "#66d9e8", emissiveIntensity: 1.5, roughness: 0.3,
+      color: "#7fa7ad", emissive: "#36aeb9", emissiveIntensity: 0.62, roughness: 0.38,
     });
     const ceilingLights: InstancePlacement[] = [];
     for (let i = 0; i < 12; i++) {
@@ -241,7 +241,7 @@ const Shuttle: React.FC = () => {
   }, []);
   const hover = Math.sin(frame * 0.035) * 0.12;
   const yaw = Math.sin(frame * 0.012) * 0.012;
-  return <group position={[0, 6.2 + hover, -23]} rotation={[0, yaw, 0]}>
+  return <group position={[0, 6.2 + hover, -21]} rotation={[0, yaw, 0]} scale={[1.38, 1.22, 1.38]}>
     <mesh geometry={hull} castShadow receiveShadow>
       <meshStandardMaterial color="#77848a" metalness={0.82} roughness={0.38}/>
     </mesh>
@@ -343,20 +343,28 @@ const HangarWorld: React.FC = () => {
   return <ThreeScene
     background="#07121c"
     defaultLighting={false}
-    cameraFrom={[0, 6.7, 24]}
-    cameraTo={[1.2, 5.4, -27]}
-    cameraFov={52}
+    cameraFrom={[6.5, 8.0, 20]}
+    cameraTo={[5.0, 6.0, -9]}
+    cameraFov={44}
     cameraAnimation={false}
     durationInFrames={450}
   >
     <CameraMove/>
     <fog attach="fog" args={["#091722", 24, 92]}/>
-    <ambientLight color="#91a8ba" intensity={0.36}/>
-    <hemisphereLight args={["#8fb1c5", "#10161c", 0.76]}/>
-    <directionalLight position={[-18, 23, 8]} color="#70d9e8" intensity={1.8}/>
-    <directionalLight position={[12, 18, -38]} color="#e7a65b" intensity={1.05}/>
-    <pointLight position={[0, 10, -18]} color="#52cedd" intensity={2.2} distance={24}/>
-    <pointLight position={[0, 10, -48]} color="#5f9bad" intensity={1.25} distance={26}/>
+    <ambientLight color="#9ab4c2" intensity={0.55}/>
+    <hemisphereLight args={["#a4cad6", "#252b30", 0.95]}/>
+    <directionalLight position={[-18, 23, 8]} color="#78d8e1" intensity={2.1}/>
+    <directionalLight position={[12, 18, -38]} color="#e7ad6d" intensity={1.35}/>
+    <pointLight position={[0, 10, -18]} color="#55d5e0" intensity={2.8} distance={27}/>
+    <pointLight position={[0, 10, -48]} color="#68a8b8" intensity={1.65} distance={30}/>
+    <pointLight position={[-10.5, 8.5, 5]} color="#4fc5d2" intensity={1.3} distance={18}/>
+    <pointLight position={[10.5, 8.5, 5]} color="#4fc5d2" intensity={1.3} distance={18}/>
+    <pointLight position={[-10.5, 8.5, -18]} color="#4cabbc" intensity={1.15} distance={18}/>
+    <pointLight position={[10.5, 8.5, -18]} color="#4cabbc" intensity={1.15} distance={18}/>
+    <pointLight position={[-10.5, 8.5, -42]} color="#4cabbc" intensity={0.9} distance={18}/>
+    <pointLight position={[10.5, 8.5, -42]} color="#4cabbc" intensity={0.9} distance={18}/>
+    <pointLight position={[4.5, 8.5, -24]} color="#ffb56a" intensity={2.0} distance={19}/>
+    <pointLight position={[-4.5, 8.5, -24]} color="#52c8d6" intensity={1.8} distance={19}/>
     <FloorAndShell/>
     <Structure/>
     <BlastDoor/>
