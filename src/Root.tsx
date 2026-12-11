@@ -7,6 +7,7 @@ import { NightTrainThree } from "./compositions/night-train-three";
 import { DawnBalloon } from "./compositions/dawn-balloon";
 import { ProceduralForestValley } from "./compositions/procedural-forest-valley";
 import { MedievalCity } from "./compositions/medieval-city/MedievalCity";
+import { OrbitalHangar } from "./compositions/orbital-hangar/OrbitalHangar";
 
 export const RemotionRoot = () => (
  <>
@@ -18,5 +19,6 @@ export const RemotionRoot = () => (
   <Composition id="DawnBalloon" component={DawnBalloon} durationInFrames={600} fps={30} width={1920} height={1080}/>
   <Composition id="ProceduralForestValley" component={ProceduralForestValley} durationInFrames={450} fps={30} width={1920} height={1080}/>
   <Composition id="MedievalCity" component={MedievalCity} durationInFrames={450} fps={30} width={1920} height={1080}/>
+  <Composition id="OrbitalHangar" component={OrbitalHangar} durationInFrames={450} fps={30} width={1920} height={1080}/>
  </>
 );
