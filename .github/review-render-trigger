@@ -1,5 +1,5 @@
-composition=MedievalCity
-frames=0,90,180,270,360,449
-round=21
-final=true
-# final cinematic polish and full MP4 review — reduce side-window geometry overhead
+composition=OrbitalHangar
+frames=0,45,90,180,270,360,449
+round=1
+final=false
+# first layout and camera pass for the industrial interior benchmark
