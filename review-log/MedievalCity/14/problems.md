@@ -22,3 +22,21 @@ Pending: TypeScript validation, six still renders, contact sheet inspection, sha
 ## Initial validation correction
 
 The first review workflow stopped at TypeScript parsing because the GLSL template-string delimiters had been written with literal escape characters. The delimiters have been corrected; that first run did not reach shader compilation or still rendering. A corrected run is required before visual review.
+
+
+## Round 14 visual review
+
+The corrected workflow passed TypeScript, rendered the six still frames and generated the contact sheet. Shader materials compiled successfully in the WebGL CI renderer.
+
+### Improvements
+- The sun disc and a soft halo are visible in the plaza reveal.
+- Procedural cloud forms are visible behind the city; frame-driven shader time produces deterministic drift.
+- Shadow maps are enabled only for this composition. The plaza receives clear directional shadows around the buildings and square.
+- The horizon haze separates the distant town from the sky.
+
+### Remaining atmosphere problems
+1. The overall image remains too pale because the shared ThreeScene default ambient, directional and point lights flatten the intended warm-sun/cool-fill relationship.
+2. Cloud coverage is too wispy and low contrast. It reads more like faint haze streaks than distinct soft cloud masses.
+3. The sky's simple vertex gradient lacks stronger solar scattering and depth toward the zenith.
+
+The next pass should refine the sky/cloud shaders and isolate the scene's lighting rig without changing the established town layout.
