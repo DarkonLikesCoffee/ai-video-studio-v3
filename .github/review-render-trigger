@@ -1,5 +1,5 @@
-composition=OrbitalHangar
-frames=0,45,90,180,270,360,449
-round=3
+composition=MedievalCity
+frames=0,90,180,270,360,449
+round=21
 final=true
-# final 15-second render for the frozen round-3 benchmark
+# final cinematic polish and full MP4 review — reduce side-window geometry overhead
