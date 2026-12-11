@@ -86,6 +86,17 @@ const Structure: React.FC = () => {
       panelPlacements.push({position: [13.15, 5.4, z], color: i % 3 === 0 ? "#33434e" : "#202d38"});
     }
 
+    const wallStripGeometry = new THREE.BoxGeometry(0.08, 3.6, 0.12);
+    const wallStripMaterial = new THREE.MeshStandardMaterial({
+      color: "#6bd5d9", emissive: "#248d99", emissiveIntensity: 0.78, roughness: 0.5,
+    });
+    const wallStrips: InstancePlacement[] = [];
+    for (let i = 0; i < 7; i++) {
+      const z = 9 - i * 12.5;
+      wallStrips.push({position: [-13.0, 5.2, z]});
+      wallStrips.push({position: [13.0, 5.2, z]});
+    }
+
     const ceilingLightGeometry = new THREE.BoxGeometry(1.8, 0.10, 2.55);
     const ceilingLightMaterial = new THREE.MeshStandardMaterial({
       color: "#7fa7ad", emissive: "#36aeb9", emissiveIntensity: 0.62, roughness: 0.38,
@@ -119,6 +130,7 @@ const Structure: React.FC = () => {
       posts: makeBatch(postGeometry, postMaterial, postPlacements),
       crossBeams: makeBatch(crossGeometry, crossMaterial, crossPlacements),
       wallPanels: makeBatch(panelGeometry, panelMaterial, panelPlacements),
+      wallStrips: makeBatch(wallStripGeometry, wallStripMaterial, wallStrips),
       ceilingLights: makeBatch(ceilingLightGeometry, ceilingLightMaterial, ceilingLights),
       floorLights: makeBatch(floorLightGeometry, floorLightMaterial, floorLights),
       tracks,
@@ -129,6 +141,7 @@ const Structure: React.FC = () => {
     <primitive object={batches.posts}/>
     <primitive object={batches.crossBeams}/>
     <primitive object={batches.wallPanels}/>
+    <primitive object={batches.wallStrips}/>
     <primitive object={batches.ceilingLights}/>
     <primitive object={batches.floorLights}/>
     <primitive object={batches.tracks}/>
@@ -259,6 +272,32 @@ const Shuttle: React.FC = () => {
       <boxGeometry args={[1.15, 0.3, 5.4]}/>
       <meshStandardMaterial color="#1b2932" metalness={0.82} roughness={0.4}/>
     </mesh>
+    <mesh position={[0, 0.78, 0.45]}>
+      <boxGeometry args={[1.95, 0.48, 2.8]}/>
+      <meshStandardMaterial color="#40515b" metalness={0.82} roughness={0.42}/>
+    </mesh>
+    <mesh position={[0, 1.04, 0.45]}>
+      <boxGeometry args={[1.48, 0.045, 2.25]}/>
+      <meshStandardMaterial color="#d29a4e" emissive="#8b4d21" emissiveIntensity={0.35}/>
+    </mesh>
+    {[-1, 1].map(side => <group key={side} position={[side * 0.93, 0.75, 0.45]}>
+      <mesh position={[0, 0, 0]}>
+        <boxGeometry args={[0.08, 0.34, 2.15]}/>
+        <meshStandardMaterial color="#9aabb0" metalness={0.88} roughness={0.32}/>
+      </mesh>
+      {[ -0.72, 0, 0.72 ].map((z) => <mesh key={z} position={[side * 0.055, 0, z]}>
+        <boxGeometry args={[0.04, 0.22, 0.22]}/>
+        <meshStandardMaterial color="#f0ad57" emissive="#ad5d25" emissiveIntensity={0.55}/>
+      </mesh>)}
+    </group>)}
+    {[-1, 1].map(side => <mesh key={side} position={[side * 1.0, -0.02, 3.4]} rotation={[0, 0, side * 0.12]}>
+      <boxGeometry args={[0.3, 0.95, 1.15]}/>
+      <meshStandardMaterial color="#354a55" metalness={0.82} roughness={0.4}/>
+    </mesh>)}
+    <mesh position={[0, -0.05, 4.0]}>
+      <boxGeometry args={[1.55, 0.16, 0.18]}/>
+      <meshStandardMaterial color="#d18b46" emissive="#a45122" emissiveIntensity={0.5}/>
+    </mesh>
     {[ -1, 1 ].map((side) => <group key={side} position={[side * 1.28, -0.05, 3.0]} rotation={[Math.PI / 2, 0, 0]}>
       <mesh>
         <cylinderGeometry args={[0.42, 0.48, 1.6, 16]}/>
@@ -283,7 +322,7 @@ const Shuttle: React.FC = () => {
 
 const ServiceArm: React.FC<{side: -1 | 1; frame: number}> = ({side, frame}) => {
   const sweep = Math.sin(frame * 0.026 + (side < 0 ? 0 : 1.4)) * 0.15;
-  return <group position={[side * 8.5, 0.0, -22]} rotation={[0, 0, side * sweep]}>
+  return <group position={[side * 9.6, 0.0, -22]} rotation={[0, 0, side * sweep]} scale={[0.78, 0.82, 0.78]}>
     <mesh position={[0, 1.0, 0]}>
       <cylinderGeometry args={[0.75, 0.9, 0.6, 10]}/>
       <meshStandardMaterial color="#465761" metalness={0.84} roughness={0.42}/>
@@ -307,7 +346,7 @@ const ServiceArm: React.FC<{side: -1 | 1; frame: number}> = ({side, frame}) => {
 const OverheadCrane: React.FC = () => {
   const frame = useCurrentFrame();
   const travel = Math.sin(frame * 0.017) * 2.15;
-  return <group position={[travel, 12.25, -22]}>
+  return <group position={[travel, 12.75, -37]} scale={[0.82, 0.82, 0.82]}>
     <mesh>
       <boxGeometry args={[7.4, 0.42, 1.25]}/>
       <meshStandardMaterial color="#87969b" metalness={0.86} roughness={0.38}/>
