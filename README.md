@@ -37,6 +37,19 @@ Create each task branch from `main` using the name `review/<slug>`. Push ordinar
 
 The metadata identifies the composition and frames to inspect, the review round, and whether to render a final MP4. Commits without `composition=` skip the review-render job. Once the work is approved, merge the review branch into `main` through a pull request.
 
+## Rendering a validated scene recipe
+
+The `SceneRecipe` Remotion composition is a single entry point for the three supported environments: `forest-valley`, `medieval-city` and `orbital-hangar`. It validates the supplied recipe and routes it to the matching environment adapter.
+
+Create a JSON props file whose top-level shape is `{"recipe": { ... }}`, using the version-1 recipe contract and one supported environment profile. Render it with:
+
+```bash
+npm run render -- SceneRecipe --props=./path/to/recipe-props.json
+npm run still -- SceneRecipe 0,90,180 --props=./path/to/recipe-props.json
+```
+
+All three current adapters require 30 FPS, 450 frames and 1920×1080. Camera-path overrides are supported. Seed overrides are currently rejected; environment defaults remain fixed. The optional `prompt` property is metadata only: natural-language prompt interpretation is a separate planning step.
+
 ## Audio and narration
 
 Compositions can use the shared `AudioSystem` from `src/shared/audio/AudioSystem.tsx`.
