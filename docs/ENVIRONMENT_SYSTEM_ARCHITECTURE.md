@@ -304,7 +304,7 @@ Existing source files should not be moved simply to match this proposed layout. 
 |---|---|---|
 | Seeded randomness | Extract first | Clear repeated mechanism in both environments |
 | Camera path evaluation | Extract early | Both have spline paths; centralise frame/easing semantics and one-camera ownership |
-| Generic instancing setup | Extract selectively | Common rendering mechanism; keep placement rules in each domain |
+| Generic instancing setup | Defer a common wrapper | Current consumers share low-level uploads, but not a common creation lifecycle or placement-data contract. See the instancing audit below. |
 | Geometry construction helpers | Extract selectively | Repeated buffer-geometry setup is common, but geometry algorithms differ |
 | Material/texture helpers | Extract only the common lifecycle/configuration | Forest vertex colours and City DataTextures are not the same material generator |
 | Terrain generation | Keep in natural domain | Only Forest Valley currently validates it |
@@ -312,6 +312,18 @@ Existing source files should not be moved simply to match this proposed layout. 
 | Building generation | Keep in architectural domain | Only Medieval City currently validates it |
 | Lighting presets | Define a small contract | Lighting designs differ, but both need consistent configuration |
 | Atmosphere/sky | Keep effects modular and specialised | Fog, clouds, sky shaders and sun glow have different visual models |
+
+
+### Instancing audit — 11 December 2026
+
+A direct comparison of the two implementations found repeated Three.js operations, but not yet a useful shared instancing API:
+
+- **Forest Valley** uses React Three Fiber-managed `InstancedMesh` refs populated in `useLayoutEffect`. It builds several batches (tree parts, grass, flower stems and flower heads), each with its own placement transforms and tinting.
+- **Medieval City** constructs one cobblestone `InstancedMesh` imperatively inside `useMemo`, writes a transform and colour for each stone, then updates its instance buffers and bounding sphere.
+
+Both use `setMatrixAt` and mark instance buffers for upload. However, object ownership, population timing and placement-record shapes differ. A shared helper today would mostly wrap a few Three.js bookkeeping calls rather than provide a stable capability contract.
+
+**Decision:** keep both implementations local for now. Reassess instancing after a third, materially different benchmark demonstrates a repeated creation/update lifecycle. Do not extract a wrapper merely to reduce a handful of repeated lines.
 
 ## 8. Quality, determinism and performance gates
 
