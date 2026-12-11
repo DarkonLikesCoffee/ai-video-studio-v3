@@ -5,6 +5,7 @@ import {adaptForestValleyRecipe} from "../src/compositions/procedural-forest-val
 import {adaptMedievalCityRecipe} from "../src/compositions/medieval-city/recipe-adapter.ts";
 import {adaptOrbitalHangarRecipe} from "../src/compositions/orbital-hangar/recipe-adapter.ts";
 import {validateSceneRecipe} from "../src/shared/scene-recipe/validate.ts";
+import {routeSceneRecipe} from "../src/shared/scene-recipe/route.ts";
 
 test("all three benchmark recipe examples validate", () => {
   for (const recipe of sceneRecipeExamples) {
@@ -197,5 +198,30 @@ test("Forest Valley adapter passes through a supported camera-path override", ()
   assert.equal(result.success, true);
   if (result.success) {
     assert.deepEqual(result.value.cameraPath.positionPoints[0], [21, 15, 30]);
+  }
+});
+
+
+test("scene recipe router selects the matching adapter profile for every example", () => {
+  const expected = ["forest-valley", "medieval-city", "orbital-hangar"];
+  sceneRecipeExamples.forEach((recipe, index) => {
+    const routed = routeSceneRecipe(recipe);
+    assert.equal(routed.success, true);
+    if (routed.success) {
+      assert.equal(routed.profile, expected[index]);
+      assert.deepEqual(routed.recipe, recipe);
+    }
+  });
+});
+
+test("scene recipe router rejects invalid input before selecting an environment", () => {
+  const input = {
+    ...sceneRecipeExamples[0],
+    environment: {domain: "natural", profile: "unknown-world"},
+  };
+  const routed = routeSceneRecipe(input);
+  assert.equal(routed.success, false);
+  if (!routed.success) {
+    assert.ok(routed.issues.some(issue => issue.path === "environment.profile"));
   }
 });
