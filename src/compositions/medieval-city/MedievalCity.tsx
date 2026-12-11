@@ -443,7 +443,7 @@ const CloudLayer: React.FC<{position: [number, number, number]; width: number; h
     uniforms: {uTime:{value:0},uPhase:{value:phase},uOpacity:{value:opacity},uTint:{value:new THREE.Color(tint)}},
     vertexShader: CLOUD_VERTEX, fragmentShader: CLOUD_FRAGMENT, transparent:true, depthWrite:false, side:THREE.DoubleSide,
   }), [phase,opacity,tint]);
-  material.uniforms.uTime.value = frame / 30;
+  material.uniforms.uTime!.value = frame / 30;
   return <mesh position={position} material={material} renderOrder={3}><planeGeometry args={[width,height]}/></mesh>;
 };
 
