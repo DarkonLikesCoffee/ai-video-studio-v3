@@ -1,0 +1,76 @@
+import assert from "node:assert/strict";
+import test from "node:test";
+import {sceneRecipeExamples} from "../src/shared/scene-recipe/examples.ts";
+import {validateSceneRecipe} from "../src/shared/scene-recipe/validate.ts";
+
+test("all three benchmark recipe examples validate", () => {
+  for (const recipe of sceneRecipeExamples) {
+    const result = validateSceneRecipe(recipe);
+    assert.equal(result.success, true, JSON.stringify(result));
+  }
+});
+
+test("rejects an unknown environment profile", () => {
+  const recipe = structuredClone(sceneRecipeExamples[0]);
+  recipe.environment.profile = "rainforest";
+  const result = validateSceneRecipe(recipe);
+  assert.equal(result.success, false);
+  if (!result.success) {
+    assert.ok(result.issues.some(issue => issue.path === "environment.profile"));
+  }
+});
+
+test("rejects domain/profile mismatches", () => {
+  const recipe = structuredClone(sceneRecipeExamples[2]);
+  recipe.environment.domain = "natural";
+  const result = validateSceneRecipe(recipe);
+  assert.equal(result.success, false);
+  if (!result.success) {
+    assert.ok(result.issues.some(issue => issue.path === "environment.domain"));
+  }
+});
+
+test("rejects invalid timeline and output dimensions", () => {
+  const recipe = structuredClone(sceneRecipeExamples[0]);
+  recipe.timeline.fps = 0;
+  recipe.timeline.durationInFrames = 1;
+  recipe.output.width = -10;
+  const result = validateSceneRecipe(recipe);
+  assert.equal(result.success, false);
+  if (!result.success) {
+    assert.ok(result.issues.some(issue => issue.path === "timeline.fps"));
+    assert.ok(result.issues.some(issue => issue.path === "timeline.durationInFrames"));
+    assert.ok(result.issues.some(issue => issue.path === "output.width"));
+  }
+});
+
+test("rejects malformed or non-finite camera control points", () => {
+  const recipe = structuredClone(sceneRecipeExamples[1]);
+  recipe.cameraPath.positionPoints[0] = [0, Number.NaN, 1];
+  const result = validateSceneRecipe(recipe);
+  assert.equal(result.success, false);
+  if (!result.success) {
+    assert.ok(result.issues.some(issue => issue.path === "cameraPath.positionPoints[0]"));
+  }
+});
+
+test("rejects unsupported easing and seed values", () => {
+  const recipe = structuredClone(sceneRecipeExamples[2]);
+  recipe.cameraPath.easing = "bounce";
+  recipe.seed = 0x1_0000_0000;
+  const result = validateSceneRecipe(recipe);
+  assert.equal(result.success, false);
+  if (!result.success) {
+    assert.ok(result.issues.some(issue => issue.path === "cameraPath.easing"));
+    assert.ok(result.issues.some(issue => issue.path === "seed"));
+  }
+});
+
+test("rejects unknown top-level properties rather than silently accepting them", () => {
+  const recipe = {...sceneRecipeExamples[0], executable: "return import('node:child_process')"};
+  const result = validateSceneRecipe(recipe);
+  assert.equal(result.success, false);
+  if (!result.success) {
+    assert.ok(result.issues.some(issue => issue.path === "executable"));
+  }
+});
