@@ -1,5 +1,5 @@
 composition=OrbitalHangar
 frames=0,45,90,180,270,360,449
-round=2
+round=3
 final=false
-# second pass: three-quarter shuttle framing and corrected bay lighting
+# third pass: clarify shuttle cargo craft and reduce foreground machinery clutter
