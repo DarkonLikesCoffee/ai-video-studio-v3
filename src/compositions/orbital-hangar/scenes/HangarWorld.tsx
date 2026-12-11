@@ -3,6 +3,7 @@ import {useCurrentFrame, useVideoConfig} from "remotion";
 import {useThree} from "@react-three/fiber";
 import * as THREE from "three";
 import {createCameraPath, evaluateCameraPath} from "../../../shared/three/core/camera-path";
+import type {CameraPathDefinition} from "../../../shared/three/core/camera-path";
 import {ThreeScene} from "../../../shared/three-scene";
 
 type InstancePlacement = {
@@ -33,27 +34,11 @@ const makeBatch = (
   return mesh;
 };
 
-const CameraMove: React.FC = () => {
+const CameraMove: React.FC<{cameraPath: CameraPathDefinition}> = ({cameraPath}) => {
   const frame = useCurrentFrame();
   const {durationInFrames} = useVideoConfig();
   const {camera} = useThree();
-  const path = useMemo(() => createCameraPath({
-    positionPoints: [
-      [6.5, 8.0, 20],
-      [7.4, 7.6, 11],
-      [7.2, 7.2, 2],
-      [6.5, 6.8, -5],
-      [5.6, 6.2, -8],
-      [5.0, 6.0, -9],
-    ],
-    lookAtPoints: [
-      [0, 6.4, -21],
-      [0, 6.3, -21.5],
-      [0, 6.3, -22],
-      [0, 6.4, -22],
-    ],
-    easing: "linear",
-  }), []);
+  const path = useMemo(() => createCameraPath(cameraPath), [cameraPath]);
   const pose = evaluateCameraPath(path, frame, durationInFrames);
   camera.position.copy(pose.position);
   camera.lookAt(pose.lookAt);
@@ -377,18 +362,20 @@ const StatusBeacons: React.FC = () => {
   </group>;
 };
 
-const HangarWorld: React.FC = () => {
+const HangarWorld: React.FC<{cameraPath: CameraPathDefinition}> = ({cameraPath}) => {
   const frame = useCurrentFrame();
+  const cameraFrom = [...cameraPath.positionPoints[0]] as [number, number, number];
+  const cameraTo = [...cameraPath.positionPoints[cameraPath.positionPoints.length - 1]] as [number, number, number];
   return <ThreeScene
     background="#07121c"
     defaultLighting={false}
-    cameraFrom={[6.5, 8.0, 20]}
-    cameraTo={[5.0, 6.0, -9]}
+    cameraFrom={cameraFrom}
+    cameraTo={cameraTo}
     cameraFov={44}
     cameraAnimation={false}
     durationInFrames={450}
   >
-    <CameraMove/>
+    <CameraMove cameraPath={cameraPath}/>
     <fog attach="fog" args={["#091722", 24, 92]}/>
     <ambientLight color="#9ab4c2" intensity={0.55}/>
     <hemisphereLight args={["#a4cad6", "#252b30", 0.95]}/>
