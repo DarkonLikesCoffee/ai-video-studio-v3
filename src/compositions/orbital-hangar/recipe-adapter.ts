@@ -1,4 +1,5 @@
 import type {CameraPathDefinition} from "../../shared/three/core/camera-path";
+import {orbitalHangarRecipe} from "../../shared/scene-recipe/examples";
 import {validateSceneRecipe} from "../../shared/scene-recipe/validate";
 import type {SceneRecipeIssue} from "../../shared/scene-recipe/types";
 
@@ -59,23 +60,7 @@ export const adaptOrbitalHangarRecipe = (input: unknown): OrbitalHangarAdapterRe
   return {
     success: true,
     value: {
-      cameraPath: recipe.cameraPath ?? {
-        positionPoints: [
-          [6.5, 8.0, 20],
-          [7.4, 7.6, 11],
-          [7.2, 7.2, 2],
-          [6.5, 6.8, -5],
-          [5.6, 6.2, -8],
-          [5.0, 6.0, -9],
-        ],
-        lookAtPoints: [
-          [0, 6.4, -21],
-          [0, 6.3, -21.5],
-          [0, 6.3, -22],
-          [0, 6.4, -22],
-        ],
-        easing: "linear",
-      },
+      cameraPath: recipe.cameraPath ?? orbitalHangarRecipe.cameraPath,
     },
   };
 };
