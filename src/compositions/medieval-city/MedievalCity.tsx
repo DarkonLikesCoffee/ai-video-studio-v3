@@ -673,8 +673,8 @@ const Atmosphere: React.FC = () => (
 const CityWorld: React.FC<{cameraPath: CameraPathDefinition}> = ({cameraPath}) => {
   const houses = useMemo(makeHouses, []);
   const materials = useCityMaterials();
-  const cameraFrom = [...cameraPath.positionPoints[0]] as [number, number, number];
-  const cameraTo = [...cameraPath.positionPoints[cameraPath.positionPoints.length - 1]] as [number, number, number];
+  const cameraFrom = [...cameraPath.positionPoints[0]!] as [number, number, number];
+  const cameraTo = [...cameraPath.positionPoints[cameraPath.positionPoints.length - 1]!] as [number, number, number];
   return <ThreeScene background="#b7c0c1" defaultLighting={false} cameraFrom={cameraFrom} cameraTo={cameraTo} cameraFov={70} cameraAnimation={false} shadows durationInFrames={450}>
     <hemisphereLight args={["#e7ece8", "#81705e", 0.90]}/>
     <directionalLight position={[-42, 52, -92]} intensity={2.55} color="#ffd09a" castShadow shadow-mapSize-width={2048} shadow-mapSize-height={2048} shadow-radius={4.5} shadow-camera-left={-72} shadow-camera-right={72} shadow-camera-top={72} shadow-camera-bottom={-72} shadow-camera-near={1} shadow-camera-far={240} shadow-bias={-0.00015}/>
