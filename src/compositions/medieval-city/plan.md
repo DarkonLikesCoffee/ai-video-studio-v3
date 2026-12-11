@@ -67,3 +67,14 @@
 - **Performance and determinism:** use simple geometry, seeded placement and no per-frame allocation.
 - **Do not:** change ground footprint, paving, fountain location, cathedral massing/gable repair, skyline layout, lighting rig, sky shader or camera path.
 - **Review gates:** `npm run check`; WebGL render frames 0, 90, 180, 270, 360 and 449; inspect the contact sheet for readable building silhouettes, aligned opening surrounds, coherent timber framing, grounded chimneys, material continuity and unchanged camera composition.
+
+
+# Round 21 — final cinematic polish and delivery
+
+- **Style:** retain the established stylized architectural realism; this is a finishing pass, not a redesign.
+- **Opening street:** add a restrained pair of arched openings to the camera-facing end elevations of the street houses so the large near walls no longer read as blank boxes. Use the same opening language/materials as the existing façades and keep the count low.
+- **Corner masonry:** reduce the size, depth and frequency of the round 20 corner quoins so they read as integrated masonry rather than protruding applied blocks.
+- **Sun:** reduce the hard disc's size and contrast, retaining the existing shader halo and warm sunset atmosphere.
+- **Cinematography:** ease the existing camera parameter smoothly at the beginning and end of the same path. Preserve the existing start/end positions, look targets, FOV, reveal timing and landmark framing; do not introduce a new camera route.
+- **Preserve:** cathedral geometry, fountain, plaza, town layout, materials, sky/cloud shader, lighting rig and deterministic banner/awning motion.
+- **Delivery:** pass `npm run check`, render frames 0, 90, 180, 270, 360 and 449, inspect the contact sheet, then render the complete 15-second MP4. Inspect the final stills and video artifact before marking the experiment complete.
