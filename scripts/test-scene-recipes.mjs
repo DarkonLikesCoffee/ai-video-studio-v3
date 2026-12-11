@@ -6,6 +6,7 @@ import {adaptMedievalCityRecipe} from "../src/compositions/medieval-city/recipe-
 import {adaptOrbitalHangarRecipe} from "../src/compositions/orbital-hangar/recipe-adapter.ts";
 import {validateSceneRecipe} from "../src/shared/scene-recipe/validate.ts";
 import {routeSceneRecipe} from "../src/shared/scene-recipe/route.ts";
+import {createSceneRecipeFromPlan} from "../src/shared/scene-recipe/plan.ts";
 
 test("all three benchmark recipe examples validate", () => {
   for (const recipe of sceneRecipeExamples) {
@@ -223,5 +224,97 @@ test("scene recipe router rejects invalid input before selecting an environment"
   assert.equal(routed.success, false);
   if (!routed.success) {
     assert.ok(routed.issues.some(issue => issue.path === "environment.profile"));
+  }
+});
+
+
+test("scene recipe plan assembly builds a complete recipe for every supported profile", () => {
+  const expected = ["forest-valley", "medieval-city", "orbital-hangar"];
+  sceneRecipeExamples.forEach((example, index) => {
+    const result = createSceneRecipeFromPlan(
+      "A quiet cinematic establishing shot.",
+      {
+        schemaVersion: 1,
+        title: example.title,
+        environment: example.environment,
+      },
+    );
+    assert.equal(result.success, true);
+    if (result.success) {
+      const routed = routeSceneRecipe(result.recipe);
+      assert.equal(routed.success, true);
+      if (routed.success) {
+        assert.equal(routed.profile, expected[index]);
+      }
+      assert.equal(result.recipe.prompt, "A quiet cinematic establishing shot.");
+      assert.equal(result.recipe.timeline.fps, 30);
+      assert.equal(result.recipe.timeline.durationInFrames, 450);
+      assert.deepEqual(result.recipe.output, {width: 1920, height: 1080});
+      assert.ok(result.recipe.id.length > 0);
+    }
+  });
+});
+
+test("scene recipe plan assembly preserves a valid camera-path override", () => {
+  const cameraPath = {
+    positionPoints: [[8, 9, 20], [5, 6, 10]],
+    lookAtPoints: [[0, 3, -8], [0, 4, -18]],
+    easing: "smoothstep",
+  };
+  const result = createSceneRecipeFromPlan("A slow camera move.", {
+    schemaVersion: 1,
+    title: "City approach",
+    environment: {domain: "architectural", profile: "medieval-city"},
+    cameraPath,
+  });
+  assert.equal(result.success, true);
+  if (result.success) {
+    assert.deepEqual(result.recipe.cameraPath, cameraPath);
+  }
+});
+
+test("scene recipe plan assembly rejects blank prompts and incomplete plans", () => {
+  const result = createSceneRecipeFromPlan("   ", {
+    schemaVersion: 1,
+    title: "",
+    environment: {domain: "natural", profile: "forest-valley"},
+  });
+  assert.equal(result.success, false);
+  if (!result.success) {
+    assert.ok(result.issues.some(issue => issue.path === "prompt"));
+    assert.ok(result.issues.some(issue => issue.path === "plan.title"));
+  }
+});
+
+test("scene recipe plan assembly rejects unsupported fields and executable content", () => {
+  const result = createSceneRecipeFromPlan("A cinematic scene.", {
+    schemaVersion: 1,
+    title: "Unsafe plan",
+    environment: {domain: "natural", profile: "forest-valley"},
+    seed: 42,
+    executable: "return import('node:child_process')",
+  });
+  assert.equal(result.success, false);
+  if (!result.success) {
+    assert.ok(result.issues.some(issue => issue.path === "plan.seed"));
+    assert.ok(result.issues.some(issue => issue.path === "plan.executable"));
+  }
+});
+
+test("scene recipe plan assembly rejects malformed camera paths", () => {
+  const result = createSceneRecipeFromPlan("A shot.", {
+    schemaVersion: 1,
+    title: "Broken path",
+    environment: {domain: "natural", profile: "forest-valley"},
+    cameraPath: {
+      positionPoints: [[0, 1]],
+      lookAtPoints: [[0, 0, 0], [1, 1, 1]],
+      easing: "elastic",
+    },
+  });
+  assert.equal(result.success, false);
+  if (!result.success) {
+    assert.ok(result.issues.some(issue => issue.path === "cameraPath.positionPoints"));
+    assert.ok(result.issues.some(issue => issue.path === "cameraPath.easing"));
   }
 });
