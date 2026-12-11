@@ -84,7 +84,28 @@ npm run still -- SceneRecipe 0,90,180 --props=./recipe-props.json
 
 The assembler supplies canonical camera, timeline and output defaults for the selected profile, preserves the original prompt, validates the completed recipe and rejects unsupported or unknown plan fields. A camera-path override is optional. Seed overrides are not part of the plan format.
 
-All three current adapters require 30 FPS, 450 frames and 1920×1080. Seed overrides are currently rejected by all adapters; environment defaults remain fixed. The planner/provider itself is not integrated yet: this code validates and assembles structured plan output, it does not interpret natural language or call an AI model.
+All three current adapters require 30 FPS, 450 frames and 1920×1080. Seed overrides are currently rejected by all adapters; environment defaults remain fixed.
+
+## Connecting a model provider
+
+The provider-neutral boundary lives in `src/shared/scene-recipe/planner.ts`. Create a planner with a provider function that accepts `systemPrompt`, `userPrompt` and the strict `responseSchema`, then returns an untrusted structured object:
+
+```ts
+import {createSceneRecipePlanner} from "./src/shared/scene-recipe/planner";
+
+const planScene = createSceneRecipePlanner(async ({systemPrompt, userPrompt, responseSchema}) => {
+  // Call your chosen model provider using structured output / JSON-schema mode.
+  // Return the parsed object; do not execute or import anything from it.
+  return providerResult;
+});
+
+const result = await planScene("A cinematic flight through a green mountain valley.");
+if (result.success) {
+  // result.recipe is validated and ready for the SceneRecipe composition.
+}
+```
+
+The repository does not include a vendor SDK, API key or live provider adapter yet. The injected provider must enforce the supplied schema where supported; the application still validates every returned value locally and rejects unknown fields before rendering.
 
 ## Audio and narration
 
