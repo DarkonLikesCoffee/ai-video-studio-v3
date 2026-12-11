@@ -1,6 +1,4 @@
 composition=MedievalCity
 frames=0,90,180,270,360,449
-round=14
+round=15
 final=false
-# retry after GLSL delimiter fix
-# retry after uniform typing fix
