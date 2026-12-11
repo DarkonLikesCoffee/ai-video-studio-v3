@@ -31,3 +31,14 @@
 4. The warm key/cool fill relationship gives buildings and paving a consistent late-afternoon mood.
 5. Existing shadow quality and urban composition remain stable.
 6. TypeScript check, shader compilation, and inspection of frames 0, 90, 180, 270, 360 and 449.
+
+
+# Round 18 refinement — masonry, paving and light balance
+
+- **Style:** retain the existing stylized architectural realism; this is a refinement pass, not a style change.
+- **Technique:** deterministic Three.js r180 WebGL geometry and instancing, with existing Remotion-controlled camera and sky shaders.
+- **Paving:** use smaller nine-sided beveled stone setts in denser staggered courses. Keep all placements seeded and use one InstancedMesh so visual detail does not become a large number of independent draw calls.
+- **Cathedral gable:** keep the corrected stone infill and add a restrained moulded frame along its two slopes and base, with one small central inset. Do not cover the rose window or restore the former roof end seam.
+- **Lighting:** slightly reduce the warm key and strengthen hemisphere and frontal fill to lift the plaza shadow while retaining late-afternoon direction and colour.
+- **Motion and continuity:** preserve the existing camera path, fountain placement, cloud drift and overall composition. All procedural choices remain deterministic; no wall-clock animation is introduced.
+- **Review:** check frames 0, 90, 180, 270, 360 and 449 for paving scale, gable silhouette, shadow contrast, framing and scene continuity.
