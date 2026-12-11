@@ -480,3 +480,4 @@ export const ForestValleyWorld: React.FC<{cameraPath: CameraPathDefinition}> = (
     <CameraFlight cameraPath={cameraPath}/>
   </ThreeCanvas>
 </>;
+};
