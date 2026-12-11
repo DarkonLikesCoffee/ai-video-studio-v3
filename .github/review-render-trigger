@@ -1,6 +1,5 @@
 composition=OrbitalHangar
 frames=0,45,90,180,270,360,449
-round=1
+round=2
 final=false
-# first layout and camera pass for the industrial interior benchmark
-# rerun after fixing shared import paths
+# second pass: three-quarter shuttle framing and corrected bay lighting
