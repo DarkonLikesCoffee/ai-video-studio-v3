@@ -234,7 +234,8 @@ const House: React.FC<{house: HouseData; materials: CityMaterials}> = ({house, m
     {/* Give the camera-facing end elevation a modest pair of side windows. */}
     {sideWindowPositions.map((position, index) => (
       <group key={index} position={[position.x, position.y, position.z]} rotation={[0, house.side === 1 ? Math.PI / 2 : -Math.PI / 2, 0]}>
-        <Window x={0} y={0} z={0}/>
+        <PointedArch width={1.02} height={1.44} color="#796b59" z={-0.045}/>
+        <PointedArch width={0.82} height={1.18} color={palette.glass} z={0.025}/>
       </group>
     ))}
 
