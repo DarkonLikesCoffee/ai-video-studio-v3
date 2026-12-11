@@ -83,7 +83,6 @@ export const sceneRecipeExamples = [
   },
 ] as const satisfies readonly SceneRecipe[];
 
-export const medievalCityRecipe = sceneRecipeExamples[1];
 export const forestValleyRecipe = sceneRecipeExamples[0];
 export const medievalCityRecipe = sceneRecipeExamples[1];
 export const orbitalHangarRecipe = sceneRecipeExamples[2];
