@@ -1,27 +1,34 @@
-# Medieval City — round 12 environment redesign
+# Medieval City — round 13 urban composition redesign
 
 - **Style:** 3D medieval European town, stylized architectural realism.
 - **Technique:** Deterministic procedural Three.js geometry in Remotion through the shared ThreeScene wrapper.
-- **Goal:** Address the structural shortcomings exposed by round 11: a visually left-heavy fountain, an ungrounded cathedral, an empty horizon, a flat sky and awkward projecting house volumes.
+- **Goal:** Fix the failed final composition from round 12 and make the cathedral feel embedded in a settlement, rather than adding isolated props around it.
 
-## Architecture and plaza
+## Urban layout
 
-- Shift the fountain and its concentric paving motif to x=+4.5 so they balance in the final oblique camera composition. Keep the central approach to the cathedral portal clear.
-- Remove the broad mid-height jetty box that caused merchant houses to look malformed. Preserve archetype differences through scale, façade rhythm, roof silhouette, materials, shop canopies and balconies.
-- Give the cathedral a broad stone foundation, raised plinth and five-step portal approach.
-- Add four small town buildings around the cathedral quarter, plus a low distant roofline, to make the cathedral part of a settlement rather than an isolated prop.
+- Arrange two flanking rows of smaller townhouses along the cathedral quarter, beyond the nave buttresses. Fronts face inward toward the cathedral and plaza.
+- Replace the distant cone-like ridge with an actual, low-contrast rear row of gabled town buildings.
+- Keep a clear open apron in front of the cathedral; the surrounding blocks define the square instead of filling its centre.
+- Move the final camera position back toward the centreline. The fountain stays at its established world position; camera framing, not prop movement, should keep it inside the final shot.
 
-## Sky and lighting
+## Cathedral and housing
 
-- Replace the flat background with a large vertex-coloured sky dome, warm near the horizon and cooler toward the zenith.
-- Retain the warm late-afternoon key and cool fill; strengthen their separation modestly.
-- No fog is used, because the previous fog implementation obscured the distant landmark.
+- Reduce the footprint and slab thickness of the cathedral foundation so it reads as a stone plinth rather than a giant platform.
+- Narrow the portal stair flight to a proportion that belongs to the entrance.
+- Replace the oversized cross-like rooftop ornament with a small, clearly recognizable church cross.
+- Simplify merchant timber framing: retain corner posts and floor beams, remove oversized diagonal X braces.
+
+## Camera
+
+- Keep the established approach and plaza reveal.
+- Reduce the final lateral offset from x=18 to x=10 and lower the final look target from y=14 to y=11. This should preserve an oblique reading of the nave while avoiding the fountain clipping and oversized right-side foreground building at frame 449.
+- No changes to the composition duration or frame rate.
 
 ## Review gates
 
-1. Fountain and paving motif read as balanced from frame 449 and do not block the portal.
-2. Cathedral visibly meets the ground through its plinth and steps.
-3. Surrounding buildings frame, rather than compete with, the cathedral.
-4. Sky has a readable gradient and atmospheric depth.
-5. No malformed overlapping house volumes.
-6. Run type-check; render and inspect frames 0, 90, 180, 270, 360 and 449.
+1. At frame 449, the fountain must be fully visible and not clipped by the frame.
+2. No single foreground house should dominate or block the cathedral quarter.
+3. Surrounding buildings must read as town blocks and gabled rooftops, not isolated cubes or angular hills.
+4. The cathedral base and entrance stairs must feel proportional.
+5. The church cross must read as a cross rather than an antenna.
+6. Render and inspect frames 0, 90, 180, 270, 360 and 449; complete TypeScript validation before visual sign-off.
