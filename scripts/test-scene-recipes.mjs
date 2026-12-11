@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import {medievalCityRecipe, orbitalHangarRecipe, sceneRecipeExamples} from "../src/shared/scene-recipe/examples.ts";
+import {forestValleyRecipe, medievalCityRecipe, orbitalHangarRecipe, sceneRecipeExamples} from "../src/shared/scene-recipe/examples.ts";
+import {adaptForestValleyRecipe} from "../src/compositions/procedural-forest-valley/recipe-adapter.ts";
 import {adaptMedievalCityRecipe} from "../src/compositions/medieval-city/recipe-adapter.ts";
 import {adaptOrbitalHangarRecipe} from "../src/compositions/orbital-hangar/recipe-adapter.ts";
 import {validateSceneRecipe} from "../src/shared/scene-recipe/validate.ts";
@@ -155,5 +156,46 @@ test("Medieval City adapter passes through a supported camera-path override", ()
   assert.equal(result.success, true);
   if (result.success) {
     assert.deepEqual(result.value.cameraPath.positionPoints[0], [3, 5, 29]);
+  }
+});
+
+
+test("Forest Valley adapter consumes its supported recipe and camera path", () => {
+  const result = adaptForestValleyRecipe(forestValleyRecipe);
+  assert.equal(result.success, true);
+  if (result.success) {
+    assert.deepEqual(result.value.cameraPath, forestValleyRecipe.cameraPath);
+  }
+});
+
+test("Forest Valley adapter rejects other environment profiles", () => {
+  const result = adaptForestValleyRecipe(sceneRecipeExamples[1]);
+  assert.equal(result.success, false);
+  if (!result.success) {
+    assert.ok(result.issues.some(issue => issue.path === "environment.profile"));
+  }
+});
+
+test("Forest Valley adapter rejects unsupported timeline, output and seed controls", () => {
+  const recipe = structuredClone(forestValleyRecipe);
+  recipe.timeline.durationInFrames = 600;
+  recipe.output.width = 1280;
+  recipe.seed = 123;
+  const result = adaptForestValleyRecipe(recipe);
+  assert.equal(result.success, false);
+  if (!result.success) {
+    assert.ok(result.issues.some(issue => issue.path === "timeline"));
+    assert.ok(result.issues.some(issue => issue.path === "output"));
+    assert.ok(result.issues.some(issue => issue.path === "seed"));
+  }
+});
+
+test("Forest Valley adapter passes through a supported camera-path override", () => {
+  const recipe = structuredClone(forestValleyRecipe);
+  recipe.cameraPath.positionPoints[0] = [21, 15, 30];
+  const result = adaptForestValleyRecipe(recipe);
+  assert.equal(result.success, true);
+  if (result.success) {
+    assert.deepEqual(result.value.cameraPath.positionPoints[0], [21, 15, 30]);
   }
 });
