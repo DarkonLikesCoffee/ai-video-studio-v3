@@ -3,6 +3,10 @@ import {useCurrentFrame, useVideoConfig} from "remotion";
 import {useThree} from "@react-three/fiber";
 import * as THREE from "three";
 import {createCameraPath, evaluateCameraPath} from "../../shared/three/core/camera-path";
+import type {CameraPathDefinition} from "../../shared/three/core/camera-path";
+import {medievalCityRecipe} from "../../shared/scene-recipe/examples";
+import type {SceneRecipe} from "../../shared/scene-recipe/types";
+import {adaptMedievalCityRecipe} from "./recipe-adapter";
 import {ThreeScene} from "../../shared/three-scene";
 
 const palette = {
@@ -623,26 +627,11 @@ const Street: React.FC<{materials: CityMaterials}> = ({materials}) => {
   </group>;
 };
 
-const CameraMove: React.FC = () => {
+const CameraMove: React.FC<{cameraPath: CameraPathDefinition}> = ({cameraPath}) => {
   const frame = useCurrentFrame();
   const {durationInFrames} = useVideoConfig();
   const {camera} = useThree();
-  const path = useMemo(() => createCameraPath({
-    positionPoints: [
-      [0, 4.2, 27],
-      [-0.9, 4.5, 14],
-      [0.9, 4.65, 1],
-      [0.2, 5.1, -15],
-      [7.2, 6.4, -19],
-    ],
-    lookAtPoints: [
-      [0, 4.5, -5],
-      [0, 5.6, -19],
-      [0, 9.0, -37],
-      [0, 10.2, -55],
-    ],
-    easing: "smoothstep",
-  }), []);
+  const path = useMemo(() => createCameraPath(cameraPath), [cameraPath]);
   const pose = evaluateCameraPath(path, frame, durationInFrames);
   camera.position.copy(pose.position);
   camera.lookAt(pose.lookAt);
@@ -681,10 +670,12 @@ const Atmosphere: React.FC = () => (
   </group>
 );
 
-const CityWorld: React.FC = () => {
+const CityWorld: React.FC<{cameraPath: CameraPathDefinition}> = ({cameraPath}) => {
   const houses = useMemo(makeHouses, []);
   const materials = useCityMaterials();
-  return <ThreeScene background="#b7c0c1" defaultLighting={false} cameraFrom={[0, 4.2, 27]} cameraTo={[7.2, 6.4, -19]} cameraFov={70} cameraAnimation={false} shadows durationInFrames={450}>
+  const cameraFrom = [...cameraPath.positionPoints[0]] as [number, number, number];
+  const cameraTo = [...cameraPath.positionPoints[cameraPath.positionPoints.length - 1]] as [number, number, number];
+  return <ThreeScene background="#b7c0c1" defaultLighting={false} cameraFrom={cameraFrom} cameraTo={cameraTo} cameraFov={70} cameraAnimation={false} shadows durationInFrames={450}>
     <hemisphereLight args={["#e7ece8", "#81705e", 0.90]}/>
     <directionalLight position={[-42, 52, -92]} intensity={2.55} color="#ffd09a" castShadow shadow-mapSize-width={2048} shadow-mapSize-height={2048} shadow-radius={4.5} shadow-camera-left={-72} shadow-camera-right={72} shadow-camera-top={72} shadow-camera-bottom={-72} shadow-camera-near={1} shadow-camera-far={240} shadow-bias={-0.00015}/>
     <directionalLight position={[18, 20, 10]} intensity={0.82} color="#a8c6de"/>
@@ -698,8 +689,20 @@ const CityWorld: React.FC = () => {
     <MarketStall x={22} z={-40} color="#ad8c4e" phase={1.3}/>
     <Fountain materials={materials}/>
     <Cathedral materials={materials}/>
-    <CameraMove/>
+    <CameraMove cameraPath={cameraPath}/>
   </ThreeScene>;
 };
 
-export const MedievalCity: React.FC = () => <CityWorld/>;
+export type MedievalCityProps = {
+  recipe?: SceneRecipe;
+};
+
+export const MedievalCity: React.FC<MedievalCityProps> = ({recipe = medievalCityRecipe}) => {
+  const adapted = useMemo(() => adaptMedievalCityRecipe(recipe), [recipe]);
+  if (!adapted.success) {
+    const details = adapted.issues.map(issue => `${issue.path}: ${issue.message}`).join("\n");
+    throw new Error(`Invalid Medieval City recipe:\n${details}`);
+  }
+
+  return <CityWorld cameraPath={adapted.value.cameraPath}/>;
+};
