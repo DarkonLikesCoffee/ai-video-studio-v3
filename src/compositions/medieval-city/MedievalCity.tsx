@@ -197,10 +197,12 @@ const Cathedral: React.FC = () => (
 
     {/* Broad west front, made from several stepped planes rather than one blank slab. */}
     <mesh position={[0, 8.5, 1.7]} castShadow><boxGeometry args={[17.3, 17, 2.7]}/><meshStandardMaterial color="#c8bda7" roughness={0.94}/></mesh>
-    <mesh position={[0, 17.1, 3.12]}><boxGeometry args={[10.8, 0.55, 0.5]}/><meshStandardMaterial color="#968c7a"/></mesh>
-    <TriangleGable width={10.8} height={6.6} color="#b9ad97" z={3.0}/>
-    <mesh position={[0, 22.0, 3.16]}><boxGeometry args={[0.18, 2.2, 0.18]}/><meshStandardMaterial color="#ded0b6"/></mesh>
-    <mesh position={[0, 22.45, 3.17]}><boxGeometry args={[1.3, 0.18, 0.18]}/><meshStandardMaterial color="#ded0b6"/></mesh>
+    <group position={[0, 16.15, 0]}>
+      <TriangleGable width={15.6} height={5.2} color="#b9ad97" z={3.42}/>
+    </group>
+    <mesh position={[0, 17.05, 3.54]}><boxGeometry args={[10.8, 0.5, 0.22]}/><meshStandardMaterial color="#a99b84" roughness={0.94}/></mesh>
+    <mesh position={[0, 22.0, 3.56]}><boxGeometry args={[0.18, 2.2, 0.18]}/><meshStandardMaterial color="#ded0b6"/></mesh>
+    <mesh position={[0, 22.45, 3.56]}><boxGeometry args={[1.3, 0.18, 0.18]}/><meshStandardMaterial color="#ded0b6"/></mesh>
 
     <CathedralTower side={-1}/>
     <CathedralTower side={1}/>
@@ -402,29 +404,63 @@ const CathedralQuarter: React.FC = () => {
 };
 
 const Street: React.FC = () => {
-  const stones = useMemo(() => {
-    const random = seeded(993);
-    return Array.from({length: 1180}, () => {
-      const z = -118 + random() * 146;
-      const plaza = z < -14;
-      return {
-        x: (random() - 0.5) * (plaza ? 45 : 11),
-        z,
-        w: 0.2 + random() * 0.34,
-        d: 0.24 + random() * 0.42,
-        shade: 0.78 + random() * 0.34,
-      };
+  const cobblestones = useMemo(() => {
+    const random = seeded(17017);
+    const placements: Array<{x: number; z: number; sx: number; sz: number; rotation: number; color: THREE.Color}> = [];
+    const colors = ["#77736c", "#878176", "#958b7b", "#6e6c65", "#a19785", "#827b70"];
+    for (let row = 0; row < 188; row++) {
+      const zBase = 27.5 - row * 0.78;
+      const plaza = zBase < -14;
+      const width = plaza ? 46.5 : 13.2;
+      const columns = Math.ceil(width / 0.82);
+      const offset = row % 2 === 0 ? 0 : 0.41;
+      for (let column = 0; column <= columns; column++) {
+        const x = -width / 2 + column * 0.82 + offset + (random() - 0.5) * 0.055;
+        const z = zBase + (random() - 0.5) * 0.055;
+        if (x < -23.6 || x > 23.6) continue;
+        if (plaza) {
+          const dx = x - 4.5;
+          const dz = z + 37;
+          const radius = Math.sqrt(dx * dx + dz * dz);
+          if (radius < 3.05 || (radius > 11.62 && radius < 12.43) || (radius > 13.32 && radius < 13.91)) continue;
+        }
+        placements.push({
+          x, z,
+          sx: 0.88 + random() * 0.18,
+          sz: 0.88 + random() * 0.16,
+          rotation: (random() - 0.5) * 0.48,
+          color: new THREE.Color(colors[Math.floor(random() * colors.length)]!),
+        });
+      }
+    }
+    const geometry = new THREE.CylinderGeometry(0.44, 0.46, 0.05, 7, 1, false);
+    const material = new THREE.MeshStandardMaterial({color: "#ffffff", roughness: 0.94});
+    const mesh = new THREE.InstancedMesh(geometry, material, placements.length);
+    mesh.name = "MedievalCityCobblestones";
+    mesh.receiveShadow = true;
+    const transform = new THREE.Object3D();
+    placements.forEach((stone, index) => {
+      transform.position.set(stone.x, 0.0525, stone.z);
+      transform.rotation.set(0, stone.rotation, 0);
+      transform.scale.set(stone.sx, 0.94 + stone.sz * 0.06, stone.sz);
+      transform.updateMatrix();
+      mesh.setMatrixAt(index, transform.matrix);
+      mesh.setColorAt(index, stone.color);
     });
+    mesh.instanceMatrix.needsUpdate = true;
+    if (mesh.instanceColor) mesh.instanceColor.needsUpdate = true;
+    mesh.computeBoundingSphere();
+    return mesh;
   }, []);
   return <group>
     {/* One uninterrupted terrain slab reaches beneath the rear quarter and distant houses. */}
     <mesh position={[0, -0.26, -42]} receiveShadow><boxGeometry args={[104, 0.42, 164]}/><meshStandardMaterial color="#827d73" roughness={1}/></mesh>
-    {/* The paved precinct and approach road are bedded into the substrate; neither is a raised island. */}
+    {/* The paved precinct and approach road are bedded into the substrate. */}
     <mesh position={[0, -0.01, -66]} receiveShadow><boxGeometry args={[48, 0.08, 104]}/><meshStandardMaterial color="#948b7c" roughness={1}/></mesh>
     <mesh position={[0, -0.01, -42]} receiveShadow><boxGeometry args={[14, 0.08, 164]}/><meshStandardMaterial color="#8d877b" roughness={1}/></mesh>
     <mesh position={[4.5, 0.036, -37]} rotation={[-Math.PI / 2, 0, 0]}><ringGeometry args={[11.8, 12.25, 48]}/><meshStandardMaterial color="#b2a791" roughness={1}/></mesh>
     <mesh position={[4.5, 0.036, -37]} rotation={[-Math.PI / 2, 0, 0]}><ringGeometry args={[13.5, 13.72, 48]}/><meshStandardMaterial color="#716b60" roughness={1}/></mesh>
-    {stones.map((p, i) => <mesh key={i} position={[p.x, 0.0475, p.z]} rotation={[0, (i % 3) * 0.08, 0]}><boxGeometry args={[p.w, 0.035, p.d]}/><meshStandardMaterial color={new THREE.Color("#77746d").multiplyScalar(p.shade)} roughness={1}/></mesh>)}
+    <primitive object={cobblestones}/>
   </group>;
 };
 
@@ -487,7 +523,7 @@ const CityWorld: React.FC = () => {
   const houses = useMemo(makeHouses, []);
   return <ThreeScene background="#b7c0c1" defaultLighting={false} cameraFrom={[0, 4.2, 27]} cameraTo={[7.2, 6.4, -19]} cameraFov={70} shadows durationInFrames={450}>
     <hemisphereLight args={["#e2e8e4", "#77614d", 0.72]}/>
-    <directionalLight position={[-42, 52, -92]} intensity={2.8} color="#ffd09a" castShadow shadow-mapSize-width={2048} shadow-mapSize-height={2048} shadow-camera-left={-72} shadow-camera-right={72} shadow-camera-top={72} shadow-camera-bottom={-72} shadow-camera-near={1} shadow-camera-far={240} shadow-bias={-0.00015}/>
+    <directionalLight position={[-42, 52, -92]} intensity={2.8} color="#ffd09a" castShadow shadow-mapSize-width={2048} shadow-mapSize-height={2048} shadow-radius={4.5} shadow-camera-left={-72} shadow-camera-right={72} shadow-camera-top={72} shadow-camera-bottom={-72} shadow-camera-near={1} shadow-camera-far={240} shadow-bias={-0.00015}/>
     <directionalLight position={[18, 20, 10]} intensity={0.68} color="#a8c6de"/>
     <directionalLight position={[0, 18, 38]} intensity={1.0} color="#e7d8c6"/>
     <Sky/>
