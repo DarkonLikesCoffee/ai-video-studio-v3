@@ -17,11 +17,31 @@
 
 ## Verification and visual review
 
-- Pending: `npm run check`.
-- Pending: six WebGL still frames (0, 90, 180, 270, 360, 449).
-- Pending: contact-sheet inspection.
+- `npm ci`: passed.
+- `npm run check`: passed.
+- Six requested WebGL still frames: rendered successfully.
+- Contact sheet: generated successfully.
+- Workflow run [48809393906](https://github.com/DarkonLikesCoffee/ai-video-studio-v3/actions/runs/48809393906): success.
+- No final MP4 was requested in this review round.
 
-## Review criteria
+## Visual review — inspected frames 0, 90, 180, 270, 360 and 449
+
+### Improvements confirmed
+1. Doorway surrounds and horizontal sill courses make the street-facing façades more legible.
+2. The street-to-cathedral-square reveal remains continuous; the cathedral is unobstructed in the plaza and the final two samples hold a clear central landmark.
+3. Narrower-house roof variation and roofline stacks add silhouette differences without changing the town layout.
+
+### Remaining problems, ranked by impact
+1. **Corner quoins are too prominent.** In frames 0 and 270 the pale blocks protrude from the nearest façades like large applied tabs. Their size and spacing dominate the perspective edges and feel less integrated than masonry corner stones should.
+2. **The opening side elevations are too blank.** The large near walls at frame 0 have almost no openings, so they read as broad empty boxes and occupy much of the composition. Add a small number of appropriately scaled side-facing windows.
+3. **The sun disc is too hard and graphic.** At frames 270 and 360 the pale circular disc is clearly separated from the soft surrounding glow. Reduce its size and contrast so it sits more naturally inside the sunset.
+4. **The scene remains intentionally stylized.** Market stalls and distant houses still read as simple low-poly masses. Do not attempt a broad rebuild in the final pass; preserve the strongest cathedral-square composition and refine only the most visible defects.
+
+### Motion/composition review
+- The camera progression from the narrow street into the square works. Frame 270 is an effective transition and frames 360/449 provide a readable final reveal.
+- Camera movement is currently linear in path parameter. A restrained ease-in/ease-out should make the 15-second shot feel more deliberate and settle naturally at the final composition.
+
+
 
 1. Façades read as distinct architectural compositions rather than repeated boxes.
 2. Quoins, sill courses and door surrounds align with openings and do not look oversized.
