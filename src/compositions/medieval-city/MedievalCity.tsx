@@ -3,6 +3,7 @@ import {useCurrentFrame, useVideoConfig} from "remotion";
 import {useThree} from "@react-three/fiber";
 import * as THREE from "three";
 import {createCameraPath, evaluateCameraPath} from "../../shared/three/core/camera-path";
+import {createSeededRandom} from "../../shared/three/core/seeded-random";
 import {ThreeScene} from "../../shared/three-scene";
 
 const palette = {
@@ -91,14 +92,6 @@ const useCityMaterials = (): CityMaterials => useMemo(() => ({
   cobble: createSurfacePair("cobble", [1, 1]),
 }), []);
 
-const seeded = (seed: number) => {
-  let n = seed >>> 0;
-  return () => {
-    n = (n * 1664525 + 1013904223) >>> 0;
-    return n / 4294967296;
-  };
-};
-
 const GableRoof: React.FC<{width: number; depth: number; height: number; color: string; surface?: SurfacePair}> = ({width, depth, height, color, surface}) => {
   const geometry = useMemo(() => {
     const w = width / 2;
@@ -158,7 +151,7 @@ const Window: React.FC<{x: number; y: number; z: number; flip?: boolean}> = ({x,
 type HouseArchetype = "merchant" | "stone" | "narrow" | "shop";
 type HouseData = {x: number; z: number; side: number; width: number; depth: number; height: number; floors: number; wall: string; roof: string; seed: number; archetype: HouseArchetype};
 const makeHouses = (): HouseData[] => {
-  const random = seeded(44102);
+  const random = createSeededRandom(44102);
   const items: HouseData[] = [];
   const archetypes: HouseArchetype[] = ["merchant", "stone", "narrow", "shop", "shop", "narrow", "stone", "merchant"];
   for (const side of [-1, 1]) {
@@ -183,7 +176,7 @@ const makeHouses = (): HouseData[] => {
 
 const House: React.FC<{house: HouseData; materials: CityMaterials}> = ({house, materials}) => {
   const floorH = house.height / house.floors;
-  const random = seeded(house.seed);
+  const random = createSeededRandom(house.seed);
   const windows = [];
   const columns = house.archetype === "narrow" ? [-0.08] : house.archetype === "stone" ? [-0.31, 0, 0.31] : [-0.24, 0.24];
   for (let floor = 0; floor < house.floors; floor++) {
@@ -564,7 +557,7 @@ const CathedralQuarter: React.FC<{materials: CityMaterials}> = ({materials}) => 
 
 const Street: React.FC<{materials: CityMaterials}> = ({materials}) => {
   const cobblestones = useMemo(() => {
-    const random = seeded(17017);
+    const random = createSeededRandom(17017);
     const placements: Array<{x: number; z: number; sx: number; sz: number; rotation: number; color: THREE.Color}> = [];
     const colors = ["#77736c", "#878176", "#958b7b", "#6e6c65", "#a19785", "#827b70"];
     for (let row = 0; row < 226; row++) {
