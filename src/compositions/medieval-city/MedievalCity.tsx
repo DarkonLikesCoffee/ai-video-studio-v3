@@ -540,16 +540,16 @@ const Street: React.FC<{materials: CityMaterials}> = ({materials}) => {
         });
       }
     }
-    const geometry = new THREE.CylinderGeometry(0.30, 0.34, 0.055, 9, 1, false);
+    const geometry = new THREE.IcosahedronGeometry(0.36, 0);
     const material = new THREE.MeshStandardMaterial({color: "#ffffff", bumpMap: materials.cobble.bump, bumpScale: 0.012, roughness: 0.94});
     const mesh = new THREE.InstancedMesh(geometry, material, placements.length);
     mesh.name = "MedievalCityCobblestones";
     mesh.receiveShadow = true;
     const transform = new THREE.Object3D();
     placements.forEach((stone, index) => {
-      transform.position.set(stone.x, 0.0525, stone.z);
+      transform.position.set(stone.x, 0.115, stone.z);
       transform.rotation.set(0, stone.rotation, 0);
-      transform.scale.set(stone.sx, 0.94 + stone.sz * 0.06, stone.sz);
+      transform.scale.set(stone.sx, 0.32, stone.sz);
       transform.updateMatrix();
       mesh.setMatrixAt(index, transform.matrix);
       mesh.setColorAt(index, stone.color);
