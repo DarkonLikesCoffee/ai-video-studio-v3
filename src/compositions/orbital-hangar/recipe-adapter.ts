@@ -1,6 +1,6 @@
 import type {CameraPathDefinition} from "../../shared/three/core/camera-path";
-import {orbitalHangarRecipe} from "../../shared/scene-recipe/examples";
-import {validateSceneRecipe} from "../../shared/scene-recipe/validate";
+import {orbitalHangarRecipe} from "../../shared/scene-recipe/examples.ts";
+import {validateSceneRecipe} from "../../shared/scene-recipe/validate.ts";
 import type {SceneRecipeIssue} from "../../shared/scene-recipe/types";
 
 export type OrbitalHangarConfig = {
