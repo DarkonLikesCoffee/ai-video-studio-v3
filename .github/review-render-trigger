@@ -1,5 +1,5 @@
-composition=MedievalCity
-frames=0,90,180,270,360,449
-round=21
-final=true
-# final cinematic polish and full MP4 review — reduce side-window geometry overhead
+composition=OrbitalHangar
+frames=0,45,90,180,270,360,449
+round=3
+final=false
+# camera recipe adapter regression against the frozen round-3 output
