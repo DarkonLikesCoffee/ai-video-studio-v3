@@ -8,7 +8,8 @@
     "still": "node scripts/still.mjs",
     "sheet": "node scripts/sheet.mjs",
     "render": "node scripts/render.mjs",
-    "test:recipes": "node --experimental-strip-types --test scripts/test-scene-recipes.mjs"
+    "test:recipes": "node --experimental-strip-types --test scripts/test-scene-recipes.mjs",
+    "recipe:assemble": "node --experimental-strip-types scripts/assemble-scene-recipe.mjs"
   },
   "dependencies": {
     "@remotion/cli": "4.0.544",
