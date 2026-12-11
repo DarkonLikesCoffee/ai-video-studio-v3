@@ -7,7 +7,8 @@
     "check": "tsc --noEmit",
     "still": "node scripts/still.mjs",
     "sheet": "node scripts/sheet.mjs",
-    "render": "node scripts/render.mjs"
+    "render": "node scripts/render.mjs",
+    "test:recipes": "node --experimental-strip-types --test scripts/test-scene-recipes.mjs"
   },
   "dependencies": {
     "@remotion/cli": "4.0.544",
