@@ -22,7 +22,7 @@ const createSurfacePair = (kind: SurfaceKind, repeat: [number, number]): Surface
   const size = 128;
   const colorData = new Uint8Array(size * size * 4);
   const bumpData = new Uint8Array(size * size * 4);
-  const stoneTones = [[194, 183, 162], [213, 201, 179], [178, 169, 151], [222, 209, 187]];
+  const stoneTones: Array<[number, number, number]> = [[194, 183, 162], [213, 201, 179], [178, 169, 151], [222, 209, 187]];
   const hash = (x: number, y: number, seed: number) => {
     const value = Math.sin(x * 127.1 + y * 311.7 + seed * 74.7) * 43758.5453;
     return value - Math.floor(value);
@@ -112,7 +112,7 @@ const GableRoof: React.FC<{width: number; depth: number; height: number; color: 
     g.computeVertexNormals();
     return g;
   }, [width, depth, height]);
-  return <mesh geometry={geometry} castShadow><meshStandardMaterial color={color} map={surface?.map} bumpMap={surface?.bump} bumpScale={surface ? 0.035 : 0} roughness={0.9} side={THREE.DoubleSide}/></mesh>;
+  return <mesh geometry={geometry} castShadow><meshStandardMaterial color={color} {...(surface ? {map: surface.map, bumpMap: surface.bump, bumpScale: 0.035} : {})} roughness={0.9} side={THREE.DoubleSide}/></mesh>;
 };
 
 const PointedArch: React.FC<{width: number; height: number; color: string; z?: number}> = ({width, height, color, z = 0}) => {
@@ -140,7 +140,7 @@ const TriangleGable: React.FC<{width: number; height: number; color: string; z: 
     shape.closePath();
     return new THREE.ShapeGeometry(shape);
   }, [width, height]);
-  return <mesh geometry={geometry} position={[0, 0, z]}><meshStandardMaterial color={color} map={surface?.map} bumpMap={surface?.bump} bumpScale={surface ? 0.035 : 0} side={THREE.DoubleSide} roughness={0.92}/></mesh>;
+  return <mesh geometry={geometry} position={[0, 0, z]}><meshStandardMaterial color={color} {...(surface ? {map: surface.map, bumpMap: surface.bump, bumpScale: 0.035} : {})} side={THREE.DoubleSide} roughness={0.92}/></mesh>;
 };
 
 const Window: React.FC<{x: number; y: number; z: number; flip?: boolean}> = ({x, y, z, flip = false}) => (
