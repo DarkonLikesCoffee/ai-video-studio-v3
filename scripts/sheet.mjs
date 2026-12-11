@@ -9,7 +9,7 @@ if(!id){console.error("Usage: npm run sheet -- <CompositionId>");process.exit(1)
 const reviewRound=process.env.REVIEW_ROUND;
 if(reviewRound){
  const source=path.join("out","review",id,reviewRound);
- const available=(await readdir(source)).filter(f=>/^element-\\d+\\.png$/.test(f)).sort();
+ const available=(await readdir(source)).filter(f=>f.startsWith("element-") && f.endsWith(".png")).sort();
  if(available.length){
   const output=path.join("out","review",id,"contact-sheet");
   await mkdir(output,{recursive:true});
