@@ -3,6 +3,7 @@ import {ThreeCanvas} from "@remotion/three";
 import {useCurrentFrame, useVideoConfig} from "remotion";
 import {useThree} from "@react-three/fiber";
 import * as THREE from "three";
+import {createSeededRandom} from "../../../shared/three/core/seeded-random";
 
 const smoothstep = (a: number, b: number, x: number) => {
   const t = THREE.MathUtils.clamp((x - a) / (b - a), 0, 1);
@@ -15,14 +16,6 @@ const terrainHeight = (x: number, z: number) => {
   const ridges = Math.sin(x * 0.17 + z * 0.055) * 0.34 + Math.sin(z * 0.13 - x * 0.09) * 0.22;
   const foregroundRoll = Math.sin(z * 0.075 + x * 0.045) * 0.22;
   return 0.12 + shoulder + ridges * (0.25 + shoulder * 0.08) + foregroundRoll;
-};
-
-const seeded = (seed: number) => {
-  let value = seed >>> 0;
-  return () => {
-    value = (value * 1664525 + 1013904223) >>> 0;
-    return value / 4294967296;
-  };
 };
 
 const makeTerrain = () => {
@@ -133,7 +126,7 @@ const makeRiverSurface = () => {
 
 const RiverShore: React.FC = () => {
   const stones = useMemo(() => {
-    const random = seeded(7721);
+    const random = createSeededRandom(7721);
     return Array.from({length: 190}, () => {
       const z = -142 + random() * 176;
       const center = riverCenter(z);
@@ -176,7 +169,7 @@ const Terrain: React.FC = () => {
 
 type TreePoint = {x: number; y: number; z: number; scale: number; rotation: number; tint: string};
 const makeTrees = (): TreePoint[] => {
-  const random = seeded(4317);
+  const random = createSeededRandom(4317);
   const palette = ["#294638", "#34533f", "#3d5b45", "#48634b"];
   return Array.from({length: 460}, () => {
     const side = random() > 0.5 ? 1 : -1;
@@ -242,7 +235,7 @@ const Forest: React.FC = () => {
 
 type GroundDetail = {x: number; y: number; z: number; scale: number; rotation: number; color: string};
 const makeGroundDetails = () => {
-  const random = seeded(1818);
+  const random = createSeededRandom(1818);
   const grass: GroundDetail[] = [];
   const flowers: GroundDetail[] = [];
   const grassColors = ["#6e9b50", "#83a95b", "#9ab768", "#5f8748"];
@@ -311,7 +304,7 @@ const GrassAndFlowers: React.FC = () => {
 };
 
 const makeMountainGeometry = (seed: number, centerX: number, centerZ: number, width: number, height: number, depth: number) => {
-  const random = seeded(seed);
+  const random = createSeededRandom(seed);
   const baseCount = 9;
   const ridgeCount = 7;
   const vertices: number[] = [];
@@ -357,7 +350,7 @@ const makeMountainGeometry = (seed: number, centerX: number, centerZ: number, wi
 
 const Mountains: React.FC = () => {
   const peaks = useMemo(() => {
-    const random = seeded(9821);
+    const random = createSeededRandom(9821);
     return Array.from({length: 14}, (_, i) => {
       const side = i % 2 === 0 ? -1 : 1;
       const x = side * (19 + random() * 21);
@@ -384,7 +377,7 @@ const Mountains: React.FC = () => {
 
 const BoulderField: React.FC = () => {
   const rocks = useMemo(() => {
-    const random = seeded(772);
+    const random = createSeededRandom(772);
     return Array.from({length: 38}, () => {
       const side = random() > 0.5 ? 1 : -1;
       const x = side * (3.4 + random() * 4.8);
@@ -402,7 +395,7 @@ const BoulderField: React.FC = () => {
 
 const CloudBank: React.FC = () => {
   const clouds = useMemo(() => {
-    const random = seeded(6061);
+    const random = createSeededRandom(6061);
     return [-38, -5, 19, 42].map((x, cluster) => ({
       x,
       y: 19 + random() * 4,
