@@ -16,15 +16,17 @@ const CameraRig: React.FC<CameraRigProps> = ({from = [5, 3, 8], to = [3.8, 2.5, 
   return null;
 };
 
-type ThreeSceneProps = {children?: React.ReactNode; background?: string; fog?: string; shadows?: boolean; cameraFrom?: [number, number, number]; cameraTo?: [number, number, number]; cameraFov?: number; durationInFrames?: number};
-export const ThreeScene: React.FC<ThreeSceneProps> = ({children, background = "#111a2a", fog, shadows = false, cameraFrom, cameraTo, cameraFov = 38, durationInFrames}) => (
+type ThreeSceneProps = {children?: React.ReactNode; background?: string; fog?: string; shadows?: boolean; defaultLighting?: boolean; cameraFrom?: [number, number, number]; cameraTo?: [number, number, number]; cameraFov?: number; durationInFrames?: number};
+export const ThreeScene: React.FC<ThreeSceneProps> = ({children, background = "#111a2a", fog, shadows = false, defaultLighting = true, cameraFrom, cameraTo, cameraFov = 38, durationInFrames}) => (
   <ThreeCanvas width={1920} height={1080} shadows={shadows} camera={{position: cameraFrom ?? [5, 3, 8], fov: cameraFov}}>
     <color attach="background" args={[background]} />
     {fog ? <fog attach="fog" args={[fog, 8, 26]} /> : null}
-    <ambientLight intensity={0.55} />
-    <directionalLight position={[5, 8, 4]} intensity={2.1} castShadow={false} />
-    <directionalLight position={[-5, 4, -3]} intensity={0.75} color="#8db9ff" />
-    <pointLight position={[0, 5, -5]} intensity={1.1} color="#ffd3a1" />
+    {defaultLighting ? <>
+      <ambientLight intensity={0.55} />
+      <directionalLight position={[5, 8, 4]} intensity={2.1} castShadow={false} />
+      <directionalLight position={[-5, 4, -3]} intensity={0.75} color="#8db9ff" />
+      <pointLight position={[0, 5, -5]} intensity={1.1} color="#ffd3a1" />
+    </> : null}
     <CameraRig {...(cameraFrom ? {from: cameraFrom} : {})} {...(cameraTo ? {to: cameraTo} : {})} {...(durationInFrames ? {durationInFrames} : {})} />
     {children}
   </ThreeCanvas>
