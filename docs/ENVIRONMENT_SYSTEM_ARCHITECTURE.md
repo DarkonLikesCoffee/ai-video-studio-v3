@@ -263,7 +263,7 @@ The implementation should validate point counts and duration, clamp progress, an
 
 The first shared implementation is in `src/shared/three/core/camera-path.ts`. It exposes `createCameraPath` and `evaluateCameraPath` as a pure frame-to-pose API: it returns a position and look target but never writes to the active camera. A thin scene controller applies that pose. This keeps camera ownership with the composition and avoids hidden writes from the scene wrapper.
 
-The evaluator supports `linear` and `smoothstep`, matching Forest Valley and Medieval City; OrbitalHangar also consumes the same evaluator. Custom easing remains unsupported until a real composition requires it. Custom easing is deliberately deferred until a real composition requires it. Medieval City opts out of the wrapper's default linear camera rig because its composition-level controller owns the spline.
+The evaluator supports `linear` and `smoothstep`, matching Forest Valley and Medieval City; OrbitalHangar also consumes the same evaluator. Custom easing remains deliberately deferred until a real composition requires it. Medieval City opts out of the wrapper's default linear camera rig because its composition-level controller owns the spline.
 
 ### 5.5 Environment composition
 
@@ -335,7 +335,7 @@ Existing source files should not be moved simply to match this proposed layout. 
 
 | Candidate | Decision now | Reason |
 |---|---|---|
-| Seeded randomness | Extracted in PR #26 | Same deterministic pattern in the original natural and architectural benchmarks; City-side consolidation remains a follow-up |
+| Seeded randomness | Extracted in PR #26; adopted by Medieval City in PR #31 | Same deterministic 32-bit LCG in both environments; six-frame before/after comparisons are pixel-identical |
 | Camera path evaluation | Extracted in PR #27 | Pixel-identical before/after samples in Forest Valley and Medieval City; also consumed by OrbitalHangar |
 | Generic instancing setup | Defer a common wrapper | Current consumers share low-level uploads, but not a common creation lifecycle or placement-data contract. See the instancing audit below. |
 | Geometry construction helpers | Extract selectively | Repeated buffer-geometry setup is common, but geometry algorithms differ |
@@ -408,13 +408,12 @@ Use this document to agree the boundaries and the first extraction candidates. N
 
 ### Step 2 — Core utilities prototype
 
-Extract and test the clearest cross-scene mechanisms:
+The first two cross-environment mechanisms are now implemented and validated:
 
-1. seeded random utilities with stable named sub-seeds;
-2. deterministic camera-path evaluation and a single-owner camera controller;
-3. small geometry/instancing helpers only where a common need and lifecycle are demonstrated across benchmark implementations.
+1. **Seeded randomness:** PR #26 extracts the original 32-bit LCG for Forest Valley; PR #31 adopts the same byte-identical utility in Medieval City. Both consumers pass six-frame before/after pixel comparisons.
+2. **Camera paths:** PR #27 centralises deterministic Catmull–Rom frame-to-pose evaluation and single-owner camera movement. Forest Valley and Medieval City pass six-frame pixel-identical comparisons; OrbitalHangar consumes the same evaluator.
 
-Keep the old implementations available until the new helpers pass comparison tests.
+Do not extract geometry or instancing wrappers until a common creation lifecycle and data contract are demonstrated across real consumers. Keep the environment-specific placement and geometry algorithms local.
 
 ### Step 3 — Validate across the three benchmarks
 
