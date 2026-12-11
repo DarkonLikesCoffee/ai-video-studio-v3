@@ -22,7 +22,7 @@ const createSurfacePair = (kind: SurfaceKind, repeat: [number, number]): Surface
   const size = 128;
   const colorData = new Uint8Array(size * size * 4);
   const bumpData = new Uint8Array(size * size * 4);
-  const stoneTones = [[153, 143, 125], [174, 162, 142], [137, 130, 116], [188, 176, 154]];
+  const stoneTones = [[194, 183, 162], [213, 201, 179], [178, 169, 151], [222, 209, 187]];
   const hash = (x: number, y: number, seed: number) => {
     const value = Math.sin(x * 127.1 + y * 311.7 + seed * 74.7) * 43758.5453;
     return value - Math.floor(value);
@@ -42,11 +42,11 @@ const createSurfacePair = (kind: SurfaceKind, repeat: [number, number]): Surface
         const mortar = localY < 2 || localX < 2;
         const tone = stoneTones[Math.floor(hash(Math.floor((x + rowShift) / 42), course, 71) * stoneTones.length)]!;
         const variation = (grain - 0.5) * 15 + broad * 13;
-        rgb = mortar ? [105 + grain * 15, 99 + grain * 14, 88 + grain * 13] : [tone[0] + variation, tone[1] + variation, tone[2] + variation];
+        rgb = mortar ? [139 + grain * 15, 132 + grain * 14, 117 + grain * 13] : [tone[0] + variation, tone[1] + variation, tone[2] + variation];
         relief = mortar ? 72 + grain * 14 : 130 + broad * 30 + (grain - 0.5) * 24;
       } else if (kind === "plaster") {
         const mottling = broad * 12 + (grain - 0.5) * 10;
-        rgb = [192 + mottling, 176 + mottling, 150 + mottling];
+        rgb = [226 + mottling, 218 + mottling, 198 + mottling];
         relief = 126 + broad * 19 + (grain - 0.5) * 13;
       } else if (kind === "roof") {
         const row = Math.floor(y / 16);
@@ -55,7 +55,7 @@ const createSurfacePair = (kind: SurfaceKind, repeat: [number, number]): Surface
         const joint = localY < 2 || localX < 2;
         const tileShade = Math.sin((localY / 16) * Math.PI) * 9;
         const variation = (grain - 0.5) * 16 + broad * 8;
-        rgb = joint ? [78 + grain * 13, 61 + grain * 11, 51 + grain * 10] : [155 + tileShade + variation, 84 + tileShade * 0.55 + variation * 0.6, 65 + tileShade * 0.45 + variation * 0.5];
+        rgb = joint ? [76 + grain * 13, 71 + grain * 11, 63 + grain * 10] : [202 + tileShade + variation, 194 + tileShade * 0.7 + variation * 0.6, 178 + tileShade * 0.55 + variation * 0.5];
         relief = joint ? 54 + grain * 12 : 142 + tileShade * 2 + broad * 18;
       } else {
         const pitted = Math.pow(grain, 3) * 30;
@@ -378,13 +378,13 @@ const MarketStall: React.FC<{x: number; z: number; color: string; phase: number}
   </group>;
 };
 
-const Fountain: React.FC = () => (
+const Fountain: React.FC<{materials: CityMaterials}> = ({materials}) => (
   <group position={[4.5, 0, -37]}>
-    <mesh position={[0, 0.35, 0]} castShadow receiveShadow><cylinderGeometry args={[2.65, 2.8, 0.7, 12]}/><meshStandardMaterial color="#9c927f" roughness={0.95}/></mesh>
-    <mesh position={[0, 0.74, 0]} castShadow><cylinderGeometry args={[2.4, 2.4, 0.12, 12]}/><meshStandardMaterial color="#b8ad98"/></mesh>
+    <mesh position={[0, 0.35, 0]} castShadow receiveShadow><cylinderGeometry args={[2.65, 2.8, 0.7, 12]}/><meshStandardMaterial color="#ffffff" map={materials.masonry.map} bumpMap={materials.masonry.bump} bumpScale={0.045} roughness={0.95}/></mesh>
+    <mesh position={[0, 0.74, 0]} castShadow><cylinderGeometry args={[2.4, 2.4, 0.12, 12]}/><meshStandardMaterial color="#ffffff" map={materials.masonry.map} bumpMap={materials.masonry.bump} bumpScale={0.035}/></mesh>
     <mesh position={[0, 0.82, 0]}><cylinderGeometry args={[2.18, 2.18, 0.08, 16]}/><meshStandardMaterial color="#6f8989" roughness={0.28} metalness={0.12}/></mesh>
-    <mesh position={[0, 1.35, 0]} castShadow><cylinderGeometry args={[0.55, 0.8, 1.15, 8]}/><meshStandardMaterial color="#a79c88"/></mesh>
-    <mesh position={[0, 2.0, 0]}><cylinderGeometry args={[0.85, 0.95, 0.22, 10]}/><meshStandardMaterial color="#c3b8a2"/></mesh>
+    <mesh position={[0, 1.35, 0]} castShadow><cylinderGeometry args={[0.55, 0.8, 1.15, 8]}/><meshStandardMaterial color="#ffffff" map={materials.masonry.map} bumpMap={materials.masonry.bump} bumpScale={0.04}/></mesh>
+    <mesh position={[0, 2.0, 0]}><cylinderGeometry args={[0.85, 0.95, 0.22, 10]}/><meshStandardMaterial color="#ffffff" map={materials.masonry.map} bumpMap={materials.masonry.bump} bumpScale={0.035}/></mesh>
     <mesh position={[0, 2.4, 0]}><sphereGeometry args={[0.24, 10, 8]}/><meshStandardMaterial color="#6f8989" roughness={0.24}/></mesh>
   </group>
 );
@@ -541,7 +541,7 @@ const Street: React.FC<{materials: CityMaterials}> = ({materials}) => {
       }
     }
     const geometry = new THREE.CylinderGeometry(0.30, 0.34, 0.055, 9, 1, false);
-    const material = new THREE.MeshStandardMaterial({color: "#ffffff", map: materials.cobble.map, bumpMap: materials.cobble.bump, bumpScale: 0.012, roughness: 0.94});
+    const material = new THREE.MeshStandardMaterial({color: "#ffffff", bumpMap: materials.cobble.bump, bumpScale: 0.012, roughness: 0.94});
     const mesh = new THREE.InstancedMesh(geometry, material, placements.length);
     mesh.name = "MedievalCityCobblestones";
     mesh.receiveShadow = true;
@@ -641,7 +641,7 @@ const CityWorld: React.FC = () => {
     {houses.map((house, i) => <House key={i} house={house} materials={materials}/>)}
     <MarketStall x={-18} z={-39} color="#8b4639" phase={0.4}/>
     <MarketStall x={22} z={-40} color="#ad8c4e" phase={1.3}/>
-    <Fountain/>
+    <Fountain materials={materials}/>
     <Cathedral materials={materials}/>
     <CameraMove/>
   </ThreeScene>;
