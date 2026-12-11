@@ -282,7 +282,7 @@ The first recipe contract is implemented in `src/shared/scene-recipe/types.ts` a
 
 The validator accepts untrusted input, checks nested values and camera control points, enforces profile/domain compatibility, and rejects unknown properties. Example recipes include the real camera control points and timeline values from the three benchmark compositions.
 
-**Scope limit:** the schema validates configuration shape; it does not parse natural language, load assets or generate source code. PR #30 adds the first adapter for OrbitalHangar only: it accepts the industrial profile, fixed 30 FPS / 450-frame / 1920×1080 output, and a camera-path override. It rejects seed overrides because this composition has no seed-driven variation. Forest Valley and Medieval City still own their settings and do not yet consume recipes. Unsupported controls must be surfaced rather than silently ignored.
+**Scope limit:** the schema validates configuration shape; it does not parse natural language, load assets or generate source code. PR #30 adds the first adapter for OrbitalHangar; PR #32 adds a second for Medieval City. Both accept their own domain/profile, enforce fixed 30 FPS / 450-frame / 1920×1080 settings, and allow camera-path overrides. Both currently reject seed overrides: OrbitalHangar has no seed-driven variation, while Medieval City retains its fixed procedural seeds. Forest Valley remains the only benchmark not yet wired to consume recipes. Unsupported controls must be surfaced rather than silently ignored.
 
 ## 6. Proposed repository structure
 
@@ -433,9 +433,9 @@ Use the result to identify the next untested capability. Prefer a fourth benchma
 
 ### Step 6 — Prompt-to-scene prototype
 
-The versioned, validated `SceneRecipe` contract is implemented in PR #29. The first adapter is implemented in PR #30: OrbitalHangar consumes the recipe's camera path, while unsupported profile, timeline, output and seed controls are rejected. The default OrbitalHangar output passed a seven-frame, pixel-identical replay against its frozen round-3 baseline.
+The versioned, validated `SceneRecipe` contract is implemented in PR #29. PR #30 adds the first adapter: OrbitalHangar consumes the recipe's camera path, while unsupported profile, timeline, output and seed controls are rejected. Its default output passed a seven-frame, pixel-identical replay against the frozen round-3 baseline. PR #32 adds the second adapter: Medieval City consumes its canonical recipe and optional camera-path overrides, rejects unsupported timeline/output settings and seed overrides, and passes a six-frame pixel-identical replay against the frozen round-21 baseline.
 
-The next increment is to add adapters for the other supported profiles, one environment at a time. Each adapter must declare which recipe fields it supports and return validation issues for unsupported controls. Only after more than one adapter demonstrates a stable contract should natural-language prompts be mapped to recipes. The prompt layer must never generate arbitrary executable source.
+The next increment is the Forest Valley adapter. Each adapter must declare which recipe fields it supports and return validation issues for unsupported controls. Forest Valley's deterministic generation should not accept a seed override until named sub-seed semantics are defined and tested. Only after all three materially different environments consume the recipe contract should natural-language prompts be mapped to recipes. The prompt layer must never generate arbitrary executable source.
 
 ## 10. Explicit non-goals
 
@@ -452,10 +452,8 @@ This specification does not propose:
 
 ## 11. Decisions to resolve before implementation
 
-1. Which environment adapter should consume the initial SceneRecipe contract first?
-2. Should environment capabilities return React Three Fiber elements, Three.js objects, typed placement data, or a deliberate combination? Prefer data/geometry separation where it improves determinism and testing.
-3. What baseline metrics can the current render pipeline expose reliably for draw calls, geometry and render time?
-4. Which environment adapter should consume the initial SceneRecipe contract first?
+1. Should environment capabilities return React Three Fiber elements, Three.js objects, typed placement data, or a deliberate combination? Prefer data/geometry separation where it improves determinism and testing.
+2. What baseline metrics can the current render pipeline expose reliably for draw calls, geometry and render time?
 
 These are implementation decisions. They do not block the architectural direction above.
 
