@@ -82,3 +82,5 @@ export const sceneRecipeExamples = [
     },
   },
 ] as const satisfies readonly SceneRecipe[];
+
+export const orbitalHangarRecipe = sceneRecipeExamples[2];
