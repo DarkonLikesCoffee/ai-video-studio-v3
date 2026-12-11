@@ -1,5 +1,5 @@
 composition=MedievalCity
 frames=0,90,180,270,360,449
-round=16
+round=17
 final=false
-# continuous terrain, embedded paving and seamless procedural sky clouds
+# coherent cobble surface, cathedral gable repair and softened shadows
