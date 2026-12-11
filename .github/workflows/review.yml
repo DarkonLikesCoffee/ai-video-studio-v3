@@ -70,7 +70,9 @@ jobs:
         env:
           REVIEW_ROUND: ${{ steps.inputs.outputs.round }}
         run: npm run still -- "${{ steps.inputs.outputs.composition }}" "${{ steps.inputs.outputs.frames }}"
-      - name: Render contact sheet (swangle)
+      - name: Render contact sheet from existing review frames
+        env:
+          REVIEW_ROUND: ${{ steps.inputs.outputs.round }}
         run: npm run sheet -- "${{ steps.inputs.outputs.composition }}"
       - name: Render final MP4 (swangle), when requested
         if: steps.inputs.outputs.final == 'true'
