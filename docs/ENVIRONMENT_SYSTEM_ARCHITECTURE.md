@@ -73,7 +73,7 @@ The 21-round review history documents useful lessons about architecture readabil
 
 ### 2.3 OrbitalHangar
 
-Primary implementation: `src/compositions/orbital-hangar/scenes/HangarWorld.tsx` on `review/orbital-hangar` (the third benchmark PR is being prepared).
+Primary implementation: `src/compositions/orbital-hangar/scenes/HangarWorld.tsx` on `review/orbital-hangar` (PR #28).
 
 The scene is an enclosed orbital maintenance bay built with Three.js r180/WebGL. It contains a large cargo shuttle, repeated structural ribs and wall panels, emissive floor and wall strips, a segmented blast door, two articulated service arms, an overhead gantry, atmospheric fog and an animated diagnostic HUD.
 
@@ -83,7 +83,7 @@ Notable implementation details:
 - The shuttle and industrial machinery are authored as environment-specific geometry, not as generic asset or building generators.
 - Shuttle hover, service-arm movement, crane travel, warning beacons, HUD telemetry and camera motion are derived from the Remotion frame.
 - The camera consumes the shared `createCameraPath` / `evaluateCameraPath` API from PR #27.
-- Three visual review rounds were completed; the seven selected 1920×1080 checkpoints and contact sheet passed on round 3. The final 15-second MP4 render is a separate pending validation item.
+- Three visual review rounds were completed; the seven selected 1920×1080 checkpoints and contact sheet passed on round 3. The final 15-second MP4 render succeeded in workflow run 367; the encoded H.264 file is 1920×1080 at 30 fps, 450 frames, and took 313.77 seconds to render.
 
 **Assessment:** adds evidence for enclosed hard-surface environments, modular structural repetition, emissive interior lighting, machinery animation and vehicle-focused camera movement. It does not validate natural surface sampling or urban building-layout generation. Hangar structure and vehicle design remain local to this composition.
 
@@ -409,7 +409,7 @@ Develop natural and architectural capabilities separately. Extract the terrain/v
 
 ### Step 5 — Third benchmark: prototype completed
 
-OrbitalHangar is the third benchmark, chosen to test an enclosed industrial interior rather than another outdoor or urban environment. Three visual review rounds are recorded on `review/orbital-hangar`; round 3 passed the selected still-frame review and `npm run check`. The final 15-second MP4 render is still being validated.
+OrbitalHangar is the third benchmark, chosen to test an enclosed industrial interior rather than another outdoor or urban environment. Three visual review rounds are recorded on `review/orbital-hangar`; round 3 passed the selected still-frame review and `npm run check`. The final 15-second MP4 render also succeeded (run 367; measured render time 313.77 seconds).
 
 The benchmark adds evidence for hard-surface structural modules, emissive interior lighting, machinery motion and camera reuse. It does not yet justify a general instancing wrapper: the composition-local batch builder is deliberately not extracted into the shared core.
 
