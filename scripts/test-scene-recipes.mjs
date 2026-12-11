@@ -2,6 +2,9 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import {sceneRecipeExamples} from "../src/shared/scene-recipe/examples.ts";
 import {validateSceneRecipe} from "../src/shared/scene-recipe/validate.ts";
+import {adaptForestValleyRecipe} from "../src/compositions/procedural-forest-valley/recipe-adapter.ts";
+import {adaptMedievalCityRecipe} from "../src/compositions/medieval-city/recipe-adapter.ts";
+import {adaptOrbitalHangarRecipe} from "../src/compositions/orbital-hangar/recipe-adapter.ts";
 
 test("all three benchmark recipe examples validate", () => {
   for (const recipe of sceneRecipeExamples) {
@@ -72,5 +75,27 @@ test("rejects unknown top-level properties rather than silently accepting them",
   assert.equal(result.success, false);
   if (!result.success) {
     assert.ok(result.issues.some(issue => issue.path === "executable"));
+  }
+});
+
+test("each environment adapter accepts its matching canonical recipe", () => {
+  assert.equal(adaptForestValleyRecipe(sceneRecipeExamples[0]).success, true);
+  assert.equal(adaptMedievalCityRecipe(sceneRecipeExamples[1]).success, true);
+  assert.equal(adaptOrbitalHangarRecipe(sceneRecipeExamples[2]).success, true);
+});
+
+test("environment adapters reject recipes for another profile", () => {
+  assert.equal(adaptForestValleyRecipe(sceneRecipeExamples[1]).success, false);
+  assert.equal(adaptMedievalCityRecipe(sceneRecipeExamples[2]).success, false);
+  assert.equal(adaptOrbitalHangarRecipe(sceneRecipeExamples[0]).success, false);
+});
+
+test("environment adapters reject unsupported seed overrides", () => {
+  for (const [adapter, recipe] of [
+    [adaptForestValleyRecipe, sceneRecipeExamples[0]],
+    [adaptMedievalCityRecipe, sceneRecipeExamples[1]],
+    [adaptOrbitalHangarRecipe, sceneRecipeExamples[2]],
+  ]) {
+    assert.equal(adapter({...recipe, seed: 123}).success, false);
   }
 });
