@@ -1,5 +1,5 @@
 composition=MedievalCity
 frames=0,90,180,270,360,449
-round=15
+round=16
 final=false
-# rerender after lighting balance correction
+# continuous terrain, embedded paving and seamless procedural sky clouds
