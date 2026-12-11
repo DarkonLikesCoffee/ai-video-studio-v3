@@ -55,3 +55,15 @@
 - **Texture handling:** albedo textures use SRGBColorSpace; bump textures remain non-colour data. Texture generation is seeded and occurs once, not per Remotion frame.
 - **Composition:** preserve the existing ground, cathedral gable trim, fountain placement, camera path, and sky treatment.
 - **Review:** compare frames 0, 90, 180, 270, 360 and 449 for texture scale, tiling, colour balance, excessive bump, roof readability and distance from the camera.
+
+
+# Round 20 — architectural variety and façade detailing
+
+- **Style:** retain stylized architectural realism; preserve the medieval town's established silhouette, street-to-square reveal, cathedral, fountain, sky, materials and camera path.
+- **Architecture:** make foreground and middle-distance townhouses read as distinct buildings through restrained differences in roof pitch, chimney placement, stone corner quoins, base courses and façade framing.
+- **Façade detailing:** add shallow stone window sills/lintels and coherent doorway surrounds. Keep details aligned to openings and avoid oversized trim, cross-bracing or decorative clutter.
+- **Timber buildings:** use slimmer, structurally plausible horizontal and vertical framing integrated around windows; avoid broad X-shaped braces or oversized beams.
+- **Roof silhouettes:** subtly increase pitch on narrow houses and give chimneys a consistent position on the roof mass so they read as functional stacks rather than floating props.
+- **Performance and determinism:** use simple geometry, seeded placement and no per-frame allocation.
+- **Do not:** change ground footprint, paving, fountain location, cathedral massing/gable repair, skyline layout, lighting rig, sky shader or camera path.
+- **Review gates:** `npm run check`; WebGL render frames 0, 90, 180, 270, 360 and 449; inspect the contact sheet for readable building silhouettes, aligned opening surrounds, coherent timber framing, grounded chimneys, material continuity and unchanged camera composition.
