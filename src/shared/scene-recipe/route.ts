@@ -1,4 +1,4 @@
-import {validateSceneRecipe} from "./validate";
+import {validateSceneRecipe} from "./validate.ts";
 import type {SceneRecipe, SceneRecipeIssue} from "./types";
 
 export type SceneRecipeRouteResult =
