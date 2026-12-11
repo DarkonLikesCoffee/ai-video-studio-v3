@@ -24,6 +24,7 @@ The workflow does not generate AI image descriptions. If a FRAME description is 
 ## npm scripts
 
 - `npm run check` — run the TypeScript check.
+- `npm run test:recipes` — validate the declarative scene-recipe contract with the built-in Node test runner.
 - `npm run still -- <id> <frames>` — render selected frames.
 - `npm run sheet -- <id>` — create a contact sheet.
 - `npm run render -- <id>` — render the composition to MP4.
