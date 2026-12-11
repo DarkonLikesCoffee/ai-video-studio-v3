@@ -27,3 +27,29 @@ Correction before sign-off:
 - Add a soft, non-shadow-casting frontal directional fill.
 - Increase hemisphere illumination and add a restrained warm ambient contribution.
 - Retain the warm directional sun key and the cool fill so the scene keeps directional shadows without reducing the church to a silhouette.
+
+
+## Round 15 visual review
+
+The balanced rerender passed TypeScript, rendered the six still frames and generated the contact sheet. The sky and cloud GLSL shaders compiled in the CI WebGL renderer.
+
+### Improvements
+- The sky now has a stronger blue zenith and warm amber/peach horizon, with a broad solar aureole behind the cathedral.
+- The sun disc reads clearly during the plaza reveal (especially around frames 270–360); it is naturally occluded by roofs/towers earlier and later in the camera move.
+- The clouds have larger, softer billow shapes and subtle frame-driven drift. They remain stylized shader clouds rather than volumetric weather.
+- Disabling the shared default light rig stopped the image from looking uniformly washed out. The warm directional key, cool fill and soft frontal fill give the stone a late-afternoon colour contrast.
+- Shadow maps remain stable, with the plaza receiving directional shadows from buildings and the market props.
+
+### Remaining limitations
+1. The shadows are intentionally directional but still fairly hard and dark, especially on the left-hand street façades. A later refinement could soften shadow edges without flattening the sunlight.
+2. The cloud layers are broad, translucent shader cards viewed from the camera rather than volumetric 3D cloud masses. They add sky texture and movement, but should remain restrained.
+3. At the final frame 449 the foreground fountain is still partially cut by the bottom edge. The frame around 360 is more balanced; this is a residual camera composition issue, not an atmosphere issue.
+
+## Technical result
+
+- npm ci: passed.
+- npm run check / TypeScript validation: passed.
+- GLSL sky, cloud, sun-glow and horizon-haze shaders compiled in the CI WebGL renderer.
+- Six requested still frames: rendered successfully.
+- Contact sheet: rendered successfully.
+- No final MP4 was requested in this review round.
