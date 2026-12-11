@@ -196,24 +196,63 @@ const House: React.FC<{house: HouseData; materials: CityMaterials}> = ({house, m
     }
   }
   const timber = house.archetype === "merchant" || (house.archetype === "shop" && house.seed % 2 === 0);
+  const stoneTrim = house.archetype === "stone";
+  const openingZ = house.depth / 2 + 0.16;
+  const facadeY = house.height * 0.5;
+  const pilasterXs = [-house.width / 2 + 0.16, house.width / 2 - 0.16];
+  const sillYs = Array.from({length: house.floors}, (_, floor) => 0.92 + floor * floorH);
+  const accent = stoneTrim ? "#776f63" : "#7c604b";
   return <group position={[house.x, 0, house.z]} rotation={[0, house.side === 1 ? -Math.PI / 2 : Math.PI / 2, 0]}>
     <mesh position={[0, 0.045, 0]} castShadow receiveShadow><boxGeometry args={[house.width + 0.7, 0.19, house.depth + 0.7]}/><meshStandardMaterial color="#8f8574" roughness={1}/></mesh>
-    <mesh position={[0, house.height / 2, 0]} castShadow receiveShadow><boxGeometry args={[house.width, house.height, house.depth]}/><meshStandardMaterial color={house.wall} map={house.archetype === "stone" ? materials.masonry.map : materials.plaster.map} bumpMap={house.archetype === "stone" ? materials.masonry.bump : materials.plaster.bump} bumpScale={house.archetype === "stone" ? 0.055 : 0.018} roughness={0.96}/></mesh>
+    <mesh position={[0, house.height / 2, 0]} castShadow receiveShadow><boxGeometry args={[house.width, house.height, house.depth]}/><meshStandardMaterial color={house.wall} map={stoneTrim ? materials.masonry.map : materials.plaster.map} bumpMap={stoneTrim ? materials.masonry.bump : materials.plaster.bump} bumpScale={stoneTrim ? 0.055 : 0.018} roughness={0.96}/></mesh>
+
+    {/* A restrained base course and corner quoins give each façade a grounded edge. */}
+    <mesh position={[0, 0.62, openingZ - 0.02]} castShadow><boxGeometry args={[house.width + 0.12, 0.24, 0.22]}/><meshStandardMaterial color={stoneTrim ? "#777064" : "#9b8b74"} roughness={0.96}/></mesh>
+    {pilasterXs.map((x, index) => <group key={index} position={[x, 0, openingZ - 0.035]}>
+      {Array.from({length: Math.max(3, Math.floor(house.height / 1.15))}, (_, block) => (
+        <mesh key={block} position={[0, 0.95 + block * 1.15, 0]} castShadow>
+          <boxGeometry args={[0.34, 0.88, 0.18]}/>
+          <meshStandardMaterial color={block % 2 === 0 ? "#b8aa94" : "#9e927f"} roughness={1}/>
+        </mesh>
+      ))}
+    </group>)}
+
     {house.archetype === "stone" && <mesh position={[0, house.height * 0.52, house.depth / 2 + 0.13]}><boxGeometry args={[house.width + 0.22, 0.16, 0.18]}/><meshStandardMaterial color="#81796d"/></mesh>}
     <mesh position={[0, 0.42, house.depth / 2 + 0.08]}><boxGeometry args={[house.width + 0.2, 0.84, 0.22]}/><meshStandardMaterial color="#82796b" roughness={1}/></mesh>
+
+    {/* Window sills and lintel courses add depth without making the openings oversized. */}
+    {sillYs.map((y, index) => <mesh key={index} position={[0, y, openingZ + 0.015]} castShadow>
+      <boxGeometry args={[house.width * 0.9, 0.10, 0.13]}/>
+      <meshStandardMaterial color={index % 2 === 0 ? "#b8aa94" : "#918574"} roughness={0.96}/>
+    </mesh>)}
     {windows.map((w, i) => <Window key={i} {...w}/>)}
-    <mesh position={[0, 1.1, house.depth / 2 + 0.13]}><boxGeometry args={[1.08, 2.05, 0.2]}/><meshStandardMaterial color="#49372b"/></mesh>
-    <mesh position={[0, 2.16, house.depth / 2 + 0.24]}><boxGeometry args={[1.28, 0.14, 0.26]}/><meshStandardMaterial color="#6e5a46"/></mesh>
+
+    {/* The doorway is framed as an actual entrance rather than a dark rectangle. */}
+    <mesh position={[0, 1.1, openingZ + 0.035]}><boxGeometry args={[1.08, 2.05, 0.12]}/><meshStandardMaterial color="#49372b"/></mesh>
+    {[-0.62, 0.62].map((x) => <mesh key={x} position={[x, 1.16, openingZ + 0.12]} castShadow>
+      <boxGeometry args={[0.16, 2.3, 0.22]}/>
+      <meshStandardMaterial color={accent} roughness={0.92}/>
+    </mesh>)}
+    <mesh position={[0, 2.31, openingZ + 0.12]} castShadow><boxGeometry args={[1.42, 0.18, 0.22]}/><meshStandardMaterial color={accent} roughness={0.92}/></mesh>
+    <mesh position={[0, 0.16, openingZ + 0.18]}><boxGeometry args={[1.5, 0.16, 0.38]}/><meshStandardMaterial color="#c0b49e" roughness={1}/></mesh>
+
     {timber && <group>
       <mesh position={[0, house.height * 0.34, house.depth / 2 + 0.11]}><boxGeometry args={[house.width + 0.12, 0.13, 0.14]}/><meshStandardMaterial color={palette.timber}/></mesh>
       <mesh position={[0, house.height * 0.69, house.depth / 2 + 0.11]}><boxGeometry args={[house.width + 0.12, 0.13, 0.14]}/><meshStandardMaterial color={palette.timber}/></mesh>
       {[-1, 1].map(s => <mesh key={s} position={[s * (house.width / 2 - 0.12), house.height / 2, house.depth / 2 + 0.12]}><boxGeometry args={[0.14, house.height, 0.14]}/><meshStandardMaterial color={palette.timber}/></mesh>)}
+      {windows.map((w, i) => <mesh key={i} position={[w.x, w.y + 0.72, house.depth / 2 + 0.15]}><boxGeometry args={[1.12, 0.09, 0.12]}/><meshStandardMaterial color={palette.timber}/></mesh>)}
     </group>}
+
     <group position={[0, house.height, 0]}>
-      <GableRoof width={house.width + 0.8} depth={house.depth + 0.8} height={house.width * 0.34} color={house.roof} surface={materials.roof}/>
-      <mesh position={[0, house.width * 0.34 + 0.08, 0]}><boxGeometry args={[0.16, 0.16, house.depth + 0.9]}/><meshStandardMaterial color="#53463a"/></mesh>
+      <GableRoof width={house.width + 0.8} depth={house.depth + 0.8} height={house.width * (house.archetype === "narrow" ? 0.43 : 0.34)} color={house.roof} surface={materials.roof}/>
+      <mesh position={[0, house.width * (house.archetype === "narrow" ? 0.43 : 0.34) + 0.08, 0]}><boxGeometry args={[0.16, 0.16, house.depth + 0.9]}/><meshStandardMaterial color="#53463a"/></mesh>
     </group>
-    <mesh position={[house.width * 0.34, house.height + house.width * 0.17, -house.depth * 0.18]}><boxGeometry args={[0.62, 1.8, 0.62]}/><meshStandardMaterial color="#85796b"/></mesh>
+    {/* Chimneys now sit on the roof ridge, with restrained width and visible stack height. */}
+    <group position={[house.width * 0.30, house.height + house.width * (house.archetype === "narrow" ? 0.43 : 0.34) * 0.62, -house.depth * 0.18]}>
+      <mesh position={[0, 0.65, 0]} castShadow><boxGeometry args={[0.52, 1.5, 0.56]}/><meshStandardMaterial color="#8d8070" map={materials.masonry.map} bumpMap={materials.masonry.bump} bumpScale={0.025} roughness={1}/></mesh>
+      <mesh position={[0, 1.43, 0]}><boxGeometry args={[0.68, 0.12, 0.72]}/><meshStandardMaterial color="#665d52" roughness={1}/></mesh>
+      <mesh position={[0, 1.52, 0]}><boxGeometry args={[0.38, 0.08, 0.42]}/><meshStandardMaterial color="#4d4942"/></mesh>
+    </group>
     {house.archetype === "merchant" && <group position={[0, Math.min(house.height - 0.5, house.height * 0.68), house.depth / 2 + 0.6]}>
       <mesh position={[0, 0, 0.28]}><boxGeometry args={[1.9, 0.14, 0.65]}/><meshStandardMaterial color="#76533b"/></mesh>
       {[-0.82, 0.82].map(s => <mesh key={s} position={[s, -0.38, 0.52]}><boxGeometry args={[0.1, 0.78, 0.1]}/><meshStandardMaterial color="#49382d"/></mesh>)}
