@@ -1,5 +1,9 @@
 import assert from "node:assert/strict";
 import test from "node:test";
+import {spawnSync} from "node:child_process";
+import {mkdtemp, readFile, rm, writeFile} from "node:fs/promises";
+import {tmpdir} from "node:os";
+import {join} from "node:path";
 import {forestValleyRecipe, medievalCityRecipe, orbitalHangarRecipe, sceneRecipeExamples} from "../src/shared/scene-recipe/examples.ts";
 import {adaptForestValleyRecipe} from "../src/compositions/procedural-forest-valley/recipe-adapter.ts";
 import {adaptMedievalCityRecipe} from "../src/compositions/medieval-city/recipe-adapter.ts";
@@ -316,5 +320,37 @@ test("scene recipe plan assembly rejects malformed camera paths", () => {
   if (!result.success) {
     assert.ok(result.issues.some(issue => issue.path === "cameraPath.positionPoints"));
     assert.ok(result.issues.some(issue => issue.path === "cameraPath.easing"));
+  }
+});
+
+
+test("recipe assembly CLI writes validated Remotion props", async () => {
+  const directory = await mkdtemp(join(tmpdir(), "scene-recipe-plan-"));
+  const inputPath = join(directory, "plan.json");
+  const outputPath = join(directory, "props.json");
+
+  try {
+    await writeFile(inputPath, JSON.stringify({
+      prompt: "A slow approach toward a medieval cathedral.",
+      plan: {
+        schemaVersion: 1,
+        title: "Cathedral Approach",
+        environment: {domain: "architectural", profile: "medieval-city"},
+      },
+    }), "utf8");
+
+    const result = spawnSync(
+      process.execPath,
+      ["--experimental-strip-types", "scripts/assemble-scene-recipe.mjs", inputPath, outputPath],
+      {encoding: "utf8"},
+    );
+
+    assert.equal(result.status, 0, result.stderr);
+    const props = JSON.parse(await readFile(outputPath, "utf8"));
+    assert.equal(props.recipe.environment.profile, "medieval-city");
+    assert.equal(props.recipe.prompt, "A slow approach toward a medieval cathedral.");
+    assert.equal(props.recipe.timeline.durationInFrames, 450);
+  } finally {
+    await rm(directory, {recursive: true, force: true});
   }
 });
