@@ -4,7 +4,7 @@ import {
   type QuaterniusAnimation,
   type QuaterniusOutfitId,
   type QuaterniusCharacterConfig,
-} from "./quaternius/catalog";
+} from "./quaternius/catalog.ts";
 
 export const CHARACTER_PLACEMENTS = [
   "foreground-left",
