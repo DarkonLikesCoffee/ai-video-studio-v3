@@ -1,5 +1,5 @@
 import type {CameraPathDefinition} from "../three/core/camera-path";
-import type {CharacterSystemSelection} from "../characters/recipe";
+import type {CharacterSystemSelection} from "../characters/recipe.ts";
 
 export type EnvironmentSelection =
   | {domain: "natural"; profile: "forest-valley"}
