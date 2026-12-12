@@ -694,5 +694,5 @@ export const MedievalCity: React.FC<MedievalCityProps> = ({recipe = medievalCity
     const details = adapted.issues.map(issue => `${issue.path}: ${issue.message}`).join("\\n");
     throw new Error(`Invalid Medieval City recipe:\\n${details}`);
   }
-  return <CityWorld cameraPath={adapted.value.cameraPath}/>;
+  return <CityWorld cameraPath={adapted.value.cameraPath} characters={adapted.value.characters}/>;
 };
