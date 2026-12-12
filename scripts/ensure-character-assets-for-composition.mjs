@@ -35,7 +35,7 @@ const files = await sourceFiles(compositionDirectory);
 let usesQuaternius = false;
 for (const file of files) {
   const source = await readFile(file, "utf8");
-  if (source.includes("shared/characters/quaternius") || source.includes("QuaterniusCharacter")) {
+  if (source.includes("shared/characters/quaternius") || source.includes("QuaterniusCharacter") || source.includes("RecipeCharacterCast")) {
     usesQuaternius = true;
     break;
   }
