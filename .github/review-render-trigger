@@ -1,5 +1,4 @@
-composition=MedievalCity
-frames=0,90,180,270,360,449
-round=21
+composition=QuaterniusCharacterShowcase
+frames=0,30,90,150,240,330,419
+round=3
 final=true
-# final cinematic polish and full MP4 review — reduce side-window geometry overhead
