@@ -42,7 +42,7 @@ const placements: Record<CharacterSceneProfile, Record<CharacterPlacement, Trans
 
 /** Renders declarative cast entries inside the active environment's Three.js scene. */
 export const RecipeCharacterCast: React.FC<{
-  characters?: readonly CharacterSystemSelection[];
+  characters?: readonly CharacterSystemSelection[] | undefined;
   profile: CharacterSceneProfile;
 }> = ({characters = [], profile}) => (
   <>
