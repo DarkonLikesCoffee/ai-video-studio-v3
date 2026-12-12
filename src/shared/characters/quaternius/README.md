@@ -14,7 +14,7 @@ The GLB assets are fetched on demand by `scripts/ensure-quaternius-assets.mjs` a
 
 The pinned source is a public mirror in `LuanDucate/Ducz.CharacterCreator`; only its Quaternius GLB model files are downloaded. No Ducz Character Creator source code is copied into this repository.
 
-The setup script runs automatically for the `QuaterniusCharacterShowcase` still, sheet and MP4 render commands. It can also be run manually with:
+The render scripts inspect the selected composition's source folder. When it imports the Quaternius provider, they automatically fetch the pinned model assets before rendering. Other compositions do not download them. The asset setup can also be run manually with:
 
 ```bash
 node scripts/ensure-quaternius-assets.mjs
