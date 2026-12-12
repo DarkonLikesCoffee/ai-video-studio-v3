@@ -41,24 +41,21 @@ const Arm: React.FC<{
 }> = ({side, curl, hammer, showWeight}) => {
   const forearmAngle = side * (0.06 - curl * 2.42);
   return (
-    <group position={[side * 0.34, 1.90, 0.27]}>
-      {/* Upper arm grows out of the shoulder line as one tapered form. */}
-      <mesh position={[side * 0.09, -0.27, 0.015]} rotation={[0, 0, side * 0.30]}>
-        <capsuleGeometry args={[0.14, 0.46, 8, 20, 4]} />
+    <group position={[side * 0.30, 1.90, 0.24]}>
+      {/* The upper-arm capsule starts inside the broad shoulder/chest silhouette. */}
+      <mesh position={[side * 0.07, -0.27, 0.015]} rotation={[0, 0, side * 0.30]}>
+        <capsuleGeometry args={[0.15, 0.46, 8, 20, 4]} />
         <meshStandardMaterial color={SKIN} roughness={0.66} />
       </mesh>
-      <mesh position={[side * 0.235, -0.585, 0.035]}>
-        <sphereGeometry args={[0.102, 18, 14]} />
+      {/* A softly elongated joint hides the overlap between the two arm segments. */}
+      <mesh position={[side * 0.215, -0.585, 0.065]} scale={[1, 1.12, 0.96]}>
+        <sphereGeometry args={[0.105, 20, 16]} />
         <meshStandardMaterial color={SKIN} roughness={0.66} />
       </mesh>
-      <group position={[side * 0.235, -0.59, 0.105]} rotation={[0, 0, forearmAngle]}>
+      <group position={[side * 0.215, -0.59, 0.105]} rotation={[0, 0, forearmAngle]}>
         <mesh position={[0, -0.285, 0]}>
           <capsuleGeometry args={[0.102, 0.38, 8, 18, 4]} />
           <meshStandardMaterial color={SKIN} roughness={0.66} />
-        </mesh>
-        <mesh position={[0, -0.51, 0]}>
-          <cylinderGeometry args={[0.102, 0.102, 0.055, 16]} />
-          <meshStandardMaterial color="#263238" roughness={0.75} />
         </mesh>
         <group position={[0, -0.64, 0.02]}>
           {showWeight ? <Dumbbell hammer={hammer} /> : null}
@@ -128,16 +125,11 @@ const Trainer: React.FC<{mode: BicepsRoutineMode; frame: number; fps: number}> =
         </group>
       ))}
 
-      {/* Athletic torso: overlapping rounded forms create a tapered chest and waist. */}
-      <mesh position={[0, 1.40, 0]} scale={[0.38, 0.61, 0.235]}>
-        <sphereGeometry args={[1, 28, 22]} />
+      {/* One continuous tapered torso volume; shoulder width flows into the waist. */}
+      <mesh position={[0, 1.43, 0]} scale={[0.40, 0.68, 0.24]}>
+        <sphereGeometry args={[1, 32, 24]} />
         <meshStandardMaterial color={SHIRT} roughness={0.76} />
       </mesh>
-      <mesh position={[0, 1.67, 0.015]} scale={[0.41, 0.35, 0.245]}>
-        <sphereGeometry args={[1, 24, 18]} />
-        <meshStandardMaterial color={SHIRT} roughness={0.76} />
-      </mesh>
-      {/* One continuous chest form; no separate pectoral pads. */}
       <mesh position={[0, 1.97, 0]}>
         <cylinderGeometry args={[0.145, 0.15, 0.25, 16]} />
         <meshStandardMaterial color={SKIN} roughness={0.68} />
@@ -342,8 +334,8 @@ const RoutineOverlay: React.FC<{mode: BicepsRoutineMode; frame: number}> = ({mod
     position: "absolute",
     left: 58,
     right: 58,
-    bottom: 470,
-    padding: "22px 26px 24px",
+    bottom: 300,
+    padding: "20px 24px 21px",
     borderRadius: 22,
     background: "rgba(5, 14, 18, .91)",
     border: "1px solid rgba(201,255,95,.46)",
@@ -352,7 +344,7 @@ const RoutineOverlay: React.FC<{mode: BicepsRoutineMode; frame: number}> = ({mod
   };
   const isCurl = mode === "curl";
   const isHammer = mode === "hammer";
-  const rep = Math.min(3, Math.floor(frame / 120) + 1);
+  const rep = Math.min(3, Math.floor(frame / 92) + 1);
   const cueTitle = isCurl ? "ELBOWS STAY CLOSE" : "THUMBS UP · PALMS IN";
   const cueSub = isCurl
     ? "Curl smoothly. Keep wrists straight. Lower slowly."
