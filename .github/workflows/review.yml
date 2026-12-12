@@ -73,6 +73,9 @@ jobs:
             --model-dir "$HOME/.cache/ai-video-studio/kokoro-v1.0" \
             --audio-output "$AUDIO_OUTPUT" \
             --alignment-output "$ALIGNMENT_OUTPUT"
+      - name: Generate original workout music bed
+        if: steps.inputs.outputs.composition == 'BicepsRoutine'
+        run: python scripts/generate-biceps-bed.py --output public/audio/biceps-routine-bed.wav --duration 32
       - uses: actions/setup-node@v4
         with:
           node-version: 22

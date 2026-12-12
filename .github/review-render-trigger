@@ -1,5 +1,5 @@
 composition=BicepsRoutine
-frames=0,90,180,270,360,450,540,630,720,810,900,990,1079,1169
-round=3
-final=true
-# final full TikTok MP4 render after second visual review and portrait camera correction
+frames=0,60,105,180,270,360,450,540,630,720,840,959
+round=4
+final=false
+# visual improvement pass: articulated trainer, closer 3/4 exercise shots, cleaner text layout and music bed

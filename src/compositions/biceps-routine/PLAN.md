@@ -1,34 +1,31 @@
 # Biceps Routine — TikTok vertical explainer
 
-**Format:** 39 seconds, 1080×1920, 30 fps, 9:16. The user asked for a person/3D human model explaining two or three biceps exercises in TikTok format. The chosen technique is a stylized, fully procedural Three.js trainer with restrained motion-graphic overlays: it keeps the exercise mechanics legible and avoids relying on external model assets.
+**Format:** 32 seconds, 1080×1920, 30 fps, 9:16. The user asked for a person/3D human model explaining two or three biceps exercises in TikTok format. Technique: a custom procedural Three.js trainer with Remotion motion graphics, so the movement and camera remain frame-deterministic and can be iterated in the repository.
 
-## Scene 1 — Hook / routine overview
-- The trainer faces the viewer in a dark, modern training studio.
-- Headline: “BUILD YOUR BICEPS”; establish that this is a two-move dumbbell routine.
-- The model gestures subtly while floating studio rings and light bars establish depth.
-- Sound: English Kokoro narration; captions use the generated word timings.
+## Scene 1 — Hook / routine overview (3.5s)
+- Trainer in a recognisable, dark performance gym.
+- Hook: “BUILD YOUR BICEPS.” + “2 DUMBBELL MOVES · CLEAN REPS”.
+- Fast title entrance and gentle push-in.
 
-## Scene 2 — Dumbbell curl
-- Front three-quarter trainer view with alternating dumbbell curls.
-- Explain elbows close to the sides, wrists straight, torso still, and a controlled lowering phase.
-- On-screen cue: “ELBOWS CLOSE · LOWER SLOWLY”.
-- Technique basis: American Heart Association biceps-curl instructions (slow lift/lower, wrists straight, elbows close).
+## Scene 2 — Standing dumbbell curl (12s)
+- Medium-close three-quarter view; alternating curls keep both elbows visible beside the torso.
+- Explain upright torso, elbows close, palms forward, smooth curl and slow lowering.
+- Keep a small rep counter and a single compact form card. Word-timed captions remain in a separate safe lower band.
 
-## Scene 3 — Hammer curl
-- Same trainer and studio for continuity, changing to a synchronized neutral-grip curl.
-- Dumbbells stay in a hammer/neutral orientation; elbows remain beside the torso.
-- Explain palms inward, thumbs around the handles, and avoiding elbow drift or shoulder shrugging.
-- On-screen cue: “THUMBS UP · NO SWINGING”.
-- Technique basis: ACE hammer-curl exercise library.
+## Scene 3 — Hammer curl (12s)
+- Reverse three-quarter view; synchronized neutral-grip curls.
+- Dumbbell handles remain vertical in the image; thumbs up, palms facing each other, wrists neutral, no shoulder shrug or swinging.
+- Same trainer, gym and graphic system for continuity.
 
-## Scene 4 — Recap
-- Trainer finishes in a confident flex/coach pose.
-- Recap: 2–3 sets of 15 controlled reps, with about one minute of rest.
-- End on a concise reminder to choose a controllable load and keep form clean.
+## Scene 4 — Recap / save CTA (6.3s)
+- Trainer ends in a confident flex pose.
+- Recap: 2–3 sets of 8–12 controlled reps, about 60 seconds rest, choose a controllable load, stop if painful.
+- Clear “SAVE THIS ROUTINE” close.
 
-## Visual and motion system
-- Palette: charcoal, deep teal, warm skin tones, and one bright lime accent for important cues.
-- Portrait-safe typography, large headline, exercise number, short form card, word-synced subtitles.
-- Frame-driven animation only; no wall-clock timers or unseeded randomness.
-- Use three-dimensional depth, a moving trainer, animated studio accents, and actual scene fades.
-- Keep the original compositions untouched; register this as a separate Remotion composition.
+## Visual / sound direction
+- Improve trainer silhouette and articulation using rounded overlapping forms, visible joints, biceps volume, hands, facial features and dumbbells.
+- Bring arms forward of the torso and pin elbow positions to make the movement readable.
+- Gym equipment and layered lighting replace the empty graphic backdrop.
+- Palette: charcoal / steel / deep teal / warm skin / lime accent.
+- Original, understated 108 BPM electronic workout bed under English Kokoro narration; duck music beneath speech.
+- 3D movement and camera are driven by Remotion frame values. No real-time timers or random runtime state.

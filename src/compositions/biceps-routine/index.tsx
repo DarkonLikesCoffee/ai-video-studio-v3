@@ -7,7 +7,7 @@ import {BicepsRoutineScene} from "./scenes/BicepsRoutineScene";
 import {narrationWords, speechIntervals} from "../../generated/biceps-routine-narration";
 
 export const BICEPS_ROUTINE_FPS = 30;
-export const BICEPS_ROUTINE_DURATION = 1170;
+export const BICEPS_ROUTINE_DURATION = 960;
 
 const transition = () => (
   <TransitionSeries.Transition
@@ -32,25 +32,25 @@ const WordCaptions: React.FC = () => {
   return (
     <div style={{
       position: "absolute",
-      left: 64,
-      right: 150,
-      bottom: 230,
-      minHeight: 104,
+      left: 74,
+      right: 74,
+      bottom: 132,
+      minHeight: 92,
       display: "flex",
       alignItems: "center",
       justifyContent: "center",
       flexWrap: "wrap",
       gap: "0.28em",
-      padding: "18px 22px",
+      padding: "17px 22px",
       borderRadius: 22,
-      background: "rgba(4, 12, 16, 0.82)",
+      background: "rgba(4, 12, 16, 0.88)",
       border: "1px solid rgba(201, 255, 95, 0.28)",
       color: "#f6f7f3",
       fontFamily: "Arial, Helvetica, sans-serif",
-      fontSize: 37,
-      fontWeight: 800,
-      lineHeight: 1.18,
-      letterSpacing: -0.8,
+      fontSize: 35,
+      fontWeight: 850,
+      lineHeight: 1.15,
+      letterSpacing: -0.7,
       textAlign: "center",
       textShadow: "0 2px 12px rgba(0,0,0,.7)",
     }}>
@@ -68,21 +68,21 @@ const WordCaptions: React.FC = () => {
 };
 
 export const BicepsRoutine: React.FC = () => (
-  <AbsoluteFill style={{backgroundColor: "#081116"}}>
+  <AbsoluteFill style={{backgroundColor: "#070e12"}}>
     <TransitionSeries>
-      <TransitionSeries.Sequence durationInFrames={138}>
+      <TransitionSeries.Sequence durationInFrames={105}>
         <BicepsRoutineScene mode="intro" />
       </TransitionSeries.Sequence>
       {transition()}
-      <TransitionSeries.Sequence durationInFrames={420}>
+      <TransitionSeries.Sequence durationInFrames={360}>
         <BicepsRoutineScene mode="curl" />
       </TransitionSeries.Sequence>
       {transition()}
-      <TransitionSeries.Sequence durationInFrames={420}>
+      <TransitionSeries.Sequence durationInFrames={360}>
         <BicepsRoutineScene mode="hammer" />
       </TransitionSeries.Sequence>
       {transition()}
-      <TransitionSeries.Sequence durationInFrames={246}>
+      <TransitionSeries.Sequence durationInFrames={189}>
         <BicepsRoutineScene mode="outro" />
       </TransitionSeries.Sequence>
     </TransitionSeries>
@@ -92,9 +92,16 @@ export const BicepsRoutine: React.FC = () => (
         src: staticFile("audio/biceps-routine-narration.wav"),
         volume: 0.96,
         fadeInFrames: 10,
-        fadeOutFrames: 24,
+        fadeOutFrames: 28,
+      }}
+      music={{
+        src: staticFile("audio/biceps-routine-bed.wav"),
+        volume: 0.28,
+        fadeInFrames: 24,
+        fadeOutFrames: 48,
       }}
       speechIntervals={speechIntervals}
+      musicDucking={{enabled: true, targetVolume: 0.16, fadeFrames: 12}}
     />
   </AbsoluteFill>
 );
