@@ -13,7 +13,8 @@ const slug = compositionId
   .replace(/([a-z0-9])([A-Z])/g, "$1-$2")
   .replace(/([A-Z])([A-Z][a-z])/g, "$1-$2")
   .toLowerCase();
-const compositionDirectory = path.join(ROOT, "src", "compositions", slug);
+const compositionAliases = {CharacterCastRecipeDemo: "character-cast-recipe"};
+const compositionDirectory = path.join(ROOT, "src", "compositions", compositionAliases[compositionId] ?? slug);
 
 const sourceFiles = async (directory) => {
   let files = [];
