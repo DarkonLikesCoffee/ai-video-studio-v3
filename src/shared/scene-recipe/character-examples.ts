@@ -7,6 +7,11 @@ export const orbitalHangarCrewRecipe = {
   id: "orbital-hangar-with-crew",
   title: "Orbital Hangar Crew",
   prompt: "Two technicians inspect a cargo shuttle inside a futuristic orbital hangar.",
+  cameraPath: {
+    positionPoints: [[9, 5.5, 20], [6.8, 4.4, 13], [3.8, 3.2, 7]],
+    lookAtPoints: [[0, 1.6, -9], [0, 1.5, -11], [0, 1.5, -13]],
+    easing: "smoothstep",
+  },
   characters: [
     {
       system: "quaternius",
