@@ -1,5 +1,4 @@
-composition=MedievalCity
-frames=0,90,180,270,360,449
-round=21
+composition=CharacterCastRecipeDemo
+frames=0,30,120,225,360,449
+round=3
 final=true
-# final cinematic polish and full MP4 review — reduce side-window geometry overhead
