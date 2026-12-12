@@ -31,12 +31,12 @@ const placements: Record<CharacterSceneProfile, Record<CharacterPlacement, Trans
     "midground-right": {position: [2.1, 0.06, -2], rotationY: -0.1, scale: 1.0},
   },
   "orbital-hangar": {
-    "foreground-left": {position: [-5.8, 0.08, 8], rotationY: 0.2, scale: 1.22},
-    "foreground-center": {position: [0, 0.08, 11], rotationY: 0, scale: 1.28},
-    "foreground-right": {position: [5.8, 0.08, 8], rotationY: -0.2, scale: 1.22},
-    "midground-left": {position: [-5.6, 0.08, -8], rotationY: 0.2, scale: 1.02},
-    "midground-center": {position: [0, 0.08, -11], rotationY: 0, scale: 1.04},
-    "midground-right": {position: [5.6, 0.08, -8], rotationY: -0.2, scale: 1.02},
+    "foreground-left": {position: [-5.6, 0.08, -8], rotationY: 0.2, scale: 1.36},
+    "foreground-center": {position: [0, 0.08, -7], rotationY: 0, scale: 1.4},
+    "foreground-right": {position: [5.6, 0.08, -8], rotationY: -0.2, scale: 1.36},
+    "midground-left": {position: [-5.2, 0.08, -17], rotationY: 0.2, scale: 1.12},
+    "midground-center": {position: [0, 0.08, -19], rotationY: 0, scale: 1.14},
+    "midground-right": {position: [5.2, 0.08, -17], rotationY: -0.2, scale: 1.12},
   },
 };
 
