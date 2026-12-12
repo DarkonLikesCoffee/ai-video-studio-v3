@@ -40,7 +40,7 @@ const Arm: React.FC<{
   showWeight: boolean;
 }> = ({side, curl, hammer, showWeight}) => {
   // The elbow stays beside the ribs. Only the forearm rotates around it.
-  const forearmAngle = side * (0.08 - curl * 2.0);
+  const forearmAngle = side * (0.08 - curl * 2.45);
   return (
     <group position={[side * 0.49, 1.91, 0.30]}>
       {/* Upper arm, with rounded shoulder and elbow joints. */}
