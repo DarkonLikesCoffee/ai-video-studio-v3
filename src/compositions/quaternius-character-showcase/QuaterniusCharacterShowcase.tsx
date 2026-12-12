@@ -55,6 +55,13 @@ const scout: QuaterniusCharacterConfig = {
   animation: "Idle",
 };
 
+const Halo: React.FC<{x: number; color: string}> = ({x, color}) => (
+  <mesh position={[x, 1.35, -1.65]}>
+    <torusGeometry args={[1.12, 0.015, 8, 80]} />
+    <meshBasicMaterial color={color} transparent opacity={0.42} />
+  </mesh>
+);
+
 const Pedestal: React.FC<{x: number; color: string}> = ({x, color}) => (
   <group position={[x, 0, 0]}>
     <mesh position={[0, 0.03, 0]} receiveShadow>
@@ -79,8 +86,8 @@ export const QuaterniusCharacterShowcase: React.FC = () => {
         background="#0b111a"
         fog="#0b111a"
         defaultLighting={false}
-        cameraFrom={[0, 3.2, 10.8]}
-        cameraTo={[0.55, 2.75, 9.0]}
+        cameraFrom={[0, 2.9, 8.9]}
+        cameraTo={[0.4, 2.55, 7.7]}
         cameraFov={38}
         durationInFrames={QUATERNIUS_SHOWCASE_DURATION}
       >
@@ -91,12 +98,15 @@ export const QuaterniusCharacterShowcase: React.FC = () => {
         <pointLight position={[-4, 2.4, -2]} color="#b47cf1" intensity={13} distance={11} />
         <GroundPlane color="#111d2a" width={28} depth={24} />
 
+        <Halo x={-2.25} color="#24b8c5" />
+        <Halo x={0} color="#edb34d" />
+        <Halo x={2.25} color="#9d83e8" />
         <Pedestal x={-2.25} color="#24b8c5" />
         <Pedestal x={0} color="#edb34d" />
         <Pedestal x={2.25} color="#9d83e8" />
 
-        <QuaterniusCharacter config={adventurer} position={[-2.25, 0.13, 0]} rotation={[0, 0.1, 0]} scale={1.24} />
-        <QuaterniusCharacter config={worker} position={[0, 0.13, -0.08]} rotation={[0, -0.12, 0]} scale={1.28} />
+        <QuaterniusCharacter config={adventurer} position={[-2.25, 0.13, 0]} rotation={[0, 0.1, 0]} scale={1.34} />
+        <QuaterniusCharacter config={worker} position={[0, 0.13, -0.08]} rotation={[0, -0.12, 0]} scale={1.38} />
         <QuaterniusCharacter config={scout} position={[2.25, 0.13, 0]} rotation={[0, -0.16, 0]} scale={1.24} />
       </ThreeScene>
 
