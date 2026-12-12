@@ -1,7 +1,7 @@
 import {createSceneRecipeFromPlan} from "./plan.ts";
 import type {SceneRecipePlanResult} from "./plan.ts";
 import {QUATERNIUS_ANIMATIONS, QUATERNIUS_OUTFITS} from "../characters/quaternius/catalog.ts";
-import {CHARACTER_PLACEMENTS} from "../characters/recipe";
+import {CHARACTER_PLACEMENTS} from "../characters/recipe.ts";
 
 export const SCENE_RECIPE_PLAN_JSON_SCHEMA = {
   type: "object", additionalProperties: false,
