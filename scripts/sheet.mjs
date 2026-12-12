@@ -6,10 +6,8 @@ import {bundle} from "@remotion/bundler";
 
 const [id]=process.argv.slice(2);
 if(!id){console.error("Usage: npm run sheet -- <CompositionId>");process.exit(1);}
-if (id === "QuaterniusCharacterShowcase") {
- const assets = spawnSync(process.execPath, ["scripts/ensure-quaternius-assets.mjs"], {stdio:"inherit"});
- if (assets.status !== 0) process.exit(assets.status ?? 1);
-}
+const assets = spawnSync(process.execPath, ["scripts/ensure-character-assets-for-composition.mjs", id], {stdio:"inherit"});
+if (assets.status !== 0) process.exit(assets.status ?? 1);
 
 const reviewRound=process.env.REVIEW_ROUND;
 if(reviewRound){
