@@ -41,27 +41,23 @@ const Arm: React.FC<{
 }> = ({side, curl, hammer, showWeight}) => {
   const forearmAngle = side * (0.06 - curl * 2.42);
   return (
-    <group position={[side * 0.385, 1.90, 0.34]}>
-      {/* Tucked deltoid overlaps the shirt and upper-arm capsule. */}
-      <mesh position={[side * 0.025, -0.015, 0.015]} scale={[0.145, 0.17, 0.125]}>
-        <sphereGeometry args={[1, 20, 16]} />
+    <group position={[side * 0.34, 1.90, 0.27]}>
+      {/* Upper arm grows out of the shoulder line as one tapered form. */}
+      <mesh position={[side * 0.09, -0.27, 0.015]} rotation={[0, 0, side * 0.30]}>
+        <capsuleGeometry args={[0.14, 0.46, 8, 20, 4]} />
         <meshStandardMaterial color={SKIN} roughness={0.66} />
       </mesh>
-      <mesh position={[side * 0.105, -0.285, 0.015]} rotation={[0, 0, side * 0.35]}>
-        <capsuleGeometry args={[0.132, 0.42, 8, 20, 4]} />
+      <mesh position={[side * 0.235, -0.585, 0.035]}>
+        <sphereGeometry args={[0.102, 18, 14]} />
         <meshStandardMaterial color={SKIN} roughness={0.66} />
       </mesh>
-      <mesh position={[side * 0.255, -0.595, 0.035]}>
-        <sphereGeometry args={[0.112, 18, 14]} />
-        <meshStandardMaterial color={SKIN} roughness={0.66} />
-      </mesh>
-      <group position={[side * 0.255, -0.60, 0.105]} rotation={[0, 0, forearmAngle]}>
+      <group position={[side * 0.235, -0.59, 0.105]} rotation={[0, 0, forearmAngle]}>
         <mesh position={[0, -0.285, 0]}>
-          <capsuleGeometry args={[0.108, 0.36, 8, 18, 4]} />
+          <capsuleGeometry args={[0.102, 0.38, 8, 18, 4]} />
           <meshStandardMaterial color={SKIN} roughness={0.66} />
         </mesh>
         <mesh position={[0, -0.51, 0]}>
-          <cylinderGeometry args={[0.108, 0.108, 0.055, 16]} />
+          <cylinderGeometry args={[0.102, 0.102, 0.055, 16]} />
           <meshStandardMaterial color="#263238" roughness={0.75} />
         </mesh>
         <group position={[0, -0.64, 0.02]}>
@@ -137,7 +133,7 @@ const Trainer: React.FC<{mode: BicepsRoutineMode; frame: number; fps: number}> =
         <sphereGeometry args={[1, 28, 22]} />
         <meshStandardMaterial color={SHIRT} roughness={0.76} />
       </mesh>
-      <mesh position={[0, 1.72, 0.015]} scale={[0.405, 0.285, 0.235]}>
+      <mesh position={[0, 1.67, 0.015]} scale={[0.41, 0.35, 0.245]}>
         <sphereGeometry args={[1, 24, 18]} />
         <meshStandardMaterial color={SHIRT} roughness={0.76} />
       </mesh>

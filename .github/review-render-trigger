@@ -1,5 +1,5 @@
 composition=BicepsRoutine
 frames=0,30,60,90,104,135,165,195,225,255,285,315,345,359,465,495,525,555,585,615,645,675,705,719,750,810,870,959
-round=8
+round=9
 final=false
-# unify chest silhouette, tuck deltoids into torso, improve hand grip
+# remove separate shoulder cap, connect capsule arms into wider shoulder line
