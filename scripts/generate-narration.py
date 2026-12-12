@@ -178,6 +178,8 @@ def main() -> int:
     parser.add_argument("--config", required=True, type=Path)
     parser.add_argument("--project-dir", required=True, type=Path)
     parser.add_argument("--model-dir", required=True, type=Path)
+    parser.add_argument("--audio-output", type=Path, default=Path("public/audio/narration.wav"))
+    parser.add_argument("--alignment-output", type=Path, default=Path("src/generated/narration-alignment.ts"))
     args = parser.parse_args()
 
     config = json.loads(args.config.read_text(encoding="utf-8"))
@@ -234,8 +236,9 @@ def main() -> int:
     if words[-1]["endSeconds"] > duration_seconds + 0.05:
         raise RuntimeError("Kokoro's final word timing extends beyond the generated audio.")
 
-    audio_path = args.project_dir / "public" / "audio" / "narration.wav"
-    alignment_path = args.project_dir / "src" / "generated" / "narration-alignment.ts"
+    project_dir = args.project_dir.resolve()
+    audio_path = (project_dir / args.audio_output).resolve()
+    alignment_path = (project_dir / args.alignment_output).resolve()
     audio_path.parent.mkdir(parents=True, exist_ok=True)
     alignment_path.parent.mkdir(parents=True, exist_ok=True)
     sf.write(audio_path, audio, sample_rate, subtype="PCM_16")
