@@ -31,4 +31,4 @@ export const orbitalHangarCrewRecipe = {
       hairColor: "#181317",
     },
   ],
-} as const satisfies SceneRecipe;
+} satisfies SceneRecipe;
