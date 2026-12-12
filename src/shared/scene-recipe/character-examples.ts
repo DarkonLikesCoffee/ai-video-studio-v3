@@ -1,5 +1,5 @@
 import type {SceneRecipe} from "./types";
-import {orbitalHangarRecipe} from "./examples";
+import {orbitalHangarRecipe} from "./examples.ts";
 
 /** Benchmark recipe proving that a natural-language plan can carry a rendered character cast. */
 export const orbitalHangarCrewRecipe = {
