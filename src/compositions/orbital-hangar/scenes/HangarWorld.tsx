@@ -401,6 +401,7 @@ const HangarWorld: React.FC<{cameraPath: CameraPathDefinition; characters?: Char
     <ServiceArm side={1} frame={frame}/>
     <OverheadCrane/>
     <StatusBeacons/>
+    <RecipeCharacterCast characters={characters} profile="orbital-hangar"/>
   </ThreeScene>;
 };
 
