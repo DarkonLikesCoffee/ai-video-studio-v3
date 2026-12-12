@@ -10,7 +10,7 @@ import {
   isQuaterniusAnimation,
   isQuaterniusOutfit,
   type CharacterSystemSelection,
-} from "../characters/recipe";
+} from "../characters/recipe.ts";
 
 type UnknownRecord = Record<string, unknown>;
 
