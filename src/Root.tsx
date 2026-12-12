@@ -9,8 +9,10 @@ import { ProceduralForestValley } from "./compositions/procedural-forest-valley"
 import { MedievalCity } from "./compositions/medieval-city/MedievalCity";
 import { OrbitalHangar } from "./compositions/orbital-hangar/OrbitalHangar";
 import {SceneRecipeComposition} from "./compositions/scene-recipe/SceneRecipe";
+import {CharacterCastRecipeDemo} from "./compositions/character-cast-recipe/CharacterCastRecipeDemo";
 import {TrigonometryCircle, TRIGONOMETRY_DURATION, FPS as TRIGONOMETRY_FPS} from "./compositions/trigonometry-circle";
 import {BlackHole, BLACK_HOLE_DURATION, BLACK_HOLE_FPS} from "./compositions/black-hole";
+import {QuaterniusCharacterShowcase, QUATERNIUS_SHOWCASE_DURATION} from "./compositions/quaternius-character-showcase/QuaterniusCharacterShowcase";
 
 export const RemotionRoot = () => (
  <>
@@ -24,7 +26,9 @@ export const RemotionRoot = () => (
   <Composition id="MedievalCity" component={MedievalCity} durationInFrames={450} fps={30} width={1920} height={1080}/>
   <Composition id="OrbitalHangar" component={OrbitalHangar} durationInFrames={450} fps={30} width={1920} height={1080}/>
   <Composition id="SceneRecipe" component={SceneRecipeComposition} durationInFrames={450} fps={30} width={1920} height={1080}/>
+  <Composition id="CharacterCastRecipeDemo" component={CharacterCastRecipeDemo} durationInFrames={450} fps={30} width={1920} height={1080}/>
   <Composition id="TrigonometryCircle" component={TrigonometryCircle} durationInFrames={TRIGONOMETRY_DURATION} fps={TRIGONOMETRY_FPS} width={1920} height={1080}/>
   <Composition id="BlackHole" component={BlackHole} durationInFrames={BLACK_HOLE_DURATION} fps={BLACK_HOLE_FPS} width={1920} height={1080}/>
+  <Composition id="QuaterniusCharacterShowcase" component={QuaterniusCharacterShowcase} durationInFrames={QUATERNIUS_SHOWCASE_DURATION} fps={30} width={1920} height={1080}/>
  </>
 );

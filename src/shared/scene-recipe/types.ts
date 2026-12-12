@@ -1,4 +1,5 @@
 import type {CameraPathDefinition} from "../three/core/camera-path";
+import type {CharacterSystemSelection} from "../characters/recipe.ts";
 
 export type EnvironmentSelection =
   | {domain: "natural"; profile: "forest-valley"}
@@ -21,6 +22,8 @@ export type SceneRecipe = {
   };
   /** Optional future procedural variation seed; consumers must not silently ignore unsupported seed controls. */
   seed?: number;
+  /** Optional character cast. Each entry selects its own character system/provider. */
+  characters?: CharacterSystemSelection[];
   /** Declarative camera override; the selected environment adapter decides whether it supports overrides. */
   cameraPath?: CameraPathDefinition;
 };

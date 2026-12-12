@@ -1,10 +1,13 @@
 import {mkdir,writeFile,readdir} from "node:fs/promises";
+import {spawnSync} from "node:child_process";
 import path from "node:path";
 import {selectComposition, renderStill} from "@remotion/renderer";
 import {bundle} from "@remotion/bundler";
 
 const [id]=process.argv.slice(2);
 if(!id){console.error("Usage: npm run sheet -- <CompositionId>");process.exit(1);}
+const assets = spawnSync(process.execPath, ["scripts/ensure-character-assets-for-composition.mjs", id], {stdio:"inherit"});
+if (assets.status !== 0) process.exit(assets.status ?? 1);
 
 const reviewRound=process.env.REVIEW_ROUND;
 if(reviewRound){

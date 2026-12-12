@@ -4,6 +4,13 @@ import type {
   SceneRecipeIssue,
   SceneRecipeValidationResult,
 } from "./types";
+import {
+  isCharacterPlacement,
+  isHexColor,
+  isQuaterniusAnimation,
+  isQuaterniusOutfit,
+  type CharacterSystemSelection,
+} from "../characters/recipe.ts";
 
 type UnknownRecord = Record<string, unknown>;
 
@@ -28,6 +35,64 @@ const isFiniteNumber = (value: unknown): value is number =>
 
 const isIntegerInRange = (value: unknown, min: number, max: number): value is number =>
   typeof value === "number" && Number.isInteger(value) && value >= min && value <= max;
+
+const validateCharacters = (value: unknown, issues: SceneRecipeIssue[]): value is CharacterSystemSelection[] => {
+  if (!Array.isArray(value)) {
+    issues.push({path: "characters", message: "Expected an array of character selections."});
+    return false;
+  }
+  if (value.length < 1 || value.length > 6) {
+    issues.push({path: "characters", message: "Character cast must contain between 1 and 6 entries."});
+  }
+
+  const ids = new Set<string>();
+  const placements = new Set<string>();
+  value.forEach((entry, index) => {
+    const path = `characters[${index}]`;
+    if (!isRecord(entry)) {
+      issues.push({path, message: "Expected a character selection object."});
+      return;
+    }
+    addUnknownKeyIssues(entry, ["system", "id", "name", "description", "outfit", "animation", "placement", "skinTone", "hairColor"], path, issues);
+
+    if (entry.system !== "quaternius") {
+      issues.push({path: `${path}.system`, message: 'Only the "quaternius" character system is currently implemented.'});
+    }
+    if (typeof entry.id !== "string" || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(entry.id) || entry.id.length > 32) {
+      issues.push({path: `${path}.id`, message: "ID must be a lowercase slug with a maximum of 32 characters."});
+    } else if (ids.has(entry.id)) {
+      issues.push({path: `${path}.id`, message: "Character IDs must be unique within the cast."});
+    } else {
+      ids.add(entry.id);
+    }
+    if (typeof entry.name !== "string" || entry.name.trim().length < 1 || entry.name.length > 40) {
+      issues.push({path: `${path}.name`, message: "Name must contain 1 to 40 characters."});
+    }
+    if (typeof entry.description !== "string" || entry.description.trim().length < 1 || entry.description.length > 220) {
+      issues.push({path: `${path}.description`, message: "Description must contain 1 to 220 characters."});
+    }
+    if (!isQuaterniusOutfit(entry.outfit)) {
+      issues.push({path: `${path}.outfit`, message: "Choose a supported Quaternius outfit."});
+    }
+    if (!isQuaterniusAnimation(entry.animation)) {
+      issues.push({path: `${path}.animation`, message: "Choose a supported Quaternius animation."});
+    }
+    if (!isCharacterPlacement(entry.placement)) {
+      issues.push({path: `${path}.placement`, message: "Choose a supported character placement anchor."});
+    } else if (placements.has(entry.placement)) {
+      issues.push({path: `${path}.placement`, message: "Each character must use a distinct placement anchor."});
+    } else {
+      placements.add(entry.placement);
+    }
+    if (entry.skinTone !== undefined && !isHexColor(entry.skinTone)) {
+      issues.push({path: `${path}.skinTone`, message: "Skin tone must be a six-digit hex color."});
+    }
+    if (entry.hairColor !== undefined && !isHexColor(entry.hairColor)) {
+      issues.push({path: `${path}.hairColor`, message: "Hair color must be a six-digit hex color."});
+    }
+  });
+  return issues.every(issue => !issue.path.startsWith("characters"));
+};
 
 const validateEnvironment = (
   value: unknown,
@@ -155,7 +220,7 @@ export const validateSceneRecipe = (input: unknown): SceneRecipeValidationResult
 
   addUnknownKeyIssues(
     input,
-    ["schemaVersion", "id", "title", "prompt", "environment", "timeline", "output", "seed", "cameraPath"],
+    ["schemaVersion", "id", "title", "prompt", "environment", "timeline", "output", "seed", "cameraPath", "characters"],
     "",
     issues,
   );
@@ -181,6 +246,7 @@ export const validateSceneRecipe = (input: unknown): SceneRecipeValidationResult
   }
 
   validateEnvironment(input.environment, issues);
+  if (input.characters !== undefined) validateCharacters(input.characters, issues);
   validateTimeline(input.timeline, issues);
   validateOutput(input.output, issues);
 

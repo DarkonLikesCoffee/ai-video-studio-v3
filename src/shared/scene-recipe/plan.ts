@@ -4,7 +4,7 @@ import type {EnvironmentSelection, SceneRecipe, SceneRecipeIssue} from "./types"
 import type {CameraPathDefinition} from "../three/core/camera-path";
 
 type UnknownRecord = Record<string, unknown>;
-export type SceneRecipePlan = {schemaVersion: 1; title: string; environment: EnvironmentSelection; cameraPath?: CameraPathDefinition};
+export type SceneRecipePlan = {schemaVersion: 1; title: string; environment: EnvironmentSelection; characters?: SceneRecipe["characters"]; cameraPath?: CameraPathDefinition};
 export type SceneRecipePlanResult = {success: true; recipe: SceneRecipe} | {success: false; issues: SceneRecipeIssue[]};
 
 const isRecord = (value: unknown): value is UnknownRecord => typeof value === "object" && value !== null && !Array.isArray(value);
@@ -20,7 +20,7 @@ export const createSceneRecipeFromPlan = (promptInput: unknown, planInput: unkno
     issues.push({path: "prompt", message: "Prompt must contain 1 to 2,000 characters."});
   }
   if (!isRecord(planInput)) return {success: false, issues: [...issues, {path: "plan", message: "Expected a scene recipe plan object."}]};
-  addUnknownKeyIssues(planInput, ["schemaVersion", "title", "environment", "cameraPath"], "plan", issues);
+  addUnknownKeyIssues(planInput, ["schemaVersion", "title", "environment", "characters", "cameraPath"], "plan", issues);
   if (planInput.schemaVersion !== 1) issues.push({path: "plan.schemaVersion", message: "Only plan schema version 1 is supported."});
   if (typeof planInput.title !== "string" || planInput.title.trim().length < 1 || planInput.title.length > 100) {
     issues.push({path: "plan.title", message: "Title must contain 1 to 100 characters."});
@@ -39,6 +39,7 @@ export const createSceneRecipeFromPlan = (promptInput: unknown, planInput: unkno
     id: slugify(planInput.title.trim()),
     title: planInput.title.trim(),
     prompt: promptInput.trim(),
+    ...(planInput.characters === undefined ? {} : {characters: planInput.characters}),
     ...(planInput.cameraPath === undefined ? {} : {cameraPath: planInput.cameraPath}),
   };
   const routed = routeSceneRecipe(candidate);

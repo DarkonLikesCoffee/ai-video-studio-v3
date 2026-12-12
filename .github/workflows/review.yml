@@ -64,6 +64,12 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci --no-audit --no-fund
+      - name: Cache Quaternius character GLBs
+        if: contains(fromJSON('["QuaterniusCharacterShowcase","CharacterCastRecipeDemo"]'), steps.inputs.outputs.composition)
+        uses: actions/cache@v4
+        with:
+          path: public/characters/quaternius
+          key: quaternius-glb-pack-${{ hashFiles('scripts/ensure-quaternius-assets.mjs') }}
       - name: Type-check the project
         run: npm run check
       - name: Render selected still frames (swangle)

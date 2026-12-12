@@ -58,7 +58,7 @@ export const OrbitalHangar: React.FC<OrbitalHangarProps> = ({recipe = orbitalHan
   }
 
   return <AbsoluteFill style={{background: "#07121c"}}>
-    <HangarWorld cameraPath={adapted.value.cameraPath}/>
+    <HangarWorld cameraPath={adapted.value.cameraPath} characters={adapted.value.characters}/>
     <HangarHUD/>
   </AbsoluteFill>;
 };
