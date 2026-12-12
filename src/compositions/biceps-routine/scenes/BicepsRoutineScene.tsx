@@ -39,44 +39,49 @@ const Arm: React.FC<{
   hammer: boolean;
   showWeight: boolean;
 }> = ({side, curl, hammer, showWeight}) => {
-  // The elbow stays beside the ribs. Only the forearm rotates around it.
-  const forearmAngle = side * (0.08 - curl * 2.45);
+  const forearmAngle = side * (0.06 - curl * 2.42);
   return (
-    <group position={[side * 0.49, 1.91, 0.34]}>
-      {/* Smooth capsule geometry keeps the shoulder-to-elbow silhouette continuous. */}
-      <mesh position={[side * 0.145, -0.31, 0]} rotation={[0, 0, side * 0.40]}>
-        <capsuleGeometry args={[0.125, 0.43, 6, 18, 3]} />
+    <group position={[side * 0.385, 1.90, 0.34]}>
+      {/* Tucked deltoid overlaps the shirt and upper-arm capsule. */}
+      <mesh position={[side * 0.025, -0.015, 0.015]} scale={[0.145, 0.17, 0.125]}>
+        <sphereGeometry args={[1, 20, 16]} />
         <meshStandardMaterial color={SKIN} roughness={0.66} />
       </mesh>
-      <mesh position={[side * 0.285, -0.605, 0.02]}>
-        <sphereGeometry args={[0.108, 18, 14]} />
-        <meshStandardMaterial color={SKIN} roughness={0.64} />
+      <mesh position={[side * 0.105, -0.285, 0.015]} rotation={[0, 0, side * 0.35]}>
+        <capsuleGeometry args={[0.132, 0.42, 8, 20, 4]} />
+        <meshStandardMaterial color={SKIN} roughness={0.66} />
       </mesh>
-
-      <group position={[side * 0.285, -0.61, 0.10]} rotation={[0, 0, forearmAngle]}>
-        <mesh position={[0, -0.30, 0]}>
-          <capsuleGeometry args={[0.108, 0.37, 6, 18, 3]} />
+      <mesh position={[side * 0.255, -0.595, 0.035]}>
+        <sphereGeometry args={[0.112, 18, 14]} />
+        <meshStandardMaterial color={SKIN} roughness={0.66} />
+      </mesh>
+      <group position={[side * 0.255, -0.60, 0.105]} rotation={[0, 0, forearmAngle]}>
+        <mesh position={[0, -0.285, 0]}>
+          <capsuleGeometry args={[0.108, 0.36, 8, 18, 4]} />
           <meshStandardMaterial color={SKIN} roughness={0.66} />
         </mesh>
-        <mesh position={[0, -0.535, 0]}>
+        <mesh position={[0, -0.51, 0]}>
           <cylinderGeometry args={[0.108, 0.108, 0.055, 16]} />
           <meshStandardMaterial color="#263238" roughness={0.75} />
         </mesh>
-        <group position={[0, -0.67, 0.025]}>
+        <group position={[0, -0.64, 0.02]}>
           {showWeight ? <Dumbbell hammer={hammer} /> : null}
-          {/* Palm and fingers are in front of the handle, visibly wrapping the grip. */}
-          <mesh position={[0, -0.005, 0.105]} scale={[0.11, 0.11, 0.075]}>
+          <mesh position={[0, -0.005, 0.115]} scale={[0.105, 0.115, 0.075]}>
             <sphereGeometry args={[1, 18, 14]} />
-            <meshStandardMaterial color={SKIN_LIGHT} roughness={0.66} />
+            <meshStandardMaterial color={SKIN} roughness={0.66} />
           </mesh>
           {showWeight ? (
             <>
-              {[-1, 1].map((finger) => (
-                <mesh key={finger} position={[finger * 0.035, -0.035, 0.155]} rotation={[0, 0, finger * 0.12]}>
-                  <capsuleGeometry args={[0.021, 0.05, 4, 8, 2]} />
-                  <meshStandardMaterial color={SKIN} roughness={0.68} />
+              {[-1, 0, 1].map((finger) => (
+                <mesh key={finger} position={[finger * 0.047, -0.035, 0.174]} rotation={[0, 0, finger * -0.10]}>
+                  <capsuleGeometry args={[0.022, 0.065, 5, 10, 3]} />
+                  <meshStandardMaterial color={SKIN} roughness={0.66} />
                 </mesh>
               ))}
+              <mesh position={[0.082, 0.015, 0.13]} rotation={[0, 0, -0.72]}>
+                <capsuleGeometry args={[0.021, 0.055, 5, 9, 3]} />
+                <meshStandardMaterial color={SKIN} roughness={0.66} />
+              </mesh>
             </>
           ) : null}
         </group>
@@ -132,17 +137,11 @@ const Trainer: React.FC<{mode: BicepsRoutineMode; frame: number; fps: number}> =
         <sphereGeometry args={[1, 28, 22]} />
         <meshStandardMaterial color={SHIRT} roughness={0.76} />
       </mesh>
-      <mesh position={[0, 1.73, 0.015]} scale={[0.465, 0.31, 0.25]}>
+      <mesh position={[0, 1.72, 0.015]} scale={[0.405, 0.285, 0.235]}>
         <sphereGeometry args={[1, 24, 18]} />
         <meshStandardMaterial color={SHIRT} roughness={0.76} />
       </mesh>
-      {/* Chest panels and garment seams add form without noisy detail. */}
-      {[-1, 1].map((side) => (
-        <mesh key={side} position={[side * 0.205, 1.70, 0.22]} scale={[0.22, 0.16, 0.055]}>
-          <sphereGeometry args={[1, 18, 14]} />
-          <meshStandardMaterial color={SHIRT_LIGHT} roughness={0.78} />
-        </mesh>
-      ))}
+      {/* One continuous chest form; no separate pectoral pads. */}
       <mesh position={[0, 1.97, 0]}>
         <cylinderGeometry args={[0.145, 0.15, 0.25, 16]} />
         <meshStandardMaterial color={SKIN} roughness={0.68} />
@@ -168,16 +167,16 @@ const Trainer: React.FC<{mode: BicepsRoutineMode; frame: number; fps: number}> =
         </mesh>
         {[-1, 1].map((side) => (
           <group key={side}>
-            <mesh position={[side * 0.265, -0.02, 0.005]}>
-              <sphereGeometry args={[0.07, 14, 12]} />
+            <mesh position={[side * 0.255, -0.02, 0.005]}>
+              <sphereGeometry args={[0.052, 14, 12]} />
               <meshStandardMaterial color={SKIN} roughness={0.72} />
             </mesh>
             <mesh position={[side * 0.105, 0.015, 0.243]} scale={[1.0, 0.82, 0.48]}>
-              <sphereGeometry args={[0.046, 14, 12]} />
+              <sphereGeometry args={[0.037, 14, 12]} />
               <meshStandardMaterial color="#f0e2d7" roughness={0.55} />
             </mesh>
             <mesh position={[side * 0.105, 0.015, 0.267]}>
-              <sphereGeometry args={[0.021, 12, 10]} />
+              <sphereGeometry args={[0.017, 12, 10]} />
               <meshStandardMaterial color="#342b29" roughness={0.5} />
             </mesh>
             <mesh position={[side * 0.105, 0.095, 0.235]} rotation={[0, 0, side * -0.12]}>
