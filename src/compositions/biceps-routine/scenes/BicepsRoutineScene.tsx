@@ -10,7 +10,6 @@ const SKIN_LIGHT = "#dda486";
 const HAIR = "#151a20";
 const SHIRT = "#174b53";
 const SHIRT_LIGHT = "#23616a";
-const RUBBER = "#202a30";
 const LIME = "#c9ff5f";
 
 const Dumbbell: React.FC<{hammer: boolean}> = ({hammer}) => (
@@ -329,7 +328,7 @@ const GymBackdrop: React.FC<{frame: number; fps: number}> = ({frame, fps}) => {
 };
 
 const RoutineOverlay: React.FC<{mode: BicepsRoutineMode; frame: number}> = ({mode, frame}) => {
-  const enter = interpolate(frame, [0, 12], [0, 1], {
+  const enter = interpolate(frame, [0, 8], [0.72, 1], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
   });

@@ -1,5 +1,5 @@
 composition=BicepsRoutine
-frames=0,60,105,180,270,360,450,540,630,720,840,959
-round=4
+frames=0,30,60,90,104,135,165,195,225,255,285,315,345,359,465,495,525,555,585,615,645,675,705,719,750,810,870,959
+round=5
 final=false
-# visual improvement pass: articulated trainer, closer 3/4 exercise shots, cleaner text layout and music bed
+# one-second motion samples; smooth capsule limbs and hand-over-grip geometry
