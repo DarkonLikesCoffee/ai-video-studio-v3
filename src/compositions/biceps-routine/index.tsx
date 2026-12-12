@@ -1,5 +1,6 @@
 import React from "react";
-import {AbsoluteFill, staticFile, TransitionSeries, linearTiming, useCurrentFrame} from "remotion";
+import {AbsoluteFill, staticFile, useCurrentFrame} from "remotion";
+import {TransitionSeries, linearTiming} from "@remotion/transitions";
 import {AudioSystem} from "../../shared/audio/AudioSystem";
 import {fade} from "@remotion/transitions/fade";
 import {BicepsRoutineScene} from "./scenes/BicepsRoutineScene";
