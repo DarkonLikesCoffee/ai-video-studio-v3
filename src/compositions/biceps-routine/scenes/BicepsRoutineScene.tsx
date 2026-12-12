@@ -42,54 +42,44 @@ const Arm: React.FC<{
   // The elbow stays beside the ribs. Only the forearm rotates around it.
   const forearmAngle = side * (0.08 - curl * 2.45);
   return (
-    <group position={[side * 0.49, 1.91, 0.30]}>
-      {/* Upper arm, with rounded shoulder and elbow joints. */}
-      <mesh position={[side * 0.15, -0.30, 0]} rotation={[0, 0, side * 0.42]}>
-        <cylinderGeometry args={[0.155, 0.183, 0.69, 20]} />
-        <meshStandardMaterial color={SKIN} roughness={0.65} />
+    <group position={[side * 0.49, 1.91, 0.34]}>
+      {/* Smooth capsule geometry keeps the shoulder-to-elbow silhouette continuous. */}
+      <mesh position={[side * 0.145, -0.31, 0]} rotation={[0, 0, side * 0.40]}>
+        <capsuleGeometry args={[0.125, 0.43, 6, 18, 3]} />
+        <meshStandardMaterial color={SKIN} roughness={0.66} />
       </mesh>
-      <mesh position={[0, -0.015, 0]}>
-        <sphereGeometry args={[0.205, 20, 16]} />
-        <meshStandardMaterial color={SKIN} roughness={0.65} />
-      </mesh>
-      <mesh position={[side * 0.29, -0.605, 0.025]}>
-        <sphereGeometry args={[0.155, 18, 14]} />
-        <meshStandardMaterial color={SKIN_LIGHT} roughness={0.62} />
-      </mesh>
-      {/* A soft biceps volume sits on the front plane of the arm. */}
-      <mesh position={[side * 0.19, -0.32, 0.105]} rotation={[0, 0, side * 0.38]} scale={[0.145, 0.245, 0.105]}>
-        <sphereGeometry args={[1, 20, 16]} />
-        <meshStandardMaterial color="#d29a7a" roughness={0.62} />
+      <mesh position={[side * 0.285, -0.605, 0.02]}>
+        <sphereGeometry args={[0.108, 18, 14]} />
+        <meshStandardMaterial color={SKIN} roughness={0.64} />
       </mesh>
 
-      <group position={[side * 0.29, -0.61, 0.10]} rotation={[0, 0, forearmAngle]}>
-        <mesh position={[0, -0.31, 0]}>
-          <cylinderGeometry args={[0.108, 0.145, 0.64, 18]} />
+      <group position={[side * 0.285, -0.61, 0.10]} rotation={[0, 0, forearmAngle]}>
+        <mesh position={[0, -0.30, 0]}>
+          <capsuleGeometry args={[0.108, 0.37, 6, 18, 3]} />
           <meshStandardMaterial color={SKIN} roughness={0.66} />
         </mesh>
-        <mesh position={[0, -0.625, 0]}>
-          <sphereGeometry args={[0.112, 16, 12]} />
-          <meshStandardMaterial color={SKIN_LIGHT} roughness={0.62} />
-        </mesh>
-        {/* Wrist wrap and palm make the dumbbell grip easier to read. */}
         <mesh position={[0, -0.535, 0]}>
-          <cylinderGeometry args={[0.115, 0.115, 0.075, 16]} />
-          <meshStandardMaterial color="#202b31" roughness={0.72} />
+          <cylinderGeometry args={[0.108, 0.108, 0.055, 16]} />
+          <meshStandardMaterial color="#263238" roughness={0.75} />
         </mesh>
-        <mesh position={[0, -0.69, 0.018]} scale={[0.13, 0.15, 0.095]}>
-          <sphereGeometry args={[1, 16, 12]} />
-          <meshStandardMaterial color={SKIN_LIGHT} roughness={0.66} />
-        </mesh>
-        {showWeight ? (
-          <group position={[0, -0.78, 0.02]}>
-            <Dumbbell hammer={hammer} />
-          </group>
-        ) : (
-          <mesh position={[0, -0.78, 0.025]} scale={[0.10, 0.11, 0.085]}>
-            <sphereGeometry args={[1, 14, 12]} />
+        <group position={[0, -0.67, 0.025]}>
+          {showWeight ? <Dumbbell hammer={hammer} /> : null}
+          {/* Palm and fingers are in front of the handle, visibly wrapping the grip. */}
+          <mesh position={[0, -0.005, 0.105]} scale={[0.11, 0.11, 0.075]}>
+            <sphereGeometry args={[1, 18, 14]} />
             <meshStandardMaterial color={SKIN_LIGHT} roughness={0.66} />
           </mesh>
-        )}
+          {showWeight ? (
+            <>
+              {[-1, 1].map((finger) => (
+                <mesh key={finger} position={[finger * 0.035, -0.035, 0.155]} rotation={[0, 0, finger * 0.12]}>
+                  <capsuleGeometry args={[0.021, 0.05, 4, 8, 2]} />
+                  <meshStandardMaterial color={SKIN} roughness={0.68} />
+                </mesh>
+              ))}
+            </>
+          ) : null}
+        </group>
       </group>
     </group>
   );
