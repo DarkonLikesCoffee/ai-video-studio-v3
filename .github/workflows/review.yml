@@ -65,7 +65,7 @@ jobs:
           cache: npm
       - run: npm ci --no-audit --no-fund
       - name: Cache Quaternius character GLBs
-        if: steps.inputs.outputs.composition == 'QuaterniusCharacterShowcase'
+        if: contains(fromJSON('["QuaterniusCharacterShowcase","CharacterCastRecipeDemo"]'), steps.inputs.outputs.composition)
         uses: actions/cache@v4
         with:
           path: public/characters/quaternius
