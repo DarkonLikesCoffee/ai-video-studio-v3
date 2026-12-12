@@ -222,6 +222,13 @@ test("prompt-planned Quaternius character casts validate and route into the envi
   const adapted = adaptOrbitalHangarRecipe(orbitalHangarCrewRecipe);
   assert.equal(adapted.success, true, JSON.stringify(adapted));
   if (adapted.success) assert.equal(adapted.value.characters.length, 2);
+
+  const forestCast = adaptForestValleyRecipe({...sceneRecipeExamples[0], characters: orbitalHangarCrewRecipe.characters});
+  const cityCast = adaptMedievalCityRecipe({...sceneRecipeExamples[1], characters: orbitalHangarCrewRecipe.characters});
+  assert.equal(forestCast.success, true, JSON.stringify(forestCast));
+  assert.equal(cityCast.success, true, JSON.stringify(cityCast));
+  if (forestCast.success) assert.equal(forestCast.value.characters.length, 2);
+  if (cityCast.success) assert.equal(cityCast.value.characters.length, 2);
 });
 
 test("character cast survives strict prompt-plan assembly", () => {
