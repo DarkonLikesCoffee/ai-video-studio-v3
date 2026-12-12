@@ -41,18 +41,18 @@ const Arm: React.FC<{
 }> = ({side, curl, hammer, showWeight}) => {
   const forearmAngle = side * (0.06 - curl * 2.42);
   return (
-    <group position={[side * 0.30, 1.90, 0.24]}>
+    <group position={[side * 0.30, 1.90, 0.08]}>
       {/* The upper-arm capsule starts inside the broad shoulder/chest silhouette. */}
       <mesh position={[side * 0.07, -0.27, 0.015]} rotation={[0, 0, side * 0.30]}>
         <capsuleGeometry args={[0.15, 0.46, 8, 20, 4]} />
         <meshStandardMaterial color={SKIN} roughness={0.66} />
       </mesh>
       {/* A softly elongated joint hides the overlap between the two arm segments. */}
-      <mesh position={[side * 0.215, -0.585, 0.065]} scale={[1, 1.12, 0.96]}>
+      <mesh position={[side * 0.215, -0.585, 0.18]} scale={[1, 1.12, 0.96]}>
         <sphereGeometry args={[0.105, 20, 16]} />
         <meshStandardMaterial color={SKIN} roughness={0.66} />
       </mesh>
-      <group position={[side * 0.215, -0.59, 0.105]} rotation={[0, 0, forearmAngle]}>
+      <group position={[side * 0.215, -0.59, 0.20]} rotation={[0, 0, forearmAngle]}>
         <mesh position={[0, -0.285, 0]}>
           <capsuleGeometry args={[0.102, 0.38, 8, 18, 4]} />
           <meshStandardMaterial color={SKIN} roughness={0.66} />
@@ -126,7 +126,7 @@ const Trainer: React.FC<{mode: BicepsRoutineMode; frame: number; fps: number}> =
       ))}
 
       {/* One continuous tapered torso volume; shoulder width flows into the waist. */}
-      <mesh position={[0, 1.43, 0]} scale={[0.40, 0.68, 0.24]}>
+      <mesh position={[0, 1.43, 0]} scale={[0.40, 0.74, 0.24]}>
         <sphereGeometry args={[1, 32, 24]} />
         <meshStandardMaterial color={SHIRT} roughness={0.76} />
       </mesh>
