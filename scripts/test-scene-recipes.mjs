@@ -211,8 +211,6 @@ test("planner converts provider exceptions into safe validation issues", async (
 });
 
 import {orbitalHangarCrewRecipe} from "../src/shared/scene-recipe/character-examples.ts";
-import {createSceneRecipeFromPlan} from "../src/shared/scene-recipe/plan.ts";
-import {createSceneRecipePlanner, SCENE_RECIPE_PLAN_JSON_SCHEMA} from "../src/shared/scene-recipe/planner.ts";
 
 test("prompt-planned Quaternius character casts validate and route into the environment adapter", () => {
   const validated = validateSceneRecipe(orbitalHangarCrewRecipe);
