@@ -2,9 +2,11 @@ import type {CameraPathDefinition} from "../../shared/three/core/camera-path";
 import {medievalCityRecipe} from "../../shared/scene-recipe/examples.ts";
 import {validateSceneRecipe} from "../../shared/scene-recipe/validate.ts";
 import type {SceneRecipeIssue} from "../../shared/scene-recipe/types";
+import type {CharacterSystemSelection} from "../../shared/characters/recipe";
 
 export type MedievalCityConfig = {
   cameraPath: CameraPathDefinition;
+  characters: CharacterSystemSelection[];
 };
 
 export type MedievalCityAdapterResult =
@@ -61,6 +63,7 @@ export const adaptMedievalCityRecipe = (input: unknown): MedievalCityAdapterResu
     success: true,
     value: {
       cameraPath: recipe.cameraPath ?? medievalCityRecipe.cameraPath,
+      characters: recipe.characters ?? [],
     },
   };
 };
