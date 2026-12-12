@@ -50,12 +50,11 @@ const indexOutfit = (id: QuaterniusOutfitId, gltf: GLTF): IndexedOutfit => {
 
   for (const child of armature.children) {
     if (child === root) continue;
-    let firstSkinnedMesh: THREE.SkinnedMesh | null = null;
+    const skinnedMeshes: THREE.SkinnedMesh[] = [];
     child.traverse((object) => {
-      if (!firstSkinnedMesh && (object as THREE.SkinnedMesh).isSkinnedMesh) {
-        firstSkinnedMesh = object as THREE.SkinnedMesh;
-      }
+      if ((object as THREE.SkinnedMesh).isSkinnedMesh) skinnedMeshes.push(object as THREE.SkinnedMesh);
     });
+    const firstSkinnedMesh = skinnedMeshes[0];
     if (!firstSkinnedMesh) continue;
 
     skeleton ??= firstSkinnedMesh.skeleton;
@@ -87,7 +86,7 @@ const indexOutfit = (id: QuaterniusOutfitId, gltf: GLTF): IndexedOutfit => {
 };
 
 const cloneMaterial = (source: THREE.Material, overrides: Record<string, string>, cache: Map<string, THREE.Material>) => {
-  const key = source.name || source.type + "-" + source.id;
+  const key = source.name || source.type + "-" + source.uuid;
   const existing = cache.get(key);
   if (existing) return existing;
 
