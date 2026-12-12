@@ -6,6 +6,10 @@ if (!id || !frames || !/^[0-9,\-]+$/.test(frames)) {
   console.error("Usage: npm run still -- <CompositionId> <frame,frame,...>");
   process.exit(1);
 }
+if (id === "QuaterniusCharacterShowcase") {
+  const assets = spawnSync(process.execPath, ["scripts/ensure-quaternius-assets.mjs"], {stdio:"inherit"});
+  if (assets.status !== 0) process.exit(assets.status ?? 1);
+}
 const round = process.env.REVIEW_ROUND || "latest";
 const output = path.join("out","review",id,round);
 await mkdir(output,{recursive:true});
