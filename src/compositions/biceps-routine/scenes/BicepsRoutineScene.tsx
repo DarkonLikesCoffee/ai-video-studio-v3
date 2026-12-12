@@ -1,6 +1,7 @@
 import React from "react";
 import {AbsoluteFill, interpolate, useCurrentFrame, useVideoConfig} from "remotion";
 import {ThreeCanvas} from "@remotion/three";
+import {useFrame, useThree} from "@react-three/fiber";
 
 export type BicepsRoutineMode = "intro" | "curl" | "hammer" | "outro";
 
@@ -126,6 +127,15 @@ const Trainer: React.FC<{mode: BicepsRoutineMode; frame: number; fps: number}> =
   );
 };
 
+const PortraitCamera: React.FC = () => {
+  const {camera} = useThree();
+  useFrame(() => {
+    camera.position.set(0, 1.35, 8.8);
+    camera.lookAt(0, 1.35, 0);
+  });
+  return null;
+};
+
 const GymBackdrop: React.FC<{frame: number; fps: number}> = ({frame, fps}) => {
   const seconds = frame / fps;
   return (
@@ -167,7 +177,7 @@ const RoutineOverlay: React.FC<{mode: BicepsRoutineMode; frame: number}> = ({mod
   const enter = interpolate(frame, [0, 18], [0, 1], {extrapolateLeft: "clamp", extrapolateRight: "clamp"});
   const smallLabel = {
     position: "absolute" as const,
-    top: 112,
+    top: 76,
     left: 66,
     color: "#c9ff5f",
     font: "800 22px Arial, Helvetica, sans-serif",
@@ -213,7 +223,7 @@ const RoutineOverlay: React.FC<{mode: BicepsRoutineMode; frame: number}> = ({mod
       ) : null}
       {mode === "curl" || mode === "hammer" ? (
         <>
-          <div style={{...smallLabel, top: 122}}>0{mode === "curl" ? "1" : "2"} / 02  ·  DUMBBELLS</div>
+          <div style={{...smallLabel, top: 126, color: "#bdc9c5", fontSize: 17, letterSpacing: 3}}>0{mode === "curl" ? "1" : "2"} / 02  ·  DUMBBELLS</div>
           <div style={{...mainTitle, top: 180, fontSize: 66}}>{title}</div>
           <div style={card}>
             <div style={{color: "#c9ff5f", fontSize: 18, fontWeight: 900, letterSpacing: 3, marginBottom: 12}}>FORM CHECK</div>
@@ -254,8 +264,9 @@ export const BicepsRoutineScene: React.FC<{mode: BicepsRoutineMode}> = ({mode}) 
       <ThreeCanvas
         width={1080}
         height={1920}
-        camera={{position: [0, 1.55, 8], fov: 33, near: 0.1, far: 80}}
+        camera={{position: [0, 1.35, 8.8], fov: 34, near: 0.1, far: 80}}
       >
+        <PortraitCamera />
         <GymBackdrop frame={frame} fps={fps}/>
         <Trainer mode={mode} frame={frame} fps={fps}/>
       </ThreeCanvas>
