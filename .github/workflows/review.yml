@@ -62,7 +62,7 @@ jobs:
             AUDIO_OUTPUT="public/audio/narration.wav"
             ALIGNMENT_OUTPUT="src/generated/narration-alignment.ts"
           else
-            SLUG="$(printf '%s' "$COMPOSITION" | sed -E 's/([a-z0-9])([A-Z])/\\1-\\2/g' | tr '[:upper:]' '[:lower:]')"
+            SLUG="$(printf '%s' "$COMPOSITION" | sed -E 's/([a-z0-9])([A-Z])/\1-\2/g' | tr '[:upper:]' '[:lower:]')"
             CONFIG="production/narration/$COMPOSITION.json"
             AUDIO_OUTPUT="public/audio/$SLUG-narration.wav"
             ALIGNMENT_OUTPUT="src/generated/$SLUG-narration.ts"
