@@ -14,6 +14,7 @@ import {TrigonometryCircle, TRIGONOMETRY_DURATION, FPS as TRIGONOMETRY_FPS} from
 import {BlackHole, BLACK_HOLE_DURATION, BLACK_HOLE_FPS} from "./compositions/black-hole";
 import {QuaterniusCharacterShowcase, QUATERNIUS_SHOWCASE_DURATION} from "./compositions/quaternius-character-showcase/QuaterniusCharacterShowcase";
 import {BicepsRoutine, BICEPS_ROUTINE_DURATION, BICEPS_ROUTINE_FPS} from "./compositions/biceps-routine";
+import {SpermWhaleStyleTest} from "./compositions/sperm-whale-explainer/style-test/SpermWhaleStyleTest";
 
 export const RemotionRoot = () => (
  <>
@@ -32,5 +33,6 @@ export const RemotionRoot = () => (
   <Composition id="BlackHole" component={BlackHole} durationInFrames={BLACK_HOLE_DURATION} fps={BLACK_HOLE_FPS} width={1920} height={1080}/>
   <Composition id="BicepsRoutine" component={BicepsRoutine} durationInFrames={BICEPS_ROUTINE_DURATION} fps={BICEPS_ROUTINE_FPS} width={1080} height={1920}/>
   <Composition id="QuaterniusCharacterShowcase" component={QuaterniusCharacterShowcase} durationInFrames={QUATERNIUS_SHOWCASE_DURATION} fps={30} width={1920} height={1080}/>
+  <Composition id="SpermWhaleStyleTest" component={SpermWhaleStyleTest} durationInFrames={90} fps={30} width={1080} height={1920}/>
  </>
 );
