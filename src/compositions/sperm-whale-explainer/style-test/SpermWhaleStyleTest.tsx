@@ -91,3 +91,7 @@ export const SpermWhaleStyleTest:React.FC<{mode:"whale"|"orca"|"marguerite"}> = 
   </AbsoluteFill>
  );
 };
+
+export const SpermWhaleTopDown:React.FC=()=> <SpermWhaleStyleTest mode="whale"/>;
+export const OrcaTopDown:React.FC=()=> <SpermWhaleStyleTest mode="orca"/>;
+export const MargueriteCircle:React.FC=()=> <SpermWhaleStyleTest mode="marguerite"/>;
