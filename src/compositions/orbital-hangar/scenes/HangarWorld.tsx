@@ -5,8 +5,6 @@ import * as THREE from "three";
 import {createCameraPath, evaluateCameraPath} from "../../../shared/three/core/camera-path";
 import type {CameraPathDefinition} from "../../../shared/three/core/camera-path";
 import {ThreeScene} from "../../../shared/three-scene";
-import {RecipeCharacterCast} from "../../../shared/characters/RecipeCharacterCast";
-import type {CharacterSystemSelection} from "../../../shared/characters/recipe";
 
 type InstancePlacement = {
   position: [number, number, number];
@@ -364,7 +362,7 @@ const StatusBeacons: React.FC = () => {
   </group>;
 };
 
-const HangarWorld: React.FC<{cameraPath: CameraPathDefinition; characters?: CharacterSystemSelection[]}> = ({cameraPath, characters}) => {
+const HangarWorld: React.FC<{cameraPath: CameraPathDefinition}> = ({cameraPath}) => {
   const frame = useCurrentFrame();
   const cameraFrom = [...cameraPath.positionPoints[0]!] as [number, number, number];
   const cameraTo = [...cameraPath.positionPoints[cameraPath.positionPoints.length - 1]!] as [number, number, number];
@@ -401,7 +399,6 @@ const HangarWorld: React.FC<{cameraPath: CameraPathDefinition; characters?: Char
     <ServiceArm side={1} frame={frame}/>
     <OverheadCrane/>
     <StatusBeacons/>
-    <RecipeCharacterCast characters={characters} profile="orbital-hangar"/>
   </ThreeScene>;
 };
 

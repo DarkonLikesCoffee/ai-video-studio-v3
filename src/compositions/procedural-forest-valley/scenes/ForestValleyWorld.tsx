@@ -6,8 +6,6 @@ import * as THREE from "three";
 import {createSeededRandom} from "../../../shared/three/core/seeded-random";
 import {createCameraPath, evaluateCameraPath} from "../../../shared/three/core/camera-path";
 import type {CameraPathDefinition} from "../../../shared/three/core/camera-path";
-import {RecipeCharacterCast} from "../../../shared/characters/RecipeCharacterCast";
-import type {CharacterSystemSelection} from "../../../shared/characters/recipe";
 
 const smoothstep = (a: number, b: number, x: number) => {
   const t = THREE.MathUtils.clamp((x - a) / (b - a), 0, 1);
@@ -441,7 +439,7 @@ const CameraFlight: React.FC<{cameraPath: CameraPathDefinition}> = ({cameraPath}
   return null;
 };
 
-export const ForestValleyWorld: React.FC<{cameraPath: CameraPathDefinition; characters?: CharacterSystemSelection[]}> = ({cameraPath, characters}) => {
+export const ForestValleyWorld: React.FC<{cameraPath: CameraPathDefinition}> = ({cameraPath}) => {
   const cameraFrom = [...cameraPath.positionPoints[0]!] as [number, number, number];
   return <>
   <ThreeCanvas width={1920} height={1080} camera={{position: cameraFrom, fov: 47, near: 0.1, far: 180}}>
@@ -472,7 +470,6 @@ export const ForestValleyWorld: React.FC<{cameraPath: CameraPathDefinition; char
     <GrassAndFlowers />
     <Forest />
     <CloudBank />
-    <RecipeCharacterCast characters={characters} profile="forest-valley"/>
     <CameraFlight cameraPath={cameraPath}/>
   </ThreeCanvas>
   </>;

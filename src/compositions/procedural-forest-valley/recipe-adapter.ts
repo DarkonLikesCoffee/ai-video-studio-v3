@@ -2,11 +2,9 @@ import type {CameraPathDefinition} from "../../shared/three/core/camera-path";
 import {forestValleyRecipe} from "../../shared/scene-recipe/examples.ts";
 import {validateSceneRecipe} from "../../shared/scene-recipe/validate.ts";
 import type {SceneRecipeIssue} from "../../shared/scene-recipe/types";
-import type {CharacterSystemSelection} from "../../shared/characters/recipe";
 
 export type ForestValleyConfig = {
   cameraPath: CameraPathDefinition;
-  characters: CharacterSystemSelection[];
 };
 
 export type ForestValleyAdapterResult =
@@ -63,7 +61,6 @@ export const adaptForestValleyRecipe = (input: unknown): ForestValleyAdapterResu
     success: true,
     value: {
       cameraPath: recipe.cameraPath ?? forestValleyRecipe.cameraPath,
-      characters: recipe.characters ?? [],
     },
   };
 };
