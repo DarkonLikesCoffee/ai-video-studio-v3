@@ -39,7 +39,7 @@ jobs:
           echo "round=$ROUND" >> "$GITHUB_OUTPUT"
           echo "final=$FINAL" >> "$GITHUB_OUTPUT"
       - name: Set up Python for optional Kokoro narration
-        if: steps.inputs.outputs.composition == 'DawnBalloon' || hashFiles(format('production/narration/{0}.json', steps.inputs.outputs.composition)) != '' || steps.inputs.outputs.composition == 'SpermWhaleTopDown' || steps.inputs.outputs.composition == 'OrcaTopDown' || steps.inputs.outputs.composition == 'MargueriteCircle'
+        if: steps.inputs.outputs.composition == 'DawnBalloon' || hashFiles(format('production/narration/{0}.json', steps.inputs.outputs.composition)) != ''
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -89,9 +89,6 @@ jobs:
           key: quaternius-glb-pack-${{ hashFiles('scripts/ensure-quaternius-assets.mjs') }}
       - name: Type-check the project
         run: npm run check
-      - name: Render explicit style-test variant
-        if: steps.inputs.outputs.composition == 'SpermWhaleTopDown' || steps.inputs.outputs.composition == 'OrcaTopDown' || steps.inputs.outputs.composition == 'MargueriteCircle'
-        run: npm run still -- "${{ steps.inputs.outputs.composition }}" "${{ steps.inputs.outputs.frames }}"
       - name: Render selected still frames (swangle)
         env:
           REVIEW_ROUND: ${{ steps.inputs.outputs.round }}
