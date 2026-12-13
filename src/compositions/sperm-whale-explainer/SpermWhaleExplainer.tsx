@@ -60,7 +60,7 @@ export const SpermWhaleExplainer:React.FC=()=>{
  const local=frame-start;
  const fadeIn=smooth(local/14);
  const fadeOut=smooth((sceneEnd*durationFrames-frame)/14);
- const alpha=Math.min(fadeIn,fadeOut);
+ const alpha=scene===0?fadeOut:Math.min(fadeIn,fadeOut);
  const dark=smooth((phase-.68)/.25);
  const whaleX=interpolate(local,[0,80,170],[610,520,450],{extrapolateRight:"clamp"});
  const sceneArt=()=>{
@@ -105,18 +105,17 @@ export const SpermWhaleExplainer:React.FC=()=>{
    <SceneLabel eyebrow="A SOUND LIKE NO OTHER" title="CLICKS ECHO THROUGH WATER" frame={local}/>
   </g>;
   if(scene===5) return <g opacity={alpha}>
-   <Whale x={420} y={200+local*.45} s={4.3} r={-5} f={frame}/>
-   <rect x="0" y={Math.min(1500,local*1.1)} width="1080" height="420" fill="#010a1c" opacity={dark*.85}/>
+   <Whale x={420} y={180+local*1.45} s={4.3} r={-5} f={frame}/>
    <Chip x={70} y={1290} label="2,000 m" frame={local} delay={12}/>
    <Chip x={710} y={1400} label="1 hour+" frame={local} delay={25}/>
    <SceneLabel eyebrow="INTO THE DEEP" title="A REMARKABLE DIVE" frame={local}/>
   </g>;
   return <g opacity={alpha}>
-   <Whale x={250} y={360} s={2.6} r={-10} f={frame}/>
-   <Whale x={510} y={260} s={2.3} r={8} f={frame} delay={20}/>
-   <Whale x={700} y={500} s={2.1} r={-18} f={frame} delay={35}/>
-   <Orca x={-30} y={1120} s={1.65} r={72} f={frame}/>
-   <Orca x={790} y={1230} s={1.6} r={-90} f={frame} delay={20}/>
+   <Whale x={210} y={390} s={3.0} r={-10} f={frame}/>
+   <Whale x={500} y={270} s={2.8} r={8} f={frame} delay={20}/>
+   <Whale x={760} y={460} s={2.65} r={-18} f={frame} delay={35}/>
+   <Orca x={40} y={1180} s={1.55} r={72} f={frame}/>
+   <Orca x={800} y={1230} s={1.55} r={-90} f={frame} delay={20}/>
    <SceneLabel eyebrow="POWER IN NUMBERS" title="THE OCEAN'S GIANTS" frame={local}/>
   </g>;
  };
