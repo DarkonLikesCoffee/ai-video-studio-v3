@@ -42,3 +42,8 @@ Use exactly the user-provided narration, without paraphrase. Generate English Ko
 - Round 2: fix the highest-impact findings; render and inspect the same coverage; write `problems.md` and commit selected stills under `review-log/SpermWhaleExplainer/2/`.
 - Final: run `npm run check`, create a final render trigger on this review branch with `final=true`, inspect final stills/contact sheet and MP4, verify stream metadata and audio, and report measured render time.
 - Do not merge this branch or alter `main`. Do not commit MP4 files; provide the MP4 and contact sheet through workflow artifacts.
+
+## Style-gate outcome (2026-12-13)
+- The SVG style-test source and three composition wrappers were authored.
+- The repo's mandated review workflow was invoked, but the renders did not reach a successful image artifact. The first run failed because the test ID was not registered in the production Remotion root; a subsequent correction was made, but no successful render result is available yet.
+- Per the mandatory stop/go rule, full video production is paused. The artwork has not been declared to have passed visual comparison.
