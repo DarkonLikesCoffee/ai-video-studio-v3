@@ -1,5 +1,5 @@
-composition=MedievalCity
-frames=0,90,180,270,360,449
-round=21
+composition=BicepsRoutine
+frames=0,30,60,90,104,135,165,195,225,255,285,315,345,359,465,495,525,555,585,615,645,675,705,719,750,810,870,959
+round=12
 final=true
-# final cinematic polish and full MP4 review — reduce side-window geometry overhead
+# final vertical export after anatomy, grip, audio and lower-third layout review
