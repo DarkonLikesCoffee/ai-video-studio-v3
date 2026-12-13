@@ -36,3 +36,4 @@
 24. Build a deliberate visual hierarchy: foreground, midground, background, atmospheric depth, and a camera path that reveals the environment. Avoid flat placeholder surfaces, primitive repetition, and unmotivated high-frequency terrain normals.
 25. Use PBR materials and a purposeful key/fill/ambient lighting setup. Set loaded color textures to `SRGBColorSpace`; keep data maps in their proper non-color space. Use shadows and post-processing selectively and only with APIs supported by the pinned WebGL stack.
 26. A 3D environment is not considered a reusable system merely because one composition is procedural. Test techniques in a second, materially different environment before extracting abstractions; extract only components that prove reusable.
+27. Narrated videos must use `WordCaptions` from `src/shared/captions/WordCaptions.tsx`, passing timed words, FPS, and composition-specific styles; the default group size is five.
