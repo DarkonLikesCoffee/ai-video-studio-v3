@@ -1,7 +1,7 @@
 import React from "react";
 import {AbsoluteFill, useCurrentFrame} from "remotion";
 
-export const spermWhalePath = "M 50 0 C 66 8 72 22 70 39 C 68 55 60 70 55 82 L 78 101 L 62 100 L 50 91 L 38 100 L 22 101 L 45 82 C 40 70 32 55 30 39 C 28 22 34 8 50 0 Z";
+export const spermWhalePath = "M 34 3 C 31 5 29 10 29 17 L 29 29 C 30 43 36 60 43 76 L 22 95 L 42 94 L 50 87 L 58 94 L 78 95 L 57 76 C 64 60 70 43 71 29 L 71 17 C 71 10 69 5 66 3 C 59 -1 41 -1 34 3 Z";
 export const orcaPath = "M 50 0 C 64 9 68 26 65 43 C 63 57 59 68 54 80 L 77 99 L 60 98 L 50 90 L 40 98 L 23 99 L 46 80 C 41 68 37 57 35 43 C 32 26 36 9 50 0 Z";
 
 type AnimalProps = {x:number;y:number;scale:number;rotation?:number;opacity?:number};
@@ -16,7 +16,7 @@ export const WhaleTopDown: React.FC<AnimalProps> = ({x,y,scale,rotation=0,opacit
     <path d="M42 67 Q50 72 58 67" stroke="#a8bac2" strokeWidth="1.2" fill="none" opacity=".5"/>
   </g>
 );
-export const OrcaTopDown: React.FC<AnimalProps> = ({x,y,scale,rotation=0,opacity=1}) => (
+export const OrcaIllustration: React.FC<AnimalProps> = ({x,y,scale,rotation=0,opacity=1}) => (
   <g transform={`translate(${x} ${y}) rotate(${rotation}) scale(${scale})`} opacity={opacity}>
     <path d={orcaPath} fill="#111e2c" stroke="#668294" strokeWidth="1.8"/>
     <path d="M50 12 C57 25 58 46 53 65 L50 84 L47 65 C42 46 43 25 50 12Z" fill="#e1e9e9"/>
@@ -50,7 +50,7 @@ const Chip:React.FC<{x:number;y:number;label:string}> = ({x,y,label}) => (
  <g transform={`translate(${x} ${y})`}><rect x="0" y="0" width="230" height="82" rx="22" fill="#061a34" stroke="#65c7d4" strokeOpacity=".7" strokeWidth="2"/><text x="115" y="53" fontSize="39" textAnchor="middle" fill="#d9f9f8" fontWeight="800">{label}</text></g>
 );
 
-export const SpermWhaleStyleTest:React.FC<{mode:"whale"|"orca"|"marguerite"}> = ({mode}) => {
+export const SpermWhaleStylePanel:React.FC<{mode:"whale"|"orca"|"marguerite"}> = ({mode}) => {
  const frame=useCurrentFrame();
  const breathe=Math.sin(frame/16)*2;
  return (
@@ -70,7 +70,7 @@ export const SpermWhaleStyleTest:React.FC<{mode:"whale"|"orca"|"marguerite"}> = 
       <text x="540" y="1660" fill="#d7eff2" fontSize="28" fontWeight="700" textAnchor="middle" letterSpacing="4">SPERM WHALE · TOP-DOWN</text>
     </>:null}
     {mode==="orca" ? <>
-      <g transform="translate(310 300) scale(4.5 9.5)"><OrcaTopDown x={0} y={0} scale={1}/></g>
+      <g transform="translate(310 300) scale(4.5 9.5)"><OrcaIllustration x={0} y={0} scale={1}/></g>
       <g transform="translate(450 940) rotate(24 225 450) scale(4.2 9)"><OrcaTopDown x={0} y={0} scale={1}/></g>
       <text x="540" y="1650" fill="#d7eff2" fontSize="30" textAnchor="middle" letterSpacing="4" fontWeight="700">ORCA · TOP-DOWN</text>
     </>:null}
@@ -79,11 +79,11 @@ export const SpermWhaleStyleTest:React.FC<{mode:"whale"|"orca"|"marguerite"}> = 
        {Array.from({length:8},(_,i)=>{
         const a=i*Math.PI/4+frame*.001;
         const x=Math.cos(a)*210,y=Math.sin(a)*210;
-        return <g key={i} transform={`translate(${x} ${y}) rotate(${i*45+180})`}><g transform="translate(-60 -120) scale(1.2 1.65)"><path d={spermWhalePath} fill="url(#whaleShade)" stroke="#c0d0d6" strokeWidth="2"/><path d="M36 22 Q50 10 64 22 L60 42 Q50 53 40 42Z" fill="#a9bdc4" opacity=".3"/></g></g>;
+        return <g key={i} transform={`translate(${x} ${y}) rotate(${i*45-90})`}><g transform="translate(-60 -120) scale(1.2 1.65)"><path d={spermWhalePath} fill="url(#whaleShade)" stroke="#c0d0d6" strokeWidth="2"/><path d="M36 22 Q50 10 64 22 L60 42 Q50 53 40 42Z" fill="#a9bdc4" opacity=".3"/></g></g>;
        })}
        <circle r="78" fill="#a2d9dc" opacity=".05"/><circle r="260" fill="none" stroke="#7ed6dc" strokeOpacity=".32" strokeWidth="3" strokeDasharray="9 16"/>
       </g>
-      <g opacity=".9"><OrcaTopDown x={70} y={620} scale={1.7} rotation={72}/><OrcaTopDown x={840} y={1130} scale={1.55} rotation={-112}/><OrcaTopDown x={780} y={370} scale={1.3} rotation={146}/></g>
+      <g opacity=".9"><OrcaIllustration x={70} y={620} scale={1.7} rotation={72}/><OrcaIllustration x={840} y={1130} scale={1.55} rotation={-112}/><OrcaIllustration x={780} y={370} scale={1.3} rotation={146}/></g>
       <text x="540" y="1480" fill="#d7eff2" fontSize="34" textAnchor="middle" letterSpacing="3" fontWeight="700">THE MARGUERITE</text>
       <text x="540" y="1540" fill="#8bbecb" fontSize="23" textAnchor="middle">HEADS IN · TAILS OUT</text>
     </>:null}
@@ -92,6 +92,9 @@ export const SpermWhaleStyleTest:React.FC<{mode:"whale"|"orca"|"marguerite"}> = 
  );
 };
 
-export const SpermWhaleTopDown:React.FC=()=> <SpermWhaleStyleTest mode="whale"/>;
-export const OrcaTopDown:React.FC=()=> <SpermWhaleStyleTest mode="orca"/>;
-export const MargueriteCircle:React.FC=()=> <SpermWhaleStyleTest mode="marguerite"/>;
+/** One Remotion composition: three stills at frames 0, 30 and 60. */
+export const SpermWhaleStyleTest:React.FC = () => {
+ const frame=useCurrentFrame();
+ const mode=frame < 30 ? "whale" : frame < 60 ? "orca" : "marguerite";
+ return <SpermWhaleStylePanel mode={mode}/>;
+};
