@@ -1,5 +1,5 @@
 composition=SpermWhaleExplainer
 frames=0,180,360,540,720,900,1080,1260,1440,1530
-round=3
+round=4
 final=true
 # final-review-samples=ten-frames
