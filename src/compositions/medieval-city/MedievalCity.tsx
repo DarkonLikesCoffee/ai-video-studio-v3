@@ -4,6 +4,8 @@ import {useThree} from "@react-three/fiber";
 import * as THREE from "three";
 import {createCameraPath, evaluateCameraPath} from "../../shared/three/core/camera-path";
 import type {CameraPathDefinition} from "../../shared/three/core/camera-path";
+import {RecipeCharacterCast} from "../../shared/characters/RecipeCharacterCast";
+import type {CharacterSystemSelection} from "../../shared/characters/recipe";
 import {medievalCityRecipe} from "../../shared/scene-recipe/examples";
 import type {SceneRecipe} from "../../shared/scene-recipe/types";
 import {adaptMedievalCityRecipe} from "./recipe-adapter";
@@ -663,7 +665,7 @@ const Atmosphere: React.FC = () => (
   </group>
 );
 
-const CityWorld: React.FC<{cameraPath: CameraPathDefinition}> = ({cameraPath}) => {
+const CityWorld: React.FC<{cameraPath: CameraPathDefinition; characters?: CharacterSystemSelection[]}> = ({cameraPath, characters}) => {
   const houses = useMemo(makeHouses, []);
   const materials = useCityMaterials();
   const cameraFrom = [...cameraPath.positionPoints[0]!] as [number, number, number];
@@ -682,6 +684,7 @@ const CityWorld: React.FC<{cameraPath: CameraPathDefinition}> = ({cameraPath}) =
     <MarketStall x={22} z={-40} color="#ad8c4e" phase={1.3}/>
     <Fountain materials={materials}/>
     <Cathedral materials={materials}/>
+    <RecipeCharacterCast characters={characters} profile="medieval-city"/>
     <CameraMove cameraPath={cameraPath}/>
   </ThreeScene>;
 };
@@ -694,5 +697,5 @@ export const MedievalCity: React.FC<MedievalCityProps> = ({recipe = medievalCity
     const details = adapted.issues.map(issue => `${issue.path}: ${issue.message}`).join("\\n");
     throw new Error(`Invalid Medieval City recipe:\\n${details}`);
   }
-  return <CityWorld cameraPath={adapted.value.cameraPath}/>;
+  return <CityWorld cameraPath={adapted.value.cameraPath} characters={adapted.value.characters}/>;
 };
