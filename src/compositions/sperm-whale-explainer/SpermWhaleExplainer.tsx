@@ -203,7 +203,7 @@ export const SpermWhaleExplainer:React.FC=()=>{
  const sceneDuration=Math.max(1,((cuts[scene+1]??1)-(cuts[scene]??0))*durationFrames);
  const transitionFrames=18;
  const blend=scene>0&&local<transitionFrames?smooth(local/transitionFrames):1;
- const previousSceneDuration=scene>0?(cuts[scene]-cuts[scene-1])*durationFrames:0;
+ const previousSceneDuration=scene>0?((cuts[scene]??0)-(cuts[scene-1]??0))*durationFrames:0;
  const previousLocal=previousSceneDuration-transitionFrames+local;
  const finalFade=smooth((durationFrames-frame)/32);
  const dark=smooth((phase-.68)/.25);
