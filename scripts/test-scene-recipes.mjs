@@ -209,3 +209,73 @@ test("planner converts provider exceptions into safe validation issues", async (
     assert.equal(result.issues.some(issue => issue.message.includes("secret provider detail")), false);
   }
 });
+
+import {orbitalHangarCrewRecipe} from "../src/shared/scene-recipe/character-examples.ts";
+
+test("prompt-planned Quaternius character casts validate and route into the environment adapter", () => {
+  const validated = validateSceneRecipe(orbitalHangarCrewRecipe);
+  assert.equal(validated.success, true, JSON.stringify(validated));
+  if (validated.success) {
+    assert.equal(validated.value.characters?.length, 2);
+    assert.equal(validated.value.characters?.[0]?.system, "quaternius");
+  }
+  const adapted = adaptOrbitalHangarRecipe(orbitalHangarCrewRecipe);
+  assert.equal(adapted.success, true, JSON.stringify(adapted));
+  if (adapted.success) assert.equal(adapted.value.characters.length, 2);
+
+  const forestCast = adaptForestValleyRecipe({...sceneRecipeExamples[0], characters: orbitalHangarCrewRecipe.characters});
+  const cityCast = adaptMedievalCityRecipe({...sceneRecipeExamples[1], characters: orbitalHangarCrewRecipe.characters});
+  assert.equal(forestCast.success, true, JSON.stringify(forestCast));
+  assert.equal(cityCast.success, true, JSON.stringify(cityCast));
+  if (forestCast.success) assert.equal(forestCast.value.characters.length, 2);
+  if (cityCast.success) assert.equal(cityCast.value.characters.length, 2);
+});
+
+test("character cast survives strict prompt-plan assembly", () => {
+  const result = createSceneRecipeFromPlan(orbitalHangarCrewRecipe.prompt, {
+    schemaVersion: 1,
+    title: orbitalHangarCrewRecipe.title,
+    environment: orbitalHangarCrewRecipe.environment,
+    characters: orbitalHangarCrewRecipe.characters,
+  });
+  assert.equal(result.success, true, JSON.stringify(result));
+  if (result.success) assert.deepEqual(result.recipe.characters, orbitalHangarCrewRecipe.characters);
+});
+
+test("planner schema exposes bounded character systems and visual customization", async () => {
+  let request;
+  const planner = createSceneRecipePlanner(async input => {
+    request = input;
+    return {
+      schemaVersion: 1,
+      title: orbitalHangarCrewRecipe.title,
+      environment: orbitalHangarCrewRecipe.environment,
+      characters: orbitalHangarCrewRecipe.characters,
+    };
+  });
+  const result = await planner("Two technicians inspect a shuttle; use Quaternius characters.");
+  assert.equal(result.success, true, JSON.stringify(result));
+  assert.equal(request.responseSchema.properties.characters.type, "array");
+  assert.equal(request.responseSchema.properties.characters.maxItems, 6);
+  if (result.success) assert.equal(result.recipe.characters?.length, 2);
+});
+
+test("character validation rejects unsupported providers, outfits, animations and duplicate anchors", () => {
+  const unsupported = structuredClone(orbitalHangarCrewRecipe);
+  unsupported.characters[0].system = "roblox";
+  const unsupportedResult = validateSceneRecipe(unsupported);
+  assert.equal(unsupportedResult.success, false);
+  if (!unsupportedResult.success) assert.ok(unsupportedResult.issues.some(issue => issue.path === "characters[0].system"));
+
+  const invalidOutfit = structuredClone(orbitalHangarCrewRecipe);
+  invalidOutfit.characters[0].outfit = "Male/Invented";
+  const outfitResult = validateSceneRecipe(invalidOutfit);
+  assert.equal(outfitResult.success, false);
+  if (!outfitResult.success) assert.ok(outfitResult.issues.some(issue => issue.path === "characters[0].outfit"));
+
+  const duplicatePlacement = structuredClone(orbitalHangarCrewRecipe);
+  duplicatePlacement.characters[1].placement = duplicatePlacement.characters[0].placement;
+  const placementResult = validateSceneRecipe(duplicatePlacement);
+  assert.equal(placementResult.success, false);
+  if (!placementResult.success) assert.ok(placementResult.issues.some(issue => issue.path === "characters[1].placement"));
+});

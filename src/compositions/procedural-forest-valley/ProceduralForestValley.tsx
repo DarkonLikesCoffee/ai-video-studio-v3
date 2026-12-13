@@ -15,7 +15,7 @@ export const ProceduralForestValley: React.FC<ProceduralForestValleyProps> = ({r
     throw new Error(`Invalid Forest Valley recipe:\\n${details}`);
   }
   return <AbsoluteFill style={{background:"#a9d5ee"}}>
-  <ForestValleyWorld cameraPath={adapted.value.cameraPath}/>
+  <ForestValleyWorld cameraPath={adapted.value.cameraPath} characters={adapted.value.characters}/>
   <Vignette strength={0.12} />
 </AbsoluteFill>;
 };

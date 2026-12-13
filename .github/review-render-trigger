@@ -1,5 +1,5 @@
 composition=SQLJoinsExplainer
 frames=0,30,90,120,165,240,270,330,390,450,480,540,630,690,750,810,870,930,959
-round=1
+round=2
 final=true
-# 2D vertical SQL JOIN explainer: first cross-style test
+# 2D vertical SQL JOIN explainer: corrected base-tree integration

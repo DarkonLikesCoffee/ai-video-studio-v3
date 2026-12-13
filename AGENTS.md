@@ -20,7 +20,7 @@
 15. Complete at least two review/fix rounds. Never say output looks good unless you viewed its rendered frames.
 
 ## Rendering and delivery
-16. For review renders, push to a `review/**` branch with commit metadata in the message: `composition=<id> frames=<comma-separated-frames> round=<n> final=<true|false>`. The review workflow renders stills/contact sheet and, when final=true, MP4 plus measured elapsed time.
+16. For review renders, edit `.github/review-render-trigger` on a `review/**` branch with `composition=<id>`, `frames=<comma-separated-frames>`, `round=<n>`, and `final=true|false`, then push the commit. The review workflow runs only when this file changes; it renders stills/contact sheet and, when final=true, MP4 plus measured elapsed time. Ordinary work commits should not touch the trigger file unless a render is requested.
 17. Use `npm run still -- <id> <frames>`, `npm run sheet -- <id>`, and finally `npm run render -- <id>`. CI uses `--gl=swangle`.
 18. Keep Three.js geometry low-poly and render-efficient in 3D scenes only. Report the measured final MP4 render time, not an estimate.
 19. Never commit video files. For videos, extract evenly spaced frames and commit only those. After committing any reference image, read each file back from the repo and confirm its size and that it opens as an image; if it doesn't, re-upload it and don't claim success.
