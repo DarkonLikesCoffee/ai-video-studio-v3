@@ -1,5 +1,5 @@
-composition=BicepsRoutine
-frames=0,30,90,120,240,300,450,480,600,720,840,930,959
-round=1
+composition=SQLJoinsExplainer
+frames=0,30,90,120,165,240,270,330,390,450,480,540,630,690,750,810,870,930,959
+round=5
 final=true
-# Verify narration output and audio stream after CLI fix
+# 2D vertical SQL JOIN explainer: dim unmatched LEFT JOIN right row and stagger result rows
