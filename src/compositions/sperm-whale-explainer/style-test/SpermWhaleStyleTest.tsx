@@ -1,5 +1,5 @@
 import React from "react";
-import {AbsoluteFill, interpolate, useCurrentFrame} from "remotion";
+import {AbsoluteFill, useCurrentFrame} from "remotion";
 
 export const spermWhalePath = "M 50 0 C 66 8 72 22 70 39 C 68 55 60 70 55 82 L 78 101 L 62 100 L 50 91 L 38 100 L 22 101 L 45 82 C 40 70 32 55 30 39 C 28 22 34 8 50 0 Z";
 export const orcaPath = "M 50 0 C 64 9 68 26 65 43 C 63 57 59 68 54 80 L 77 99 L 60 98 L 50 90 L 40 98 L 23 99 L 46 80 C 41 68 37 57 35 43 C 32 26 36 9 50 0 Z";
@@ -46,11 +46,6 @@ export const LightField: React.FC<{frame:number}> = ({frame}) => (
     {Array.from({length:5},(_,i)=><path key={i} d={`M ${80+i*230} ${420+i%2*200} q 90 -45 180 0 t 180 0`} fill="none" stroke="#9cdae0" strokeWidth="3" opacity=".09"/>)}
   </>
 );
-export const TestBackdrop: React.FC = () => {
- const frame=useCurrentFrame();
- return <svg viewBox="0 0 1080 1920" width="100%" height="100%"><LightField frame={frame}/></svg>;
-};
-
 const Chip:React.FC<{x:number;y:number;label:string}> = ({x,y,label}) => (
  <g transform={`translate(${x} ${y})`}><rect x="0" y="0" width="230" height="82" rx="22" fill="#061a34" stroke="#65c7d4" strokeOpacity=".7" strokeWidth="2"/><text x="115" y="53" fontSize="39" textAnchor="middle" fill="#d9f9f8" fontWeight="800">{label}</text></g>
 );
