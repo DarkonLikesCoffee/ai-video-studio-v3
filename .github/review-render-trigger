@@ -1,5 +1,5 @@
 composition=SQLJoinsExplainer
-frames=0,30,90,120,165,240,270,330,390,450,480,540,630,690,750,810,870,930,959
-round=5
-final=true
-# 2D vertical SQL JOIN explainer: dim unmatched LEFT JOIN right row and stagger result rows
+frames=330,630,870
+round=6
+final=false
+# Controlled baseline before shared-caption refactor
