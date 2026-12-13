@@ -178,6 +178,16 @@ def main() -> int:
     parser.add_argument("--config", required=True, type=Path)
     parser.add_argument("--project-dir", required=True, type=Path)
     parser.add_argument("--model-dir", required=True, type=Path)
+    parser.add_argument(
+        "--audio-output",
+        type=Path,
+        help="Output WAV path, relative to --project-dir unless absolute. Defaults to public/audio/narration.wav.",
+    )
+    parser.add_argument(
+        "--alignment-output",
+        type=Path,
+        help="Output TypeScript timing module, relative to --project-dir unless absolute. Defaults to src/generated/narration-alignment.ts.",
+    )
     args = parser.parse_args()
 
     config = json.loads(args.config.read_text(encoding="utf-8"))
@@ -234,8 +244,15 @@ def main() -> int:
     if words[-1]["endSeconds"] > duration_seconds + 0.05:
         raise RuntimeError("Kokoro's final word timing extends beyond the generated audio.")
 
-    audio_path = args.project_dir / "public" / "audio" / "narration.wav"
-    alignment_path = args.project_dir / "src" / "generated" / "narration-alignment.ts"
+    project_dir = args.project_dir.expanduser().resolve()
+    audio_output = args.audio_output or Path("public/audio/narration.wav")
+    alignment_output = args.alignment_output or Path("src/generated/narration-alignment.ts")
+    audio_path = audio_output.expanduser()
+    alignment_path = alignment_output.expanduser()
+    if not audio_path.is_absolute():
+        audio_path = project_dir / audio_path
+    if not alignment_path.is_absolute():
+        alignment_path = project_dir / alignment_path
     audio_path.parent.mkdir(parents=True, exist_ok=True)
     alignment_path.parent.mkdir(parents=True, exist_ok=True)
     sf.write(audio_path, audio, sample_rate, subtype="PCM_16")
