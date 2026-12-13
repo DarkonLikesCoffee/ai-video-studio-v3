@@ -31,7 +31,7 @@ const clamp = {extrapolateLeft: "clamp" as const, extrapolateRight: "clamp" as c
 const ease = (f: number, a: number, b: number) => interpolate(f, [a, b], [0, 1], clamp);
 const smooth = (t: number) => t * t * (3 - 2 * t);
 const activeScene = (f: number): Scene => [...SCENES].reverse().find(s => f >= s.from) ?? SCENES[0]!;
-const txt = (x: number, y: number, value: string, size: number, color = C.paper, weight = 650, anchor: "start" | "middle" | "end" = "start") =>
+const txt = (x: number, y: number, value: string, size: number, color: string = C.paper, weight: number = 650, anchor: "start" | "middle" | "end" = "start") =>
   <text x={x} y={y} fill={color} fontSize={size} fontWeight={weight} textAnchor={anchor} fontFamily="Inter, Arial, sans-serif" style={{fontVariantNumeric: "tabular-nums"}}>{value}</text>;
 
 const Backdrop: React.FC<{frame: number}> = ({frame}) => (

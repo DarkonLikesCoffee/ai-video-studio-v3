@@ -1,5 +1,5 @@
 composition=SQLJoinsExplainer
 frames=0,30,90,120,165,240,270,330,390,450,480,540,630,690,750,810,870,930,959
-round=3
+round=4
 final=true
-# 2D vertical SQL JOIN explainer: narration CLI and acronym-safe output paths
+# 2D vertical SQL JOIN explainer: fix SVG text color parameter typing
