@@ -102,7 +102,7 @@ const TableCard: React.FC<{kind: TableKind; x: number; frame: number; scene: Sce
       {rows.map((row, i) => {
         const y = 572 + i * 86;
         const matching = row.match;
-        const dim = scene === "inner" && !matching;
+        const dim = (scene === "inner" && !matching) || (scene === "left" && kind === "grades" && !matching);
         const active = scene === "key" || scene === "inner" || scene === "left";
         const rowOpacity = dim ? .3 : 1;
         const stroke = active && matching ? (kind === "students" ? C.cyan : C.amber) : "#31495B";
@@ -167,8 +167,11 @@ const ResultTable: React.FC<{mode: ResultMode; frame: number}> = ({mode, frame})
       {rows.map((row, i) => {
         const y = 1190 + i * 90;
         const missing = row.grade === "NULL";
+        const rowEnter = spring({frame: frame - (start + 18 + i * 14), fps, config: {damping: 18, stiffness: 120, mass: .65}});
+        const rowY = interpolate(rowEnter, [0, 1], [24, 0]);
+        const rowOpacity = interpolate(rowEnter, [0, 1], [0, 1]);
         return (
-          <g key={row.id} opacity={missing ? .95 : 1}>
+          <g key={row.id} opacity={rowOpacity * (missing ? .95 : 1)} transform={"translate(0 " + rowY + ")"}>
             <rect x="102" y={y} width="876" height="72" rx="14" fill={missing ? "#302A25" : "#142D3B"} stroke={missing ? C.amber : badgeColor} strokeOpacity=".65" strokeWidth="1.5"/>
             {txt(132, y + 46, row.id, 24, C.paper, 750)}
             {txt(390, y + 46, row.name, 24, C.paper, 750)}
