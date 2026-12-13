@@ -71,7 +71,7 @@ export const SpermWhaleStylePanel:React.FC<{mode:"whale"|"orca"|"marguerite"}> =
     </>:null}
     {mode==="orca" ? <>
       <g transform="translate(310 300) scale(4.5 9.5)"><OrcaIllustration x={0} y={0} scale={1}/></g>
-      <g transform="translate(450 940) rotate(24 225 450) scale(4.2 9)"><OrcaTopDown x={0} y={0} scale={1}/></g>
+      <g transform="translate(450 940) rotate(24 225 450) scale(4.2 9)"><OrcaIllustration x={0} y={0} scale={1}/></g>
       <text x="540" y="1650" fill="#d7eff2" fontSize="30" textAnchor="middle" letterSpacing="4" fontWeight="700">ORCA · TOP-DOWN</text>
     </>:null}
     {mode==="marguerite" ? <>
