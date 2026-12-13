@@ -70,3 +70,12 @@ Use exactly the user-provided narration, without paraphrase. Generate English Ko
 - Round 2 findings and fixes: `review-log/SpermWhaleExplainer/2/problems.md`; actual frames in Actions artifact `review-SpermWhaleExplainer-round-2`.
 - Both review rounds passed TypeScript checks and all selected still/contact-sheet renders.
 - The first Kokoro generation measured 39.51 seconds at speed 1.08. The final configuration uses speed 0.78 to bring the unchanged 128-word narration to approximately 50 seconds, plus the 1.4-second visual tail.
+
+## Final render result
+- Final Actions run: [49135686402](https://github.com/DarkonLikesCoffee/ai-video-studio-v3/actions/runs/49135686402), artifact `review-SpermWhaleExplainer-round-2`.
+- Final render passed: project type-check, 10 selected final stills, contact sheet generation, MP4 render, FFmpeg installation, audio mastering/inspection, media probe, and artifact upload.
+- Kokoro `af_heart` generated the unchanged 128-word narration at 53.33 seconds. Final video duration: 54.74 seconds.
+- Final output: H.264, 1080×1920, AAC stereo, 48 kHz. Integrated loudness: -16.0 LUFS; LRA: 2.6 LU.
+- Measured MP4 render time: 97.01 seconds.
+- Final artifact includes the MP4, 10 selected PNG frames, contact-sheet HTML, audio loudness report, audio validation and media metadata.
+- No merge. No changes to `main`.
