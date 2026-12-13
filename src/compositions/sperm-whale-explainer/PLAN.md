@@ -42,3 +42,26 @@
 - Run `npm run check`, render representative frames across each scene and a contact sheet, then render the final MP4.
 - Inspect actual rendered frames at scene boundaries and within scenes; verify the new duration, stream metadata and audio loudness before calling the result complete.
 - Do not merge this branch or alter `main`.
+
+
+## Full visual audit and final correction (2026-12-13)
+
+### Audit of the first full delivery
+- Reconstructed and inspected a timeline contact sheet from the MP4 at three-second intervals, plus full-resolution stills at the opening, scale scene, marguerite, brain/pod, echolocation, dive and closing scene.
+- The largest visual weaknesses were the repeated narrow top-down animal silhouettes, repetitive scene layouts, insufficiently clear orca-versus-whale scale, an omnidirectional-looking echolocation effect, and a final scene that did not communicate a coordinated pack.
+- The science captions needed tighter context: dimensions are specified for a mature male; the 230 dB value is identified as an underwater level; the brain mass is shown as an approximate upper value.
+- Kept the user-approved SVG visual direction and replaced the repeated vertical composition with distinct side-profile and overhead scenes, more visible motion, a directional sonar field, a depth scale, and a defensive-pack finale.
+
+### Render reviews and final fix
+- Review round 4: type-check, ten selected PNG renders, contact sheet, MP4 render, audio mastering, media probe and artifact upload all succeeded.
+- Visual inspection of the full-resolution round-4 stills found one stale on-screen label: "A HUMAN-SIZED COMPARISON OF SCALE" even though the comparison animal was an orca.
+- Replaced that text with "AN ORCA FOR SCALE" and triggered review round 5. The corrected label was confirmed in the new rendered still.
+- Review round 5: `npm run check`, all ten stills, contact sheet, MP4 render, audio mastering/inspection, media probe, artifact collection and upload all succeeded.
+- Final review artifact: `review-SpermWhaleExplainer-round-5`; Actions run [49137618786](https://github.com/DarkonLikesCoffee/ai-video-studio-v3/actions/runs/49137618786).
+
+### Final export validation
+- Duration: 51.90 seconds; narration generated as 50.48 seconds with 134 aligned words.
+- Video: H.264, 1080×1920, 30 fps.
+- Audio: AAC stereo, 48 kHz; integrated loudness -15.9 LUFS, LRA 2.2 LU.
+- Measured final MP4 render time: 78.80 seconds.
+- Final MP4 and contact sheet are provided from the round-5 artifact. No merge was performed; `main` remains unchanged.
