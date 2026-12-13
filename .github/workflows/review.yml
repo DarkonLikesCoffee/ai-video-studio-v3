@@ -78,7 +78,7 @@ jobs:
         run: python scripts/generate-biceps-bed.py --output public/audio/biceps-routine-bed.wav --duration 32
       - name: Generate original underwater ambient bed
         if: steps.inputs.outputs.composition == 'SpermWhaleExplainer'
-        run: python scripts/generate-sperm-whale-bed.py --output public/audio/sperm-whale-underwater-bed.wav --duration 58
+        run: python scripts/generate-sperm-whale-bed.py --output public/audio/sperm-whale-underwater-bed.wav --duration 65
       - uses: actions/setup-node@v4
         with:
           node-version: 22
