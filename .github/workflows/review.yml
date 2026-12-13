@@ -39,7 +39,7 @@ jobs:
           echo "round=$ROUND" >> "$GITHUB_OUTPUT"
           echo "final=$FINAL" >> "$GITHUB_OUTPUT"
       - name: Set up Python for optional Kokoro narration
-        if: steps.inputs.outputs.composition == 'DawnBalloon' || hashFiles(format('production/narration/{0}.json', steps.inputs.outputs.composition)) != ''
+        if: steps.inputs.outputs.composition == 'DawnBalloon' || hashFiles(format('production/narration/{0}.json', steps.inputs.outputs.composition)) != '' || steps.inputs.outputs.composition == 'SpermWhaleStyleTest' || steps.inputs.outputs.composition == 'SpermOrcaStyleTest' || steps.inputs.outputs.composition == 'MargueriteStyleTest'
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -76,9 +76,6 @@ jobs:
       - name: Generate original workout music bed
         if: steps.inputs.outputs.composition == 'BicepsRoutine'
         run: python scripts/generate-biceps-bed.py --output public/audio/biceps-routine-bed.wav --duration 32
-      - name: Generate original underwater ambient bed
-        if: steps.inputs.outputs.composition == 'SpermWhaleExplainer'
-        run: python scripts/generate-sperm-whale-bed.py --output public/audio/sperm-whale-bed.wav --duration 60
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -92,6 +89,9 @@ jobs:
           key: quaternius-glb-pack-${{ hashFiles('scripts/ensure-quaternius-assets.mjs') }}
       - name: Type-check the project
         run: npm run check
+      - name: Render explicit style-test variant
+        if: startsWith(steps.inputs.outputs.composition, 'SpermWhaleStyleTest') || startsWith(steps.inputs.outputs.composition, 'SpermOrcaStyleTest') || startsWith(steps.inputs.outputs.composition, 'MargueriteStyleTest')
+        run: npm run still -- "${{ steps.inputs.outputs.composition }}" "${{ steps.inputs.outputs.frames }}"
       - name: Render selected still frames (swangle)
         env:
           REVIEW_ROUND: ${{ steps.inputs.outputs.round }}
