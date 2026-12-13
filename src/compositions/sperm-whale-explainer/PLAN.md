@@ -44,6 +44,17 @@ Use exactly the user-provided narration, without paraphrase. Generate English Ko
 - Do not merge this branch or alter `main`. Do not commit MP4 files; provide the MP4 and contact sheet through workflow artifacts.
 
 ## Style-gate outcome (2026-12-13)
-- The SVG style-test source and three composition wrappers were authored.
-- The repo's mandated review workflow was invoked, but the renders did not reach a successful image artifact. The first run failed because the test ID was not registered in the production Remotion root; a subsequent correction was made, but no successful render result is available yet.
-- Per the mandatory stop/go rule, full video production is paused. The artwork has not been declared to have passed visual comparison.
+
+### Render failures investigated
+- Run [49123695648](https://github.com/DarkonLikesCoffee/ai-video-studio-v3/actions/runs/49123695648) was cancelled by the branch concurrency group after the next review-trigger push superseded it. Its logs show the style-test step was trying to render `SpermWhaleStyleTest`, but that ID was absent from the production `src/Root.tsx` registry. Remotion reported: `Could not find composition with ID SpermWhaleStyleTest`.
+- Run [49123741560](https://github.com/DarkonLikesCoffee/ai-video-studio-v3/actions/runs/49123741560) failed at `npm run check`. The logged TypeScript errors were: duplicate declaration of `OrcaTopDown` (the SVG illustration component and the wrapper reused the same name); the composition component exposed required `AnimalProps` instead of a zero-prop Remotion component; and the references to `OrcaTopDown` were then type-checked as the wrong component.
+- Fix: use one `SpermWhaleStyleTest` component with no required props; derive the whale/orca/marguerite panel from the current frame; rename the underlying orca SVG primitive to `OrcaIllustration`; register the style-test composition in the actual `src/Root.tsx` used by `src/index.ts`; remove the unused alternate Remotion root; and remove the duplicate workflow render step.
+- Corrected run [49125534221](https://github.com/DarkonLikesCoffee/ai-video-studio-v3/actions/runs/49125534221) succeeded. `npm run check`, all three still renders (frames 0, 30 and 60), contact-sheet generation, artifact collection and upload all passed. Render artifact: `review-SpermWhaleStyleTest-round-1`.
+
+### Visual comparison and decision
+- Inspected the actual 1080×1920 rendered PNGs for the sperm whale, orca and marguerite against the uploaded reference ZIP's 720×1280 frames.
+- The environment treatment (deep blue gradient, vertical light bands, soft ripples and particles) is directionally close to the reference.
+- The animal artwork is not yet close enough: the sperm whale lacks a sufficiently distinctive blunt head/body profile and convincing fin/fluke anatomy; the orca is too narrow and geometric, with insufficient anatomical detail; the formation has too little visual scale and its repeated silhouettes remain schematic.
+- **Decision: style gate does not pass. Stop full production here.** Do not generate narration/music, full scenes, review rounds or MP4 until the user adds the requested transparent PNG animal assets to `public/animals/`.
+- The marguerite circle should be assembled and animated from repeated rotations of the top-down sperm-whale asset; a separate flattened formation image is not required.
+- No merge, PR, or change to `main`.
