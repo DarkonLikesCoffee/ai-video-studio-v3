@@ -106,7 +106,7 @@ const SceneVisual:React.FC<{scene:number;local:number;frame:number;duration:numb
   {Array.from({length:9},(_,i)=><path key={i} d={"M"+(150+i*97.5)+" 688 V712"} stroke="#9ee1e2" strokeWidth="2" opacity=".65"/>)}
   <text x="540" y="760" fill="#b9e8e8" fontSize="28" fontWeight="700" textAnchor="middle" letterSpacing="3">UP TO 18 METRES LONG</text>
   <OrcaProfile x={355+Math.sin(frame/29)*14} y={1010} s={.78} frame={frame} delay={18}/>
-  <text x="540" y="1200" fill="#a8c6cf" fontSize="26" textAnchor="middle" letterSpacing="3">A HUMAN-SIZED COMPARISON OF SCALE</text>
+  <text x="540" y="1200" fill="#a8c6cf" fontSize="26" textAnchor="middle" letterSpacing="3">AN ORCA FOR SCALE</text>
   <Chip x={75} y={1270} label="~45 tonnes" frame={local} delay={12} width={330}/>
   <Chip x={675} y={1270} label="ADULT MALE" frame={local} delay={25} width={330}/>
   <SceneLabel eyebrow="BUILT ON A DIFFERENT SCALE" title="AN OCEAN GIANT" frame={local}/>
