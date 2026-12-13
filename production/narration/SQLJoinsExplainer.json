@@ -1,0 +1,7 @@
+{
+  "schemaVersion": 1,
+  "language": "en-us",
+  "voice": "af_heart",
+  "speed": 1.06,
+  "text": "Two tables can hold related data. One stores students. The other stores grades. Both share a student ID. An inner join returns only students with a matching grade. Nora has one. Lina has one. Omar does not, so Omar is left out. A left join keeps every student from the left table. Omar stays, and his grade appears as null. Remember: inner join means matches only. Left join means keep all left rows, then add a match when one exists. Choose the join that answers your question."
+}
