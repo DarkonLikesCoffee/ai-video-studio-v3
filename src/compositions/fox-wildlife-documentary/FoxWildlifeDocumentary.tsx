@@ -334,9 +334,9 @@ const CameraRig: React.FC<{frame: number}> = ({frame}) => {
     {frame: 0, position: [5.5, 4.3, 6.6], lookAt: [-0.55, 1.0, -5.7]},
     {frame: 230, position: [6.5, 2.7, -2.8], lookAt: [0.35, 1.0, -9.2]},
     {frame: 480, position: [6.8, 2.3, -10.0], lookAt: [2.1, 1.05, -13.7]},
-    {frame: 540, position: [5.6, 2.4, -20.5], lookAt: [2.65, 1.05, -14.0]},
-    {frame: 780, position: [-2.0, 2.7, -20.0], lookAt: [2.65, 1.0, -14.0]},
-    {frame: 810, position: [5.6, 3.8, -23.0], lookAt: [2.7, 1.05, -14.0]},
+    {frame: 540, position: [8.2, 2.8, -8.0], lookAt: [2.65, 1.05, -14.0]},
+    {frame: 780, position: [-2.0, 2.7, -8.5], lookAt: [2.65, 1.0, -14.0]},
+    {frame: 810, position: [7.2, 3.8, -9.0], lookAt: [2.7, 1.05, -14.0]},
     {frame: 1079, position: [7.0, 5.6, -40.0], lookAt: [4.0, 1.0, -34.0]},
   ];
   let from = keys[0]!;
