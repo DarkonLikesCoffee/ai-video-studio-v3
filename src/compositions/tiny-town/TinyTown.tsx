@@ -80,7 +80,7 @@ const TownHud:React.FC=()=>{
  </div>;
 };
 
-const foxPosition=(frame:number):[number,number,number]=[
+const foxPosition=(frame:number):[number,number,number]=>[
  interpolate(frame,[0,100,250,359],[-3.4,-2,2.2,3.4],{extrapolateLeft:"clamp",extrapolateRight:"clamp"}),
  0,
  3.05+Math.sin(frame/18)*0.12
