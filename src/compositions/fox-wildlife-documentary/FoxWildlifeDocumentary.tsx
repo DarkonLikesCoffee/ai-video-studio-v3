@@ -1,36 +1,14 @@
 import React, {useMemo} from "react";
 import * as THREE from "three";
-import {useCurrentFrame, useVideoConfig, AbsoluteFill, staticFile, interpolate, Easing} from "remotion";
-import {ThreeCanvas, useThree} from "@remotion/three";
-import {useCurrentFrame as useFrameValue} from "remotion";
-import {WordCaptions, type TimedWord} from "../../shared/captions/WordCaptions";
+import {useCurrentFrame, AbsoluteFill, staticFile, interpolate} from "remotion";
+import {ThreeCanvas} from "@remotion/three";
+import {useThree} from "@react-three/fiber";
+import {WordCaptions} from "../../shared/captions/WordCaptions";
+import {narrationWords, speechIntervals} from "../../generated/fox-wildlife-documentary-narration";
 import {AudioSystem} from "../../shared/audio/AudioSystem";
 
 export const FOX_DURATION = 1080;
 export const FOX_FPS = 30;
-
-const narration: TimedWord[] = [
-  {text:"At",start:0.3,end:0.48},{text:"first",start:0.48,end:0.75},{text:"light,",start:0.75,end:1.12},
-  {text:"the",start:1.12,end:1.25},{text:"forest",start:1.25,end:1.62},{text:"begins",start:1.62,end:1.98},{text:"to",start:1.98,end:2.1},{text:"stir.",start:2.1,end:2.55},
-  {text:"And",start:2.85,end:3.1},{text:"one",start:3.1,end:3.35},{text:"of",start:3.35,end:3.48},{text:"its",start:3.48,end:3.62},{text:"quietest",start:3.62,end:4.15},{text:"residents",start:4.15,end:4.7},{text:"is",start:4.7,end:4.85},{text:"already",start:4.85,end:5.25},{text:"awake.",start:5.25,end:5.8},
-  {text:"The",start:6.15,end:6.35},{text:"red",start:6.35,end:6.62},{text:"fox",start:6.62,end:7.02},{text:"moves",start:7.02,end:7.38},{text:"through",start:7.38,end:7.75},{text:"the",start:7.75,end:7.88},{text:"understory",start:7.88,end:8.55},{text:"with",start:8.55,end:8.82},{text:"careful",start:8.82,end:9.25},{text:"confidence.",start:9.25,end:9.95},
-  {text:"Every",start:10.35,end:10.72},{text:"step",start:10.72,end:11.05},{text:"is",start:11.05,end:11.2},{text:"measured.",start:11.2,end:11.85},
-  {text:"Its",start:12.25,end:12.48},{text:"large",start:12.48,end:12.85},{text:"ears",start:12.85,end:13.18},{text:"turn",start:13.18,end:13.48},{text:"toward",start:13.48,end:13.9},{text:"sounds",start:13.9,end:14.35},{text:"we",start:14.35,end:14.5},{text:"can",start:14.5,end:14.7},{text:"barely",start:14.7,end:15.12},{text:"hear.",start:15.12,end:15.6},
-  {text:"At",start:16.0,end:16.18},{text:"the",start:16.18,end:16.32},{text:"water's",start:16.32,end:16.75},{text:"edge,",start:16.75,end:17.1},{text:"the",start:17.1,end:17.22},{text:"fox",start:17.22,end:17.55},{text:"pauses.",start:17.55,end:18.05},
-  {text:"A",start:18.45,end:18.62},{text:"ripple",start:18.62,end:19.1},{text:"breaks",start:19.1,end:19.5},{text:"the",start:19.5,end:19.62},{text:"reflection.",start:19.62,end:20.3},
-  {text:"For",start:20.7,end:20.95},{text:"a",start:20.95,end:21.08},{text:"moment,",start:21.08,end:21.58},{text:"curiosity",start:21.58,end:22.2},{text:"replaces",start:22.2,end:22.7},{text:"movement.",start:22.7,end:23.35},
-  {text:"Then",start:23.8,end:24.12},{text:"the",start:24.12,end:24.25},{text:"woodland",start:24.25,end:24.85},{text:"calls",start:24.85,end:25.18},{text:"again.",start:25.18,end:25.65},
-  {text:"The",start:26.05,end:26.22},{text:"fox",start:26.22,end:26.55},{text:"slips",start:26.55,end:26.9},{text:"between",start:26.9,end:27.28},{text:"the",start:27.28,end:27.4},{text:"trees,",start:27.4,end:27.82},
-  {text:"leaving",start:28.12,end:28.55},{text:"only",start:28.55,end:28.85},{text:"soft",start:28.85,end:29.12},{text:"footprints",start:29.12,end:29.82},{text:"behind.",start:29.82,end:30.3},
-  {text:"In",start:30.75,end:30.95},{text:"a",start:30.95,end:31.08},{text:"forest",start:31.08,end:31.55},{text:"full",start:31.55,end:31.82},{text:"of",start:31.82,end:31.95},{text:"life,",start:31.95,end:32.3},
-  {text:"the",start:32.65,end:32.78},{text:"smallest",start:32.78,end:33.3},{text:"journeys",start:33.3,end:33.82},{text:"can",start:33.82,end:34.02},{text:"be",start:34.02,end:34.15},{text:"the",start:34.15,end:34.28},{text:"most",start:34.28,end:34.62},{text:"remarkable.",start:34.62,end:35.4},
-];
-
-const speechIntervals = [
- {startSeconds:0.3,endSeconds:5.8},{startSeconds:6.15,endSeconds:9.95},{startSeconds:10.35,endSeconds:15.6},
- {startSeconds:16,endSeconds:18.05},{startSeconds:18.45,endSeconds:23.35},{startSeconds:23.8,endSeconds:25.65},
- {startSeconds:26.05,endSeconds:30.3},{startSeconds:30.75,endSeconds:35.4},
-];
 
 const clamp01=(v:number)=>Math.max(0,Math.min(1,v));
 const smooth=(a:number,b:number,x:number)=>{const t=clamp01((x-a)/(b-a));return t*t*(3-2*t);};
@@ -71,17 +49,6 @@ const ForestTrees:React.FC=()=>{
  const trees=useMemo(makeTrees,[]);
  const trunk=useMemo(()=>new THREE.CylinderGeometry(.13,.25,1,7),[]);
  const leaves=useMemo(()=>new THREE.ConeGeometry(1,1,8,2),[]);
- const matrix=useMemo(()=>{const dummy=new THREE.Object3D();return trees.map(t=>{
-  const parts:THREE.Matrix4[]=[];
-  for(let k=0;k<4;k++){
-   dummy.position.set(t.x,t.h*(.16+k*.18),t.z);
-   dummy.rotation.set(0,t.shade*5,0);
-   const scale=(1-k*.19)*t.r;
-   dummy.scale.set(scale,t.h*(.48-k*.055),scale);
-   dummy.updateMatrix();parts.push(dummy.matrix.clone());
-  }
-  return parts;
- });},[trees]);
  const trunkRef=React.useRef<THREE.InstancedMesh>(null);
  const leafRefs=React.useRef<Array<THREE.InstancedMesh|null>>([]);
  React.useLayoutEffect(()=>{
@@ -158,8 +125,7 @@ const Fox:React.FC<{sceneFrame:number}> = ({sceneFrame})=>{
  const cream=useMemo(()=>new THREE.MeshStandardMaterial({color:"#f2dfbd",roughness:.9}),[]);
  const black=useMemo(()=>new THREE.MeshStandardMaterial({color:"#302c2c",roughness:.92}),[]);
  const eye=useMemo(()=>new THREE.MeshStandardMaterial({color:"#211814",roughness:.25}),[]);
- const phase=sceneFrame<510?sceneFrame/510:sceneFrame<810?1:1+(sceneFrame-810)/270;
- const x=sceneFrame<510?interpolate(sceneFrame,[0,510],[-1.4,1.4]):sceneFrame<810?1.4:interpolate(sceneFrame,[810,1079],[1.4,3.8]);
+  const x=sceneFrame<510?interpolate(sceneFrame,[0,510],[-1.4,1.4]):sceneFrame<810?1.4:interpolate(sceneFrame,[810,1079],[1.4,3.8]);
  const z=sceneFrame<510?interpolate(sceneFrame,[0,510],[-3,-14]):sceneFrame<810?-14:interpolate(sceneFrame,[810,1079],[-14,-35]);
  const y=.76+Math.abs(walk)*.035;
  React.useLayoutEffect(()=>{
@@ -211,7 +177,7 @@ const Motes:React.FC<{frame:number}> = ({frame})=>{
 
 const CameraRig:React.FC<{frame:number}> = ({frame})=>{
  const {camera}=useThree();
- const keys=[
+ const keys: Array<{f:number;p:[number,number,number];look:[number,number,number]}> = [
   {f:0,p:[10,8,13],look:[0,1,-17]},
   {f:230,p:[4.5,3.1,4],look:[0,1,-8]},
   {f:480,p:[-4.8,2.1,-8],look:[0,1,-15]},
@@ -219,7 +185,7 @@ const CameraRig:React.FC<{frame:number}> = ({frame})=>{
   {f:780,p:[4.2,2.4,-9.6],look:[1,1,-14]},
   {f:810,p:[4,3.1,-8],look:[1,1,-14]},
   {f:1079,p:[7,7,-23],look:[0,1,-27]},
- ] as const;
+ ];
  let a=keys[0]!,b=keys[1]!;
  for(let i=0;i<keys.length-1;i++){if(frame>=keys[i]!.f&&frame<=keys[i+1]!.f){a=keys[i]!;b=keys[i+1]!;break;}}
  const t=smooth(a.f,b.f,frame);
@@ -253,14 +219,13 @@ const TitleOverlay:React.FC=()=>{
 };
 
 export const FoxWildlifeDocumentary:React.FC=()=>{
- const {durationInFrames}=useVideoConfig();
  return <AbsoluteFill style={{background:"#172b27"}}>
   <World/>
   <TitleOverlay/>
   <WordCaptions words={narrationWords} fps={FOX_FPS} presetId="documentary-ocean"/>
   <AudioSystem
-   narration={{src:staticFile("audio/fox-wildlife-narration.wav"),volume:.97,fadeInFrames:10,fadeOutFrames:34}}
-   music={{src:staticFile("audio/fox-wildlife-ambient.wav"),volume:.45,fadeInFrames:45,fadeOutFrames:75}}
+   narration={{src:staticFile("audio/fox-wildlife-documentary-narration.wav"),volume:.97,fadeInFrames:10,fadeOutFrames:34}}
+   music={{src:staticFile("audio/fox-wildlife-documentary-soundscape.wav"),volume:.45,fadeInFrames:45,fadeOutFrames:75}}
    speechIntervals={speechIntervals}
    musicDucking={{enabled:true,targetVolume:.2,fadeFrames:16}}
   />
