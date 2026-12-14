@@ -20,7 +20,7 @@ const treePlacements:TreePlacement[]=(()=>{
  return Array.from({length:58},(_,i)=>{
   const side=random()>.5?1:-1;
   const z=-30+random()*42;
-  const x=side*(4.7+random()*8.5);
+  const x=side*(7.2+random()*5.5);
   return {id:ids[Math.floor(random()*ids.length)]!,position:[x,0,z],rotation:random()*Math.PI*2,scale:1.15+random()*1.25};
  });
 })();
@@ -33,7 +33,7 @@ const Understory:React.FC=()=>{
  const plants=useMemo(()=>Array.from({length:74},(_,i)=>{
   const side=random()>.5?1:-1;
   const z=-24+random()*37;
-  const x=side*(2.5+random()*8.4);
+  const x=side*(4.8+random()*5.8);
   const choice=i%5;
   return {id:choice===0?"stylized-nature/bush-common-flowers":choice===1?"stylized-nature/fern-1":choice===2?"stylized-nature/mushroom-common":choice===3?"stylized-nature/bush-common":"stylized-nature/fern-1",position:[x,groundHeight(x,z),z] as [number,number,number],rotation:random()*Math.PI*2,scale:.34+random()*.62};
  }),[]);
@@ -87,15 +87,15 @@ const CameraRig:React.FC=()=>{
  useFrame(()=>{
   const horse=horseAt(frame);
   // Follow from behind and to the side as the horse walks deeper into the forest.
-  camera.position.set(4.6,3.45,horse[2]+8.2);
-  camera.lookAt(horse[0],1.45,horse[2]-2.2);
+  camera.position.set(2.2,3.15,horse[2]+7.2);
+  camera.lookAt(horse[0],1.25,horse[2]-2.4);
  });
  return null;
 };
 const Horse:React.FC=()=>{
  const frame=useCurrentFrame();
  const position=horseAt(frame);
- return <AssetModel id="animated-animals/horse" position={position} rotation={[0,-Math.PI/2,0]} scale={.5} animation="Walk"/>;
+ return <AssetModel id="animated-animals/horse" position={position} rotation={[0,Math.PI/2,0]} scale={.72} animation="Walk"/>;
 };
 export const HorseForestAssetTest:React.FC=()=>{
  const frame=useCurrentFrame();
