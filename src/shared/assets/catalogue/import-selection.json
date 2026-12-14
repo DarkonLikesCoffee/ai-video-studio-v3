@@ -1,0 +1,468 @@
+{
+  "description": "Curated import selection. Geometry, size, animation and integrity metadata are generated from the downloaded source files.",
+  "assets": [
+    {
+      "pack": "medieval-village",
+      "id": "medieval-village/wall-plaster-straight",
+      "file": "Wall_Plaster_Straight.gltf",
+      "category": "building",
+      "tags": [
+        "wall",
+        "plaster",
+        "modular",
+        "house"
+      ],
+      "style": "stylized"
+    },
+    {
+      "pack": "medieval-village",
+      "id": "medieval-village/wall-plaster-door-round",
+      "file": "Wall_Plaster_Door_Round.gltf",
+      "category": "building",
+      "tags": [
+        "wall",
+        "doorway",
+        "round",
+        "house"
+      ],
+      "style": "stylized"
+    },
+    {
+      "pack": "medieval-village",
+      "id": "medieval-village/wall-plaster-window-wide-flat",
+      "file": "Wall_Plaster_Window_Wide_Flat.gltf",
+      "category": "building",
+      "tags": [
+        "wall",
+        "window",
+        "house"
+      ],
+      "style": "stylized"
+    },
+    {
+      "pack": "medieval-village",
+      "id": "medieval-village/wall-uneven-brick-straight",
+      "file": "Wall_UnevenBrick_Straight.gltf",
+      "category": "building",
+      "tags": [
+        "wall",
+        "brick",
+        "modular"
+      ],
+      "style": "stylized"
+    },
+    {
+      "pack": "medieval-village",
+      "id": "medieval-village/door-2-round",
+      "file": "Door_2_Round.gltf",
+      "category": "prop",
+      "tags": [
+        "door",
+        "round",
+        "wood"
+      ],
+      "style": "stylized"
+    },
+    {
+      "pack": "medieval-village",
+      "id": "medieval-village/door-1-round",
+      "file": "Door_1_Round.gltf",
+      "category": "prop",
+      "tags": [
+        "door",
+        "round",
+        "wood"
+      ],
+      "style": "stylized"
+    },
+    {
+      "pack": "medieval-village",
+      "id": "medieval-village/roof-round-tiles-4x4",
+      "file": "Roof_RoundTiles_4x4.gltf",
+      "category": "building",
+      "tags": [
+        "roof",
+        "tiles",
+        "modular"
+      ],
+      "style": "stylized"
+    },
+    {
+      "pack": "medieval-village",
+      "id": "medieval-village/roof-dormer-round-tile",
+      "file": "Roof_Dormer_RoundTile.gltf",
+      "category": "building",
+      "tags": [
+        "roof",
+        "dormer",
+        "tiles"
+      ],
+      "style": "stylized"
+    },
+    {
+      "pack": "medieval-village",
+      "id": "medieval-village/roof-front-brick4",
+      "file": "Roof_Front_Brick4.gltf",
+      "category": "building",
+      "tags": [
+        "roof",
+        "gable",
+        "brick"
+      ],
+      "style": "stylized"
+    },
+    {
+      "pack": "medieval-village",
+      "id": "medieval-village/stairs-exterior-straight",
+      "file": "Stairs_Exterior_Straight.gltf",
+      "category": "building",
+      "tags": [
+        "stairs",
+        "exterior"
+      ],
+      "style": "stylized"
+    },
+    {
+      "pack": "medieval-village",
+      "id": "medieval-village/stairs-exterior-platform",
+      "file": "Stairs_Exterior_Platform.gltf",
+      "category": "building",
+      "tags": [
+        "stairs",
+        "platform"
+      ],
+      "style": "stylized"
+    },
+    {
+      "pack": "medieval-village",
+      "id": "medieval-village/prop-wagon",
+      "file": "Prop_Wagon.gltf",
+      "category": "vehicle",
+      "tags": [
+        "wagon",
+        "cart",
+        "wood"
+      ],
+      "style": "stylized"
+    },
+    {
+      "pack": "medieval-village",
+      "id": "medieval-village/prop-crate",
+      "file": "Prop_Crate.gltf",
+      "category": "prop",
+      "tags": [
+        "crate",
+        "wood",
+        "market"
+      ],
+      "style": "stylized"
+    },
+    {
+      "pack": "medieval-village",
+      "id": "medieval-village/prop-wooden-fence-single",
+      "file": "Prop_WoodenFence_Single.gltf",
+      "category": "prop",
+      "tags": [
+        "fence",
+        "wood",
+        "barrier"
+      ],
+      "style": "stylized"
+    },
+    {
+      "pack": "medieval-village",
+      "id": "medieval-village/prop-chimney",
+      "file": "Prop_Chimney.gltf",
+      "category": "prop",
+      "tags": [
+        "chimney",
+        "roof",
+        "brick"
+      ],
+      "style": "stylized"
+    },
+    {
+      "pack": "stylized-nature",
+      "id": "stylized-nature/bush-common",
+      "file": "Bush_Common.gltf",
+      "category": "nature",
+      "tags": [
+        "bush",
+        "greenery"
+      ],
+      "style": "stylized"
+    },
+    {
+      "pack": "stylized-nature",
+      "id": "stylized-nature/bush-common-flowers",
+      "file": "Bush_Common_Flowers.gltf",
+      "category": "nature",
+      "tags": [
+        "bush",
+        "flowers",
+        "greenery"
+      ],
+      "style": "stylized"
+    },
+    {
+      "pack": "stylized-nature",
+      "id": "stylized-nature/common-tree-1",
+      "file": "CommonTree_1.gltf",
+      "category": "nature",
+      "tags": [
+        "tree",
+        "deciduous"
+      ],
+      "style": "stylized"
+    },
+    {
+      "pack": "stylized-nature",
+      "id": "stylized-nature/common-tree-2",
+      "file": "CommonTree_2.gltf",
+      "category": "nature",
+      "tags": [
+        "tree",
+        "deciduous"
+      ],
+      "style": "stylized"
+    },
+    {
+      "pack": "stylized-nature",
+      "id": "stylized-nature/common-tree-3",
+      "file": "CommonTree_3.gltf",
+      "category": "nature",
+      "tags": [
+        "tree",
+        "deciduous"
+      ],
+      "style": "stylized"
+    },
+    {
+      "pack": "stylized-nature",
+      "id": "stylized-nature/common-tree-4",
+      "file": "CommonTree_4.gltf",
+      "category": "nature",
+      "tags": [
+        "tree",
+        "deciduous"
+      ],
+      "style": "stylized"
+    },
+    {
+      "pack": "stylized-nature",
+      "id": "stylized-nature/common-tree-5",
+      "file": "CommonTree_5.gltf",
+      "category": "nature",
+      "tags": [
+        "tree",
+        "deciduous"
+      ],
+      "style": "stylized"
+    },
+    {
+      "pack": "stylized-nature",
+      "id": "stylized-nature/fern-1",
+      "file": "Fern_1.gltf",
+      "category": "nature",
+      "tags": [
+        "fern",
+        "plant"
+      ],
+      "style": "stylized"
+    },
+    {
+      "pack": "stylized-nature",
+      "id": "stylized-nature/flower-3-group",
+      "file": "Flower_3_Group.gltf",
+      "category": "nature",
+      "tags": [
+        "flowers",
+        "flower-bed"
+      ],
+      "style": "stylized"
+    },
+    {
+      "pack": "stylized-nature",
+      "id": "stylized-nature/flower-4-group",
+      "file": "Flower_4_Group.gltf",
+      "category": "nature",
+      "tags": [
+        "flowers",
+        "flower-bed"
+      ],
+      "style": "stylized"
+    },
+    {
+      "pack": "stylized-nature",
+      "id": "stylized-nature/grass-common-short",
+      "file": "Grass_Common_Short.gltf",
+      "category": "nature",
+      "tags": [
+        "grass",
+        "ground-cover"
+      ],
+      "style": "stylized"
+    },
+    {
+      "pack": "stylized-nature",
+      "id": "stylized-nature/grass-common-tall",
+      "file": "Grass_Common_Tall.gltf",
+      "category": "nature",
+      "tags": [
+        "grass",
+        "ground-cover"
+      ],
+      "style": "stylized"
+    },
+    {
+      "pack": "stylized-nature",
+      "id": "stylized-nature/mushroom-common",
+      "file": "Mushroom_Common.gltf",
+      "category": "nature",
+      "tags": [
+        "mushroom",
+        "forest"
+      ],
+      "style": "stylized"
+    },
+    {
+      "pack": "stylized-nature",
+      "id": "stylized-nature/mushroom-laetiporus",
+      "file": "Mushroom_Laetiporus.gltf",
+      "category": "nature",
+      "tags": [
+        "mushroom",
+        "forest"
+      ],
+      "style": "stylized"
+    },
+    {
+      "pack": "stylized-nature",
+      "id": "stylized-nature/pebble-round-1",
+      "file": "Pebble_Round_1.gltf",
+      "category": "nature",
+      "tags": [
+        "pebble",
+        "stone"
+      ],
+      "style": "stylized"
+    },
+    {
+      "pack": "stylized-nature",
+      "id": "stylized-nature/pebble-round-2",
+      "file": "Pebble_Round_2.gltf",
+      "category": "nature",
+      "tags": [
+        "pebble",
+        "stone"
+      ],
+      "style": "stylized"
+    },
+    {
+      "pack": "stylized-nature",
+      "id": "stylized-nature/pine-1",
+      "file": "Pine_1.gltf",
+      "category": "nature",
+      "tags": [
+        "pine",
+        "tree",
+        "evergreen"
+      ],
+      "style": "stylized"
+    },
+    {
+      "pack": "stylized-nature",
+      "id": "stylized-nature/pine-2",
+      "file": "Pine_2.gltf",
+      "category": "nature",
+      "tags": [
+        "pine",
+        "tree",
+        "evergreen"
+      ],
+      "style": "stylized"
+    },
+    {
+      "pack": "stylized-nature",
+      "id": "stylized-nature/pine-3",
+      "file": "Pine_3.gltf",
+      "category": "nature",
+      "tags": [
+        "pine",
+        "tree",
+        "evergreen"
+      ],
+      "style": "stylized"
+    },
+    {
+      "pack": "stylized-nature",
+      "id": "stylized-nature/pine-4",
+      "file": "Pine_4.gltf",
+      "category": "nature",
+      "tags": [
+        "pine",
+        "tree",
+        "evergreen"
+      ],
+      "style": "stylized"
+    },
+    {
+      "pack": "stylized-nature",
+      "id": "stylized-nature/pine-5",
+      "file": "Pine_5.gltf",
+      "category": "nature",
+      "tags": [
+        "pine",
+        "tree",
+        "evergreen"
+      ],
+      "style": "stylized"
+    },
+    {
+      "pack": "stylized-nature",
+      "id": "stylized-nature/plant-1",
+      "file": "Plant_1.gltf",
+      "category": "nature",
+      "tags": [
+        "plant",
+        "foliage"
+      ],
+      "style": "stylized"
+    },
+    {
+      "pack": "stylized-nature",
+      "id": "stylized-nature/rock-medium-1",
+      "file": "Rock_Medium_1.gltf",
+      "category": "nature",
+      "tags": [
+        "rock",
+        "stone"
+      ],
+      "style": "stylized"
+    },
+    {
+      "pack": "animated-animals",
+      "id": "animated-animals/fox",
+      "file": "Fox.gltf",
+      "category": "animal",
+      "tags": [
+        "fox",
+        "wildlife",
+        "animated"
+      ],
+      "style": "stylized"
+    },
+    {
+      "pack": "animated-animals",
+      "id": "animated-animals/horse",
+      "file": "Horse.gltf",
+      "category": "animal",
+      "tags": [
+        "horse",
+        "farm",
+        "animated"
+      ],
+      "style": "stylized"
+    }
+  ]
+}
