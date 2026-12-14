@@ -2,4 +2,4 @@ composition=TinyTown
 frames=0,30,60,90,120,150,180,210,240,270,300,330,359
 round=1
 final=false
-# Asset-library v1: inspect the full camera move, town layout, and fox walk
+# Retry review round 1 after the AssetModel cleanup and skinned-bounds fixes
