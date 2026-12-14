@@ -54,6 +54,23 @@ export type WordCaptionStyles = {
   inactiveWord: CSSProperties;
 };
 
+/** Partial CSS overrides applied to a preset for one composition. */
+export type WordCaptionStyleOverrides = {
+  container?: CSSProperties;
+  activeWord?: CSSProperties;
+  inactiveWord?: CSSProperties;
+};
+
+/** Merge per-composition CSS overrides without mutating the shared preset styles. */
+export const mergeWordCaptionStyles = (
+  base: WordCaptionStyles,
+  overrides: WordCaptionStyleOverrides = {},
+): WordCaptionStyles => ({
+  container: {...base.container, ...overrides.container},
+  activeWord: {...base.activeWord, ...overrides.activeWord},
+  inactiveWord: {...base.inactiveWord, ...overrides.inactiveWord},
+});
+
 const isRecord = (value: unknown): value is Record<string, unknown> =>
   typeof value === "object" && value !== null && !Array.isArray(value);
 

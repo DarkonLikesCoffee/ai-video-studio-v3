@@ -65,7 +65,53 @@ Use a preset in a composition:
 />
 ```
 
-The preset supplies the default words-per-group value. A composition may pass `groupSize` only when its specific timing/layout needs an override. The legacy `styles` prop is retained temporarily for older review branches, but new work must use presets.
+The preset supplies the default words-per-group value. A composition may pass `groupSize` when its timing/layout needs a different grouping.
+
+For a small, one-video adjustment, keep the preset and add `styleOverrides`. Only the supplied CSS properties change; the original JSON preset and other compositions remain untouched:
+
+```tsx
+<WordCaptions
+  words={narrationWords}
+  fps={30}
+  presetId="fitness-lime"
+  styleOverrides={{
+    container: {fontSize: 42, bottom: 160},
+    activeWord: {color: "#70ff98"},
+  }}
+/>
+```
+
+For a composition that should not use any preset, provide a complete `WordCaptionStyles` object through `customStyles` and an explicit `groupSize`. Do not pass `presetId`; this mode does not resolve the default preset or read a preset's group size:
+
+```tsx
+import type {WordCaptionStyles} from "../../shared/captions/WordCaptions";
+
+const customCaptionStyles: WordCaptionStyles = {
+  container: {
+    position: "absolute",
+    bottom: 120,
+    left: 48,
+    right: 48,
+    display: "flex",
+    justifyContent: "center",
+    flexWrap: "wrap",
+    gap: "0.25em",
+    fontSize: 38,
+    fontWeight: 700,
+  },
+  activeWord: {color: "#00ff88", fontWeight: 800},
+  inactiveWord: {color: "#ffffff", fontWeight: 500},
+};
+
+<WordCaptions
+  words={narrationWords}
+  fps={30}
+  groupSize={4}
+  customStyles={customCaptionStyles}
+/>
+```
+
+The `customStyles` mode is intentionally separate from preset mode: it requires its own grouping value and cannot be combined with `presetId` or `styleOverrides`. The deprecated `styles` prop remains temporarily for older review branches; new work should use `styleOverrides` or `customStyles`.
 
 ### Edit, duplicate and create presets
 

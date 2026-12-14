@@ -1,56 +1,61 @@
 import React from "react";
 import {useCurrentFrame} from "remotion";
-import {
-  DEFAULT_CAPTION_PRESET_ID,
-  getCaptionPreset,
-  getWordCaptionStyles,
-  type CaptionPresetId,
-} from "./caption-presets";
+import type {CaptionPresetId} from "./caption-presets";
 import type {TimedWord} from "./caption-timing";
-import type {WordCaptionStyles} from "./caption-preset-schema";
+import type {WordCaptionStyleOverrides, WordCaptionStyles} from "./caption-preset-schema";
 import {getActiveWordIndex} from "./caption-timing";
+import {resolveWordCaptionStyleConfig} from "./caption-style-resolver";
 
 export type {TimedWord} from "./caption-timing";
-export type {WordCaptionStyles} from "./caption-preset-schema";
+export type {WordCaptionStyles, WordCaptionStyleOverrides} from "./caption-preset-schema";
 export type {CaptionPresetId} from "./caption-presets";
 
-export type WordCaptionsProps = {
+type WordCaptionsBaseProps = {
   words: readonly TimedWord[];
   fps: number;
+};
+
+/** Use a shared preset, optionally with composition-local CSS overrides. */
+export type PresetWordCaptionsProps = WordCaptionsBaseProps & {
   presetId?: CaptionPresetId;
   groupSize?: number;
+  styleOverrides?: WordCaptionStyleOverrides;
+  customStyles?: never;
   /**
-   * @deprecated Use presetId and the shared caption preset library instead.
-   * Kept temporarily so older review branches remain source-compatible.
+   * @deprecated Use presetId and styleOverrides instead.
+   * Kept temporarily for source compatibility with older review branches.
    */
   styles?: WordCaptionStyles;
 };
 
-export const WordCaptions: React.FC<WordCaptionsProps> = ({
-  words,
-  fps,
-  presetId = DEFAULT_CAPTION_PRESET_ID,
-  groupSize,
-  styles,
-}) => {
+/** Supply every visual style directly, without resolving a caption preset. */
+export type CustomWordCaptionsProps = WordCaptionsBaseProps & {
+  customStyles: WordCaptionStyles;
+  groupSize: number;
+  presetId?: never;
+  styleOverrides?: never;
+  styles?: never;
+};
+
+export type WordCaptionsProps = PresetWordCaptionsProps | CustomWordCaptionsProps;
+
+export const WordCaptions: React.FC<WordCaptionsProps> = (props) => {
   const frame = useCurrentFrame();
-  const preset = getCaptionPreset(presetId);
-  const activeIndex = getActiveWordIndex(words, frame / fps);
+  const {styles, groupSize} = resolveWordCaptionStyleConfig(props);
+  const activeIndex = getActiveWordIndex(props.words, frame / props.fps);
   if (activeIndex < 0) return null;
 
-  const visibleGroupSize = Math.max(1, Math.floor(groupSize ?? preset.groupSize));
-  const first = Math.floor(activeIndex / visibleGroupSize) * visibleGroupSize;
-  const visible = words.slice(first, first + visibleGroupSize);
-  const resolvedStyles = styles ?? getWordCaptionStyles(presetId);
+  const first = Math.floor(activeIndex / groupSize) * groupSize;
+  const visible = props.words.slice(first, first + groupSize);
 
   return (
-    <div style={resolvedStyles.container}>
+    <div style={styles.container}>
       {visible.map((word, index) => {
         const wordIndex = first + index;
         return (
           <span
             key={wordIndex}
-            style={wordIndex === activeIndex ? resolvedStyles.activeWord : resolvedStyles.inactiveWord}
+            style={wordIndex === activeIndex ? styles.activeWord : styles.inactiveWord}
           >
             {word.text}
           </span>
