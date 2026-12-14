@@ -1,6 +1,6 @@
 # Fox — woodland wildlife documentary
 
-**Style:** 3D stylized wildlife documentary, explicitly requested by the user. Technique: Three.js r180 custom BufferGeometry, instanced woodland elements, and a small frame-driven skinned-style procedural fox rig built within the Remotion composition. No new dependencies or external image assets. Output: 1080×1920, 30 fps, 1080 frames (36 s).
+**Style:** 3D stylized wildlife documentary, explicitly requested by the user. Technique: the fox is the animated `animated-animals/fox` GLTF from the shared, pinned FreeModels asset catalogue, loaded through `AssetModel`; the woodland environment uses Three.js r180 with custom terrain, instanced foliage, and water details. No hand-built substitute fox. Output: 1080×1920, 30 fps, 1080 frames (36 s).
 
 ## Story beats
 
@@ -11,7 +11,7 @@
 
 ## Visual system
 - Vertical composition designed around portrait framing, not a cropped landscape camera.
-- Stylized naturalism: rich orange fur silhouette, cream throat/chest, charcoal socks and ear tips, bushy pale-tipped tail; sculpted low-poly forms and subtle fur tufts.
+- Fox: use the catalogue GLTF and its `Walk` and `Eating` clips, preserving the imported model's authored proportions, materials, rig and tail.
 - Forest layers: mossy uneven floor, ferns, roots, fallen log, varied conifers, distant trunks, creek rocks/water, volumetric-feeling light beams, drifting motes and atmospheric fog.
 - Camera cuts/transitions motivated by movement: establishing drift, low side track, controlled orbit/close-up, rising pullback.
 - Palette: deep spruce, moss and fern greens, warm bark/stone, copper fox fur, pale gold morning light, cool teal stream.
