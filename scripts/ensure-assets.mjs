@@ -1,5 +1,5 @@
 import {createHash} from "node:crypto";
-import {mkdir, readFile, rename, stat, writeFile} from "node:fs/promises";
+import {mkdir, readFile, rename, writeFile} from "node:fs/promises";
 import path from "node:path";
 import {fileURLToPath} from "node:url";
 
@@ -51,7 +51,7 @@ for (const id of requestedIds) {
     throw new Error("Asset " + id + " has no generated integrity metadata.");
   }
   const aggregate = createHash("sha256");
-  for (const file of [...asset.files].sort((a,b) => a.path.localeCompare(b.path))) {
+  for (const file of [...asset.files].sort((a,b) => a.path < b.path ? -1 : a.path > b.path ? 1 : 0)) {
     const relative = safeRelative(file.path);
     if (!file.sourceUrl || !file.sha256 || !Number.isInteger(file.sizeBytes)) {
       throw new Error("Asset " + id + " has incomplete file integrity metadata.");
