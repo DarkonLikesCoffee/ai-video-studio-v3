@@ -50,7 +50,11 @@ export const AssetModel: React.FC<AssetModelProps> = ({
   useFrame(() => {
     if (mixer) mixer.setTime(frame / fps);
   });
-  useEffect(() => {\n    return () => {\n      mixer?.stopAllAction();\n    };\n  }, [mixer]);
+  useEffect(() => {
+    return () => {
+      mixer?.stopAllAction();
+    };
+  }, [mixer]);
 
   return (
     <group position={position} rotation={rotation} scale={scale}>
