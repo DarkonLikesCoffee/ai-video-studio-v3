@@ -1,0 +1,465 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI Video Studio · Caption Preset Editor</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0c1018;
+      --panel: #151c28;
+      --panel-2: #1b2533;
+      --line: #2a3749;
+      --muted: #93a2b8;
+      --text: #edf3fa;
+      --accent: #8ab4ff;
+      --danger: #ff8585;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; background: radial-gradient(circle at 75% -10%, #1c2b43 0, transparent 38%), var(--bg); color: var(--text); }
+    button, input, select { font: inherit; }
+    button { cursor: pointer; }
+    .app { max-width: 1540px; margin: auto; padding: 28px; }
+    header { display:flex; align-items:center; justify-content:space-between; gap:20px; margin-bottom:24px; }
+    .eyebrow { color:var(--accent); text-transform:uppercase; letter-spacing:.14em; font-size:11px; font-weight:800; }
+    h1 { margin:6px 0 0; font-size:clamp(24px,3vw,34px); letter-spacing:-.04em; }
+    .sub { margin:7px 0 0; color:var(--muted); font-size:13px; }
+    .toolbar { display:flex; flex-wrap:wrap; gap:8px; }
+    .btn { border:1px solid var(--line); color:var(--text); background:var(--panel-2); padding:10px 13px; border-radius:10px; font-size:12px; font-weight:700; }
+    .btn:hover { border-color:#6885ac; background:#253349; }
+    .btn.primary { color:#081321; background:#a9caff; border-color:#a9caff; }
+    .btn.danger { color:#ffc0c0; }
+    .workspace { display:grid; grid-template-columns:260px minmax(0,1fr); gap:18px; align-items:start; }
+    .panel { background:linear-gradient(180deg,rgba(24,33,47,.97),rgba(17,24,35,.97)); border:1px solid var(--line); border-radius:17px; box-shadow:0 20px 70px rgba(0,0,0,.2); }
+    .sidebar { padding:14px; position:sticky; top:16px; }
+    .side-head { display:flex; align-items:center; justify-content:space-between; margin:2px 2px 12px; }
+    .section-label { color:#aab8ca; font-size:11px; text-transform:uppercase; letter-spacing:.1em; font-weight:800; }
+    .count { color:var(--muted); font-size:11px; }
+    .preset-list { display:grid; gap:7px; }
+    .preset { width:100%; text-align:left; border:1px solid transparent; background:transparent; color:var(--text); border-radius:11px; padding:10px; display:flex; align-items:center; gap:10px; }
+    .preset:hover { background:#202c3c; }
+    .preset.selected { background:#223149; border-color:#5678a6; }
+    .swatch { width:28px; height:28px; flex:none; border-radius:8px; border:1px solid rgba(255,255,255,.22); box-shadow:inset 0 0 0 4px rgba(0,0,0,.1); }
+    .preset strong { display:block; font-size:12px; }
+    .preset small { display:block; margin-top:3px; color:var(--muted); font-size:10px; }
+    .side-actions { display:grid; grid-template-columns:1fr 1fr; gap:7px; margin-top:13px; }
+    .side-actions .btn { padding:9px 7px; }
+    .main { display:grid; gap:18px; }
+    .preview-panel { padding:18px; }
+    .preview-head { display:flex; align-items:center; justify-content:space-between; gap:16px; margin-bottom:14px; }
+    .ratio { display:flex; gap:5px; background:#0f1621; padding:4px; border:1px solid var(--line); border-radius:10px; }
+    .ratio button { border:0; color:var(--muted); background:transparent; padding:6px 10px; border-radius:7px; font-size:11px; font-weight:700; }
+    .ratio button.active { background:#2b3c55; color:#fff; }
+    .preview-stage { display:flex; justify-content:center; padding:14px; border-radius:13px; background:radial-gradient(circle,#253246,#101722 72%); min-height:290px; }
+    .video-frame { position:relative; overflow:hidden; width:min(100%,360px); aspect-ratio:9/16; border-radius:10px; background:linear-gradient(155deg,#244f70 0%,#132e4c 45%,#080f20 100%); box-shadow:0 12px 35px rgba(0,0,0,.45); isolation:isolate; transition:aspect-ratio .2s,width .2s; }
+    .video-frame.landscape { width:min(100%,650px); aspect-ratio:16/9; }
+    .video-frame:before { content:""; position:absolute; inset:0; z-index:-1; background:radial-gradient(ellipse at 70% 22%,rgba(144,210,231,.32),transparent 35%),linear-gradient(120deg,transparent 35%,rgba(255,255,255,.055) 36%,transparent 42%); }
+    .scene-grid { position:absolute; inset:0; opacity:.2; background:linear-gradient(transparent 95%,rgba(255,255,255,.18) 96%),linear-gradient(90deg,transparent 95%,rgba(255,255,255,.12) 96%); background-size:42px 42px; mask-image:linear-gradient(to bottom,transparent,#000 20%,#000 85%,transparent); }
+    .scene-subject { position:absolute; left:50%; top:43%; transform:translate(-50%,-50%); width:43%; aspect-ratio:1.55; border-radius:48% 52% 42% 38%; background:linear-gradient(145deg,#8caeba,#3d687e 58%,#18334c); box-shadow:0 25px 35px rgba(0,0,0,.28); }
+    .scene-subject:before { content:""; position:absolute; right:-17%; top:36%; width:30%; height:24%; background:#537e91; clip-path:polygon(0 0,100% 50%,0 100%); }
+    .scene-subject:after { content:""; position:absolute; left:18%; top:28%; width:12%; height:12%; border-radius:50%; background:#e2f4f4; box-shadow:0 0 0 3px #18334c; }
+    .scene-label { position:absolute; left:8%; bottom:13%; color:rgba(255,255,255,.62); font-size:clamp(9px,1.3vw,13px); font-weight:800; letter-spacing:.16em; }
+    .caption-preview { position:absolute; z-index:2; display:flex; align-items:center; justify-content:center; flex-wrap:wrap; box-sizing:border-box; text-align:center; }
+    .caption-word { display:inline-block; }
+    .preview-note { display:flex; justify-content:space-between; gap:10px; margin-top:11px; color:var(--muted); font-size:11px; }
+    .editor-panel { padding:20px; }
+    .editor-title { display:flex; align-items:center; justify-content:space-between; margin-bottom:18px; }
+    .editor-title h2 { margin:0; font-size:16px; letter-spacing:-.02em; }
+    .fields { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:13px; }
+    .field { min-width:0; display:grid; gap:6px; }
+    .field.wide { grid-column:span 2; }
+    .field.full { grid-column:1/-1; }
+    label { color:#aab8ca; font-size:11px; font-weight:700; }
+    input, select { width:100%; min-width:0; color:var(--text); background:#0e1520; border:1px solid #334258; border-radius:8px; padding:9px 10px; outline:none; font-size:12px; }
+    input:focus, select:focus { border-color:#81a9e3; box-shadow:0 0 0 3px rgba(129,169,227,.13); }
+    input[type=color] { padding:3px; height:36px; }
+    .field small { color:#71839c; font-size:10px; }
+    .group-title { grid-column:1/-1; margin:7px 0 -3px; padding-top:12px; border-top:1px solid var(--line); color:#d5dfec; font-size:11px; font-weight:800; letter-spacing:.08em; text-transform:uppercase; }
+    .status { min-height:18px; margin-top:11px; color:#a9caff; font-size:11px; }
+    .foot { color:#77879d; font-size:11px; line-height:1.55; margin:18px 2px 0; }
+    @media (max-width:980px) { .workspace { grid-template-columns:1fr; } .sidebar { position:static; } .preset-list { grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); } .fields { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+    @media (max-width:600px) { .app{padding:14px;} header{align-items:flex-start; flex-direction:column;} .toolbar{width:100%;} .fields{grid-template-columns:1fr 1fr;} .field.wide{grid-column:span 2;} }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header>
+      <div>
+        <div class="eyebrow">AI Video Studio · Design tools</div>
+        <h1>Caption preset editor</h1>
+        <p class="sub">Create a consistent caption language once, then reuse it across every narrated video.</p>
+      </div>
+      <div class="toolbar">
+        <button class="btn" id="reload">Reload repository version</button>
+        <label class="btn" for="importFile" style="cursor:pointer">Import JSON</label>
+        <input id="importFile" type="file" accept="application/json,.json" hidden>
+        <button class="btn primary" id="export">Export preset library</button>
+      </div>
+    </header>
+
+    <div class="workspace">
+      <aside class="panel sidebar">
+        <div class="side-head">
+          <span class="section-label">Your presets</span>
+          <span class="count" id="presetCount">0 styles</span>
+        </div>
+        <div class="preset-list" id="presetList"></div>
+        <div class="side-actions">
+          <button class="btn" id="newPreset">＋ New</button>
+          <button class="btn" id="duplicate">Duplicate</button>
+          <button class="btn danger" id="delete">Delete</button>
+          <button class="btn" id="setDefault">Set as default</button>
+        </div>
+        <p class="foot">Changes are saved in this browser while you work. Export the JSON and replace <code>src/shared/captions/caption-presets.json</code> in the repository to make them available to video renders and ChatGPT.</p>
+      </aside>
+
+      <main class="main">
+        <section class="panel preview-panel">
+          <div class="preview-head">
+            <div>
+              <div class="section-label">Live preview</div>
+              <div style="font-size:12px;color:var(--muted);margin-top:4px">The active word and caption group update as you edit.</div>
+            </div>
+            <div class="ratio">
+              <button class="active" data-ratio="vertical">9:16</button>
+              <button data-ratio="landscape">16:9</button>
+            </div>
+          </div>
+          <div class="preview-stage">
+            <div class="video-frame" id="videoFrame">
+              <div class="scene-grid"></div>
+              <div class="scene-subject"></div>
+              <div class="scene-label">A SAMPLE VIDEO SCENE</div>
+              <div class="caption-preview" id="captionPreview"></div>
+            </div>
+          </div>
+          <div class="preview-note">
+            <span>Sample caption · word-by-word highlight</span>
+            <span id="previewMeta">4 words · bottom</span>
+          </div>
+        </section>
+
+        <section class="panel editor-panel">
+          <div class="editor-title">
+            <h2>Edit appearance</h2>
+            <span class="section-label" id="selectedId">—</span>
+          </div>
+          <div class="fields">
+            <div class="field wide"><label for="name">Preset name</label><input id="name" data-path="name"></div>
+            <div class="field"><label for="groupSize">Words per group</label><input id="groupSize" type="number" min="1" max="12" data-path="groupSize"></div>
+            <div class="field full"><label for="description">Description / AI matching hints</label><input id="description" data-path="description"></div>
+            <div class="field full"><label for="tags">Tags (comma-separated)</label><input id="tags" data-path="tags"></div>
+
+            <div class="group-title">Placement and panel</div>
+            <div class="field"><label for="position">Position</label><select id="position" data-path="layout.position"><option value="top">Top</option><option value="center">Center</option><option value="bottom">Bottom</option></select></div>
+            <div class="field"><label for="horizontalInset">Horizontal inset (px)</label><input id="horizontalInset" type="number" min="0" data-path="layout.horizontalInset"></div>
+            <div class="field"><label for="verticalOffset">Offset from edge (px)</label><input id="verticalOffset" type="number" min="0" data-path="layout.verticalOffset"></div>
+            <div class="field"><label for="minHeight">Minimum panel height (px)</label><input id="minHeight" type="number" min="0" data-path="layout.minHeight"></div>
+            <div class="field"><label for="paddingX">Horizontal padding (px)</label><input id="paddingX" type="number" min="0" data-path="layout.paddingX"></div>
+            <div class="field"><label for="paddingY">Vertical padding (px)</label><input id="paddingY" type="number" min="0" data-path="layout.paddingY"></div>
+            <div class="field"><label for="wordGap">Word gap (em)</label><input id="wordGap" type="number" min="0" max="2" step="0.01" data-path="layout.wordGap"></div>
+            <div class="field"><label for="background">Panel background (CSS)</label><input id="background" data-path="layout.background"></div>
+            <div class="field"><label for="borderColor">Border colour (CSS)</label><input id="borderColor" data-path="layout.borderColor"></div>
+            <div class="field"><label for="borderWidth">Border width (px)</label><input id="borderWidth" type="number" min="0" data-path="layout.borderWidth"></div>
+            <div class="field"><label for="borderRadius">Panel corner radius (px)</label><input id="borderRadius" type="number" min="0" data-path="layout.borderRadius"></div>
+
+            <div class="group-title">Typography</div>
+            <div class="field wide"><label for="fontFamily">Font family</label><input id="fontFamily" data-path="typography.fontFamily"></div>
+            <div class="field"><label for="fontSize">Font size (px)</label><input id="fontSize" type="number" min="8" max="120" data-path="typography.fontSize"></div>
+            <div class="field"><label for="fontWeight">Base font weight</label><input id="fontWeight" type="number" min="100" max="900" step="50" data-path="typography.fontWeight"></div>
+            <div class="field"><label for="lineHeight">Line height</label><input id="lineHeight" type="number" min="0.7" max="3" step="0.01" data-path="typography.lineHeight"></div>
+            <div class="field"><label for="letterSpacing">Letter spacing (px)</label><input id="letterSpacing" type="number" step="0.1" data-path="typography.letterSpacing"></div>
+            <div class="field"><label for="textAlign">Text alignment</label><select id="textAlign" data-path="typography.textAlign"><option value="left">Left</option><option value="center">Center</option><option value="right">Right</option></select></div>
+            <div class="field full"><label for="textShadow">Text shadow (CSS)</label><input id="textShadow" data-path="typography.textShadow"></div>
+
+            <div class="group-title">Word highlighting</div>
+            <div class="field"><label for="activeColor">Active word colour</label><input id="activeColor" type="text" data-path="words.activeColor"></div>
+            <div class="field"><label for="inactiveColor">Inactive word colour</label><input id="inactiveColor" type="text" data-path="words.inactiveColor"></div>
+            <div class="field"><label for="activeFontWeight">Active font weight</label><input id="activeFontWeight" type="number" min="100" max="900" step="50" data-path="words.activeFontWeight"></div>
+            <div class="field"><label for="inactiveFontWeight">Inactive font weight</label><input id="inactiveFontWeight" type="number" min="100" max="900" step="50" data-path="words.inactiveFontWeight"></div>
+            <div class="field"><label for="activeBackground">Active word background (CSS)</label><input id="activeBackground" data-path="words.activeBackground"></div>
+            <div class="field"><label for="activeBorderRadius">Active word radius (px)</label><input id="activeBorderRadius" type="number" min="0" data-path="words.activeBorderRadius"></div>
+            <div class="field"><label for="activePaddingX">Active word X padding (px)</label><input id="activePaddingX" type="number" min="0" data-path="words.activePaddingX"></div>
+            <div class="field"><label for="activePaddingY">Active word Y padding (px)</label><input id="activePaddingY" type="number" min="0" data-path="words.activePaddingY"></div>
+          </div>
+          <div class="status" id="status" role="status">Loading preset library…</div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script type="module">
+    const LIBRARY_URL = "../../src/shared/captions/caption-presets.json";
+    const STORAGE_KEY = "ai-video-studio.caption-presets.v1";
+    const $ = (id) => document.getElementById(id);
+    let repositoryLibrary = null;
+    let library = null;
+    let selectedId = null;
+    let currentRatio = "vertical";
+
+    const clone = (value) => JSON.parse(JSON.stringify(value));
+    const setStatus = (message, isError = false) => {
+      $("status").textContent = message;
+      $("status").style.color = isError ? "#ff9f9f" : "#a9caff";
+    };
+
+    const validate = (data) => {
+      if (!data || data.schemaVersion !== 1 || !Array.isArray(data.presets) || !data.presets.length) {
+        throw new Error("This is not a schema-version-1 caption preset library.");
+      }
+      const ids = data.presets.map((preset) => preset.id);
+      if (new Set(ids).size !== ids.length) throw new Error("Preset IDs must be unique.");
+      if (!ids.includes(data.defaultPresetId)) throw new Error("The default preset ID must exist.");
+      for (const preset of data.presets) {
+        if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(preset.id)) throw new Error("Invalid preset ID: " + preset.id);
+        if (!preset.name || !preset.layout || !preset.typography || !preset.words) throw new Error("Incomplete preset: " + preset.id);
+        if (!["top","center","bottom"].includes(preset.layout.position)) throw new Error("Invalid position in " + preset.id);
+        if (!Number.isInteger(preset.groupSize) || preset.groupSize < 1 || preset.groupSize > 12) throw new Error("Group size must be 1–12 in " + preset.id);
+      }
+      return true;
+    };
+
+    const getSelected = () => library.presets.find((preset) => preset.id === selectedId);
+    const getPath = (object, path) => path.split(".").reduce((value, key) => value?.[key], object);
+    const setPath = (object, path, value) => {
+      const keys = path.split(".");
+      const last = keys.pop();
+      const target = keys.reduce((current, key) => current[key], object);
+      target[last] = value;
+    };
+    const slugify = (value) => value.toLowerCase().trim().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "caption-style";
+    const uniqueId = (base) => {
+      let id = base;
+      let number = 2;
+      while (library.presets.some((preset) => preset.id === id)) id = base + "-" + number++;
+      return id;
+    };
+
+    function renderList() {
+      $("presetList").innerHTML = "";
+      $("presetCount").textContent = library.presets.length + (library.presets.length === 1 ? " style" : " styles");
+      for (const preset of library.presets) {
+        const button = document.createElement("button");
+        button.className = "preset" + (preset.id === selectedId ? " selected" : "");
+        button.innerHTML = '<span class="swatch"></span><span><strong></strong><small></small></span>';
+        button.querySelector(".swatch").style.background = preset.words.activeColor;
+        button.querySelector("strong").textContent = preset.name;
+        button.querySelector("small").textContent = preset.id === library.defaultPresetId ? "Default · " + preset.id : preset.id;
+        button.addEventListener("click", () => selectPreset(preset.id));
+        $("presetList").append(button);
+      }
+    }
+
+    function syncForm() {
+      const preset = getSelected();
+      if (!preset) return;
+      $("selectedId").textContent = preset.id;
+      for (const control of document.querySelectorAll("[data-path]")) {
+        const value = getPath(preset, control.dataset.path);
+        control.value = Array.isArray(value) ? value.join(", ") : value ?? "";
+      }
+      renderList();
+      renderPreview();
+    }
+
+    function readForm() {
+      const preset = getSelected();
+      if (!preset) return;
+      for (const control of document.querySelectorAll("[data-path]")) {
+        const path = control.dataset.path;
+        let value = control.value;
+        if (control.type === "number") value = Number(value);
+        if (path === "tags") value = value.split(",").map((tag) => tag.trim()).filter(Boolean);
+        setPath(preset, path, value);
+      }
+      renderList();
+      renderPreview();
+      persist();
+    }
+
+    function renderPreview() {
+      const preset = getSelected();
+      if (!preset) return;
+      const {layout, typography, words} = preset;
+      const frame = $("videoFrame");
+      frame.classList.toggle("landscape", currentRatio === "landscape");
+      const preview = $("captionPreview");
+      preview.style.left = layout.horizontalInset + "px";
+      preview.style.right = layout.horizontalInset + "px";
+      preview.style.minHeight = layout.minHeight + "px";
+      preview.style.padding = layout.paddingY + "px " + layout.paddingX + "px";
+      preview.style.gap = layout.wordGap + "em";
+      preview.style.background = layout.background;
+      preview.style.border = layout.borderWidth + "px solid " + layout.borderColor;
+      preview.style.borderRadius = layout.borderRadius + "px";
+      preview.style.fontFamily = typography.fontFamily;
+      preview.style.fontSize = typography.fontSize + "px";
+      preview.style.fontWeight = typography.fontWeight;
+      preview.style.lineHeight = typography.lineHeight;
+      preview.style.letterSpacing = typography.letterSpacing + "px";
+      preview.style.textAlign = typography.textAlign;
+      preview.style.textShadow = typography.textShadow;
+      preview.style.color = words.inactiveColor;
+      preview.style.top = layout.position === "top" ? layout.verticalOffset + "px" : layout.position === "center" ? "50%" : "auto";
+      preview.style.bottom = layout.position === "bottom" ? layout.verticalOffset + "px" : "auto";
+      preview.style.transform = layout.position === "center" ? "translateY(-50%)" : "none";
+      preview.innerHTML = "";
+
+      const sample = ["MAKE", "EVERY", "WORD", "COUNT", "WITH", "CLARITY"];
+      const activeIndex = 2;
+      const first = Math.floor(activeIndex / preset.groupSize) * preset.groupSize;
+      const visible = sample.slice(first, first + preset.groupSize);
+      visible.forEach((word, index) => {
+        const wordIndex = first + index;
+        const span = document.createElement("span");
+        span.className = "caption-word";
+        span.textContent = word;
+        if (wordIndex === activeIndex) {
+          span.style.color = words.activeColor;
+          span.style.fontWeight = words.activeFontWeight;
+          span.style.background = words.activeBackground;
+          span.style.borderRadius = words.activeBorderRadius + "px";
+          span.style.padding = words.activePaddingY + "px " + words.activePaddingX + "px";
+        } else {
+          span.style.color = words.inactiveColor;
+          span.style.fontWeight = words.inactiveFontWeight;
+        }
+        preview.append(span);
+      });
+      $("previewMeta").textContent = preset.groupSize + " words · " + layout.position;
+    }
+
+    function persist() {
+      try {
+        validate(library);
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(library));
+        setStatus("Changes saved in this browser. Export the JSON to update the repository.");
+      } catch (error) {
+        setStatus(error.message, true);
+      }
+    }
+
+    function selectPreset(id) {
+      selectedId = id;
+      syncForm();
+    }
+
+    document.querySelectorAll("[data-path]").forEach((control) => {
+      control.addEventListener("input", readForm);
+      control.addEventListener("change", readForm);
+    });
+
+    $("newPreset").addEventListener("click", () => {
+      const source = clone(getSelected() || library.presets[0]);
+      const name = "New Caption Style";
+      const id = uniqueId("new-caption-style");
+      source.id = id;
+      source.name = name;
+      source.description = "Describe the visual style and the types of videos it suits.";
+      source.tags = ["custom"];
+      library.presets.push(source);
+      selectPreset(id);
+      persist();
+    });
+
+    $("duplicate").addEventListener("click", () => {
+      const source = clone(getSelected());
+      const name = source.name + " Copy";
+      const id = uniqueId(slugify(name));
+      source.id = id;
+      source.name = name;
+      library.presets.push(source);
+      selectPreset(id);
+      persist();
+    });
+
+    $("delete").addEventListener("click", () => {
+      if (library.presets.length === 1) return setStatus("Keep at least one preset in the library.", true);
+      const preset = getSelected();
+      if (!window.confirm('Delete "' + preset.name + '"? Videos already rendered will not change.')) return;
+      library.presets = library.presets.filter((item) => item.id !== selectedId);
+      if (library.defaultPresetId === selectedId) library.defaultPresetId = library.presets[0].id;
+      selectPreset(library.presets[0].id);
+      persist();
+    });
+
+    $("setDefault").addEventListener("click", () => {
+      library.defaultPresetId = selectedId;
+      persist();
+      renderList();
+    });
+
+    $("export").addEventListener("click", () => {
+      try {
+        validate(library);
+        const blob = new Blob([JSON.stringify(library, null, 2) + "\n"], {type:"application/json"});
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement("a");
+        link.href = url;
+        link.download = "caption-presets.json";
+        link.click();
+        URL.revokeObjectURL(url);
+        setStatus("Exported caption-presets.json. Replace the repository file with this version to use it in renders.");
+      } catch (error) {
+        setStatus(error.message, true);
+      }
+    });
+
+    $("importFile").addEventListener("change", async (event) => {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      try {
+        const imported = JSON.parse(await file.text());
+        validate(imported);
+        library = imported;
+        selectedId = library.defaultPresetId;
+        syncForm();
+        persist();
+        setStatus("Imported and validated " + library.presets.length + " presets.");
+      } catch (error) {
+        setStatus("Import failed: " + error.message, true);
+      }
+      event.target.value = "";
+    });
+
+    $("reload").addEventListener("click", () => {
+      if (!window.confirm("Discard browser edits and reload the repository's preset file?")) return;
+      library = clone(repositoryLibrary);
+      selectedId = library.defaultPresetId;
+      localStorage.removeItem(STORAGE_KEY);
+      syncForm();
+      setStatus("Reloaded the repository preset library.");
+    });
+
+    document.querySelectorAll("[data-ratio]").forEach((button) => {
+      button.addEventListener("click", () => {
+        currentRatio = button.dataset.ratio;
+        document.querySelectorAll("[data-ratio]").forEach((item) => item.classList.toggle("active", item === button));
+        renderPreview();
+      });
+    });
+
+    async function init() {
+      try {
+        const response = await fetch(LIBRARY_URL);
+        if (!response.ok) throw new Error("Could not load caption-presets.json. Start the server from the repository root.");
+        repositoryLibrary = await response.json();
+        validate(repositoryLibrary);
+        const saved = localStorage.getItem(STORAGE_KEY);
+        library = saved ? JSON.parse(saved) : clone(repositoryLibrary);
+        validate(library);
+        selectedId = library.presets.some((preset) => preset.id === library.defaultPresetId)
+          ? library.defaultPresetId
+          : library.presets[0].id;
+        syncForm();
+        setStatus(saved ? "Restored your unsent browser edits." : "Loaded " + library.presets.length + " repository presets.");
+      } catch (error) {
+        setStatus(error.message, true);
+      }
+    }
+    init();
+  </script>
+</body>
+</html>

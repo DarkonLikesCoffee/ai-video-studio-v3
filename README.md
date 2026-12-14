@@ -25,6 +25,7 @@ The workflow does not generate AI image descriptions. If a FRAME description is 
 
 - `npm run check` — run the TypeScript check.
 - `npm run test:recipes` — validate the declarative scene-recipe contract with the built-in Node test runner.
+- `npm run test:captions` — test caption timing, preset schema and preset rendering styles.
 - `npm run still -- <id> <frames>` — render selected frames.
 - `npm run sheet -- <id>` — create a contact sheet.
 - `npm run render -- <id>` — render the composition to MP4.
@@ -41,6 +42,54 @@ final=true
 ```
 
 Push the commit that changes this file. The review workflow runs on `review/**` branches only when `.github/review-render-trigger` changes. It renders the selected stills and contact sheet; when `final=true`, it also renders and validates the MP4. Set `final=false` for a stills-only review. Ordinary code commits that do not change the trigger file do not start a review render. Once the work is approved, merge the review branch into `main` through a pull request.
+
+## Caption presets
+
+Caption appearance is stored independently from caption timing and word highlighting. The shared renderer in `src/shared/captions/WordCaptions.tsx` receives a `presetId`; visual properties and the default group size are resolved from `src/shared/captions/caption-presets.json`. This keeps the renderer reusable and makes the same designs available to every composition.
+
+The starter library includes:
+
+- `tiktok-karaoke` — bold short-form captions with yellow active-word highlighting.
+- `documentary-ocean` — a translucent deep-blue panel with white and aqua-blue text.
+- `fitness-lime` — the existing Biceps Routine appearance, preserved as a reusable preset.
+- `minimal-white` — simple white subtitles without a panel.
+- `editorial-serif` — a warm dark panel with restrained serif typography.
+
+Use a preset in a composition:
+
+```tsx
+<WordCaptions
+  words={narrationWords}
+  fps={30}
+  presetId="documentary-ocean"
+/>
+```
+
+The preset supplies the default words-per-group value. A composition may pass `groupSize` only when its specific timing/layout needs an override. The legacy `styles` prop is retained temporarily for older review branches, but new work must use presets.
+
+### Edit, duplicate and create presets
+
+A browser-based editor is provided at `tools/caption-preset-editor/index.html`. From the repository root, start a static server:
+
+```bash
+python3 -m http.server 4173
+```
+
+Then open [http://localhost:4173/tools/caption-preset-editor/](http://localhost:4173/tools/caption-preset-editor/). The editor provides:
+
+- Live vertical and landscape previews.
+- Create, rename, duplicate and delete operations.
+- Controls for placement, panel, borders, typography, word colours and highlighting.
+- A default-preset selector.
+- JSON import and export.
+
+Browser edits are saved in that browser's local storage during the editing session. Export `caption-presets.json` and copy it over `src/shared/captions/caption-presets.json` to make the changes part of the repository. The editor cannot write repository files directly because browsers do not grant ordinary web pages unrestricted filesystem write access. Run `npm run test:captions` and `npm run check` before committing a changed library.
+
+### Natural-language requests and automatic preset creation
+
+When a caption style is requested in chat, the AI workflow checks names, descriptions and tags in the existing library first. If a preset matches, it reuses that ID. Otherwise, it creates a complete new JSON preset with a unique ID, adds searchable tags and applies that ID to the requested composition. When changing only one video's style, duplicate an existing preset so other compositions are not affected. The AI workflow is described in `AGENTS.md` and uses the same validated JSON library as the browser editor.
+
+A preset edit affects future renders only. Previously rendered MP4s do not change unless they are rendered again.
 
 ## Rendering a validated scene recipe
 
