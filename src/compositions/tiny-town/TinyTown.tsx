@@ -96,7 +96,7 @@ const cameraKeys:CameraKey[]=[
 ];
 const cameraAt=(frame:number,keys:CameraKey[])=>{
  let index=0;
- while(index<keys.length-2&&frame>keys[index+1].frame)index++;
+ while(index<keys.length-2&&frame>keys[index+1]!.frame)index++;
  const a=keys[index]!,b=keys[index+1]!;
  const t=smooth((frame-a.frame)/(b.frame-a.frame));
  const mix=(x:number,y:number)=>x+(y-x)*t;
