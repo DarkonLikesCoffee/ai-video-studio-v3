@@ -9,9 +9,9 @@ import {createSeededRandom} from "../../shared/three/core/seeded-random";
 export const HORSE_FOREST_DURATION=360;
 const smooth=(t:number)=>{const u=THREE.MathUtils.clamp(t,0,1);return u*u*(3-2*u);};
 const horseAt=(frame:number):[number,number,number]=>[
-  interpolate(frame,[0,359],[-2.8,2.2],{extrapolateLeft:"clamp",extrapolateRight:"clamp"}),
+  Math.sin(frame/52)*0.08,
   0,
-  1.05+Math.sin(frame/90)*0.12
+  interpolate(frame,[0,359],[5,-17],{extrapolateLeft:"clamp",extrapolateRight:"clamp"})
 ];
 type TreePlacement={id:string;position:[number,number,number];rotation:number;scale:number};
 const treePlacements:TreePlacement[]=(()=>{
@@ -42,69 +42,75 @@ const Understory:React.FC=()=>{
 const Ground:React.FC=()=>{
  const leaves=useMemo(()=>{
   const random=createSeededRandom(341);
-  return Array.from({length:280},()=>({x:(random()-.5)*8.4,z:-25+random()*44,s:.025+random()*.075,r:random()*Math.PI}));
+  return Array.from({length:520},()=>({
+   x:(random()-.5)*25,z:-28+random()*52,s:.035+random()*.095,r:random()*Math.PI,color:random()
+  }));
  },[]);
  return <group>
+  {/* One continuous forest floor: overlapping planes caused the old striped, sandy look. */}
   <mesh rotation={[-Math.PI/2,0,0]} position={[0,-.12,-4]}>
-   <planeGeometry args={[9.6,55,48,150]}/>
-   <meshStandardMaterial color="#554b38" roughness={1}/>
+   <planeGeometry args={[28,62,1,1]}/>
+   <meshStandardMaterial color="#293b2d" roughness={1}/>
   </mesh>
-  <mesh rotation={[-Math.PI/2,0,0]} position={[0,-.065,-4]}>
-   <planeGeometry args={[4.7,55,1,100]}/>
-   <meshStandardMaterial color="#8b7553" roughness={1}/>
+  {/* A single narrow earth track recedes into the forest. */}
+  <mesh rotation={[-Math.PI/2,0,0]} position={[0,-.075,-4]}>
+   <planeGeometry args={[3.6,62,1,1]}/>
+   <meshStandardMaterial color="#594a36" roughness={1}/>
   </mesh>
-  <mesh rotation={[-Math.PI/2,0,0]} position={[0,-.045,-4]}>
-   <planeGeometry args={[3.5,55,1,100]}/>
-   <meshStandardMaterial color="#a18a62" roughness={1}/>
-  </mesh>
-  {leaves.map((leaf,i)=><mesh key={i} position={[leaf.x,-.032,leaf.z]} rotation={[0,leaf.r,0]} scale={[leaf.s,1,leaf.s*1.6]}>
-   <circleGeometry args={[1,5]}/><meshStandardMaterial color={i%3===0?"#9a8055":"#635c3f"} roughness={1}/>
+  {leaves.map((leaf,i)=><mesh key={i} position={[leaf.x,-.045,leaf.z]}
+   rotation={[-Math.PI/2,0,leaf.r]} scale={[leaf.s,leaf.s*1.65,1]}>
+   <circleGeometry args={[1,6]}/>
+   <meshStandardMaterial color={leaf.color>.72?"#9a8055":leaf.color>.35?"#756746":"#45543a"} roughness={1}/>
   </mesh>)}
-  <mesh position={[0,.045,-16]} rotation={[0,0,0]}>
-   <boxGeometry args={[.07,.05,30]}/><meshBasicMaterial color="#d7b777" transparent opacity={.55}/>
-  </mesh>
+  {Array.from({length:38},(_,i)=>{
+   const x=Math.sin(i*17.3)*1.45,z=-27+i*.62;
+   return <mesh key={"stone-"+i} position={[x,-.035,z]} rotation={[0,i*.73,0]} scale={[.09+(i%3)*.035,.035,.07]}>
+    <dodecahedronGeometry args={[1,0]}/>
+    <meshStandardMaterial color={i%2?"#665b45":"#81745a"} roughness={1}/>
+   </mesh>;
+  })}
  </group>;
 };
 const Sunbeams:React.FC=()=> <group>
- {[-7,-3,1,5,9].map((x,i)=><mesh key={i} position={[x,5,-12-i*1.5]} rotation={[0,0,-.24+i*.055]}>
-  <cylinderGeometry args={[.025,.42,12,8,1,true]}/>
-  <meshBasicMaterial color="#ffd28b" transparent opacity={.075} depthWrite={false}/>
+ <mesh position={[-2.8,7.2,-25]} scale={[2.1,2.1,.35]}>
+  <sphereGeometry args={[1,24,16]}/>
+  <meshBasicMaterial color="#ffd18a" transparent opacity={.78}/>
+ </mesh>
+ {[-6,-3,0,3,6].map((x,i)=><mesh key={i} position={[x,4.7,-13-i*1.5]} rotation={[0,0,-.24+i*.055]}>
+  <cylinderGeometry args={[.035,.5,15,8,1,true]}/>
+  <meshBasicMaterial color="#ffcf83" transparent opacity={.045} depthWrite={false}/>
  </mesh>)}
 </group>;
 const CameraRig:React.FC=()=>{
  const frame=useCurrentFrame();
  const {camera}=useThree();
  useFrame(()=>{
-  const t=frame/359;
   const horse=horseAt(frame);
-  const x=THREE.MathUtils.lerp(1.7,-.1,t);
-  const y=THREE.MathUtils.lerp(3.1,2.3,t);
-  const z=THREE.MathUtils.lerp(8.7,7.5,t);
-  camera.position.set(x,y,z);
-  camera.lookAt(horse[0]+.1,1.75,horse[2]-.5);
+  // Follow from behind and to the side as the horse walks deeper into the forest.
+  camera.position.set(4.6,3.45,horse[2]+8.2);
+  camera.lookAt(horse[0],1.45,horse[2]-2.2);
  });
  return null;
 };
 const Horse:React.FC=()=>{
  const frame=useCurrentFrame();
  const position=horseAt(frame);
- const yaw=-Math.PI/2;
- return <AssetModel id="animated-animals/horse" position={position} rotation={[0,yaw,0]} scale={.43} animation="Walk"/>;
+ return <AssetModel id="animated-animals/horse" position={position} rotation={[0,-Math.PI/2,0]} scale={.5} animation="Walk"/>;
 };
 export const HorseForestAssetTest:React.FC=()=>{
  const frame=useCurrentFrame();
  const fade=interpolate(frame,[0,12,347,359],[0,1,1,0],{extrapolateLeft:"clamp",extrapolateRight:"clamp"});
- return <AbsoluteFill style={{background:"#d9a968"}}>
+ return <AbsoluteFill style={{background:"#78836a"}}>
   <div style={{position:"absolute",inset:0,opacity:.08,background:"linear-gradient(90deg, transparent, #fff2cf 48%, transparent)"}}/>
   {/* Lighting is deliberately warm and directional to read as first light through a canopy. */}
   <ThreeCanvas width={1920} height={1080} camera={{position:[1.7,3.1,8.7],fov:43,near:.1,far:110}}>
-   <color attach="background" args={["#d7ad79"]}/>
-   <fog attach="fog" args={["#d9b789",14,54]}/>
-   <hemisphereLight args={["#e8f0df","#4d4532",1.3]}/>
-   <ambientLight intensity={.38}/>
-   <directionalLight position={[-10,13,-15]} intensity={3.5} color="#ffd28e"/>
-   <directionalLight position={[7,7,5]} intensity={.8} color="#c0d6ed"/>
-   <pointLight position={[-7,6,-13]} intensity={2.2} distance={28} color="#ffbf69"/>
+   <color attach="background" args={["#a5a17b"]}/>
+   <fog attach="fog" args={["#8b9878",18,62]}/>
+   <hemisphereLight args={["#d9e5d0","#263326",1.05]}/>
+   <ambientLight intensity={.24}/>
+   <directionalLight position={[-10,13,-20]} intensity={2.5} color="#ffd18b"/>
+   <directionalLight position={[7,7,5]} intensity={1.05} color="#9bb6a0"/>
+   <pointLight position={[-3,7,-22]} intensity={3.1} distance={42} color="#ffbd6b"/>
    <Ground/>
    <ForestTrees/>
    <Understory/>
