@@ -1,0 +1,42 @@
+name: Asset catalogue import
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: asset-import-\${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  import-catalogue:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: \${{ github.ref }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - name: Download pinned source assets once per SHA-256
+        run: node scripts/prepare-asset-import.mjs
+      - name: Regenerate per-pack and aggregate catalogue metadata
+        run: node scripts/import-assets.mjs
+      - name: Validate generated catalogue
+        run: npm run test:assets
+      - name: Commit generated catalogue metadata on the selected branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src/shared/assets/catalogue/index.json src/shared/assets/catalogue/*.json src/shared/assets/catalogue.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Regenerate verified asset catalogue metadata"
+            git push origin "HEAD:\${{ github.ref_name }}"
+          else
+            echo "Catalogue metadata is already up to date."
+          fi

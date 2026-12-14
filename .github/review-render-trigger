@@ -1,5 +1,5 @@
-composition=CaptionTest
-frames=15,60,90,120,180,210,270,300,330
-round=1
+composition=TinyTown
+frames=0,30,60,90,120,150,180,210,240,270,300,330,359
+round=12
 final=true
-# Render visual caption timing test and final MP4
+# Twelfth source-fork verification pass: close modular house walls, verify three camera angles, and bring the fox closer with a follow shot.

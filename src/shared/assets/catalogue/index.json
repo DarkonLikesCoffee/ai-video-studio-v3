@@ -1,0 +1,76 @@
+{
+  "sourceRepository": "DarkonLikesCoffee/FreeModels",
+  "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
+  "packs": [
+    {
+      "id": "medieval-village",
+      "category": [
+        "building",
+        "prop",
+        "vehicle"
+      ],
+      "style": "stylized",
+      "tags": [
+        "medieval",
+        "village",
+        "modular",
+        "architecture",
+        "props"
+      ],
+      "assetCount": 15,
+      "sourceDirectory": "Medieval Village MegaKit[Standard]/glTF",
+      "sourceUrl": "https://github.com/DarkonLikesCoffee/FreeModels/tree/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF",
+      "officialPackUrl": "https://quaternius.com/packs/medievalvillagemegakit.html",
+      "license": {
+        "name": "CC0 1.0 Universal",
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "verifiedAt": "2026-12-14"
+      }
+    },
+    {
+      "id": "stylized-nature",
+      "category": [
+        "nature"
+      ],
+      "style": "stylized",
+      "tags": [
+        "nature",
+        "trees",
+        "plants",
+        "rocks",
+        "vegetation"
+      ],
+      "assetCount": 23,
+      "sourceDirectory": "Stylized Nature MegaKit[Standard]/glTF",
+      "sourceUrl": "https://github.com/DarkonLikesCoffee/FreeModels/tree/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF",
+      "officialPackUrl": "https://quaternius.com/packs/stylizednaturemegakit",
+      "license": {
+        "name": "CC0 1.0 Universal",
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "verifiedAt": "2026-12-14"
+      }
+    },
+    {
+      "id": "animated-animals",
+      "category": [
+        "animal"
+      ],
+      "style": "stylized",
+      "tags": [
+        "animal",
+        "animated",
+        "wildlife",
+        "creature"
+      ],
+      "assetCount": 2,
+      "sourceDirectory": "Ultimate Animated Animals - July 2021/glTF",
+      "sourceUrl": "https://github.com/DarkonLikesCoffee/FreeModels/tree/db3df04d1e4714298a09510b26fb6de6645138a2/Ultimate%20Animated%20Animals%20-%20July%202021/glTF",
+      "officialPackUrl": "https://quaternius.com/packs/ultimateanimatedanimals.html",
+      "license": {
+        "name": "CC0 1.0 Universal",
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "verifiedAt": "2026-12-14"
+      }
+    }
+  ]
+}

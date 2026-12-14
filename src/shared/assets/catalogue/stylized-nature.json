@@ -1,0 +1,1597 @@
+{
+  "pack": {
+    "id": "stylized-nature",
+    "category": [
+      "nature"
+    ],
+    "style": "stylized",
+    "tags": [
+      "nature",
+      "trees",
+      "plants",
+      "rocks",
+      "vegetation"
+    ],
+    "assetCount": 23,
+    "sourceDirectory": "Stylized Nature MegaKit[Standard]/glTF",
+    "sourceUrl": "https://github.com/DarkonLikesCoffee/FreeModels/tree/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF",
+    "officialPackUrl": "https://quaternius.com/packs/stylizednaturemegakit",
+    "license": {
+      "name": "CC0 1.0 Universal",
+      "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "verifiedAt": "2026-12-14"
+    }
+  },
+  "assets": [
+    {
+      "id": "stylized-nature/bush-common",
+      "name": "Bush Common",
+      "category": "nature",
+      "style": "stylized",
+      "tags": [
+        "bush",
+        "greenery"
+      ],
+      "pack": "stylized-nature",
+      "licenseRef": "stylized-nature",
+      "sourceUrl": "https://raw.githubusercontent.com/DarkonLikesCoffee/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Bush_Common.gltf",
+      "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
+      "format": "gltf",
+      "modelFile": "bush-common.gltf",
+      "sha256": "ab0c17f0d2f836f695ea97d4e9afb7f12677ae15c8c5b13bade4849912df913f",
+      "fileSizeBytes": 164254,
+      "triangleCount": 900,
+      "boundsMeters": {
+        "min": [
+          -0.9235,
+          -0.2347,
+          -0.9744
+        ],
+        "max": [
+          0.9914,
+          1.3471,
+          0.9908
+        ]
+      },
+      "sizeMeters": [
+        1.9149,
+        1.5818,
+        1.9652
+      ],
+      "animationNames": [],
+      "files": [
+        {
+          "path": "Bush_Common.bin",
+          "sourceUrl": "https://raw.githubusercontent.com/DarkonLikesCoffee/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Bush_Common.bin",
+          "sha256": "a5e1a773c8ba78fd9c05a8b342131eba4879302a8fddd2c5186cab9ee1ef4966",
+          "sizeBytes": 91800
+        },
+        {
+          "path": "bush-common.gltf",
+          "sourceUrl": "https://raw.githubusercontent.com/DarkonLikesCoffee/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Bush_Common.gltf",
+          "sha256": "77811fca92610cb254713d3d49d5029ab6cf13050c3afb61aa942786a7b2ca90",
+          "sizeBytes": 2101
+        },
+        {
+          "path": "Leaves_TwistedTree_C.png",
+          "sourceUrl": "https://raw.githubusercontent.com/DarkonLikesCoffee/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Leaves_TwistedTree_C.png",
+          "sha256": "0e459b56b14c0e81b1b7cf3d1e8c6f0bb71790eb6c46bb02a76a922d8df646ea",
+          "sizeBytes": 70353
+        }
+      ],
+      "pivotOffsetMeters": [
+        -0.0339,
+        0.2347,
+        -0.0082
+      ]
+    },
+    {
+      "id": "stylized-nature/bush-common-flowers",
+      "name": "Bush Common Flowers",
+      "category": "nature",
+      "style": "stylized",
+      "tags": [
+        "bush",
+        "flowers",
+        "greenery"
+      ],
+      "pack": "stylized-nature",
+      "licenseRef": "stylized-nature",
+      "sourceUrl": "https://raw.githubusercontent.com/DarkonLikesCoffee/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Bush_Common_Flowers.gltf",
+      "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
+      "format": "gltf",
+      "modelFile": "bush-common-flowers.gltf",
+      "sha256": "7c0a2935389f411f4822cdae4e599f2f3c12341c7195008a13464322895262b3",
+      "fileSizeBytes": 735987,
+      "triangleCount": 1368,
+      "boundsMeters": {
+        "min": [
+          -0.9235,
+          -0.2347,
+          -0.9744
+        ],
+        "max": [
+          0.9914,
+          1.3471,
+          0.9908
+        ]
+      },
+      "sizeMeters": [
+        1.9149,
+        1.5818,
+        1.9652
+      ],
+      "animationNames": [],
+      "files": [
+        {
+          "path": "Bush_Common_Flowers.bin",
+          "sourceUrl": "https://raw.githubusercontent.com/DarkonLikesCoffee/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Bush_Common_Flowers.bin",
+          "sha256": "15f56a013afe0eecaded0eb97fd8f323305af11e1f0f7bb9b68472ec4cdc20d5",
+          "sizeBytes": 128928
+        },
+        {
+          "path": "bush-common-flowers.gltf",
+          "sourceUrl": "https://raw.githubusercontent.com/DarkonLikesCoffee/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Bush_Common_Flowers.gltf",
+          "sha256": "08768c680e3abeafd25858c9d3f369bcb7eed014661d3b6825a397f2a6a3deea",
+          "sizeBytes": 3654
+        },
+        {
+          "path": "Flowers.png",
+          "sourceUrl": "https://raw.githubusercontent.com/DarkonLikesCoffee/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Flowers.png",
+          "sha256": "5c531f2329c241c625aafd6cb769de29f33b480ef2a16491c2489f3c68e62a6a",
+          "sizeBytes": 444609
+        },
+        {
+          "path": "Leaves_NormalTree_C.png",
+          "sourceUrl": "https://raw.githubusercontent.com/DarkonLikesCoffee/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Leaves_NormalTree_C.png",
+          "sha256": "998612bdf0b76a22f5f54d65cd7a457815d2842d89653fa4348a4ebb42933ad3",
+          "sizeBytes": 158796
+        }
+      ],
+      "pivotOffsetMeters": [
+        -0.0339,
+        0.2347,
+        -0.0082
+      ]
+    },
+    {
+      "id": "stylized-nature/common-tree-1",
+      "name": "Common Tree 1",
+      "category": "nature",
+      "style": "stylized",
+      "tags": [
+        "tree",
+        "deciduous"
+      ],
+      "pack": "stylized-nature",
+      "licenseRef": "stylized-nature",
+      "sourceUrl": "https://raw.githubusercontent.com/DarkonLikesCoffee/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/CommonTree_1.gltf",
+      "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
+      "format": "gltf",
+      "modelFile": "common-tree-1.gltf",
+      "sha256": "5bd7d36b769f85b9d3fd45f3bf40be8222cc0183ea3d81ce0ba6193eb9ce9b79",
+      "fileSizeBytes": 8933525,
+      "triangleCount": 6265,
+      "boundsMeters": {
+        "min": [
+          -2.1945,
+          -0.2428,
+          -2.2245
+        ],
+        "max": [
+          2.117,
+          7.022,
+          2.3532
+        ]
+      },
+      "sizeMeters": [
+        4.3115,
+        7.2648,
+        4.5777
+      ],
+      "animationNames": [],
+      "files": [
+        {
+          "path": "Bark_NormalTree_Normal.png",
+          "sourceUrl": "https://raw.githubusercontent.com/DarkonLikesCoffee/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Bark_NormalTree_Normal.png",
+          "sha256": "852f6155404b8c39e100e41e26970e02a6a5c81b482d3726618dab28e3ad03a2",
+          "sizeBytes": 4384496
+        },
+        {
+          "path": "Bark_NormalTree.png",
+          "sourceUrl": "https://raw.githubusercontent.com/DarkonLikesCoffee/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Bark_NormalTree.png",
+          "sha256": "f36e94fdd73255347325b998e02a0b2575fdf714b0315bfe5e8ff34bc8e13603",
+          "sizeBytes": 3894788
+        },
+        {
+          "path": "common-tree-1.gltf",
+          "sourceUrl": "https://raw.githubusercontent.com/DarkonLikesCoffee/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/CommonTree_1.gltf",
+          "sha256": "b51cdea6545edb51d102dd6c27caafe62aa75e3c328ac8f9039f4e7bfd690bfa",
+          "sizeBytes": 3869
+        },
+        {
+          "path": "CommonTree_1.bin",
+          "sourceUrl": "https://raw.githubusercontent.com/DarkonLikesCoffee/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/CommonTree_1.bin",
+          "sha256": "9dd689e84e1aa2f5b08db8def591254d582783c73737af54ba0d89b3e549c3ae",
+          "sizeBytes": 491576
+        },
+        {
+          "path": "Leaves_NormalTree_C.png",
+          "sourceUrl": "https://raw.githubusercontent.com/DarkonLikesCoffee/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Leaves_NormalTree_C.png",
+          "sha256": "998612bdf0b76a22f5f54d65cd7a457815d2842d89653fa4348a4ebb42933ad3",
+          "sizeBytes": 158796
+        }
+      ],
+      "pivotOffsetMeters": [
+        0.0388,
+        0.2428,
+        -0.0644
+      ]
+    },
+    {
+      "id": "stylized-nature/common-tree-2",
+      "name": "Common Tree 2",
+      "category": "nature",
+      "style": "stylized",
+      "tags": [
+        "tree",
+        "deciduous"
+      ],
+      "pack": "stylized-nature",
+      "licenseRef": "stylized-nature",
+      "sourceUrl": "https://raw.githubusercontent.com/DarkonLikesCoffee/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/CommonTree_2.gltf",
+      "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
+      "format": "gltf",
+      "modelFile": "common-tree-2.gltf",
+      "sha256": "aa55832b23f16d54b266f86142805d31debb723717f6b76bed798a95bcaeace3",
+      "fileSizeBytes": 8864970,
+      "triangleCount": 5648,
+      "boundsMeters": {
+        "min": [
+          -2.223,
+          -0.2428,
+          -1.8515
+        ],
+        "max": [
+          2.2413,
+          7.4002,
+          2.4244
+        ]
+      },
+      "sizeMeters": [
+        4.4643,
+        7.643,
+        4.2759
+      ],
+      "animationNames": [],
+      "files": [
+        {
+          "path": "Bark_NormalTree_Normal.png",
+          "sourceUrl": "https://raw.githubusercontent.com/DarkonLikesCoffee/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Bark_NormalTree_Normal.png",
+          "sha256": "852f6155404b8c39e100e41e26970e02a6a5c81b482d3726618dab28e3ad03a2",
+          "sizeBytes": 4384496
+        },
+        {
+          "path": "Bark_NormalTree.png",
+          "sourceUrl": "https://raw.githubusercontent.com/DarkonLikesCoffee/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Bark_NormalTree.png",
+          "sha256": "f36e94fdd73255347325b998e02a0b2575fdf714b0315bfe5e8ff34bc8e13603",
+          "sizeBytes": 3894788
+        },
+        {
+          "path": "common-tree-2.gltf",
+          "sourceUrl": "https://raw.githubusercontent.com/DarkonLikesCoffee/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/CommonTree_2.gltf",
+          "sha256": "67160975f0ac991b4a2ffb2add4ab4037b5e9c1bef9f66dac5235fcf0ba9bd52",
+          "sizeBytes": 3866
+        },
+        {
+          "path": "CommonTree_2.bin",
+          "sourceUrl": "https://raw.githubusercontent.com/DarkonLikesCoffee/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/CommonTree_2.bin",
+          "sha256": "a273d69de31a675a9d7e3eb3c43f804aef2d1b031692111b9e76eb3b0b686d0c",
+          "sizeBytes": 423024
+        },
+        {
+          "path": "Leaves_NormalTree_C.png",
+          "sourceUrl": "https://raw.githubusercontent.com/DarkonLikesCoffee/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Leaves_NormalTree_C.png",
+          "sha256": "998612bdf0b76a22f5f54d65cd7a457815d2842d89653fa4348a4ebb42933ad3",
+          "sizeBytes": 158796
+        }
+      ],
+      "pivotOffsetMeters": [
+        -0.0091,
+        0.2428,
+        -0.2864
+      ]
+    },
+    {
+      "id": "stylized-nature/common-tree-3",
+      "name": "Common Tree 3",
+      "category": "nature",
+      "style": "stylized",
+      "tags": [
+        "tree",
+        "deciduous"
+      ],
+      "pack": "stylized-nature",
+      "licenseRef": "stylized-nature",
+      "sourceUrl": "https://raw.githubusercontent.com/DarkonLikesCoffee/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/CommonTree_3.gltf",
+      "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
+      "format": "gltf",
+      "modelFile": "common-tree-3.gltf",
+      "sha256": "42cf852423f822d8e6690203c214ec52289c4a43a4cbd227211371e7cee0b04b",
+      "fileSizeBytes": 8738928,
+      "triangleCount": 3505,
+      "boundsMeters": {
+        "min": [
+          -1.9865,
+          -0.2428,
+          -2.061
+        ],
+        "max": [
+          2.0764,
+          9.1824,
+          2.1801
+        ]
+      },
+      "sizeMeters": [
+        4.0629,
+        9.4252,
+        4.2411
+      ],
+      "animationNames": [],
+      "files": [
+        {
+          "path": "Bark_NormalTree_Normal.png",
+          "sourceUrl": "https://raw.githubusercontent.com/DarkonLikesCoffee/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Bark_NormalTree_Normal.png",
+          "sha256": "852f6155404b8c39e100e41e26970e02a6a5c81b482d3726618dab28e3ad03a2",
+          "sizeBytes": 4384496
+        },
+        {
+          "path": "Bark_NormalTree.png",
+          "sourceUrl": "https://raw.githubusercontent.com/DarkonLikesCoffee/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Bark_NormalTree.png",
+          "sha256": "f36e94fdd73255347325b998e02a0b2575fdf714b0315bfe5e8ff34bc8e13603",
+          "sizeBytes": 3894788
+        },
+        {
+          "path": "common-tree-3.gltf",
+          "sourceUrl": "https://raw.githubusercontent.com/DarkonLikesCoffee/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/CommonTree_3.gltf",
+          "sha256": "17c6537aa8042bb7255fbb501bf7aeb2b6db87c16766f794f9c37be3ce70c976",
+          "sizeBytes": 3864
+        },
+        {
+          "path": "CommonTree_3.bin",
+          "sourceUrl": "https://raw.githubusercontent.com/DarkonLikesCoffee/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/CommonTree_3.bin",
+          "sha256": "24541f46fd9553e2389aba15575f2697009226e82118ed76868284114fd12b49",
+          "sizeBytes": 296984
+        },
+        {
+          "path": "Leaves_NormalTree_C.png",
+          "sourceUrl": "https://raw.githubusercontent.com/DarkonLikesCoffee/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Leaves_NormalTree_C.png",
+          "sha256": "998612bdf0b76a22f5f54d65cd7a457815d2842d89653fa4348a4ebb42933ad3",
+          "sizeBytes": 158796
+        }
+      ],
+      "pivotOffsetMeters": [
+        -0.045,
+        0.2428,
+        -0.0595
+      ]
+    },
+    {
+      "id": "stylized-nature/common-tree-4",
+      "name": "Common Tree 4",
+      "category": "nature",
+      "style": "stylized",
+      "tags": [
+        "tree",
+        "deciduous"
+      ],
+      "pack": "stylized-nature",
+      "licenseRef": "stylized-nature",
+      "sourceUrl": "https://raw.githubusercontent.com/DarkonLikesCoffee/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/CommonTree_4.gltf",
+      "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
+      "format": "gltf",
+      "modelFile": "common-tree-4.gltf",
+      "sha256": "71803b9c0a919ddce60fa52cb4be80a07c07f5dfdf6780832878866f7a5e7dc4",
+      "fileSizeBytes": 8749541,
+      "triangleCount": 4066,
+      "boundsMeters": {
+        "min": [
+          -1.7971,
+          -0.2428,
+          -2.0796
+        ],
+        "max": [
+          2.0284,
+          9.1956,
+          1.6758
+        ]
+      },
+      "sizeMeters": [
+        3.8255,
+        9.4384,
+        3.7554
+      ],
+      "animationNames": [],
+      "files": [
+        {
+          "path": "Bark_NormalTree_Normal.png",
+          "sourceUrl": "https://raw.githubusercontent.com/DarkonLikesCoffee/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Bark_NormalTree_Normal.png",
+          "sha256": "852f6155404b8c39e100e41e26970e02a6a5c81b482d3726618dab28e3ad03a2",
+          "sizeBytes": 4384496
+        },
+        {
+          "path": "Bark_NormalTree.png",
+          "sourceUrl": "https://raw.githubusercontent.com/DarkonLikesCoffee/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Bark_NormalTree.png",
+          "sha256": "f36e94fdd73255347325b998e02a0b2575fdf714b0315bfe5e8ff34bc8e13603",
+          "sizeBytes": 3894788
+        },
+        {
+          "path": "common-tree-4.gltf",
+          "sourceUrl": "https://raw.githubusercontent.com/DarkonLikesCoffee/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/CommonTree_4.gltf",
+          "sha256": "ddf0e8837705702871d3f03de8cf7aeed61ad4bf8ee92052b6f95bdd771297b6",
+          "sizeBytes": 3865
+        },
+        {
+          "path": "CommonTree_4.bin",
+          "sourceUrl": "https://raw.githubusercontent.com/DarkonLikesCoffee/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/CommonTree_4.bin",
+          "sha256": "4fa52cc5bb9aa42d5ce1eee6cffca0f0a7f25dd07fe4431e371548e89bc30233",
+          "sizeBytes": 307596
+        },
+        {
+          "path": "Leaves_NormalTree_C.png",
+          "sourceUrl": "https://raw.githubusercontent.com/DarkonLikesCoffee/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Leaves_NormalTree_C.png",
+          "sha256": "998612bdf0b76a22f5f54d65cd7a457815d2842d89653fa4348a4ebb42933ad3",
+          "sizeBytes": 158796
+        }
+      ],
+      "pivotOffsetMeters": [
+        -0.1157,
+        0.2428,
+        0.2019
+      ]
+    },
+    {
+      "id": "stylized-nature/common-tree-5",
+      "name": "Common Tree 5",
+      "category": "nature",
+      "style": "stylized",
+      "tags": [
+        "tree",
+        "deciduous"
+      ],
+      "pack": "stylized-nature",
+      "licenseRef": "stylized-nature",
+      "sourceUrl": "https://raw.githubusercontent.com/DarkonLikesCoffee/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/CommonTree_5.gltf",
+      "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
+      "format": "gltf",
+      "modelFile": "common-tree-5.gltf",
+      "sha256": "dad76a0757f0f8adec2eae9948385cc408efa28ccdff861db34112a7f6b123e2",
+      "fileSizeBytes": 8694936,
+      "triangleCount": 3182,
+      "boundsMeters": {
+        "min": [
+          -1.9124,
+          -0.2428,
+          -2.1624
+        ],
+        "max": [
+          1.7588,
+          6.7635,
+          2.0572
+        ]
+      },
+      "sizeMeters": [
+        3.6712,
+        7.0063,
+        4.2196
+      ],
+      "animationNames": [],
+      "files": [
+        {
+          "path": "Bark_NormalTree_Normal.png",
+          "sourceUrl": "https://raw.githubusercontent.com/DarkonLikesCoffee/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Bark_NormalTree_Normal.png",
+          "sha256": "852f6155404b8c39e100e41e26970e02a6a5c81b482d3726618dab28e3ad03a2",
+          "sizeBytes": 4384496
+        },
+        {
+          "path": "Bark_NormalTree.png",
+          "sourceUrl": "https://raw.githubusercontent.com/DarkonLikesCoffee/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Bark_NormalTree.png",
+          "sha256": "f36e94fdd73255347325b998e02a0b2575fdf714b0315bfe5e8ff34bc8e13603",
+          "sizeBytes": 3894788
+        },
+        {
+          "path": "common-tree-5.gltf",
+          "sourceUrl": "https://raw.githubusercontent.com/DarkonLikesCoffee/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/CommonTree_5.gltf",
+          "sha256": "fb7061f2bf9fe850870b056431f8f66cd8fdeb443c90695c5efbcf1fe6876d53",
+          "sizeBytes": 3860
+        },
+        {
+          "path": "CommonTree_5.bin",
+          "sourceUrl": "https://raw.githubusercontent.com/DarkonLikesCoffee/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/CommonTree_5.bin",
+          "sha256": "0e617612d50e6bb2ca3c64338383f8938ce9e04d55b548ff11cec7a7b7d8f072",
+          "sizeBytes": 252996
+        },
+        {
+          "path": "Leaves_NormalTree_C.png",
+          "sourceUrl": "https://raw.githubusercontent.com/DarkonLikesCoffee/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Leaves_NormalTree_C.png",
+          "sha256": "998612bdf0b76a22f5f54d65cd7a457815d2842d89653fa4348a4ebb42933ad3",
+          "sizeBytes": 158796
+        }
+      ],
+      "pivotOffsetMeters": [
+        0.0768,
+        0.2428,
+        0.0526
+      ]
+    },
+    {
+      "id": "stylized-nature/fern-1",
+      "name": "Fern 1",
+      "category": "nature",
+      "style": "stylized",
+      "tags": [
+        "fern",
+        "plant"
+      ],
+      "pack": "stylized-nature",
+      "licenseRef": "stylized-nature",
+      "sourceUrl": "https://raw.githubusercontent.com/DarkonLikesCoffee/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Fern_1.gltf",
+      "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
+      "format": "gltf",
+      "modelFile": "fern-1.gltf",
+      "sha256": "8575fbdd0acbe7ab71da5d4db1d3b05227defdc25cec3e8074f84ddd3f7f2eac",
+      "fileSizeBytes": 2599938,
+      "triangleCount": 288,
+      "boundsMeters": {
+        "min": [
+          -4.42,
+          -0.2475,
+          -4.0913
+        ],
+        "max": [
+          4.6262,
+          2.4413,
+          4.3961
+        ]
+      },
+      "sizeMeters": [
+        9.0462,
+        2.6888,
+        8.4874
+      ],
+      "animationNames": [],
+      "files": [
+        {
+          "path": "Fern_1.bin",
+          "sourceUrl": "https://raw.githubusercontent.com/DarkonLikesCoffee/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Fern_1.bin",
+          "sha256": "5e92b87a27f81a69fe15347a533df3c77d567b48298dceeef43168ccb7c22853",
+          "sizeBytes": 11448
+        },
+        {
+          "path": "fern-1.gltf",
+          "sourceUrl": "https://raw.githubusercontent.com/DarkonLikesCoffee/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Fern_1.gltf",
+          "sha256": "d41915cffe9dbbde1ae88be381eb9c60f7caa2274511436cc78fe4de627468ab",
+          "sizeBytes": 2058
+        },
+        {
+          "path": "Leaves.png",
+          "sourceUrl": "https://raw.githubusercontent.com/DarkonLikesCoffee/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Leaves.png",
+          "sha256": "23248cebe28a24e78add32db3c2ee2f4d7b9219e9d2467279722f0197a7b6bd5",
+          "sizeBytes": 2586432
+        }
+      ],
+      "pivotOffsetMeters": [
+        -0.1031,
+        0.2475,
+        -0.1524
+      ]
+    },
+    {
+      "id": "stylized-nature/flower-3-group",
+      "name": "Flower 3 Group",
+      "category": "nature",
+      "style": "stylized",
+      "tags": [
+        "flowers",
+        "flower-bed"
+      ],
+      "pack": "stylized-nature",
+      "licenseRef": "stylized-nature",
+      "sourceUrl": "https://raw.githubusercontent.com/DarkonLikesCoffee/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Flower_3_Group.gltf",
+      "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
+      "format": "gltf",
+      "modelFile": "flower-3-group.gltf",
+      "sha256": "db7261c6ebf7fe7025a48548e18acdc4e0c997d7e9fb0151c004596a81707d8c",
+      "fileSizeBytes": 3062442,
+      "triangleCount": 755,
+      "boundsMeters": {
+        "min": [
+          -0.6136,
+          -0.0346,
+          -0.8018
+        ],
+        "max": [
+          0.8749,
+          2.0203,
+          0.7894
+        ]
+      },
+      "sizeMeters": [
+        1.4885,
+        2.0549,
+        1.5912
+      ],
+      "animationNames": [],
+      "files": [
+        {
+          "path": "Flower_3_Group.bin",
+          "sourceUrl": "https://raw.githubusercontent.com/DarkonLikesCoffee/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Flower_3_Group.bin",
+          "sha256": "5ab387dd3d6fe181df3af4eeac4df85533e4c27e77545ae39a61e0c2aaaab248",
+          "sizeBytes": 27772
+        },
+        {
+          "path": "flower-3-group.gltf",
+          "sourceUrl": "https://raw.githubusercontent.com/DarkonLikesCoffee/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Flower_3_Group.gltf",
+          "sha256": "4df1612371982c543f930d6b213967372e0d459622d7eff7fc2ed1ddbfaa3b6c",
+          "sizeBytes": 3629
+        },
+        {
+          "path": "Flowers.png",
+          "sourceUrl": "https://raw.githubusercontent.com/DarkonLikesCoffee/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Flowers.png",
+          "sha256": "5c531f2329c241c625aafd6cb769de29f33b480ef2a16491c2489f3c68e62a6a",
+          "sizeBytes": 444609
+        },
+        {
+          "path": "Leaves.png",
+          "sourceUrl": "https://raw.githubusercontent.com/DarkonLikesCoffee/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Leaves.png",
+          "sha256": "23248cebe28a24e78add32db3c2ee2f4d7b9219e9d2467279722f0197a7b6bd5",
+          "sizeBytes": 2586432
+        }
+      ],
+      "pivotOffsetMeters": [
+        -0.1306,
+        0.0346,
+        0.0062
+      ]
+    },
+    {
+      "id": "stylized-nature/flower-4-group",
+      "name": "Flower 4 Group",
+      "category": "nature",
+      "style": "stylized",
+      "tags": [
+        "flowers",
+        "flower-bed"
+      ],
+      "pack": "stylized-nature",
+      "licenseRef": "stylized-nature",
+      "sourceUrl": "https://raw.githubusercontent.com/DarkonLikesCoffee/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Flower_4_Group.gltf",
+      "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
+      "format": "gltf",
+      "modelFile": "flower-4-group.gltf",
+      "sha256": "781170b62f04ba668bb43e81ea5d59e1bd934ceed788fbd422a99decaa685e42",
+      "fileSizeBytes": 3096906,
+      "triangleCount": 1690,
+      "boundsMeters": {
+        "min": [
+          -0.9314,
+          -0.057,
+          -0.6362
+        ],
+        "max": [
+          0.8491,
+          2.4298,
+          0.7314
+        ]
+      },
+      "sizeMeters": [
+        1.7805,
+        2.4868,
+        1.3676
+      ],
+      "animationNames": [],
+      "files": [
+        {
+          "path": "Flower_4_Group.bin",
+          "sourceUrl": "https://raw.githubusercontent.com/DarkonLikesCoffee/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Flower_4_Group.bin",
+          "sha256": "3ac30b4c9eaa5078a17c061aa29e2e9618cc9eb58cb6d5d2ab0c07fa0b851ae1",
+          "sizeBytes": 62220
+        },
+        {
+          "path": "flower-4-group.gltf",
+          "sourceUrl": "https://raw.githubusercontent.com/DarkonLikesCoffee/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Flower_4_Group.gltf",
+          "sha256": "69ead56b36b50f06a0cf18380797fce7434302e9b2da7bf68a85014b993c6134",
+          "sizeBytes": 3645
+        },
+        {
+          "path": "Flowers.png",
+          "sourceUrl": "https://raw.githubusercontent.com/DarkonLikesCoffee/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Flowers.png",
+          "sha256": "5c531f2329c241c625aafd6cb769de29f33b480ef2a16491c2489f3c68e62a6a",
+          "sizeBytes": 444609
+        },
+        {
+          "path": "Leaves.png",
+          "sourceUrl": "https://raw.githubusercontent.com/DarkonLikesCoffee/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Leaves.png",
+          "sha256": "23248cebe28a24e78add32db3c2ee2f4d7b9219e9d2467279722f0197a7b6bd5",
+          "sizeBytes": 2586432
+        }
+      ],
+      "pivotOffsetMeters": [
+        0.0412,
+        0.057,
+        -0.0476
+      ]
+    },
+    {
+      "id": "stylized-nature/grass-common-short",
+      "name": "Grass Common Short",
+      "category": "nature",
+      "style": "stylized",
+      "tags": [
+        "grass",
+        "ground-cover"
+      ],
+      "pack": "stylized-nature",
+      "licenseRef": "stylized-nature",
+      "sourceUrl": "https://raw.githubusercontent.com/DarkonLikesCoffee/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Grass_Common_Short.gltf",
+      "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
+      "format": "gltf",
+      "modelFile": "grass-common-short.gltf",
+      "sha256": "afda7a53e2390bcf7ddf8360115f51bada799ab8750ea004ae17303ff89b525e",
+      "fileSizeBytes": 42680,
+      "triangleCount": 155,
+      "boundsMeters": {
+        "min": [
+          -0.3556,
+          -0.0224,
+          -0.4794
+        ],
+        "max": [
+          0.2832,
+          1.3117,
+          0.2579
+        ]
+      },
+      "sizeMeters": [
+        0.6388,
+        1.3341,
+        0.7373
+      ],
+      "animationNames": [],
+      "files": [
+        {
+          "path": "Grass_Common_Short.bin",
+          "sourceUrl": "https://raw.githubusercontent.com/DarkonLikesCoffee/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Grass_Common_Short.bin",
+          "sha256": "7a0f0f7a9ac39cfa4b303bac03a6594f43e48d873b73553fa06a79e4df1271e9",
+          "sizeBytes": 7052
+        },
+        {
+          "path": "grass-common-short.gltf",
+          "sourceUrl": "https://raw.githubusercontent.com/DarkonLikesCoffee/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Grass_Common_Short.gltf",
+          "sha256": "6957b50622c9e26e7296c1b47ea8653bc0d957e0a547de444e2ed96f0075a21a",
+          "sizeBytes": 2023
+        },
+        {
+          "path": "Grass.png",
+          "sourceUrl": "https://raw.githubusercontent.com/DarkonLikesCoffee/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Grass.png",
+          "sha256": "5d69048193b246a73c996b892607fb36c75d0c60afcb2dab8aa12de3c0b2d9bd",
+          "sizeBytes": 33605
+        }
+      ],
+      "pivotOffsetMeters": [
+        0.0362,
+        0.0224,
+        0.1107
+      ]
+    },
+    {
+      "id": "stylized-nature/grass-common-tall",
+      "name": "Grass Common Tall",
+      "category": "nature",
+      "style": "stylized",
+      "tags": [
+        "grass",
+        "ground-cover"
+      ],
+      "pack": "stylized-nature",
+      "licenseRef": "stylized-nature",
+      "sourceUrl": "https://raw.githubusercontent.com/DarkonLikesCoffee/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Grass_Common_Tall.gltf",
+      "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
+      "format": "gltf",
+      "modelFile": "grass-common-tall.gltf",
+      "sha256": "64240a7330484f86dfa18cd171e90ae42ad3923a4095d3f7e36cca761bff3433",
+      "fileSizeBytes": 49706,
+      "triangleCount": 326,
+      "boundsMeters": {
+        "min": [
+          -0.4036,
+          -0.0314,
+          -0.479
+        ],
+        "max": [
+          0.4915,
+          1.8413,
+          0.5141
+        ]
+      },
+      "sizeMeters": [
+        0.8951,
+        1.8727,
+        0.9931
+      ],
+      "animationNames": [],
+      "files": [
+        {
+          "path": "Grass_Common_Tall.bin",
+          "sourceUrl": "https://raw.githubusercontent.com/DarkonLikesCoffee/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Grass_Common_Tall.bin",
+          "sha256": "d7422b9360dd644f4095ac77a00dfa5d1f1078af71ebf18865a28ef031651379",
+          "sizeBytes": 14076
+        },
+        {
+          "path": "grass-common-tall.gltf",
+          "sourceUrl": "https://raw.githubusercontent.com/DarkonLikesCoffee/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Grass_Common_Tall.gltf",
+          "sha256": "783466c838163bf7da44e10675ace3851b8c9fb83322387125df7a080b05cd70",
+          "sizeBytes": 2025
+        },
+        {
+          "path": "Grass.png",
+          "sourceUrl": "https://raw.githubusercontent.com/DarkonLikesCoffee/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Grass.png",
+          "sha256": "5d69048193b246a73c996b892607fb36c75d0c60afcb2dab8aa12de3c0b2d9bd",
+          "sizeBytes": 33605
+        }
+      ],
+      "pivotOffsetMeters": [
+        -0.0439,
+        0.0314,
+        -0.0176
+      ]
+    },
+    {
+      "id": "stylized-nature/mushroom-common",
+      "name": "Mushroom Common",
+      "category": "nature",
+      "style": "stylized",
+      "tags": [
+        "mushroom",
+        "forest"
+      ],
+      "pack": "stylized-nature",
+      "licenseRef": "stylized-nature",
+      "sourceUrl": "https://raw.githubusercontent.com/DarkonLikesCoffee/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Mushroom_Common.gltf",
+      "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
+      "format": "gltf",
+      "modelFile": "mushroom-common.gltf",
+      "sha256": "612f3e72f9c2a0cd2074250e346ec6944b338440d634317ecc0cdf629fce78c9",
+      "fileSizeBytes": 1233522,
+      "triangleCount": 880,
+      "boundsMeters": {
+        "min": [
+          -0.3334,
+          -0.0175,
+          -0.4452
+        ],
+        "max": [
+          0.2303,
+          0.446,
+          0.3339
+        ]
+      },
+      "sizeMeters": [
+        0.5637,
+        0.4635,
+        0.7791
+      ],
+      "animationNames": [],
+      "files": [
+        {
+          "path": "Mushroom_Common.bin",
+          "sourceUrl": "https://raw.githubusercontent.com/DarkonLikesCoffee/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Mushroom_Common.bin",
+          "sha256": "e4cee9f2570505a172990a2754d52ed5775a4d75857a832fffa1b573e38a4051",
+          "sizeBytes": 23040
+        },
+        {
+          "path": "mushroom-common.gltf",
+          "sourceUrl": "https://raw.githubusercontent.com/DarkonLikesCoffee/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Mushroom_Common.gltf",
+          "sha256": "2088b39d92f2f6331f45e59a048d02814dcd8b22767b024f4d220143bc8339f4",
+          "sizeBytes": 1822
+        },
+        {
+          "path": "Mushrooms.png",
+          "sourceUrl": "https://raw.githubusercontent.com/DarkonLikesCoffee/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Mushrooms.png",
+          "sha256": "e29eed2db831e44a29634fe25c62e9e31edf201e978a52912b9e5221ffd4a1f3",
+          "sizeBytes": 1208660
+        }
+      ],
+      "pivotOffsetMeters": [
+        0.0515,
+        0.0175,
+        0.0557
+      ]
+    },
+    {
+      "id": "stylized-nature/mushroom-laetiporus",
+      "name": "Mushroom Laetiporus",
+      "category": "nature",
+      "style": "stylized",
+      "tags": [
+        "mushroom",
+        "forest"
+      ],
+      "pack": "stylized-nature",
+      "licenseRef": "stylized-nature",
+      "sourceUrl": "https://raw.githubusercontent.com/DarkonLikesCoffee/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Mushroom_Laetiporus.gltf",
+      "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
+      "format": "gltf",
+      "modelFile": "mushroom-laetiporus.gltf",
+      "sha256": "aa6d431851f6153ab8840e147312440f69fccf2cd61126731290dfc69a859602",
+      "fileSizeBytes": 1287581,
+      "triangleCount": 3216,
+      "boundsMeters": {
+        "min": [
+          -0.6498,
+          -0.1602,
+          -0.3283
+        ],
+        "max": [
+          0.7162,
+          0.6067,
+          0.7749
+        ]
+      },
+      "sizeMeters": [
+        1.366,
+        0.7669,
+        1.1032
+      ],
+      "animationNames": [],
+      "files": [
+        {
+          "path": "Mushroom_Laetiporus.bin",
+          "sourceUrl": "https://raw.githubusercontent.com/DarkonLikesCoffee/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Mushroom_Laetiporus.bin",
+          "sha256": "14f4835745947e7088bf706fbbbfde6b800f89bebf36122f40582fc8d45bb1ae",
+          "sizeBytes": 77088
+        },
+        {
+          "path": "mushroom-laetiporus.gltf",
+          "sourceUrl": "https://raw.githubusercontent.com/DarkonLikesCoffee/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Mushroom_Laetiporus.gltf",
+          "sha256": "88d264df9da6b0408ec276c36ae744ae79813046ba2938f03ed0837778f66fc9",
+          "sizeBytes": 1833
+        },
+        {
+          "path": "Mushrooms.png",
+          "sourceUrl": "https://raw.githubusercontent.com/DarkonLikesCoffee/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Mushrooms.png",
+          "sha256": "e29eed2db831e44a29634fe25c62e9e31edf201e978a52912b9e5221ffd4a1f3",
+          "sizeBytes": 1208660
+        }
+      ],
+      "pivotOffsetMeters": [
+        -0.0332,
+        0.1602,
+        -0.2233
+      ]
+    },
+    {
+      "id": "stylized-nature/pebble-round-1",
+      "name": "Pebble Round 1",
+      "category": "nature",
+      "style": "stylized",
+      "tags": [
+        "pebble",
+        "stone"
+      ],
+      "pack": "stylized-nature",
+      "licenseRef": "stylized-nature",
+      "sourceUrl": "https://raw.githubusercontent.com/DarkonLikesCoffee/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Pebble_Round_1.gltf",
+      "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
+      "format": "gltf",
+      "modelFile": "pebble-round-1.gltf",
+      "sha256": "b60d64bb85508f8a2d82f19e14042979cc1a091f5f57e1643ae016e19de8e0b1",
+      "fileSizeBytes": 823742,
+      "triangleCount": 136,
+      "boundsMeters": {
+        "min": [
+          -0.2198,
+          -0.0078,
+          -0.1596
+        ],
+        "max": [
+          0.2802,
+          0.0877,
+          0.2074
+        ]
+      },
+      "sizeMeters": [
+        0.5,
+        0.0955,
+        0.367
+      ],
+      "animationNames": [],
+      "files": [
+        {
+          "path": "PathRocks_Diffuse.png",
+          "sourceUrl": "https://raw.githubusercontent.com/DarkonLikesCoffee/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/PathRocks_Diffuse.png",
+          "sha256": "85a04abb2c136fee53b376daf3b7d7f96fdf3966de0258dff6fe2b24da792b23",
+          "sizeBytes": 811732
+        },
+        {
+          "path": "Pebble_Round_1.bin",
+          "sourceUrl": "https://raw.githubusercontent.com/DarkonLikesCoffee/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Pebble_Round_1.bin",
+          "sha256": "f3dacef3243ccaaad7df2beb5c72574a38fb3eae45357e1b5e2b40200d51c375",
+          "sizeBytes": 10160
+        },
+        {
+          "path": "pebble-round-1.gltf",
+          "sourceUrl": "https://raw.githubusercontent.com/DarkonLikesCoffee/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Pebble_Round_1.gltf",
+          "sha256": "9f6261c81134915e73cf35eb4e37076238fd1e79434515ac686d15cbd1f779ab",
+          "sizeBytes": 1850
+        }
+      ],
+      "pivotOffsetMeters": [
+        -0.0302,
+        0.0078,
+        -0.0239
+      ]
+    },
+    {
+      "id": "stylized-nature/pebble-round-2",
+      "name": "Pebble Round 2",
+      "category": "nature",
+      "style": "stylized",
+      "tags": [
+        "pebble",
+        "stone"
+      ],
+      "pack": "stylized-nature",
+      "licenseRef": "stylized-nature",
+      "sourceUrl": "https://raw.githubusercontent.com/DarkonLikesCoffee/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Pebble_Round_2.gltf",
+      "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
+      "format": "gltf",
+      "modelFile": "pebble-round-2.gltf",
+      "sha256": "4271632e9442be48ede6c95501bf0b953cbb94139b0abb36ce8a7f57953b44d8",
+      "fileSizeBytes": 821048,
+      "triangleCount": 114,
+      "boundsMeters": {
+        "min": [
+          -0.2152,
+          -0.003,
+          -0.2223
+        ],
+        "max": [
+          0.2343,
+          0.0912,
+          0.1888
+        ]
+      },
+      "sizeMeters": [
+        0.4495,
+        0.0942,
+        0.4111
+      ],
+      "animationNames": [],
+      "files": [
+        {
+          "path": "PathRocks_Diffuse.png",
+          "sourceUrl": "https://raw.githubusercontent.com/DarkonLikesCoffee/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/PathRocks_Diffuse.png",
+          "sha256": "85a04abb2c136fee53b376daf3b7d7f96fdf3966de0258dff6fe2b24da792b23",
+          "sizeBytes": 811732
+        },
+        {
+          "path": "Pebble_Round_2.bin",
+          "sourceUrl": "https://raw.githubusercontent.com/DarkonLikesCoffee/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Pebble_Round_2.bin",
+          "sha256": "1bfde4a0934efd627c559a93d7ec28614b029efc48ce92c86060a6284ea911a9",
+          "sizeBytes": 7468
+        },
+        {
+          "path": "pebble-round-2.gltf",
+          "sourceUrl": "https://raw.githubusercontent.com/DarkonLikesCoffee/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Pebble_Round_2.gltf",
+          "sha256": "d840c072326701dd5b6c884871948b67cb38e7d10d28773c89ee2ae89da810eb",
+          "sizeBytes": 1848
+        }
+      ],
+      "pivotOffsetMeters": [
+        -0.0096,
+        0.003,
+        0.0168
+      ]
+    },
+    {
+      "id": "stylized-nature/pine-1",
+      "name": "Pine 1",
+      "category": "nature",
+      "style": "stylized",
+      "tags": [
+        "pine",
+        "tree",
+        "evergreen"
+      ],
+      "pack": "stylized-nature",
+      "licenseRef": "stylized-nature",
+      "sourceUrl": "https://raw.githubusercontent.com/DarkonLikesCoffee/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Pine_1.gltf",
+      "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
+      "format": "gltf",
+      "modelFile": "pine-1.gltf",
+      "sha256": "1a9798fa99c6067d9dd692ff947fa9af9936bbdcf7d3ed1ee50243f21c2ae5e3",
+      "fileSizeBytes": 8628663,
+      "triangleCount": 3947,
+      "boundsMeters": {
+        "min": [
+          -2.4488,
+          -0.2351,
+          -2.4769
+        ],
+        "max": [
+          2.4959,
+          7.0818,
+          2.0615
+        ]
+      },
+      "sizeMeters": [
+        4.9447,
+        7.3169,
+        4.5384
+      ],
+      "animationNames": [],
+      "files": [
+        {
+          "path": "Bark_NormalTree_Normal.png",
+          "sourceUrl": "https://raw.githubusercontent.com/DarkonLikesCoffee/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Bark_NormalTree_Normal.png",
+          "sha256": "852f6155404b8c39e100e41e26970e02a6a5c81b482d3726618dab28e3ad03a2",
+          "sizeBytes": 4384496
+        },
+        {
+          "path": "Bark_NormalTree.png",
+          "sourceUrl": "https://raw.githubusercontent.com/DarkonLikesCoffee/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Bark_NormalTree.png",
+          "sha256": "f36e94fdd73255347325b998e02a0b2575fdf714b0315bfe5e8ff34bc8e13603",
+          "sizeBytes": 3894788
+        },
+        {
+          "path": "Leaf_Pine_C.png",
+          "sourceUrl": "https://raw.githubusercontent.com/DarkonLikesCoffee/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Leaf_Pine_C.png",
+          "sha256": "86f7ff7a214f5424de48d269568f36a15485e61c80677e426c7be9f45181eef9",
+          "sizeBytes": 70055
+        },
+        {
+          "path": "Pine_1.bin",
+          "sourceUrl": "https://raw.githubusercontent.com/DarkonLikesCoffee/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Pine_1.bin",
+          "sha256": "0cc0900d156359cab7028d87cd5d8897fbcb0479ddf1ddf524d5462c11e17af2",
+          "sizeBytes": 275492
+        },
+        {
+          "path": "pine-1.gltf",
+          "sourceUrl": "https://raw.githubusercontent.com/DarkonLikesCoffee/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Pine_1.gltf",
+          "sha256": "adc85a72e6f46f71317ca5f7630876bfb207f687427bc9e37cd97ec4af5f2cbc",
+          "sizeBytes": 3832
+        }
+      ],
+      "pivotOffsetMeters": [
+        -0.0235,
+        0.2351,
+        0.2077
+      ]
+    },
+    {
+      "id": "stylized-nature/pine-2",
+      "name": "Pine 2",
+      "category": "nature",
+      "style": "stylized",
+      "tags": [
+        "pine",
+        "tree",
+        "evergreen"
+      ],
+      "pack": "stylized-nature",
+      "licenseRef": "stylized-nature",
+      "sourceUrl": "https://raw.githubusercontent.com/DarkonLikesCoffee/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Pine_2.gltf",
+      "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
+      "format": "gltf",
+      "modelFile": "pine-2.gltf",
+      "sha256": "c473c49adaf6c54ae56cd2543a57b6052e1a7ef8f1b59a32897134d7d512ade8",
+      "fileSizeBytes": 8611508,
+      "triangleCount": 3648,
+      "boundsMeters": {
+        "min": [
+          -2.892,
+          -0.2351,
+          -2.6937
+        ],
+        "max": [
+          2.8361,
+          7.1411,
+          2.5275
+        ]
+      },
+      "sizeMeters": [
+        5.7281,
+        7.3762,
+        5.2212
+      ],
+      "animationNames": [],
+      "files": [
+        {
+          "path": "Bark_NormalTree_Normal.png",
+          "sourceUrl": "https://raw.githubusercontent.com/DarkonLikesCoffee/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Bark_NormalTree_Normal.png",
+          "sha256": "852f6155404b8c39e100e41e26970e02a6a5c81b482d3726618dab28e3ad03a2",
+          "sizeBytes": 4384496
+        },
+        {
+          "path": "Bark_NormalTree.png",
+          "sourceUrl": "https://raw.githubusercontent.com/DarkonLikesCoffee/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Bark_NormalTree.png",
+          "sha256": "f36e94fdd73255347325b998e02a0b2575fdf714b0315bfe5e8ff34bc8e13603",
+          "sizeBytes": 3894788
+        },
+        {
+          "path": "Leaf_Pine_C.png",
+          "sourceUrl": "https://raw.githubusercontent.com/DarkonLikesCoffee/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Leaf_Pine_C.png",
+          "sha256": "86f7ff7a214f5424de48d269568f36a15485e61c80677e426c7be9f45181eef9",
+          "sizeBytes": 70055
+        },
+        {
+          "path": "Pine_2.bin",
+          "sourceUrl": "https://raw.githubusercontent.com/DarkonLikesCoffee/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Pine_2.bin",
+          "sha256": "5ba81ed2b131243bf02f5fb18e278083205ce16b0f30c364ccbe9355e7637c60",
+          "sizeBytes": 258336
+        },
+        {
+          "path": "pine-2.gltf",
+          "sourceUrl": "https://raw.githubusercontent.com/DarkonLikesCoffee/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Pine_2.gltf",
+          "sha256": "57bd4732170b6c7e51bcf78fe5adaabf142f95a50378d8d3051d1f20a04d3c2f",
+          "sizeBytes": 3833
+        }
+      ],
+      "pivotOffsetMeters": [
+        0.0279,
+        0.2351,
+        0.0831
+      ]
+    },
+    {
+      "id": "stylized-nature/pine-3",
+      "name": "Pine 3",
+      "category": "nature",
+      "style": "stylized",
+      "tags": [
+        "pine",
+        "tree",
+        "evergreen"
+      ],
+      "pack": "stylized-nature",
+      "licenseRef": "stylized-nature",
+      "sourceUrl": "https://raw.githubusercontent.com/DarkonLikesCoffee/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Pine_3.gltf",
+      "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
+      "format": "gltf",
+      "modelFile": "pine-3.gltf",
+      "sha256": "46247638c83a312eead0264a5ac6bd4f0b75cde2febd09b064d2ec5f0f82a904",
+      "fileSizeBytes": 8698454,
+      "triangleCount": 4964,
+      "boundsMeters": {
+        "min": [
+          -2.1137,
+          -0.2351,
+          -2.2923
+        ],
+        "max": [
+          1.4977,
+          7.1571,
+          1.7035
+        ]
+      },
+      "sizeMeters": [
+        3.6114,
+        7.3922,
+        3.9958
+      ],
+      "animationNames": [],
+      "files": [
+        {
+          "path": "Bark_NormalTree_Normal.png",
+          "sourceUrl": "https://raw.githubusercontent.com/DarkonLikesCoffee/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Bark_NormalTree_Normal.png",
+          "sha256": "852f6155404b8c39e100e41e26970e02a6a5c81b482d3726618dab28e3ad03a2",
+          "sizeBytes": 4384496
+        },
+        {
+          "path": "Bark_NormalTree.png",
+          "sourceUrl": "https://raw.githubusercontent.com/DarkonLikesCoffee/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Bark_NormalTree.png",
+          "sha256": "f36e94fdd73255347325b998e02a0b2575fdf714b0315bfe5e8ff34bc8e13603",
+          "sizeBytes": 3894788
+        },
+        {
+          "path": "Leaf_Pine_C.png",
+          "sourceUrl": "https://raw.githubusercontent.com/DarkonLikesCoffee/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Leaf_Pine_C.png",
+          "sha256": "86f7ff7a214f5424de48d269568f36a15485e61c80677e426c7be9f45181eef9",
+          "sizeBytes": 70055
+        },
+        {
+          "path": "Pine_3.bin",
+          "sourceUrl": "https://raw.githubusercontent.com/DarkonLikesCoffee/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Pine_3.bin",
+          "sha256": "73edd69d7e789b12bfa32ab202c62d74ae98f0bba67975205211bf51906d8c82",
+          "sizeBytes": 345288
+        },
+        {
+          "path": "pine-3.gltf",
+          "sourceUrl": "https://raw.githubusercontent.com/DarkonLikesCoffee/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Pine_3.gltf",
+          "sha256": "54c72a4d614f053dd4b3d4404076a361de6085ec6a34560e42a76d7e79d89830",
+          "sizeBytes": 3827
+        }
+      ],
+      "pivotOffsetMeters": [
+        0.308,
+        0.2351,
+        0.2944
+      ]
+    },
+    {
+      "id": "stylized-nature/pine-4",
+      "name": "Pine 4",
+      "category": "nature",
+      "style": "stylized",
+      "tags": [
+        "pine",
+        "tree",
+        "evergreen"
+      ],
+      "pack": "stylized-nature",
+      "licenseRef": "stylized-nature",
+      "sourceUrl": "https://raw.githubusercontent.com/DarkonLikesCoffee/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Pine_4.gltf",
+      "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
+      "format": "gltf",
+      "modelFile": "pine-4.gltf",
+      "sha256": "53a744faeaab49358d5f2bb85da8c3fc2220c8a52c1429a53efcdbb61a18c841",
+      "fileSizeBytes": 8608014,
+      "triangleCount": 3370,
+      "boundsMeters": {
+        "min": [
+          -2.8718,
+          -0.2351,
+          -2.9459
+        ],
+        "max": [
+          2.9302,
+          10.0013,
+          2.4249
+        ]
+      },
+      "sizeMeters": [
+        5.802,
+        10.2364,
+        5.3708
+      ],
+      "animationNames": [],
+      "files": [
+        {
+          "path": "Bark_NormalTree_Normal.png",
+          "sourceUrl": "https://raw.githubusercontent.com/DarkonLikesCoffee/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Bark_NormalTree_Normal.png",
+          "sha256": "852f6155404b8c39e100e41e26970e02a6a5c81b482d3726618dab28e3ad03a2",
+          "sizeBytes": 4384496
+        },
+        {
+          "path": "Bark_NormalTree.png",
+          "sourceUrl": "https://raw.githubusercontent.com/DarkonLikesCoffee/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Bark_NormalTree.png",
+          "sha256": "f36e94fdd73255347325b998e02a0b2575fdf714b0315bfe5e8ff34bc8e13603",
+          "sizeBytes": 3894788
+        },
+        {
+          "path": "Leaf_Pine_C.png",
+          "sourceUrl": "https://raw.githubusercontent.com/DarkonLikesCoffee/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Leaf_Pine_C.png",
+          "sha256": "86f7ff7a214f5424de48d269568f36a15485e61c80677e426c7be9f45181eef9",
+          "sizeBytes": 70055
+        },
+        {
+          "path": "Pine_4.bin",
+          "sourceUrl": "https://raw.githubusercontent.com/DarkonLikesCoffee/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Pine_4.bin",
+          "sha256": "0a04c88f619924d9d4df10281e994da9d8e429c1a19fae2086ed6f1ebd1ba88a",
+          "sizeBytes": 254844
+        },
+        {
+          "path": "pine-4.gltf",
+          "sourceUrl": "https://raw.githubusercontent.com/DarkonLikesCoffee/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Pine_4.gltf",
+          "sha256": "d8978cfd5a29a22446b9277f1789f44c3f953fb6e29adb625a8f61c3dd032952",
+          "sizeBytes": 3831
+        }
+      ],
+      "pivotOffsetMeters": [
+        -0.0292,
+        0.2351,
+        0.2605
+      ]
+    },
+    {
+      "id": "stylized-nature/pine-5",
+      "name": "Pine 5",
+      "category": "nature",
+      "style": "stylized",
+      "tags": [
+        "pine",
+        "tree",
+        "evergreen"
+      ],
+      "pack": "stylized-nature",
+      "licenseRef": "stylized-nature",
+      "sourceUrl": "https://raw.githubusercontent.com/DarkonLikesCoffee/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Pine_5.gltf",
+      "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
+      "format": "gltf",
+      "modelFile": "pine-5.gltf",
+      "sha256": "38c4fc9ad61b1a867487b5e3cb8b202856761ca7d7358c65b1134122d0a23063",
+      "fileSizeBytes": 8474150,
+      "triangleCount": 1646,
+      "boundsMeters": {
+        "min": [
+          -2.9877,
+          -0.2351,
+          -3.7784
+        ],
+        "max": [
+          3.4324,
+          8.4887,
+          2.4436
+        ]
+      },
+      "sizeMeters": [
+        6.4201,
+        8.7238,
+        6.222
+      ],
+      "animationNames": [],
+      "files": [
+        {
+          "path": "Bark_NormalTree_Normal.png",
+          "sourceUrl": "https://raw.githubusercontent.com/DarkonLikesCoffee/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Bark_NormalTree_Normal.png",
+          "sha256": "852f6155404b8c39e100e41e26970e02a6a5c81b482d3726618dab28e3ad03a2",
+          "sizeBytes": 4384496
+        },
+        {
+          "path": "Bark_NormalTree.png",
+          "sourceUrl": "https://raw.githubusercontent.com/DarkonLikesCoffee/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Bark_NormalTree.png",
+          "sha256": "f36e94fdd73255347325b998e02a0b2575fdf714b0315bfe5e8ff34bc8e13603",
+          "sizeBytes": 3894788
+        },
+        {
+          "path": "Leaf_Pine_C.png",
+          "sourceUrl": "https://raw.githubusercontent.com/DarkonLikesCoffee/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Leaf_Pine_C.png",
+          "sha256": "86f7ff7a214f5424de48d269568f36a15485e61c80677e426c7be9f45181eef9",
+          "sizeBytes": 70055
+        },
+        {
+          "path": "Pine_5.bin",
+          "sourceUrl": "https://raw.githubusercontent.com/DarkonLikesCoffee/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Pine_5.bin",
+          "sha256": "18982d7f6c430d1a42568d4ef62017398dedb1ddc60dfbab047f8cddea9cf797",
+          "sizeBytes": 120996
+        },
+        {
+          "path": "pine-5.gltf",
+          "sourceUrl": "https://raw.githubusercontent.com/DarkonLikesCoffee/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Pine_5.gltf",
+          "sha256": "bb060ce1420af32dc996241078d36e4c991577397474aa64f4c691362c482cfa",
+          "sizeBytes": 3815
+        }
+      ],
+      "pivotOffsetMeters": [
+        -0.2224,
+        0.2351,
+        0.6674
+      ]
+    },
+    {
+      "id": "stylized-nature/plant-1",
+      "name": "Plant 1",
+      "category": "nature",
+      "style": "stylized",
+      "tags": [
+        "plant",
+        "foliage"
+      ],
+      "pack": "stylized-nature",
+      "licenseRef": "stylized-nature",
+      "sourceUrl": "https://raw.githubusercontent.com/DarkonLikesCoffee/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Plant_1.gltf",
+      "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
+      "format": "gltf",
+      "modelFile": "plant-1.gltf",
+      "sha256": "ad88c9c6601d32df74c6dcc49ef997fecfef96b6096ace654247cdb8245bb4cd",
+      "fileSizeBytes": 2594009,
+      "triangleCount": 120,
+      "boundsMeters": {
+        "min": [
+          -0.7107,
+          -0.035,
+          -0.7636
+        ],
+        "max": [
+          0.5627,
+          0.9785,
+          0.6224
+        ]
+      },
+      "sizeMeters": [
+        1.2734,
+        1.0135,
+        1.386
+      ],
+      "animationNames": [],
+      "files": [
+        {
+          "path": "Leaves.png",
+          "sourceUrl": "https://raw.githubusercontent.com/DarkonLikesCoffee/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Leaves.png",
+          "sha256": "23248cebe28a24e78add32db3c2ee2f4d7b9219e9d2467279722f0197a7b6bd5",
+          "sizeBytes": 2586432
+        },
+        {
+          "path": "Plant_1.bin",
+          "sourceUrl": "https://raw.githubusercontent.com/DarkonLikesCoffee/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Plant_1.bin",
+          "sha256": "cc36c3e6e3473e13ce93ddb7f5efbfa57db43106f1036a8b8ea00edeedfde322",
+          "sizeBytes": 5520
+        },
+        {
+          "path": "plant-1.gltf",
+          "sourceUrl": "https://raw.githubusercontent.com/DarkonLikesCoffee/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Plant_1.gltf",
+          "sha256": "11749feb4c196bc69eaba0c0ad938fab09e3fe33c02e0d0f86b329eacf633b55",
+          "sizeBytes": 2057
+        }
+      ],
+      "pivotOffsetMeters": [
+        0.074,
+        0.035,
+        0.0706
+      ]
+    },
+    {
+      "id": "stylized-nature/rock-medium-1",
+      "name": "Rock Medium 1",
+      "category": "nature",
+      "style": "stylized",
+      "tags": [
+        "rock",
+        "stone"
+      ],
+      "pack": "stylized-nature",
+      "licenseRef": "stylized-nature",
+      "sourceUrl": "https://raw.githubusercontent.com/DarkonLikesCoffee/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Rock_Medium_1.gltf",
+      "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
+      "format": "gltf",
+      "modelFile": "rock-medium-1.gltf",
+      "sha256": "f8911762c2c48c67e869b7a1b623187cb41337531fcef1881f1394a16c0c0cc2",
+      "fileSizeBytes": 2532513,
+      "triangleCount": 342,
+      "boundsMeters": {
+        "min": [
+          -1.7273,
+          -0.2711,
+          -1.1499
+        ],
+        "max": [
+          1.4979,
+          1.9887,
+          1.8393
+        ]
+      },
+      "sizeMeters": [
+        3.2252,
+        2.2598,
+        2.9892
+      ],
+      "animationNames": [],
+      "files": [
+        {
+          "path": "Rock_Medium_1.bin",
+          "sourceUrl": "https://raw.githubusercontent.com/DarkonLikesCoffee/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Rock_Medium_1.bin",
+          "sha256": "ea79527d4c2b3bdb7a28bf589bf0c1fd96d192a4d0738636753911dd58681e99",
+          "sizeBytes": 13284
+        },
+        {
+          "path": "rock-medium-1.gltf",
+          "sourceUrl": "https://raw.githubusercontent.com/DarkonLikesCoffee/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Rock_Medium_1.gltf",
+          "sha256": "5d1ab1fa03218f4a908728ed0eabe6486344a7e4f510b0d3d6f837fd1d011bd8",
+          "sizeBytes": 1831
+        },
+        {
+          "path": "Rocks_Diffuse.png",
+          "sourceUrl": "https://raw.githubusercontent.com/DarkonLikesCoffee/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Rocks_Diffuse.png",
+          "sha256": "b813696df6081f469a127092eb0ce45cc39d56f3ccc0699152bfcd3804810b48",
+          "sizeBytes": 2517398
+        }
+      ],
+      "pivotOffsetMeters": [
+        0.1147,
+        0.2711,
+        -0.3447
+      ]
+    }
+  ]
+}
