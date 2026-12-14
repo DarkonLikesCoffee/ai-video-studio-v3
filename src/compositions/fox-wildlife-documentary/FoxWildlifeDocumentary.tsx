@@ -84,6 +84,19 @@ const ForestFloor: React.FC = () => {
   </mesh>;
 };
 
+const trailCenter=(z:number)=>-.75+clamp01((-z-4)/32)*3.75+Math.sin(z*.08)*.12;
+const WoodlandTrail:React.FC=()=>{
+ const geometry=useMemo(()=>{const vertices:number[]=[],colors:number[]=[],indices:number[]=[],segments=112;for(let i=0;i<=segments;i++){const z=-3-i*.41,center=trailCenter(z),width=2.15+.12*Math.sin(z*.16);for(const side of [-1,1]){const x=center+side*width;vertices.push(x,groundHeight(x,z)+.014,z);const shade=.5+.5*Math.sin(z*.49+side*.8);colors.push(.20+shade*.035,.16+shade*.025,.11+shade*.02);}if(i<segments){const a=i*2,b=a+1;indices.push(a,b,a+2,b,a+3,a+2);}}const g=new THREE.BufferGeometry();g.setAttribute("position",new THREE.Float32BufferAttribute(vertices,3));g.setAttribute("color",new THREE.Float32BufferAttribute(colors,3));g.setIndex(indices);g.computeVertexNormals();return g;},[]);
+ return <mesh geometry={geometry}><meshStandardMaterial vertexColors roughness={1} side={THREE.DoubleSide}/></mesh>;
+};
+const GrassDetails:React.FC=()=>{
+ const data=useMemo(()=>{const random=seeded(7701);return Array.from({length:1050},()=>{const side=random()>.5?1:-1;return{x:side*(4.8+random()*11.5),z:-100+random()*112,scale:.32+random()*.68,rotation:random()*Math.PI,shade:random()};});},[]);
+ const geometry=useMemo(()=>new THREE.ConeGeometry(.045,.34,3),[]);
+ const material=useMemo(()=>new THREE.MeshStandardMaterial({color:"#ffffff",roughness:1,flatShading:true}),[]);
+ const ref=React.useRef<THREE.InstancedMesh|null>(null);
+ React.useLayoutEffect(()=>{const object=new THREE.Object3D();data.forEach((blade,index)=>{object.position.set(blade.x,groundHeight(blade.x,blade.z)+.15*blade.scale,blade.z);object.rotation.set(0,blade.rotation,(blade.shade-.5)*.2);object.scale.setScalar(blade.scale);object.updateMatrix();ref.current?.setMatrixAt(index,object.matrix);ref.current?.setColorAt(index,new THREE.Color().setHSL(.27+blade.shade*.035,.36,.25+blade.shade*.13));});if(ref.current){ref.current.instanceMatrix.needsUpdate=true;if(ref.current.instanceColor)ref.current.instanceColor.needsUpdate=true;}},[data]);
+ return <instancedMesh ref={ref} args={[geometry,material,data.length]}/>;
+};
 type TreePoint = {x: number; z: number; height: number; radius: number; tint: number; lean: number};
 const makeTrees = (): TreePoint[] => {
   const random = seeded(18173);
@@ -96,7 +109,7 @@ const makeTrees = (): TreePoint[] => {
     trees.push({
       x, z,
       height: 5.7 + random() * 8.3,
-      radius: 0.58 + random() * 0.78,
+      radius: 0.72 + random() * 0.92,
       tint: random(),
       lean: (random() - 0.5) * 0.12,
     });
@@ -104,57 +117,59 @@ const makeTrees = (): TreePoint[] => {
   return trees;
 };
 
-const ForestTrees: React.FC = () => {
-  const trees = useMemo(makeTrees, []);
-  const trunkGeometry = useMemo(() => new THREE.CylinderGeometry(0.10, 0.22, 1, 7), []);
-  const crownGeometry = useMemo(() => new THREE.ConeGeometry(0.9, 1.55, 7, 1), []);
-  const trunkMaterial = useMemo(() => new THREE.MeshStandardMaterial({color: "#54402c", roughness: 1}), []);
-  const crownMaterial = useMemo(() => new THREE.MeshStandardMaterial({color: "#ffffff", roughness: 1, flatShading: true}), []);
-  const trunkRef = React.useRef<THREE.InstancedMesh | null>(null);
-  const crownRefs = React.useRef<Array<THREE.InstancedMesh | null>>([]);
-  React.useLayoutEffect(() => {
-    const object = new THREE.Object3D();
-    trees.forEach((tree, index) => {
-      const base = groundHeight(tree.x, tree.z);
-      object.position.set(tree.x, base + tree.height * 0.40, tree.z);
-      object.rotation.set(0, tree.tint * 5, tree.lean);
-      object.scale.set(tree.radius * 0.20, tree.height * 0.82, tree.radius * 0.20);
-      object.updateMatrix();
-      trunkRef.current?.setMatrixAt(index, object.matrix);
-      for (let layer = 0; layer < 4; layer++) {
-        const mesh = crownRefs.current[layer];
-        if (!mesh) continue;
-        const center = [0.42, 0.61, 0.77, 0.90][layer]!;
-        const crownScale = [1.00, 0.78, 0.57, 0.37][layer]!;
-        object.position.set(tree.x, base + tree.height * center, tree.z);
-        object.rotation.set(0, tree.tint * 5, tree.lean * (1 + layer * 0.2));
-        object.scale.set(
-          tree.radius * crownScale,
-          tree.height * [0.52, 0.43, 0.33, 0.24][layer]!,
-          tree.radius * crownScale,
-        );
-        object.updateMatrix();
-        mesh.setMatrixAt(index, object.matrix);
-        mesh.setColorAt(index, new THREE.Color().setHSL(
-          0.30 + tree.tint * 0.055,
-          0.27 + tree.tint * 0.10,
-          0.17 + tree.tint * 0.11 + layer * 0.008,
-        ));
-      }
+const makePineGeometry=()=>{
+  const radial=11;
+  const rings=[{y:0,r:.88},{y:.16,r:.81},{y:.38,r:.66},{y:.60,r:.48},{y:.81,r:.27},{y:1,r:.015}];
+  const vertices:number[]=[],colors:number[]=[],indices:number[]=[];
+  for(let ring=0;ring<rings.length;ring++){
+    for(let slice=0;slice<radial;slice++){
+      const angle=slice/radial*Math.PI*2;
+      const wobble=1+.045*Math.sin(slice*2.1+ring*.8);
+      vertices.push(Math.cos(angle)*rings[ring]!.r*wobble,rings[ring]!.y,Math.sin(angle)*rings[ring]!.r*wobble);
+      const tint=.5+.5*Math.sin(slice*1.7+ring*.6);
+      colors.push(.14+tint*.03,.25+tint*.07+ring*.003,.13+tint*.03);
+    }
+  }
+  for(let ring=0;ring<rings.length-1;ring++)for(let slice=0;slice<radial;slice++){
+    const next=(slice+1)%radial,a=ring*radial+slice,b=ring*radial+next;
+    const d=(ring+1)*radial+next,e=(ring+1)*radial+slice;
+    indices.push(a,e,b,b,e,d);
+  }
+  const geometry=new THREE.BufferGeometry();
+  geometry.setAttribute("position",new THREE.Float32BufferAttribute(vertices,3));
+  geometry.setAttribute("color",new THREE.Float32BufferAttribute(colors,3));
+  geometry.setIndex(indices);geometry.computeVertexNormals();return geometry;
+};
+const ForestTrees:React.FC=()=>{
+  const trees=useMemo(makeTrees,[]);
+  const trunkGeometry=useMemo(()=>new THREE.CylinderGeometry(.10,.23,1,7),[]);
+  const crownGeometry=useMemo(makePineGeometry,[]);
+  const trunkMaterial=useMemo(()=>new THREE.MeshStandardMaterial({color:"#55422f",roughness:1}),[]);
+  const crownMaterial=useMemo(()=>new THREE.MeshStandardMaterial({vertexColors:true,roughness:1,flatShading:true}),[]);
+  const trunks=React.useRef<THREE.InstancedMesh|null>(null);
+  const crowns=React.useRef<THREE.InstancedMesh|null>(null);
+  React.useLayoutEffect(()=>{
+    const object=new THREE.Object3D();
+    trees.forEach((tree,index)=>{
+      const base=groundHeight(tree.x,tree.z);
+      object.position.set(tree.x,base+tree.height*.20,tree.z);
+      object.rotation.set(tree.lean,tree.tint*5,tree.lean*.5);
+      object.scale.set(tree.radius*.14,tree.height*.40,tree.radius*.14);
+      object.updateMatrix();trunks.current?.setMatrixAt(index,object.matrix);
+      object.position.set(tree.x,base+tree.height*.18,tree.z);
+      object.scale.set(tree.radius,tree.height*.84,tree.radius);
+      object.updateMatrix();crowns.current?.setMatrixAt(index,object.matrix);
+      crowns.current?.setColorAt(index,new THREE.Color().setHSL(.30+tree.tint*.045,.29,.20+tree.tint*.10));
     });
-    [trunkRef.current, ...crownRefs.current].forEach((mesh) => {
-      if (!mesh) return;
-      mesh.instanceMatrix.needsUpdate = true;
-      if (mesh.instanceColor) mesh.instanceColor.needsUpdate = true;
+    [trunks.current,crowns.current].forEach(mesh=>{
+      if(!mesh)return;
+      mesh.instanceMatrix.needsUpdate=true;
+      if(mesh.instanceColor)mesh.instanceColor.needsUpdate=true;
     });
-  }, [trees]);
+  },[trees]);
   return <>
-    <instancedMesh ref={trunkRef} args={[trunkGeometry, trunkMaterial, trees.length]} />
-    {[0, 1, 2, 3].map((layer) => <instancedMesh
-      key={layer}
-      ref={(element) => { crownRefs.current[layer] = element; }}
-      args={[crownGeometry, crownMaterial, trees.length]}
-    />)}
+    <instancedMesh ref={trunks} args={[trunkGeometry,trunkMaterial,trees.length]}/>
+    <instancedMesh ref={crowns} args={[crownGeometry,crownMaterial,trees.length]}/>
   </>;
 };
 
