@@ -41,7 +41,7 @@ function catalogueCount(packId) {
 }
 
 test("TinyTown only references known catalogue assets and its explicit manifest", () => {
-  const componentIds = [...new Set([...tinyTownSource.matchAll(/<AssetModel\\s+id="([^"]+)"/g)].map((match) => match[1]))];
+  const componentIds = [...new Set([...tinyTownSource.matchAll(/<AssetModel\s+id="([^"]+)"/g)].map((match) => match[1]))];
   assert.equal(tinyTownManifest.assets.length, 10);
   for (const id of tinyTownManifest.assets) assert.ok(catalogue[id], "Missing catalogue ID in TinyTown manifest: " + id);
   for (const id of componentIds) assert.ok(tinyTownManifest.assets.includes(id), "TinyTown uses an unlisted asset: " + id);
