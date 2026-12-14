@@ -548,8 +548,8 @@ const TitleOverlay: React.FC = () => {
 };
 
 export const FoxWildlifeDocumentary: React.FC = () => (
-  <AbsoluteFill style={{background: "#9bb6a5"}}>
-    <ThreeCanvas width={1080} height={1920} shadows camera={{position: [4, 5, 8], fov: 42, near: 0.1, far: 180}}>
+  <AbsoluteFill style={{background: "#aab99b"}}>
+    <ThreeCanvas width={1080} height={1920} shadows camera={{position: [5.5, 4.3, 6.6], fov: 43, near: 0.1, far: 190}}>
       <SkyDome />
       <color attach="background" args={["#9bb6a5"]} />
       <fog attach="fog" args={["#aabda8", 34, 112]} />
@@ -560,8 +560,10 @@ export const FoxWildlifeDocumentary: React.FC = () => (
       <spotLight position={[-8, 13, -20]} angle={0.42} penumbra={0.9} intensity={45} color="#ffe1af" distance={55} />
       <pointLight position={[1, 6, -42]} intensity={8} color="#83c2bd" distance={26} />
       <ForestFloor />
+      <WoodlandTrail />
       <ForestTrees />
       <Ferns />
+      <GrassDetails />
       <UnderstoryLogs />
       <StreamSurface />
       <RiverDetails />
