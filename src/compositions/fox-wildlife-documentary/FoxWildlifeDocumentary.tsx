@@ -161,11 +161,11 @@ const Fox:React.FC<{sceneFrame:number}> = ({sceneFrame})=>{
  const phase=sceneFrame<510?sceneFrame/510:sceneFrame<810?1:1+(sceneFrame-810)/270;
  const x=sceneFrame<510?interpolate(sceneFrame,[0,510],[-1.4,1.4]):sceneFrame<810?1.4:interpolate(sceneFrame,[810,1079],[1.4,3.8]);
  const z=sceneFrame<510?interpolate(sceneFrame,[0,510],[-3,-14]):sceneFrame<810?-14:interpolate(sceneFrame,[810,1079],[-14,-35]);
- const y=.42+Math.abs(walk)*.045;
+ const y=.76+Math.abs(walk)*.035;
  React.useLayoutEffect(()=>{
   if(!root.current)return;
   root.current.position.set(x,y,z);
-  root.current.rotation.y=sceneFrame<540?.28:sceneFrame<810?-.22:-.38;
+  root.current.rotation.y=sceneFrame<540?-.18:sceneFrame<810?-.22:-.38;
   tail.current?.rotation.set(0,0,.22+Math.sin(t*2.7)*.14);
   head.current?.rotation.set(.05*Math.sin(t*1.5),.05*Math.sin(t*2.1),sceneFrame>510&&sceneFrame<810?-.08:0);
   legs.current.forEach((leg,i)=>{
@@ -173,7 +173,7 @@ const Fox:React.FC<{sceneFrame:number}> = ({sceneFrame})=>{
    leg.rotation.x=sceneFrame>510&&sceneFrame<810?-.03:Math.sin(phase)*.5;
   });
  },[sceneFrame,x,y,z,t]);
- const leg=(x0:number,z0:number,i:number)=><group key={i} ref={el=>{if(el)legs.current[i]=el;}} position={[x0,-.17,z0]}>
+ const leg=(x0:number,z0:number,i:number)=><group key={i} ref={el=>{if(el)legs.current[i]=el;}} position={[x0,-.06,z0]}>
   <mesh position={[0,-.19,0]} castShadow><capsuleGeometry args={[.105,.48,5,8]}/><primitive object={black} attach="material"/></mesh>
   <mesh position={[0,-.44,.05]} scale={[1.1,.5,1.5]} castShadow><sphereGeometry args={[.12,10,8]}/><primitive object={black} attach="material"/></mesh>
  </group>;
@@ -245,8 +245,8 @@ const World:React.FC=()=>{
 
 const TitleOverlay:React.FC=()=>{
  const f=useCurrentFrame();
- const opacity=interpolate(f,[0,28,185,225],[0,1,1,0],{extrapolateRight:"clamp"});
- return <div style={{position:"absolute",top:150,left:0,right:0,textAlign:"center",opacity,color:"#fff0d6",fontFamily:"Georgia,serif",textShadow:"0 3px 22px #17231e"}}>
+ const opacity=interpolate(f,[0,12,48,66],[0,1,1,0],{extrapolateRight:"clamp"});
+ return <div style={{position:"absolute",top:260,left:0,right:0,textAlign:"center",opacity,color:"#fff0d6",fontFamily:"Georgia,serif",textShadow:"0 3px 22px #17231e"}}>
   <div style={{fontSize:25,letterSpacing:8}}>WOODLAND CHRONICLES</div>
   <div style={{fontSize:65,letterSpacing:2,marginTop:16}}>A QUIET MORNING</div>
  </div>;
