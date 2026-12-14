@@ -1,0 +1,66 @@
+{
+  "animated-animals/fox": {
+    "id": "animated-animals/fox",
+    "name": "Fox",
+    "category": "animal",
+    "style": "stylized",
+    "tags": [
+      "fox",
+      "wildlife",
+      "animated"
+    ],
+    "pack": "animated-animals",
+    "licenseRef": "animated-animals",
+    "sourceUrl": "https://raw.githubusercontent.com/DarkonLikesCoffee/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Ultimate%20Animated%20Animals%20-%20July%202021/glTF/Fox.gltf",
+    "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
+    "format": "gltf",
+    "modelFile": "fox.gltf",
+    "sha256": "14435b2bb3d294d92b8a13f40ca93f0cd16bfea70fd046197b10e47a35d0c4ff",
+    "fileSizeBytes": 3163174,
+    "triangleCount": 1848,
+    "boundsMeters": {
+      "min": [
+        -0.5272,
+        -0.0019,
+        -2.8969
+      ],
+      "max": [
+        0.5272,
+        2.6647,
+        2.7027
+      ]
+    },
+    "sizeMeters": [
+      1.0544,
+      2.6666,
+      5.5996
+    ],
+    "animationNames": [
+      "Attack",
+      "Death",
+      "Eating",
+      "Gallop",
+      "Gallop_Jump",
+      "Idle",
+      "Idle_2",
+      "Idle_2_HeadLow",
+      "Idle_HitReact1",
+      "Idle_HitReact2",
+      "Jump_ToIdle",
+      "Walk"
+    ],
+    "files": [
+      {
+        "path": "fox.gltf",
+        "sourceUrl": "https://raw.githubusercontent.com/DarkonLikesCoffee/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Ultimate%20Animated%20Animals%20-%20July%202021/glTF/Fox.gltf",
+        "sha256": "2f36e3c9c75ecddda85c5f9944e98ee1e88e7c679a546534aff1cea8ecde64c7",
+        "sizeBytes": 3163174
+      }
+    ],
+    "pivotOffsetMeters": [
+      0,
+      0.0019,
+      0.0971
+    ]
+  }
+}
