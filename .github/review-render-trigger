@@ -1,5 +1,5 @@
-composition=CaptionTest
-frames=15,60,90,120,180,210,270,300,330
+composition=TinyTown
+frames=0,30,60,90,120,150,180,210,240,270,300,330,359
 round=1
-final=true
-# Render visual caption timing test and final MP4
+final=false
+# Asset-library v1: inspect the full camera move, town layout, and fox walk
