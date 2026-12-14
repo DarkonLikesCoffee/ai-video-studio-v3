@@ -54,7 +54,7 @@ const Ground:React.FC=()=>{
   </mesh>
   <mesh rotation={[-Math.PI/2,0,0]} position={[0,-.045,-4]}>
    <planeGeometry args={[3.5,55,1,100]}/>
-   <meshStandardMaterial color="#a18a62" roughness:1}/>
+   <meshStandardMaterial color="#a18a62" roughness={1}/>
   </mesh>
   {leaves.map((leaf,i)=><mesh key={i} position={[leaf.x,-.032,leaf.z]} rotation={[0,leaf.r,0]} scale={[leaf.s,1,leaf.s*1.6]}>
    <circleGeometry args={[1,5]}/><meshStandardMaterial color={i%3===0?"#9a8055":"#635c3f"} roughness={1}/>
