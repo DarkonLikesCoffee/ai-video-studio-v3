@@ -1,6 +1,7 @@
 import React,{useMemo} from "react";
 import {AbsoluteFill,interpolate,useCurrentFrame} from "remotion";
 import {useFrame,useThree} from "@react-three/fiber";
+import {ThreeCanvas} from "@remotion/three";
 import * as THREE from "three";
 import {AssetModel} from "../../shared/assets/AssetModel";
 import {createSeededRandom} from "../../shared/three/core/seeded-random";
