@@ -98,137 +98,76 @@ const GrassDetails:React.FC=()=>{
  React.useLayoutEffect(()=>{const object=new THREE.Object3D();data.forEach((blade,index)=>{object.position.set(blade.x,groundHeight(blade.x,blade.z)+.15*blade.scale,blade.z);object.rotation.set(0,blade.rotation,(blade.shade-.5)*.2);object.scale.setScalar(blade.scale);object.updateMatrix();ref.current?.setMatrixAt(index,object.matrix);ref.current?.setColorAt(index,new THREE.Color().setHSL(.27+blade.shade*.035,.36,.25+blade.shade*.13));});if(ref.current){ref.current.instanceMatrix.needsUpdate=true;if(ref.current.instanceColor)ref.current.instanceColor.needsUpdate=true;}},[data]);
  return <instancedMesh ref={ref} args={[geometry,material,data.length]}/>;
 };
-type TreePoint = {x: number; z: number; height: number; radius: number; tint: number; lean: number};
-const makeTrees = (): TreePoint[] => {
-  const random = seeded(18173);
-  const trees: TreePoint[] = [];
-  for (let i = 0; i < 190; i++) {
-    const side = i % 2 === 0 ? -1 : 1;
-    const x = side * (10.4 + random() * 15.0);
-    const z = -112 + random() * 124;
-    trees.push({
-      x, z,
-      height: 5.2 + random() * 8.6,
-      radius: 0.72 + random() * 0.92,
-      tint: random(),
-      lean: (random() - 0.5) * 0.12,
-    });
-  }
-  return trees;
-};
+const ForestTrees:React.FC=()=>(
+  <group>
+    <AssetModel id="stylized-nature/pine-1" position={[-11,groundHeight(-11,-10),-10]} rotation={[0,.3,0]} scale={1.10}/>
+    <AssetModel id="stylized-nature/pine-3" position={[13,groundHeight(13,-18),-18]} rotation={[0,1.1,0]} scale={.96}/>
+    <AssetModel id="stylized-nature/common-tree-2" position={[-17,groundHeight(-17,-31),-31]} rotation={[0,2.1,0]} scale={.88}/>
+    <AssetModel id="stylized-nature/pine-3" position={[11,groundHeight(11,-43),-43]} rotation={[0,2.5,0]} scale={1.12}/>
+    <AssetModel id="stylized-nature/pine-1" position={[-13,groundHeight(-13,-55),-55]} rotation={[0,1.7,0]} scale={1.0}/>
+    <AssetModel id="stylized-nature/common-tree-2" position={[18,groundHeight(18,-69),-69]} rotation={[0,.6,0]} scale={.94}/>
+    <AssetModel id="stylized-nature/pine-3" position={[-15,groundHeight(-15,-82),-82]} rotation={[0,2.7,0]} scale={1.05}/>
+    <AssetModel id="stylized-nature/pine-1" position={[14,groundHeight(14,-96),-96]} rotation={[0,1.2,0]} scale={.92}/>
+    <AssetModel id="stylized-nature/common-tree-2" position={[-21,groundHeight(-21,-108),-108]} rotation={[0,.4,0]} scale={1.08}/>
+    <AssetModel id="stylized-nature/pine-3" position={[21,groundHeight(21,-116),-116]} rotation={[0,2.0,0]} scale={1.16}/>
+  </group>
+);
 
-const makePineGeometry=()=>{
-  const radial=11;
-  const rings=[{y:0,r:.88},{y:.16,r:.81},{y:.38,r:.66},{y:.60,r:.48},{y:.81,r:.27},{y:1,r:.015}];
-  const vertices:number[]=[],colors:number[]=[],indices:number[]=[];
-  for(let ring=0;ring<rings.length;ring++){
-    for(let slice=0;slice<radial;slice++){
-      const angle=slice/radial*Math.PI*2;
-      const wobble=1+.045*Math.sin(slice*2.1+ring*.8);
-      vertices.push(Math.cos(angle)*rings[ring]!.r*wobble,rings[ring]!.y,Math.sin(angle)*rings[ring]!.r*wobble);
-      const tint=.5+.5*Math.sin(slice*1.7+ring*.6);
-      colors.push(.14+tint*.03,.25+tint*.07+ring*.003,.13+tint*.03);
-    }
-  }
-  for(let ring=0;ring<rings.length-1;ring++)for(let slice=0;slice<radial;slice++){
-    const next=(slice+1)%radial,a=ring*radial+slice,b=ring*radial+next;
-    const d=(ring+1)*radial+next,e=(ring+1)*radial+slice;
-    indices.push(a,e,b,b,e,d);
-  }
-  const geometry=new THREE.BufferGeometry();
-  geometry.setAttribute("position",new THREE.Float32BufferAttribute(vertices,3));
-  geometry.setAttribute("color",new THREE.Float32BufferAttribute(colors,3));
-  geometry.setIndex(indices);geometry.computeVertexNormals();return geometry;
-};
-const ForestTrees:React.FC=()=>{
-  const trees=useMemo(makeTrees,[]);
-  const trunkGeometry=useMemo(()=>new THREE.CylinderGeometry(.10,.23,1,7),[]);
-  const crownGeometry=useMemo(makePineGeometry,[]);
-  const trunkMaterial=useMemo(()=>new THREE.MeshStandardMaterial({color:"#55422f",roughness:1}),[]);
-  const crownMaterial=useMemo(()=>new THREE.MeshStandardMaterial({vertexColors:true,roughness:1,flatShading:true}),[]);
-  const trunks=React.useRef<THREE.InstancedMesh|null>(null);
-  const crowns=React.useRef<THREE.InstancedMesh|null>(null);
-  React.useLayoutEffect(()=>{
-    const object=new THREE.Object3D();
-    trees.forEach((tree,index)=>{
-      const base=groundHeight(tree.x,tree.z);
-      object.position.set(tree.x,base+tree.height*.20,tree.z);
-      object.rotation.set(tree.lean,tree.tint*5,tree.lean*.5);
-      object.scale.set(tree.radius*.14,tree.height*.40,tree.radius*.14);
-      object.updateMatrix();trunks.current?.setMatrixAt(index,object.matrix);
-      object.position.set(tree.x,base+tree.height*.18,tree.z);
-      object.scale.set(tree.radius,tree.height*.84,tree.radius);
-      object.updateMatrix();crowns.current?.setMatrixAt(index,object.matrix);
-      crowns.current?.setColorAt(index,new THREE.Color().setHSL(.30+tree.tint*.045,.29,.20+tree.tint*.10));
-    });
-    [trunks.current,crowns.current].forEach(mesh=>{
-      if(!mesh)return;
-      mesh.instanceMatrix.needsUpdate=true;
-      if(mesh.instanceColor)mesh.instanceColor.needsUpdate=true;
-    });
-  },[trees]);
-  return <>
-    <instancedMesh ref={trunks} args={[trunkGeometry,trunkMaterial,trees.length]}/>
-    <instancedMesh ref={crowns} args={[crownGeometry,crownMaterial,trees.length]}/>
-  </>;
-};
+const Ferns:React.FC=()=>(
+  <group>
+    {[
+      [-5.0,-8,.14],[5.3,-13,.16],[-5.5,-21,.12],[5.8,-27,.15],
+      [-5.1,-37,.16],[5.2,-46,.14],[-5.9,-58,.15],[5.7,-67,.15],
+      [-5.2,-78,.13],[5.4,-88,.16],[-5.7,-99,.14],[5.5,-108,.14],
+    ].map(([x,z,scale],index)=>
+      <AssetModel key={index} id="stylized-nature/fern-1"
+        position={[x!,groundHeight(x!,z!),z!]}
+        rotation={[0,index*.81,0]} scale={scale!}/>
+    )}
+  </group>
+);
 
-type FernPoint = {x: number; z: number; scale: number; rotation: number};
-const Ferns: React.FC = () => {
-  const data = useMemo(() => {
-    const random = seeded(811);
-    return Array.from({length: 72}, () => ({
-      x: (random() > 0.5 ? 1 : -1) * (5.4 + random() * 7.2),
-      z: -92 + random() * 98,
-      scale: 0.36 + random() * 0.54,
-      rotation: random() * Math.PI * 2,
-    })) as FernPoint[];
-  }, []);
-  const stemGeometry = useMemo(() => new THREE.CylinderGeometry(0.014, 0.026, 0.78, 5), []);
-  const leafGeometry = useMemo(() => new THREE.SphereGeometry(0.5, 8, 6), []);
-  const stemMaterial = useMemo(() => new THREE.MeshStandardMaterial({color: "#486d39", roughness: 1}), []);
-  const leafMaterial = useMemo(() => new THREE.MeshStandardMaterial({color: "#ffffff", roughness: 1}), []);
-  const stemRef = React.useRef<THREE.InstancedMesh | null>(null);
-  const leafRef = React.useRef<THREE.InstancedMesh | null>(null);
-  React.useLayoutEffect(() => {
-    const object = new THREE.Object3D();
-    const leafRotation = new THREE.Euler();
-    const offset = new THREE.Vector3();
-    data.forEach((fern, index) => {
-      const baseY = groundHeight(fern.x, fern.z);
-      object.position.set(fern.x, baseY + 0.39 * fern.scale, fern.z);
-      object.rotation.set(0, fern.rotation, -0.18);
-      object.scale.set(fern.scale, fern.scale, fern.scale);
-      object.updateMatrix();
-      stemRef.current?.setMatrixAt(index, object.matrix);
-      for (let leaf = 0; leaf < 7; leaf++) {
-        leafRotation.set(0, leaf * 1.1 + fern.rotation, 0.35 + (leaf - 3) * -0.13);
-        offset.set(0.32, 0.37, 0).applyEuler(leafRotation).multiplyScalar(fern.scale);
-        object.position.set(fern.x + offset.x, baseY + offset.y, fern.z + offset.z);
-        object.rotation.copy(leafRotation);
-        object.rotateZ(0.12);
-        object.scale.set(0.65 * fern.scale, 0.09 * fern.scale, 0.16 * fern.scale);
-        object.updateMatrix();
-        const instance = index * 7 + leaf;
-        leafRef.current?.setMatrixAt(instance, object.matrix);
-        leafRef.current?.setColorAt(instance, new THREE.Color().setHSL(
-          0.27 + leaf * 0.003,
-          0.32,
-          leaf % 2 ? 0.28 : 0.38,
-        ));
-      }
-    });
-    [stemRef.current, leafRef.current].forEach((mesh) => {
-      if (!mesh) return;
-      mesh.instanceMatrix.needsUpdate = true;
-      if (mesh.instanceColor) mesh.instanceColor.needsUpdate = true;
-    });
-  }, [data]);
-  return <>
-    <instancedMesh ref={stemRef} args={[stemGeometry, stemMaterial, data.length]} />
-    <instancedMesh ref={leafRef} args={[leafGeometry, leafMaterial, data.length * 7]} />
-  </>;
-};
+const GrassDetails:React.FC=()=>(
+  <group>
+    {[
+      [-4.6,-7],[4.8,-10],[-5.0,-17],[5.1,-22],[-4.8,-31],[5.0,-35],
+      [-5.2,-44],[5.4,-51],[-5.1,-61],[4.9,-69],[-5.2,-79],[5.0,-86],
+      [-4.8,-97],[5.1,-105],[-5.4,-114],[5.2,-119],
+    ].map(([x,z],index)=>
+      <AssetModel key={index} id="stylized-nature/grass-common-tall"
+        position={[x!,groundHeight(x!,z!),z!]}
+        rotation={[0,index*1.7,0]} scale={.20+(index%3)*.035}/>
+    )}
+    {[
+      [-7,-14],[7,-30],[-7,-49],[7,-73],[-8,-94],[8,-111],
+    ].map(([x,z],index)=>
+      <AssetModel key={"b"+index} id="stylized-nature/bush-common"
+        position={[x!,groundHeight(x!,z!),z!]}
+        rotation={[0,index*.9,0]} scale={.68+(index%2)*.12}/>
+    )}
+    {[
+      [-4.4,-39],[4.5,-42],[-4.8,-57],[4.7,-62],[-4.6,-81],[4.6,-91],
+    ].map(([x,z],index)=>
+      <AssetModel key={"r"+index} id="stylized-nature/rock-medium-1"
+        position={[x!,groundHeight(x!,z!)-.02,z!]}
+        rotation={[0,index*.63,0]} scale={.22+(index%3)*.035}/>
+    )}
+    {[
+      [-6.0,-26],[6.2,-35],[-6.3,-72],[6.0,-101],
+    ].map(([x,z],index)=>
+      <AssetModel key={"m"+index} id="stylized-nature/mushroom-common"
+        position={[x!,groundHeight(x!,z!),z!]}
+        rotation={[0,index*1.1,0]} scale={.62}/>
+    )}
+    {[
+      [-3.6,-40],[3.8,-46],[-3.9,-59],[4.0,-65],[-3.7,-78],[3.8,-86],
+    ].map(([x,z],index)=>
+      <AssetModel key={"p"+index} id="stylized-nature/pebble-round-1"
+        position={[x!,groundHeight(x!,z!)+.025,z!]}
+        rotation={[0,index*.8,0]} scale={.85+(index%2)*.2}/>
+    )}
+  </group>
+);
 
 const UnderstoryLogs: React.FC = () => {
   const logs = [
