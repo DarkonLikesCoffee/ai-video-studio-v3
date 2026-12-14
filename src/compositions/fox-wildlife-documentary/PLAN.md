@@ -11,7 +11,7 @@
 
 ## Visual system
 - Vertical composition designed around portrait framing, not a cropped landscape camera.
-- Fox: use the catalogue GLTF and its `Walk` and `Eating` clips, preserving the imported model's authored proportions, materials, rig and tail.
+- Fox: `animated-animals/fox` GLTF, using its `Walk` and `Eating` clips while preserving authored proportions, materials, rig and tail. The model and selected nature-pack assets are downloaded by the standard SHA-256 verified asset pipeline.
 - Forest layers: mossy uneven floor, ferns, roots, fallen log, varied conifers, distant trunks, creek rocks/water, volumetric-feeling light beams, drifting motes and atmospheric fog.
 - Camera cuts/transitions motivated by movement: establishing drift, low side track, controlled orbit/close-up, rising pullback.
 - Palette: deep spruce, moss and fern greens, warm bark/stone, copper fox fur, pale gold morning light, cool teal stream.
