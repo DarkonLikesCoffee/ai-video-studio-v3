@@ -8,13 +8,22 @@ const compositionId = process.argv[2];
 if (!compositionId || !/^[A-Za-z0-9_-]+$/.test(compositionId)) {
   throw new Error("Usage: node scripts/ensure-character-assets-for-composition.mjs <CompositionId>");
 }
-
 const slug = compositionId
   .replace(/([a-z0-9])([A-Z])/g, "$1-$2")
   .replace(/([A-Z])([A-Z][a-z])/g, "$1-$2")
   .toLowerCase();
-const compositionAliases = {CharacterCastRecipeDemo: "character-cast-recipe"};
-const compositionDirectory = path.join(ROOT, "src", "compositions", compositionAliases[compositionId] ?? slug);
+const aliases = {TinyTown: "tiny-town", CharacterCastRecipeDemo: "character-cast-recipe"};
+const compositionDirectory = path.join(ROOT, "src", "compositions", aliases[compositionId] ?? slug);
+const assetManifest = path.join(compositionDirectory, "assets.json");
+
+try {
+  await readFile(assetManifest, "utf8");
+  const result = spawnSync(process.execPath, [path.join(ROOT, "scripts", "ensure-assets.mjs"), compositionId], {stdio:"inherit"});
+  if (result.error) throw result.error;
+  process.exit(result.status ?? 1);
+} catch (error) {
+  if (error?.code !== "ENOENT") throw error;
+}
 
 const sourceFiles = async (directory) => {
   let files = [];
@@ -43,7 +52,7 @@ for (const file of files) {
 }
 
 if (!usesQuaternius) {
-  console.log("No Quaternius character provider import found in " + compositionId + "; skipping character asset setup.");
+  console.log("No external model assets required by " + compositionId + "; skipping asset setup.");
   process.exit(0);
 }
 

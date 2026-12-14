@@ -35,6 +35,19 @@ async function fetchFile(url) {
   if (!response.ok) throw new Error("Asset source download failed (" + response.status + "): " + url);
   return Buffer.from(await response.arrayBuffer());
 }
+function parseGlbJson(bytes) {
+  if (bytes.toString("ascii", 0, 4) !== "glTF") throw new Error("Invalid GLB magic.");
+  let offset = 12;
+  while (offset + 8 <= bytes.length) {
+    const length = bytes.readUInt32LE(offset);
+    const type = bytes.readUInt32LE(offset + 4);
+    offset += 8;
+    const chunk = bytes.subarray(offset, offset + length);
+    if (type === 0x4e4f534a) return JSON.parse(chunk.toString("utf8").replace(/\0+$/g, "").trim());
+    offset += length;
+  }
+  throw new Error("GLB has no JSON chunk.");
+}
 
 let fileCount = 0;
 let byteCount = 0;
@@ -81,23 +94,12 @@ for (const [packId, assets] of grouped) {
       modelFile,
       files
     }, null, 2) + "\n");
+    const sizes = await Promise.all(Object.keys(files).map(async (relative) =>
+      (await readFile(path.join(destination, relative))).length
+    ));
     fileCount += Object.keys(files).length;
-    byteCount += Object.values(files).reduce((sum, url) => sum, 0) ? (await Promise.all(Object.keys(files).map(async (relative) => (await readFile(path.join(destination, relative))).length))).reduce((a,b)=>a+b,0) : 0;
+    byteCount += sizes.reduce((sum, size) => sum + size, 0);
     console.log("Prepared " + item.id + " (" + Object.keys(files).length + " files).");
   }
 }
 console.log("Prepared " + SELECTION.assets.length + " assets, " + fileCount + " source files, " + (byteCount / 1024 / 1024).toFixed(2) + " MiB.");
-
-function parseGlbJson(bytes) {
-  if (bytes.toString("ascii", 0, 4) !== "glTF") throw new Error("Invalid GLB magic.");
-  let offset = 12;
-  while (offset + 8 <= bytes.length) {
-    const length = bytes.readUInt32LE(offset);
-    const type = bytes.readUInt32LE(offset + 4);
-    offset += 8;
-    const chunk = bytes.subarray(offset, offset + length);
-    if (type === 0x4e4f534a) return JSON.parse(chunk.toString("utf8").replace(/\0+$/g, "").trim());
-    offset += length;
-  }
-  throw new Error("GLB has no JSON chunk.");
-}

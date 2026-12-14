@@ -5,17 +5,15 @@ import {GroundPlane, ThreeScene} from "../../shared/three-scene";
 
 export const TINY_TOWN_DURATION = 360;
 
-const House: React.FC<{position: [number, number, number]; variant?: boolean}> = ({position, variant = false}) => (
+const House: React.FC<{position: [number, number, number]}> = ({position}) => (
   <group position={position}>
     <AssetModel id="medieval-village/wall-plaster-straight" position={[-2, 0, -2]} />
     <AssetModel id="medieval-village/wall-plaster-straight" position={[0, 0, -2]} />
     <AssetModel id="medieval-village/wall-plaster-straight" position={[-2, 0, 0]} rotation={[0, Math.PI / 2, 0]} />
-    <AssetModel id={variant ? "medieval-village/wall-unevenbrick-straight" : "medieval-village/wall-plaster-door-round"} position={[0, 0, 0]} />
+    <AssetModel id="medieval-village/wall-plaster-door-round" position={[0, 0, 0]} />
     <AssetModel id="medieval-village/wall-plaster-window-wide-flat" position={[-2, 0, 2]} rotation={[0, Math.PI / 2, 0]} />
     <AssetModel id="medieval-village/roof-roundtiles-4x4" position={[-1, 3.05, -1]} scale={1.08} />
     <AssetModel id="medieval-village/roof-dormer-roundtile" position={[-1, 3.85, -1.25]} scale={0.9} />
-    <AssetModel id="medieval-village/roof-front-brick4" position={[-1, 3.05, 1.05]} rotation={[0, Math.PI, 0]} scale={0.9} />
-    <AssetModel id="medieval-village/door-2-round" position={[0, 0.05, 0.15]} scale={0.9} />
   </group>
 );
 
@@ -39,21 +37,10 @@ const StreetLayer: React.FC = () => (
 const VillageFoliage: React.FC = () => (
   <>
     <AssetModel id="stylized-nature/pine-1" position={[-8, 0, -5]} scale={1.0} />
-    <AssetModel id="stylized-nature/pine-2" position={[7, 0, -6]} scale={0.92} />
-    <AssetModel id="stylized-nature/common-tree-2" position={[8, 0, 1]} scale={0.78} />
+    <AssetModel id="stylized-nature/pine-1" position={[7, 0, -6]} scale={0.92} />
     <AssetModel id="stylized-nature/bush-common-flowers" position={[-5.3, 0, 2.8]} scale={0.8} />
-    <AssetModel id="stylized-nature/bush-common" position={[4.8, 0, 2.3]} scale={0.85} />
+    <AssetModel id="stylized-nature/bush-common-flowers" position={[4.8, 0, 2.3]} scale={0.85} />
     <AssetModel id="stylized-nature/rock-medium-1" position={[-3.1, 0, 4.2]} scale={0.8} />
-    <AssetModel id="stylized-nature/flower-3-group" position={[5.1, 0, 4.2]} scale={0.65} />
-  </>
-);
-
-const MarketDetails: React.FC = () => (
-  <>
-    <AssetModel id="medieval-village/prop-wagon" position={[2.8, 0, 3.5]} rotation={[0, -0.25, 0]} scale={0.85} />
-    <AssetModel id="medieval-village/prop-crate" position={[3.8, 0, 3.7]} scale={0.75} />
-    <AssetModel id="medieval-village/prop-woodenfence-single" position={[-5.0, 0, 4.0]} rotation={[0, Math.PI / 2, 0]} />
-    <AssetModel id="medieval-village/prop-chimney" position={[-2.2, 3.5, -4.4]} />
   </>
 );
 
@@ -107,9 +94,9 @@ export const TinyTown: React.FC = () => {
         <GroundPlane color="#b9a17c" width={30} depth={22} />
         <StreetLayer />
         <House position={[-5.2, 0, -2.7]} />
-        <House position={[3.2, 0, -4.1]} variant />
+        <House position={[3.2, 0, -4.1]} />
         <VillageFoliage />
-        <MarketDetails />
+        <AssetModel id="medieval-village/prop-wagon" position={[2.8, 0, 3.5]} rotation={[0, -0.25, 0]} scale={0.85} />
         <AssetModel id="animated-animals/fox" position={[foxX, 0.02, foxZ]} rotation={[0, Math.PI / 2, 0]} scale={1.05} animation="Walk" />
       </ThreeScene>
       <TownHud />
