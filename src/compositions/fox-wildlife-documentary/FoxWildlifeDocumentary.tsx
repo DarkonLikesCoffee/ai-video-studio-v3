@@ -6,6 +6,7 @@ import {useThree} from "@react-three/fiber";
 import {WordCaptions} from "../../shared/captions/WordCaptions";
 import {narrationWords, speechIntervals} from "../../generated/fox-wildlife-documentary-narration";
 import {AudioSystem} from "../../shared/audio/AudioSystem";
+import {AssetModel} from "../../shared/assets/AssetModel";
 
 export const FOX_DURATION = 1080;
 export const FOX_FPS = 30;
@@ -375,126 +376,25 @@ const Motes: React.FC = () => {
   return <instancedMesh ref={ref} args={[geometry, material, data.length]} />;
 };
 
-const makeFoxBodyGeometry=()=>{
-  const rings=[
-    {z:-1.43,y:.79,rx:.19,ry:.20},{z:-1.22,y:.75,rx:.27,ry:.28},
-    {z:-.91,y:.69,rx:.34,ry:.34},{z:-.50,y:.65,rx:.40,ry:.36},
-    {z:-.05,y:.63,rx:.43,ry:.36},{z:.43,y:.62,rx:.40,ry:.34},
-    {z:.84,y:.60,rx:.32,ry:.29},{z:1.13,y:.59,rx:.21,ry:.20},
-    {z:1.27,y:.58,rx:.04,ry:.05},
-  ];
-  const radial=24,vertices:number[]=[],colors:number[]=[],indices:number[]=[];
-  const orange=new THREE.Color("#c45a29"),warm=new THREE.Color("#d87836"),cream=new THREE.Color("#ead9bd");
-  for(let ring=0;ring<rings.length;ring++){
-    const current=rings[ring]!;
-    for(let slice=0;slice<radial;slice++){
-      const angle=slice/radial*Math.PI*2,vertical=Math.sin(angle);
-      const irregular=1+.018*Math.sin(slice*2.7+ring*.8);
-      vertices.push(Math.cos(angle)*current.rx*irregular,current.y+vertical*current.ry*irregular,current.z);
-      const fur=orange.clone().lerp(warm,Math.max(0,vertical)*.22);
-      if(vertical<-.38)fur.lerp(cream,Math.min(.78,(-vertical-.38)*1.25));
-      colors.push(fur.r,fur.g,fur.b);
-    }
-  }
-  for(let ring=0;ring<rings.length-1;ring++){
-    for(let slice=0;slice<radial;slice++){
-      const next=(slice+1)%radial,a=ring*radial+slice,b=ring*radial+next,c=(ring+1)*radial+slice,d=(ring+1)*radial+next;
-      indices.push(a,c,b,b,c,d);
-    }
-  }
-  const geometry=new THREE.BufferGeometry();
-  geometry.setAttribute("position",new THREE.Float32BufferAttribute(vertices,3));
-  geometry.setAttribute("color",new THREE.Float32BufferAttribute(colors,3));
-  geometry.setIndex(indices);geometry.computeVertexNormals();return geometry;
-};
-const makeFoxTailGeometry=()=>{
-  const points=[
-    new THREE.Vector2(0,-.88),new THREE.Vector2(.15,-.72),new THREE.Vector2(.24,-.42),
-    new THREE.Vector2(.27,-.10),new THREE.Vector2(.24,.22),new THREE.Vector2(.18,.52),
-    new THREE.Vector2(.11,.78),new THREE.Vector2(.06,.98),new THREE.Vector2(0,1.08),
-  ];
-  const geometry=new THREE.LatheGeometry(points,20);
-  const positions=geometry.attributes.position as THREE.BufferAttribute;
-  const colors:number[]=[];
-  const orange=new THREE.Color("#c85d2a"),gold=new THREE.Color("#e07b38"),cream=new THREE.Color("#efe0c8");
-  for(let i=0;i<positions.count;i++){
-    const y=positions.getY(i);
-    const color=orange.clone().lerp(gold,clamp01((y+.4)*.35));
-    if(y>.66)color.lerp(cream,clamp01((y-.66)*2.1));
-    colors.push(color.r,color.g,color.b);
-  }
-  geometry.setAttribute("color",new THREE.Float32BufferAttribute(colors,3));
-  geometry.computeVertexNormals();return geometry;
-};
-
 const Fox:React.FC<{sceneFrame:number}>=({sceneFrame})=>{
-  const seconds=sceneFrame/FOX_FPS;
   const walking=sceneFrame<510||sceneFrame>810;
-  const gait=Math.sin(seconds*7.2);
-  const root=React.useRef<THREE.Group|null>(null);
-  const head=React.useRef<THREE.Group|null>(null);
-  const tail=React.useRef<THREE.Group|null>(null);
-  const legs=React.useRef<Array<THREE.Group|null>>([]);
-  const bodyGeometry=useMemo(makeFoxBodyGeometry,[]);
-  const tailGeometry=useMemo(makeFoxTailGeometry,[]);
-  const bodyMaterial=useMemo(()=>new THREE.MeshStandardMaterial({vertexColors:true,roughness:.89}),[]);
-  const orange=useMemo(()=>new THREE.MeshStandardMaterial({color:"#c55b29",roughness:.86}),[]);
-  const cream=useMemo(()=>new THREE.MeshStandardMaterial({color:"#ead9bd",roughness:.93}),[]);
-  const dark=useMemo(()=>new THREE.MeshStandardMaterial({color:"#302c29",roughness:.91}),[]);
-  const earInner=useMemo(()=>new THREE.MeshStandardMaterial({color:"#9d4937",roughness:.94}),[]);
-  const eyePatch=useMemo(()=>new THREE.MeshStandardMaterial({color:"#6f3727",roughness:.9}),[]);
-  const eye=useMemo(()=>new THREE.MeshStandardMaterial({color:"#171514",roughness:.22}),[]);
-  const glint=useMemo(()=>new THREE.MeshBasicMaterial({color:"#fff1df"}),[]);
-  const tailMaterial=useMemo(()=>new THREE.MeshStandardMaterial({vertexColors:true,roughness:.92}),[]);
-  const x=sceneFrame<510?interpolate(sceneFrame,[0,510],[-.75,2.65]):sceneFrame<810?2.65:interpolate(sceneFrame,[810,1079],[2.65,4.0]);
-  const z=sceneFrame<510?interpolate(sceneFrame,[0,510],[-5,-14]):sceneFrame<810?-14:interpolate(sceneFrame,[810,1079],[-14,-35]);
-  const y=groundHeight(x,z)+.77+(walking?Math.abs(gait)*.025:.008*Math.sin(seconds*2));
-  React.useLayoutEffect(()=>{
-    if(!root.current)return;
-    root.current.position.set(x,y,z);
-    root.current.rotation.y=sceneFrame<540?-.16:sceneFrame<810?-.19:-.25;
-    head.current?.rotation.set(.018*Math.sin(seconds*1.3),.04*Math.sin(seconds*1.8)+(sceneFrame>510&&sceneFrame<810?.13:0),sceneFrame>510&&sceneFrame<810?-.045:.012*Math.sin(seconds*1.5));
-    tail.current?.rotation.set(Math.PI/2+.055*Math.sin(seconds*2.4),.06*Math.sin(seconds*1.9),.08*Math.sin(seconds*2.2));
-    legs.current.forEach((leg,index)=>{
-      if(!leg)return;
-      const phase=seconds*7.2+(index===0||index===3?0:Math.PI);
-      leg.rotation.x=walking?Math.sin(phase)*.34:.02*Math.sin(seconds*1.6+index);
-      const lower=leg.children[1];
-      if(lower)lower.rotation.x=walking?Math.max(0,Math.sin(phase+Math.PI*.42))*.30:.01;
-    });
-  },[sceneFrame,seconds,x,y,z,walking]);
-  const makeLeg=(legX:number,legZ:number,index:number)=>(
-    <group key={index} ref={(element)=>{legs.current[index]=element;}} position={[legX,0,legZ]}>
-      <mesh position={[0,-.18,0]} castShadow><capsuleGeometry args={[.078,.30,5,9]}/><primitive object={orange} attach="material"/></mesh>
-      <group position={[0,-.35,-.015]}>
-        <mesh position={[0,-.11,0]} castShadow><capsuleGeometry args={[.064,.24,5,9]}/><primitive object={dark} attach="material"/></mesh>
-        <mesh position={[0,-.31,-.055]} scale={[1.22,.58,1.55]} castShadow><sphereGeometry args={[.082,12,9]}/><primitive object={dark} attach="material"/></mesh>
-      </group>
-    </group>
-  );
-  return <group ref={root}>
-    <mesh geometry={bodyGeometry} material={bodyMaterial} castShadow receiveShadow/>
-    <group ref={head} position={[0,.93,-1.23]}>
-      <mesh scale={[.27,.23,.31]} castShadow><sphereGeometry args={[1,22,16]}/><primitive object={orange} attach="material"/></mesh>
-      <mesh position={[0,-.14,-.27]} scale={[.18,.095,.25]}><sphereGeometry args={[1,16,12]}/><primitive object={cream} attach="material"/></mesh>
-      <mesh position={[0,-.035,-.34]} rotation={[-Math.PI/2,0,0]}><cylinderGeometry args={[.018,.125,.48,16,1,false]}/><primitive object={orange} attach="material"/></mesh>
-      <mesh position={[0,-.07,-.585]} scale={[.066,.047,.061]}><sphereGeometry args={[1,12,9]}/><primitive object={dark} attach="material"/></mesh>
-      {[-1,1].map((side,index)=><group key={index}>
-        <mesh position={[side*.205,.045,-.145]} scale={[.065,.044,.032]}><sphereGeometry args={[1,12,9]}/><primitive object={eyePatch} attach="material"/></mesh>
-        <mesh position={[side*.215,.05,-.17]} scale={[.034,.034,.027]}><sphereGeometry args={[1,12,9]}/><primitive object={eye} attach="material"/></mesh>
-        <mesh position={[side*.221,.061,-.19]} scale={[.010,.012,.009]}><sphereGeometry args={[1,8,6]}/><primitive object={glint} attach="material"/></mesh>
-        <group position={[side*.155,.19,-.035]} rotation={[0,0,side*-.13]}>
-          <mesh scale={[.092,.235,.085]} castShadow><coneGeometry args={[1,1,9]}/><primitive object={orange} attach="material"/></mesh>
-          <mesh position={[0,-.015,-.035]} scale={[.045,.145,.024]}><coneGeometry args={[1,1,8]}/><primitive object={earInner} attach="material"/></mesh>
-        </group>
-      </group>)}
-    </group>
-    <group ref={tail} position={[0,.67,1.00]} rotation={[Math.PI/2,0,0]}>
-      <mesh geometry={tailGeometry} material={tailMaterial} castShadow/>
-    </group>
-    {makeLeg(-.27,-.66,0)}{makeLeg(.27,-.66,1)}
-    {makeLeg(-.29,.62,2)}{makeLeg(.29,.62,3)}
-  </group>;
+  const x=sceneFrame<510
+    ? interpolate(sceneFrame,[0,510],[-.75,2.65])
+    : sceneFrame<810?2.65:interpolate(sceneFrame,[810,1079],[2.65,4.0]);
+  const z=sceneFrame<510
+    ? interpolate(sceneFrame,[0,510],[-5,-14])
+    : sceneFrame<810?-14:interpolate(sceneFrame,[810,1079],[-14,-35]);
+  const animation=walking?"Walk":"Eating";
+  // The library model's local +Z axis is its forward direction. This yaw follows
+  // the fox's diagonal trail while keeping the measured ground pivot on terrain.
+  const heading=sceneFrame<510?2.78:sceneFrame<810?2.82:3.08;
+  return <AssetModel
+    id="animated-animals/fox"
+    position={[x,groundHeight(x,z),z]}
+    rotation={[0,heading,0]}
+    scale={0.30}
+    animation={animation}
+  />;
 };
 
 const CameraRig: React.FC<{frame: number}> = ({frame}) => {
