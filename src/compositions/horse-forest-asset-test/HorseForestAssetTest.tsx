@@ -88,7 +88,7 @@ const CameraRig:React.FC=()=>{
 const Horse:React.FC=()=>{
  const frame=useCurrentFrame();
  const position=horseAt(frame);
- const yaw=0;
+ const yaw=-Math.PI/2;
  return <AssetModel id="animated-animals/horse" position={position} rotation={[0,yaw,0]} scale={.43} animation="Walk"/>;
 };
 export const HorseForestAssetTest:React.FC=()=>{
