@@ -90,26 +90,18 @@ const WoodlandTrail:React.FC=()=>{
  const geometry=useMemo(()=>{const vertices:number[]=[],colors:number[]=[],indices:number[]=[],segments=112;for(let i=0;i<=segments;i++){const z=-3-i*.41,center=trailCenter(z),width=2.15+.12*Math.sin(z*.16);for(const side of [-1,1]){const x=center+side*width;vertices.push(x,groundHeight(x,z)+.014,z);const shade=.5+.5*Math.sin(z*.49+side*.8);colors.push(.20+shade*.035,.16+shade*.025,.11+shade*.02);}if(i<segments){const a=i*2,b=a+1;indices.push(a,b,a+2,b,a+3,a+2);}}const g=new THREE.BufferGeometry();g.setAttribute("position",new THREE.Float32BufferAttribute(vertices,3));g.setAttribute("color",new THREE.Float32BufferAttribute(colors,3));g.setIndex(indices);g.computeVertexNormals();return g;},[]);
  return <mesh geometry={geometry}><meshStandardMaterial vertexColors roughness={1} side={THREE.DoubleSide}/></mesh>;
 };
-const GrassDetails:React.FC=()=>{
- const data=useMemo(()=>{const random=seeded(7701);return Array.from({length:1050},()=>{const side=random()>.5?1:-1;return{x:side*(4.8+random()*11.5),z:-100+random()*112,scale:.32+random()*.68,rotation:random()*Math.PI,shade:random()};});},[]);
- const geometry=useMemo(()=>new THREE.ConeGeometry(.045,.34,3),[]);
- const material=useMemo(()=>new THREE.MeshStandardMaterial({color:"#ffffff",roughness:1,flatShading:true}),[]);
- const ref=React.useRef<THREE.InstancedMesh|null>(null);
- React.useLayoutEffect(()=>{const object=new THREE.Object3D();data.forEach((blade,index)=>{object.position.set(blade.x,groundHeight(blade.x,blade.z)+.15*blade.scale,blade.z);object.rotation.set(0,blade.rotation,(blade.shade-.5)*.2);object.scale.setScalar(blade.scale);object.updateMatrix();ref.current?.setMatrixAt(index,object.matrix);ref.current?.setColorAt(index,new THREE.Color().setHSL(.27+blade.shade*.035,.36,.25+blade.shade*.13));});if(ref.current){ref.current.instanceMatrix.needsUpdate=true;if(ref.current.instanceColor)ref.current.instanceColor.needsUpdate=true;}},[data]);
- return <instancedMesh ref={ref} args={[geometry,material,data.length]}/>;
-};
 const ForestTrees:React.FC=()=>(
   <group>
-    <AssetModel id="stylized-nature/pine-1" position={[-11,groundHeight(-11,-10),-10]} rotation={[0,.3,0]} scale={1.10}/>
-    <AssetModel id="stylized-nature/pine-3" position={[13,groundHeight(13,-18),-18]} rotation={[0,1.1,0]} scale={.96}/>
-    <AssetModel id="stylized-nature/common-tree-2" position={[-17,groundHeight(-17,-31),-31]} rotation={[0,2.1,0]} scale={.88}/>
-    <AssetModel id="stylized-nature/pine-3" position={[11,groundHeight(11,-43),-43]} rotation={[0,2.5,0]} scale={1.12}/>
-    <AssetModel id="stylized-nature/pine-1" position={[-13,groundHeight(-13,-55),-55]} rotation={[0,1.7,0]} scale={1.0}/>
-    <AssetModel id="stylized-nature/common-tree-2" position={[18,groundHeight(18,-69),-69]} rotation={[0,.6,0]} scale={.94}/>
-    <AssetModel id="stylized-nature/pine-3" position={[-15,groundHeight(-15,-82),-82]} rotation={[0,2.7,0]} scale={1.05}/>
-    <AssetModel id="stylized-nature/pine-1" position={[14,groundHeight(14,-96),-96]} rotation={[0,1.2,0]} scale={.92}/>
-    <AssetModel id="stylized-nature/common-tree-2" position={[-21,groundHeight(-21,-108),-108]} rotation={[0,.4,0]} scale={1.08}/>
-    <AssetModel id="stylized-nature/pine-3" position={[21,groundHeight(21,-116),-116]} rotation={[0,2.0,0]} scale={1.16}/>
+    <AssetModel id="stylized-nature/pine-1" position={[-7.6,groundHeight(-7.6,-10),-10]} rotation={[0,.3,0]} scale={1.10}/>
+    <AssetModel id="stylized-nature/pine-3" position={[8.2,groundHeight(8.2,-18),-18]} rotation={[0,1.1,0]} scale={.96}/>
+    <AssetModel id="stylized-nature/common-tree-2" position={[-8.4,groundHeight(-8.4,-31),-31]} rotation={[0,2.1,0]} scale={.88}/>
+    <AssetModel id="stylized-nature/pine-3" position={[7.8,groundHeight(7.8,-43),-43]} rotation={[0,2.5,0]} scale={1.12}/>
+    <AssetModel id="stylized-nature/pine-1" position={[-9.0,groundHeight(-9.0,-55),-55]} rotation={[0,1.7,0]} scale={1.0}/>
+    <AssetModel id="stylized-nature/common-tree-2" position={[9.2,groundHeight(9.2,-69),-69]} rotation={[0,.6,0]} scale={.94}/>
+    <AssetModel id="stylized-nature/pine-3" position={[-8.2,groundHeight(-8.2,-82),-82]} rotation={[0,2.7,0]} scale={1.05}/>
+    <AssetModel id="stylized-nature/pine-1" position={[8.6,groundHeight(8.6,-96),-96]} rotation={[0,1.2,0]} scale={.92}/>
+    <AssetModel id="stylized-nature/common-tree-2" position={[-9.5,groundHeight(-9.5,-108),-108]} rotation={[0,.4,0]} scale={1.08}/>
+    <AssetModel id="stylized-nature/pine-3" position={[9.8,groundHeight(9.8,-116),-116]} rotation={[0,2.0,0]} scale={1.16}/>
   </group>
 );
 
