@@ -12,8 +12,8 @@ const House: React.FC<{position: [number, number, number]}> = ({position}) => (
     <AssetModel id="medieval-village/wall-plaster-straight" position={[-2, 0, 0]} rotation={[0, Math.PI / 2, 0]} />
     <AssetModel id="medieval-village/wall-plaster-door-round" position={[0, 0, 0]} />
     <AssetModel id="medieval-village/wall-plaster-window-wide-flat" position={[-2, 0, 2]} rotation={[0, Math.PI / 2, 0]} />
-    <AssetModel id="medieval-village/roof-roundtiles-4x4" position={[-1, 3.05, -1]} scale={1.08} />
-    <AssetModel id="medieval-village/roof-dormer-roundtile" position={[-1, 3.85, -1.25]} scale={0.9} />
+    <AssetModel id="medieval-village/roof-round-tiles-4x4" position={[-1, 3.05, -1]} scale={1.08} />
+    <AssetModel id="medieval-village/roof-dormer-round-tile" position={[-1, 3.85, -1.25]} scale={0.9} />
   </group>
 );
 
@@ -97,7 +97,7 @@ export const TinyTown: React.FC = () => {
         <House position={[3.2, 0, -4.1]} />
         <VillageFoliage />
         <AssetModel id="medieval-village/prop-wagon" position={[2.8, 0, 3.5]} rotation={[0, -0.25, 0]} scale={0.85} />
-        <AssetModel id="animated-animals/fox" position={[foxX, 0.02, foxZ]} rotation={[0, Math.PI / 2, 0]} scale={1.05} animation="Walk" />
+        <AssetModel id="animated-animals/fox" position={[foxX, 0.02, foxZ]} rotation={[0, Math.PI / 2, 0]} scale={0.2} animation="Walk" />
       </ThreeScene>
       <TownHud />
     </AbsoluteFill>
