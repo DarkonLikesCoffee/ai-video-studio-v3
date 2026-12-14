@@ -90,6 +90,13 @@ jobs:
         with:
           path: public/characters/quaternius
           key: quaternius-glb-pack-${{ hashFiles('scripts/ensure-quaternius-assets.mjs') }}
+      - name: Cache selected composition assets
+        uses: actions/cache@v4
+        with:
+          path: public/assets
+          key: asset-cache-v1-${{ hashFiles('src/shared/assets/catalogue/index.json', 'src/shared/assets/catalogue/*.json', 'src/shared/assets/catalogue.json', 'src/compositions/**/assets.json') }}
+      - name: Download selected composition assets with SHA-256 verification
+        run: node scripts/ensure-character-assets-for-composition.mjs "${{ steps.inputs.outputs.composition }}"
       - name: Type-check the project
         run: npm run check
       - name: Render selected still frames (swangle)
