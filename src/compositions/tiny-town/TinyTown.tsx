@@ -40,11 +40,11 @@ const StreetLayer: React.FC = () => (
 
 const VillageFoliage: React.FC = () => (
   <>
-    <AssetModel id="stylized-nature/pine-1" position={[-8, 0, -5.5]} scale={0.9} />
+    <AssetModel id="stylized-nature/pine-1" position={[-8, 0, 1.2]} scale={0.82} />
     <AssetModel id="stylized-nature/pine-1" position={[7.2, 0, -6.8]} scale={0.92} />
-    <AssetModel id="stylized-nature/bush-common-flowers" position={[-5.3, 0, 3.0]} scale={0.8} />
-    <AssetModel id="stylized-nature/bush-common-flowers" position={[4.8, 0, 2.5]} scale={0.85} />
-    <AssetModel id="stylized-nature/rock-medium-1" position={[-3.1, 0, 4.2]} scale={0.8} />
+    <AssetModel id="stylized-nature/bush-common-flowers" position={[-6.4, 0, 4.0]} scale={0.7} />
+    <AssetModel id="stylized-nature/bush-common-flowers" position={[5.1, 0, 4.6]} scale={0.8} />
+    <AssetModel id="stylized-nature/rock-medium-1" position={[-4.2, 0, 4.4]} scale={0.72} />
   </>
 );
 
@@ -60,9 +60,9 @@ const TownHud: React.FC = () => {
       <div style={{position:"absolute", left:64, top:88, fontSize:44, fontWeight:800, letterSpacing:1, textShadow:"0 3px 22px rgba(20,35,42,.42)"}}>
         TINY TOWN
       </div>
-      <div style={{position:"absolute", right:62, top:54, textAlign:"right", fontSize:14, lineHeight:1.55, fontWeight:700, letterSpacing:2, color:"#263a42", textShadow:"0 1px 3px rgba(255,255,255,.25)"}}>
+      <div style={{position:"absolute", left:64, top:148, textAlign:"left", fontSize:12, lineHeight:1.55, fontWeight:700, letterSpacing:2, color:"#263a42", textShadow:"0 1px 3px rgba(255,255,255,.25)"}}>
         <div>10 CURATED ASSETS</div>
-        <div style={{opacity:pulse}}>3 PACKS · CC0</div>
+        <div style={{opacity:pulse}}>3 PACKS · VERIFIED CC0</div>
       </div>
       <div style={{position:"absolute", left:64, bottom:56, width:500, height:2, background:"rgba(35,49,54,.25)"}}>
         <div style={{height:2, width:scan, maxWidth:500, background:"#b66f43"}} />
@@ -79,8 +79,8 @@ const TownHud: React.FC = () => {
 
 export const TinyTown: React.FC = () => {
   const frame = useCurrentFrame();
-  const foxX = interpolate(frame, [0, 260, 359], [-3.6, 2.4, 3.2], {extrapolateLeft:"clamp", extrapolateRight:"clamp"});
-  const foxZ = 3.0 + Math.sin(frame / 18) * 0.12;
+  const foxX = interpolate(frame, [0, 260, 359], [-1.45, 0.2, 0.95], {extrapolateLeft:"clamp", extrapolateRight:"clamp"});
+  const foxZ = 2.15 + Math.sin(frame / 18) * 0.12;
   return (
     <AbsoluteFill style={{background:"#9eb9c4"}}>
       <ThreeScene
@@ -99,7 +99,7 @@ export const TinyTown: React.FC = () => {
         <House position={[-5.2, 0, -2.7]} />
         <House position={[3.2, 0, -4.1]} variant />
         <VillageFoliage />
-        <AssetModel id="medieval-village/prop-wagon" position={[2.8, 0, 3.5]} rotation={[0, -0.25, 0]} scale={0.85} />
+        <AssetModel id="medieval-village/prop-wagon" position={[3.7, 0, 3.6]} rotation={[0, -0.25, 0]} scale={0.75} />
         <AssetModel id="animated-animals/fox" position={[foxX, 0.02, foxZ]} rotation={[0, Math.PI / 2, 0]} scale={0.2} animation="Walk" />
       </ThreeScene>
       <TownHud />
