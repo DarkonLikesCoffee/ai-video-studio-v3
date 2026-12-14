@@ -13,7 +13,7 @@ type CatalogueAsset={
  animationNames:string[];
  pivotOffsetMeters:[number,number,number];
 };
-const catalogue=catalogueJson as Record<string,CatalogueAsset>;
+const catalogue=catalogueJson as unknown as Record<string,CatalogueAsset>;
 export type AssetModelProps={
  id:string;
  position?:[number,number,number];

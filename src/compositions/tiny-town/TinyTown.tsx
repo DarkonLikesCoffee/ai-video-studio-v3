@@ -9,12 +9,12 @@ import {GroundPlane,ThreeScene} from "../../shared/three-scene";
 export const TINY_TOWN_DURATION=360;
 type CameraAngle="animated"|"front"|"side"|"elevated";
 type AssetMetadata={sizeMeters:[number,number,number];boundsMeters:{min:[number,number,number];max:[number,number,number]}};
-const catalogue=catalogueJson as Record<string,AssetMetadata>;
-const wall=catalogue["medieval-village/wall-plaster-straight"];
-const doorWall=catalogue["medieval-village/wall-plaster-door-round"];
-const windowWall=catalogue["medieval-village/wall-plaster-window-wide-flat"];
-const roof=catalogue["medieval-village/roof-round-tiles-4x4"];
-const dormer=catalogue["medieval-village/roof-dormer-round-tile"];
+const catalogue=catalogueJson as unknown as Record<string,AssetMetadata>;
+const wall=catalogue["medieval-village/wall-plaster-straight"]!;
+const doorWall=catalogue["medieval-village/wall-plaster-door-round"]!;
+const windowWall=catalogue["medieval-village/wall-plaster-window-wide-flat"]!;
+const roof=catalogue["medieval-village/roof-round-tiles-4x4"]!;
+const dormer=catalogue["medieval-village/roof-dormer-round-tile"]!;
 const wallLength=wall.sizeMeters[0];
 const wallHeight=wall.sizeMeters[1];
 const halfWall=wallLength/2;
@@ -97,12 +97,12 @@ const cameraKeys:CameraKey[]=[
 const cameraAt=(frame:number,keys:CameraKey[])=>{
  let index=0;
  while(index<keys.length-2&&frame>keys[index+1].frame)index++;
- const a=keys[index],b=keys[index+1];
+ const a=keys[index]!,b=keys[index+1]!;
  const t=smooth((frame-a.frame)/(b.frame-a.frame));
  const mix=(x:number,y:number)=>x+(y-x)*t;
  return {
-  position:a.position.map((v,i)=>mix(v,b.position[i])) as [number,number,number],
-  target:a.target.map((v,i)=>mix(v,b.target[i])) as [number,number,number]
+  position:a.position.map((v,i)=>mix(v,b.position[i]!)) as [number,number,number],
+  target:a.target.map((v,i)=>mix(v,b.target[i]!)) as [number,number,number]
  };
 };
 const TinyTownCamera:React.FC<{angle:CameraAngle}> =({angle})=>{
