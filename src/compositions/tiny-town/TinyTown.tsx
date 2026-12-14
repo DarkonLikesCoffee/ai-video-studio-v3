@@ -23,8 +23,8 @@ const roofLift=wallHeight;
 const frontDoorX=-houseHalfSpan+doorWall.sizeMeters[0]/2;
 const frontWindowX=frontDoorX+doorWall.sizeMeters[0]/2+windowWall.sizeMeters[0]/2;
 
-const House:React.FC<{position:[number,number,number];variant?:boolean}> =({position,variant=false})=>(
- <group position={position} rotation={[0,variant?Math.PI/2:0,0]}>
+const House:React.FC<{position:[number,number,number]}> =({position})=>(
+ <group position={position}>
   {/* Two measured modules close the rear wall; adjoining side walls use the same measured span. */}
   <AssetModel id="medieval-village/wall-plaster-straight" position={[-halfWall,0,-houseHalfSpan]}/>
   <AssetModel id="medieval-village/wall-plaster-straight" position={[halfWall,0,-houseHalfSpan]}/>
@@ -109,9 +109,9 @@ const TinyTownCamera:React.FC<{angle:CameraAngle}> =({angle})=>{
  const frame=useCurrentFrame();
  const {camera}=useThree();
  useFrame(()=>{
-  if(angle==="front"){camera.position.set(0,4.7,11.8);camera.lookAt(0,1.5,-1);}
-  else if(angle==="side"){camera.position.set(11.5,4.8,0.2);camera.lookAt(0,1.5,-1);}
-  else if(angle==="elevated"){camera.position.set(7.7,12.4,10.5);camera.lookAt(0,1.4,-1);}
+  if(angle==="front"){camera.position.set(0,8.4,22);camera.lookAt(0,2.3,-2.3);}
+  else if(angle==="side"){camera.position.set(20,8.5,-2.5);camera.lookAt(0,2.3,-2.5);}
+  else if(angle==="elevated"){camera.position.set(11,16,16);camera.lookAt(0,2.2,-2.5);}
   else{
    const pose=cameraAt(frame,cameraKeys);
    const focus=interpolate(frame,[0,120,175,270,359],[0,0,1,0.45,0],{extrapolateLeft:"clamp",extrapolateRight:"clamp"});
@@ -128,14 +128,14 @@ export const TinyTown:React.FC<{cameraAngle?:CameraAngle}> =({cameraAngle="anima
  const frame=useCurrentFrame();
  const fox=foxPosition(frame);
  return <AbsoluteFill style={{background:"#9eb9c4"}}>
-  <ThreeScene background="#9eb9c4" fog="#9eb9c4" defaultLighting={false} cameraFrom={[12,8.2,15.2]} cameraAnimation={false} cameraFov={40} durationInFrames={TINY_TOWN_DURATION}>
+  <ThreeScene background="#9eb9c4" defaultLighting={false} cameraFrom={[12,8.2,15.2]} cameraAnimation={false} cameraFov={40} durationInFrames={TINY_TOWN_DURATION}>
    <hemisphereLight args={["#e2efff","#6e563b",1.25]}/>
    <directionalLight position={[7,12,8]} intensity={2.1}/>
    <directionalLight position={[-6,7,-4]} intensity={0.65} color="#c2dbe5"/>
    <GroundPlane color="#b49a76" width={30} depth={22}/>
    <StreetLayer/>
    <House position={[-5.2,0,-2.7]}/>
-   <House position={[3.2,0,-4.1]} variant/>
+   <House position={[3.2,0,-4.1]}/>
    <VillageFoliage/>
    <AssetModel id="medieval-village/prop-wagon" position={[3.7,0,3.6]} rotation={[0,-0.25,0]} scale={0.75}/>
    <AssetModel id="animated-animals/fox" position={fox} rotation={[0,Math.PI/2,0]} scale={0.36} animation="Walk"/>
