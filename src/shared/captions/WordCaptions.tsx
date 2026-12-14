@@ -1,8 +1,17 @@
 import React from "react";
 import {useCurrentFrame} from "remotion";
-import type {CaptionPresetId} from "./caption-presets";
+import {
+  DEFAULT_CAPTION_PRESET_ID,
+  getCaptionPreset,
+  getWordCaptionStyles,
+  type CaptionPresetId,
+} from "./caption-presets";
 import type {TimedWord} from "./caption-timing";
-import type {WordCaptionStyleOverrides, WordCaptionStyles} from "./caption-preset-schema";
+import {
+  mergeWordCaptionStyles,
+  type WordCaptionStyleOverrides,
+  type WordCaptionStyles,
+} from "./caption-preset-schema";
 import {getActiveWordIndex} from "./caption-timing";
 import {resolveWordCaptionStyleConfig} from "./caption-style-resolver";
 
@@ -41,7 +50,12 @@ export type WordCaptionsProps = PresetWordCaptionsProps | CustomWordCaptionsProp
 
 export const WordCaptions: React.FC<WordCaptionsProps> = (props) => {
   const frame = useCurrentFrame();
-  const {styles, groupSize} = resolveWordCaptionStyleConfig(props);
+  const {styles, groupSize} = resolveWordCaptionStyleConfig(props, {
+    defaultPresetId: DEFAULT_CAPTION_PRESET_ID,
+    getCaptionPreset,
+    getWordCaptionStyles,
+    mergeWordCaptionStyles,
+  });
   const activeIndex = getActiveWordIndex(props.words, frame / props.fps);
   if (activeIndex < 0) return null;
 

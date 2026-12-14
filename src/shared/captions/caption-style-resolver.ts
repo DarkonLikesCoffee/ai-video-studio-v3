@@ -1,22 +1,22 @@
-import {
-  DEFAULT_CAPTION_PRESET_ID,
-  getCaptionPreset,
-  getWordCaptionStyles,
-  type CaptionPresetId,
-} from "./caption-presets";
-import {
-  mergeWordCaptionStyles,
-  type WordCaptionStyleOverrides,
-  type WordCaptionStyles,
-} from "./caption-preset-schema";
+import type {WordCaptionStyleOverrides, WordCaptionStyles} from "./caption-preset-schema";
 
 export type WordCaptionStyleConfigInput = {
-  presetId?: CaptionPresetId;
+  presetId?: string;
   groupSize?: number;
   styleOverrides?: WordCaptionStyleOverrides;
   customStyles?: WordCaptionStyles;
   /** @deprecated Complete-style compatibility for older compositions. */
   styles?: WordCaptionStyles;
+};
+
+export type WordCaptionStyleResolverDependencies = {
+  defaultPresetId: string;
+  getCaptionPreset: (presetId: string) => {groupSize: number};
+  getWordCaptionStyles: (presetId: string) => WordCaptionStyles;
+  mergeWordCaptionStyles: (
+    base: WordCaptionStyles,
+    overrides?: WordCaptionStyleOverrides,
+  ) => WordCaptionStyles;
 };
 
 export type ResolvedWordCaptionStyleConfig = {
@@ -37,6 +37,7 @@ const normalizeGroupSize = (value: number | undefined): number => {
  */
 export const resolveWordCaptionStyleConfig = (
   input: WordCaptionStyleConfigInput,
+  dependencies: WordCaptionStyleResolverDependencies,
 ): ResolvedWordCaptionStyleConfig => {
   const {presetId, groupSize, styleOverrides, customStyles, styles: legacyStyles} = input;
 
@@ -56,12 +57,15 @@ export const resolveWordCaptionStyleConfig = (
     throw new Error("Use styleOverrides or the deprecated styles prop, not both.");
   }
 
-  const resolvedPresetId = presetId ?? DEFAULT_CAPTION_PRESET_ID;
-  const preset = getCaptionPreset(resolvedPresetId);
+  const resolvedPresetId = presetId ?? dependencies.defaultPresetId;
+  const preset = dependencies.getCaptionPreset(resolvedPresetId);
   return {
     styles:
       legacyStyles ??
-      mergeWordCaptionStyles(getWordCaptionStyles(resolvedPresetId), styleOverrides),
+      dependencies.mergeWordCaptionStyles(
+        dependencies.getWordCaptionStyles(resolvedPresetId),
+        styleOverrides,
+      ),
     groupSize: normalizeGroupSize(groupSize ?? preset.groupSize),
   };
 };
