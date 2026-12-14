@@ -15,6 +15,8 @@ const doorWall=catalogue["medieval-village/wall-plaster-door-round"]!;
 const windowWall=catalogue["medieval-village/wall-plaster-window-wide-flat"]!;
 const roof=catalogue["medieval-village/roof-round-tiles-4x4"]!;
 const dormer=catalogue["medieval-village/roof-dormer-round-tile"]!;
+const gable=catalogue["medieval-village/roof-front-brick4"]!;
+const door=catalogue["medieval-village/door-2-round"]!;
 const wallLength=wall.sizeMeters[0];
 const wallHeight=wall.sizeMeters[1];
 const halfWall=wallLength/2;
@@ -22,6 +24,7 @@ const houseHalfSpan=wallLength;
 const roofLift=wallHeight;
 const frontDoorX=-houseHalfSpan+doorWall.sizeMeters[0]/2;
 const frontWindowX=frontDoorX+doorWall.sizeMeters[0]/2+windowWall.sizeMeters[0]/2;
+const gableScale:[number,number,number]=[1,roof.sizeMeters[1]/gable.sizeMeters[1],1];
 
 const House:React.FC<{position:[number,number,number]}> =({position})=>(
  <group position={position}>
@@ -35,6 +38,11 @@ const House:React.FC<{position:[number,number,number]}> =({position})=>(
   {/* The door and window panels are the two front modules, so there is no open front wall. */}
   <AssetModel id="medieval-village/wall-plaster-door-round" position={[frontDoorX,0,houseHalfSpan]}/>
   <AssetModel id="medieval-village/wall-plaster-window-wide-flat" position={[frontWindowX,0,houseHalfSpan]}/>
+  {/* Fit the actual round door into its wall opening using the catalogue ground pivot. */}
+  <AssetModel id="medieval-village/door-2-round" position={[frontDoorX,0,houseHalfSpan]}/>
+  {/* Gable end infill: height is derived from the roof and the imported gable dimensions. */}
+  <AssetModel id="medieval-village/roof-front-brick4" position={[0,roofLift,houseHalfSpan]} scale={gableScale}/>
+  <AssetModel id="medieval-village/roof-front-brick4" position={[0,roofLift,-houseHalfSpan]} rotation={[0,Math.PI,0]} scale={gableScale}/>
   {/* The roof is grounded at the measured wall top; its width provides a data-derived overhang. */}
   <AssetModel id="medieval-village/roof-round-tiles-4x4" position={[0,roofLift,0]}/>
   <AssetModel id="medieval-village/roof-dormer-round-tile"
@@ -73,7 +81,7 @@ const TownHud:React.FC=()=>{
  return <div style={{position:"absolute",inset:0,pointerEvents:"none",color:"#f8f2e7",fontFamily:"Arial,sans-serif"}}>
   <div style={{position:"absolute",left:64,top:50,fontSize:14,fontWeight:700,letterSpacing:4,textShadow:"0 2px 8px rgba(20,35,42,.35)"}}>ASSET LIBRARY <span style={{color:"#f0be71"}}>/ V1 FIELD TEST</span></div>
   <div style={{position:"absolute",left:64,top:88,fontSize:44,fontWeight:800,letterSpacing:1,textShadow:"0 3px 22px rgba(20,35,42,.42)"}}>TINY TOWN</div>
-  <div style={{position:"absolute",left:64,top:148,textAlign:"left",fontSize:12,lineHeight:1.55,fontWeight:700,letterSpacing:2,color:"#263a42",textShadow:"0 1px 3px rgba(255,255,255,.25)"}}><div>10 CURATED ASSETS</div><div style={{opacity:pulse}}>3 PACKS · VERIFIED CC0</div></div>
+  <div style={{position:"absolute",left:64,top:148,textAlign:"left",fontSize:12,lineHeight:1.55,fontWeight:700,letterSpacing:2,color:"#263a42",textShadow:"0 1px 3px rgba(255,255,255,.25)"}}><div>12 CURATED ASSETS</div><div style={{opacity:pulse}}>3 PACKS · VERIFIED CC0</div></div>
   <div style={{position:"absolute",left:64,bottom:56,width:500,height:2,background:"rgba(35,49,54,.25)"}}><div style={{height:2,width:scan,maxWidth:500,background:"#b66f43"}}/></div>
   <div style={{position:"absolute",left:64,bottom:72,fontSize:13,fontWeight:700,letterSpacing:2,color:"#34464b",textShadow:"0 1px 3px rgba(255,255,255,.35)"}}>MEDIEVAL VILLAGE · STYLIZED NATURE · ANIMATED ANIMALS</div>
   <div style={{position:"absolute",right:64,bottom:56,fontSize:12,fontWeight:700,letterSpacing:2,color:"#34464b"}}>REMOTION / THREE.JS / GLTF</div>

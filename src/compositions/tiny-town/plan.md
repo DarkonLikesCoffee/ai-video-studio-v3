@@ -8,5 +8,5 @@
 - **Sound:** silent proof render; no audio asset is needed to validate model loading and animation.
 - **Timing:** 12 seconds at 30 fps (360 frames); title/HUD stays secondary and never becomes a static title card.
 - **Transitions:** one continuous camera move; no hard-cut scene changes.
-- **Asset coverage:** 10 unique models from Medieval Village MegaKit, Stylized Nature MegaKit and Ultimate Animated Animals. Repeated placements build the town without increasing the unique asset manifest.
+- **Asset coverage:** 12 unique models from Medieval Village MegaKit, Stylized Nature MegaKit and Ultimate Animated Animals. Repeated placements build the town without increasing the unique asset manifest.
 - **Known source risk:** all three Quaternius packs currently depend on `agentkaerf/FreeModels` at pinned commit `db3df04d1e4714298a09510b26fb6de6645138a2`; this dependency remains until the owner mirrors the exact files into this repository's GitHub Release.

@@ -1,5 +1,5 @@
 composition=TinyTown
 frames=0,30,60,90,120,150,180,210,240,270,300,330,359
-round=10
+round=11
 final=true
-# Tenth visual pass: close modular house walls, verify three camera angles, and bring the fox closer with a follow shot.
+# Eleventh visual pass: close modular house walls, verify three camera angles, and bring the fox closer with a follow shot.
