@@ -257,7 +257,7 @@ export const FoxWildlifeDocumentary:React.FC=()=>{
  return <AbsoluteFill style={{background:"#172b27"}}>
   <World/>
   <TitleOverlay/>
-  <WordCaptions words={narration} fps={FOX_FPS} presetId="documentary-ocean"/>
+  <WordCaptions words={narrationWords} fps={FOX_FPS} presetId="documentary-ocean"/>
   <AudioSystem
    narration={{src:staticFile("audio/fox-wildlife-narration.wav"),volume:.97,fadeInFrames:10,fadeOutFrames:34}}
    music={{src:staticFile("audio/fox-wildlife-ambient.wav"),volume:.45,fadeInFrames:45,fadeOutFrames:75}}
