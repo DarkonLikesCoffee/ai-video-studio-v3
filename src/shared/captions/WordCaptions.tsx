@@ -1,11 +1,8 @@
 import React from "react";
 import {useCurrentFrame} from "remotion";
+import {getActiveWordIndex, type TimedWord} from "./caption-timing";
 
-export type TimedWord = {
-  text: string;
-  startSeconds: number;
-  endSeconds: number;
-};
+export type {TimedWord} from "./caption-timing";
 
 export type WordCaptionStyles = {
   container: React.CSSProperties;
@@ -27,12 +24,7 @@ export const WordCaptions: React.FC<WordCaptionsProps> = ({
   groupSize = 5,
 }) => {
   const frame = useCurrentFrame();
-  if (words.length === 0) return null;
-
-  const seconds = frame / fps;
-  const activeIndex = words.findIndex(
-    word => seconds >= word.startSeconds && seconds <= word.endSeconds,
-  );
+  const activeIndex = getActiveWordIndex(words, frame / fps);
   if (activeIndex < 0) return null;
 
   const visibleGroupSize = Math.max(1, Math.floor(groupSize));
