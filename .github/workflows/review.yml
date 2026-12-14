@@ -8,7 +8,7 @@ on:
       - ".github/review-render-trigger"
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
   group: review-${{ github.ref }}
@@ -81,28 +81,36 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci --no-audit --no-fund
-      - name: Download the selected pinned source-pack assets
-        run: node scripts/prepare-asset-import.mjs
-      - name: Generate the per-pack and aggregate catalogues
-        run: node scripts/import-assets.mjs
-      - name: Commit generated catalogue metadata (never model binaries)
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add src/shared/assets/catalogue/index.json src/shared/assets/catalogue/*.json src/shared/assets/catalogue.json
-          if ! git diff --cached --quiet; then
-            git commit -m "Generate verified asset catalogue metadata"
-            git push
-          fi
-      - name: Cache selected model binaries
+      - name: Cache selected pack-scoped model binaries
         uses: actions/cache@v4
         with:
           path: public/assets
-          key: asset-cache-${{ hashFiles('src/shared/assets/catalogue/index.json', 'src/shared/assets/catalogue/*.json', 'src/shared/assets/catalogue.json', 'src/compositions/**/assets.json') }}
+          key: asset-cache-v2-${{ hashFiles('src/shared/assets/catalogue/index.json', 'src/shared/assets/catalogue/*.json', 'src/shared/assets/catalogue.json', 'src/compositions/**/assets.json') }}
+      - name: Cache Quaternius character-composition models
+        uses: actions/cache@v4
+        with:
+          path: public/characters/quaternius
+          key: quaternius-character-cache-v1-${{ hashFiles('scripts/ensure-quaternius-assets.mjs') }}
+      - name: Download only the selected composition's assets
+        run: node scripts/ensure-character-assets-for-composition.mjs "${{ steps.inputs.outputs.composition }}"
       - name: Type-check the project
         run: npm run check
       - name: Validate generated asset catalogue
         run: npm run test:assets
+      - name: Render TinyTown review stills from three camera angles
+        if: steps.inputs.outputs.composition == 'TinyTown'
+        env:
+          REVIEW_ROUND: ${{ steps.inputs.outputs.round }}
+        run: |
+          mkdir -p out/review-artifacts/angles
+          for spec in "TinyTownFrontView:front" "TinyTownSideView:side" "TinyTownElevatedView:elevated"; do
+            composition="${spec%%:*}"
+            label="${spec##*:}"
+            npm run still -- "$composition" 180
+            frame="$(find "out/review/$composition/$REVIEW_ROUND" -type f -name '*.png' -print -quit)"
+            test -n "$frame"
+            cp "$frame" "out/review-artifacts/angles/tiny-town-$label.png"
+          done
       - name: Render selected still frames (swangle)
         env:
           REVIEW_ROUND: ${{ steps.inputs.outputs.round }}
@@ -149,7 +157,8 @@ jobs:
           cp "$VIDEO" out/review-artifacts/
           ffprobe -v error -show_entries format=duration:stream=codec_type,codec_name,width,height,sample_rate,channels -of json "$VIDEO" > out/review-artifacts/media-probe.json
           stat -c "FINAL_MP4_BYTES=%s" "$VIDEO" > out/review-artifacts/file-sizes.txt
-          du -sb public/assets | awk '{print "ASSET_CACHE_BYTES=" $1}' >> out/review-artifacts/file-sizes.txt
+          du -sb public/assets | awk '{print "ASSET_CACHE_UNIQUE_BYTES=" $1}' >> out/review-artifacts/file-sizes.txt
+          find public/assets -type f -printf '%i\n' | sort -u | wc -l | awk '{print "ASSET_CACHE_UNIQUE_FILES=" $1}' >> out/review-artifacts/file-sizes.txt
       - name: Collect review images
         run: |
           mkdir -p out/review-artifacts

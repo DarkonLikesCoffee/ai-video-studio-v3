@@ -15,7 +15,7 @@
     "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/Wall_Plaster_Straight.gltf",
     "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
     "format": "gltf",
-    "modelFile": "model.gltf",
+    "modelFile": "wall-plaster-straight.gltf",
     "sha256": "fc619d7ebb22235aaf0f143130d0af54449e4f72b604b35ce38112abdfc23a37",
     "fileSizeBytes": 17691562,
     "triangleCount": 86,
@@ -81,11 +81,16 @@
         "sizeBytes": 5876
       },
       {
-        "path": "model.gltf",
+        "path": "wall-plaster-straight.gltf",
         "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/Wall_Plaster_Straight.gltf",
         "sha256": "3bef920cbba4d124df4ca401439d893e0569f88f56049239e3480a04008fd0ac",
         "sizeBytes": 4169
       }
+    ],
+    "pivotOffsetMeters": [
+      0,
+      0.0021,
+      0.1108
     ]
   },
   "medieval-village/wall-plaster-door-round": {
@@ -104,7 +109,7 @@
     "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/Wall_Plaster_Door_Round.gltf",
     "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
     "format": "gltf",
-    "modelFile": "model.gltf",
+    "modelFile": "wall-plaster-door-round.gltf",
     "sha256": "dab288d8142e3a74eb1e07a05a37639a4d6f742ade838c065c643627f9d076e4",
     "fileSizeBytes": 25156907,
     "triangleCount": 137,
@@ -188,11 +193,16 @@
         "sizeBytes": 8864
       },
       {
-        "path": "model.gltf",
+        "path": "wall-plaster-door-round.gltf",
         "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/Wall_Plaster_Door_Round.gltf",
         "sha256": "15514442b52ed9e4bea685faaf83c45ca68a227810d5cec5f66b0f311f5f6fc7",
         "sizeBytes": 5946
       }
+    ],
+    "pivotOffsetMeters": [
+      0,
+      0,
+      0.1108
     ]
   },
   "medieval-village/wall-plaster-window-wide-flat": {
@@ -210,7 +220,7 @@
     "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/Wall_Plaster_Window_Wide_Flat.gltf",
     "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
     "format": "gltf",
-    "modelFile": "model.gltf",
+    "modelFile": "wall-plaster-window-wide-flat.gltf",
     "sha256": "88000a4c0d53067c1a77f0c112f8eca1812b6923bab5c49d5bc011faa4120da3",
     "fileSizeBytes": 25303497,
     "triangleCount": 96,
@@ -294,11 +304,16 @@
         "sizeBytes": 5376
       },
       {
-        "path": "model.gltf",
+        "path": "wall-plaster-window-wide-flat.gltf",
         "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/Wall_Plaster_Window_Wide_Flat.gltf",
         "sha256": "548aab2c01d593a744a9704511068e5485d84bee6f722c50e071cf866aa2ba62",
         "sizeBytes": 5964
       }
+    ],
+    "pivotOffsetMeters": [
+      0,
+      0,
+      0.1108
     ]
   },
   "medieval-village/wall-uneven-brick-straight": {
@@ -316,7 +331,7 @@
     "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/Wall_UnevenBrick_Straight.gltf",
     "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
     "format": "gltf",
-    "modelFile": "model.gltf",
+    "modelFile": "wall-uneven-brick-straight.gltf",
     "sha256": "5c028a93922292f63583fd71d643364af22493b6c3c4a21d3781357da861f85b",
     "fileSizeBytes": 25747807,
     "triangleCount": 56,
@@ -400,11 +415,16 @@
         "sizeBytes": 2768
       },
       {
-        "path": "model.gltf",
+        "path": "wall-uneven-brick-straight.gltf",
         "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/Wall_UnevenBrick_Straight.gltf",
         "sha256": "3b004772bace43cc43bf76f3c75d47f68dce175510a26690468efe63bfc05f95",
         "sizeBytes": 5392
       }
+    ],
+    "pivotOffsetMeters": [
+      0,
+      0,
+      0.1108
     ]
   },
   "medieval-village/door-2-round": {
@@ -422,7 +442,7 @@
     "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/Door_2_Round.gltf",
     "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
     "format": "gltf",
-    "modelFile": "model.gltf",
+    "modelFile": "door-2-round.gltf",
     "sha256": "1cd71ce33a3895870d2c1cd78222fa851afd9779a30aa5ff5a2fc5e8805f0da2",
     "fileSizeBytes": 8405302,
     "triangleCount": 6188,
@@ -450,6 +470,12 @@
         "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/Door_2_Round.bin",
         "sha256": "16d70096f9dd338171d8ca9875d51006e7a0e57a697532792ebd9ec256fa89ec",
         "sizeBytes": 210568
+      },
+      {
+        "path": "door-2-round.gltf",
+        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/Door_2_Round.gltf",
+        "sha256": "6f8ae926aabc02bba3d0b6bdaa283edfb61925d475c3eb5e1468cfba9bafc118",
+        "sizeBytes": 4149
       },
       {
         "path": "T_MetalOrnaments_BaseColor.png",
@@ -480,13 +506,12 @@
         "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/T_WoodTrim_Roughness.png",
         "sha256": "e888464fd4199d458d8cf39e00fa07d56f8a0bcb658aa03b4a7c95d466ceefa3",
         "sizeBytes": 1697111
-      },
-      {
-        "path": "model.gltf",
-        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/Door_2_Round.gltf",
-        "sha256": "6f8ae926aabc02bba3d0b6bdaa283edfb61925d475c3eb5e1468cfba9bafc118",
-        "sizeBytes": 4149
       }
+    ],
+    "pivotOffsetMeters": [
+      -0.515,
+      -0.0283,
+      0.0033
     ]
   },
   "medieval-village/door-1-round": {
@@ -504,7 +529,7 @@
     "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/Door_1_Round.gltf",
     "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
     "format": "gltf",
-    "modelFile": "model.gltf",
+    "modelFile": "door-1-round.gltf",
     "sha256": "1e97ffbc85d43e8ef10219842502a20fad78c3bea8d8ef554c459393df585679",
     "fileSizeBytes": 7413523,
     "triangleCount": 470,
@@ -534,6 +559,12 @@
         "sizeBytes": 33700
       },
       {
+        "path": "door-1-round.gltf",
+        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/Door_1_Round.gltf",
+        "sha256": "243fe5e3418e2459bcab858055d34e5441b60180a5efaadef440419e25cc27aa",
+        "sizeBytes": 3901
+      },
+      {
         "path": "T_WoodTrim_BaseColor.png",
         "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/T_WoodTrim_BaseColor.png",
         "sha256": "a59f410b07a9bc5f0664df3ba7a2c1e37acffc7979795911f3fc8730ab60e33e",
@@ -550,13 +581,12 @@
         "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/T_WoodTrim_Roughness.png",
         "sha256": "e888464fd4199d458d8cf39e00fa07d56f8a0bcb658aa03b4a7c95d466ceefa3",
         "sizeBytes": 1697111
-      },
-      {
-        "path": "model.gltf",
-        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/Door_1_Round.gltf",
-        "sha256": "243fe5e3418e2459bcab858055d34e5441b60180a5efaadef440419e25cc27aa",
-        "sizeBytes": 3901
       }
+    ],
+    "pivotOffsetMeters": [
+      -0.5137,
+      -0.0331,
+      -0.0028
     ]
   },
   "medieval-village/roof-round-tiles-4x4": {
@@ -574,7 +604,7 @@
     "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/Roof_RoundTiles_4x4.gltf",
     "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
     "format": "gltf",
-    "modelFile": "model.gltf",
+    "modelFile": "roof-round-tiles-4x4.gltf",
     "sha256": "a20029aadc39539d95637e26f37f510ef73d7a3e0abc7c1e48a0cc312fb51b70",
     "fileSizeBytes": 17256498,
     "triangleCount": 1996,
@@ -604,6 +634,12 @@
         "sizeBytes": 107176
       },
       {
+        "path": "roof-round-tiles-4x4.gltf",
+        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/Roof_RoundTiles_4x4.gltf",
+        "sha256": "c6a7ce0649b897a7746929b44c448f4343f55ccd969ca1e4462f2f18b61676e4",
+        "sizeBytes": 4337
+      },
+      {
         "path": "T_RoundTiles_BaseColor.png",
         "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/T_RoundTiles_BaseColor.png",
         "sha256": "acf388ebd1a97346e1e5b59091cfc609ed15b4f70b83a626089f12a82a2d9997",
@@ -638,13 +674,12 @@
         "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/T_WoodTrim_Roughness.png",
         "sha256": "e888464fd4199d458d8cf39e00fa07d56f8a0bcb658aa03b4a7c95d466ceefa3",
         "sizeBytes": 1697111
-      },
-      {
-        "path": "model.gltf",
-        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/Roof_RoundTiles_4x4.gltf",
-        "sha256": "c6a7ce0649b897a7746929b44c448f4343f55ccd969ca1e4462f2f18b61676e4",
-        "sizeBytes": 4337
       }
+    ],
+    "pivotOffsetMeters": [
+      0,
+      0.5157,
+      -0.0409
     ]
   },
   "medieval-village/roof-dormer-round-tile": {
@@ -662,7 +697,7 @@
     "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/Roof_Dormer_RoundTile.gltf",
     "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
     "format": "gltf",
-    "modelFile": "model.gltf",
+    "modelFile": "roof-dormer-round-tile.gltf",
     "sha256": "9351432a7fc95fed9a26abbc0102776ba0e82b3f9e0e8d7590bdeb957991b544",
     "fileSizeBytes": 27519366,
     "triangleCount": 904,
@@ -692,6 +727,12 @@
         "sizeBytes": 61104
       },
       {
+        "path": "roof-dormer-round-tile.gltf",
+        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/Roof_Dormer_RoundTile.gltf",
+        "sha256": "c204215f437c2b231aadb287c45392125afc71e8e4bf80fcefdd31de00223483",
+        "sizeBytes": 7682
+      },
+      {
         "path": "T_Plaster_BaseColor.png",
         "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/T_Plaster_BaseColor.png",
         "sha256": "98547ca83888307e3ffa96384ce058b7622affe0a42add3b36d0b48618c5eda4",
@@ -744,13 +785,12 @@
         "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/T_WoodTrim_Roughness.png",
         "sha256": "e888464fd4199d458d8cf39e00fa07d56f8a0bcb658aa03b4a7c95d466ceefa3",
         "sizeBytes": 1697111
-      },
-      {
-        "path": "model.gltf",
-        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/Roof_Dormer_RoundTile.gltf",
-        "sha256": "c204215f437c2b231aadb287c45392125afc71e8e4bf80fcefdd31de00223483",
-        "sizeBytes": 7682
       }
+    ],
+    "pivotOffsetMeters": [
+      -0.9169,
+      -0.0297,
+      0
     ]
   },
   "medieval-village/roof-front-brick4": {
@@ -768,7 +808,7 @@
     "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/Roof_Front_Brick4.gltf",
     "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
     "format": "gltf",
-    "modelFile": "model.gltf",
+    "modelFile": "roof-front-brick4.gltf",
     "sha256": "81c11af60b7a3a39250e12f67bfdebcd6aee785494d5bd710a8ea00152f901df",
     "fileSizeBytes": 17698673,
     "triangleCount": 252,
@@ -796,6 +836,12 @@
         "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/Roof_Front_Brick4.bin",
         "sha256": "749472d85fbbe9996b20162c8d58dbb49b7271a7d865b3856e761d0a288cc8e5",
         "sizeBytes": 13288
+      },
+      {
+        "path": "roof-front-brick4.gltf",
+        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/Roof_Front_Brick4.gltf",
+        "sha256": "a231d35e4929f087526a6126a25a2732efa3799be6119d55107c241ca124564f",
+        "sizeBytes": 3868
       },
       {
         "path": "T_Plaster_BaseColor.png",
@@ -832,13 +878,12 @@
         "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/T_WoodTrim_Roughness.png",
         "sha256": "e888464fd4199d458d8cf39e00fa07d56f8a0bcb658aa03b4a7c95d466ceefa3",
         "sizeBytes": 1697111
-      },
-      {
-        "path": "model.gltf",
-        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/Roof_Front_Brick4.gltf",
-        "sha256": "a231d35e4929f087526a6126a25a2732efa3799be6119d55107c241ca124564f",
-        "sizeBytes": 3868
       }
+    ],
+    "pivotOffsetMeters": [
+      -0.0161,
+      0.1318,
+      -0.2295
     ]
   },
   "medieval-village/stairs-exterior-straight": {
@@ -855,7 +900,7 @@
     "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/Stairs_Exterior_Straight.gltf",
     "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
     "format": "gltf",
-    "modelFile": "model.gltf",
+    "modelFile": "stairs-exterior-straight.gltf",
     "sha256": "35cb930e5e8490c9189680bf9ea1641e74d9c82506eb9421c970725a31616b8e",
     "fileSizeBytes": 15079188,
     "triangleCount": 62,
@@ -885,6 +930,12 @@
         "sizeBytes": 4148
       },
       {
+        "path": "stairs-exterior-straight.gltf",
+        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/Stairs_Exterior_Straight.gltf",
+        "sha256": "6fc0e396d3441eb06d451690bb50244b047f8d73e9d1ff61c429fb5c46e9e3c7",
+        "sizeBytes": 3820
+      },
+      {
         "path": "T_Brick_BaseColor.png",
         "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/T_Brick_BaseColor.png",
         "sha256": "5515f57e61767838f53f4b9e25aa83b1382ad345ff6b446482718b5140c33813",
@@ -919,13 +970,12 @@
         "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/T_RockTrim_ORM.png",
         "sha256": "5287dd9a4e9fb7423af8d8440a8de8bdb8910f9f37ba148f619a6eddf58d5bc8",
         "sizeBytes": 1625807
-      },
-      {
-        "path": "model.gltf",
-        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/Stairs_Exterior_Straight.gltf",
-        "sha256": "6fc0e396d3441eb06d451690bb50244b047f8d73e9d1ff61c429fb5c46e9e3c7",
-        "sizeBytes": 3820
       }
+    ],
+    "pivotOffsetMeters": [
+      0,
+      0.2037,
+      0.0383
     ]
   },
   "medieval-village/stairs-exterior-platform": {
@@ -942,7 +992,7 @@
     "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/Stairs_Exterior_Platform.gltf",
     "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
     "format": "gltf",
-    "modelFile": "model.gltf",
+    "modelFile": "stairs-exterior-platform.gltf",
     "sha256": "8a1053a49b520ace91aaf72cb7e9b555b0343a537a759bdf2874eb82d6afcbab",
     "fileSizeBytes": 15077220,
     "triangleCount": 32,
@@ -972,6 +1022,12 @@
         "sizeBytes": 2208
       },
       {
+        "path": "stairs-exterior-platform.gltf",
+        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/Stairs_Exterior_Platform.gltf",
+        "sha256": "6793dfacd6cd556d22b6d698aa47acab9490b51209eff743092518eae579715f",
+        "sizeBytes": 3792
+      },
+      {
         "path": "T_Brick_BaseColor.png",
         "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/T_Brick_BaseColor.png",
         "sha256": "5515f57e61767838f53f4b9e25aa83b1382ad345ff6b446482718b5140c33813",
@@ -1006,13 +1062,12 @@
         "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/T_RockTrim_ORM.png",
         "sha256": "5287dd9a4e9fb7423af8d8440a8de8bdb8910f9f37ba148f619a6eddf58d5bc8",
         "sizeBytes": 1625807
-      },
-      {
-        "path": "model.gltf",
-        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/Stairs_Exterior_Platform.gltf",
-        "sha256": "6793dfacd6cd556d22b6d698aa47acab9490b51209eff743092518eae579715f",
-        "sizeBytes": 3792
       }
+    ],
+    "pivotOffsetMeters": [
+      0,
+      0,
+      0
     ]
   },
   "medieval-village/prop-wagon": {
@@ -1030,7 +1085,7 @@
     "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/Prop_Wagon.gltf",
     "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
     "format": "gltf",
-    "modelFile": "model.gltf",
+    "modelFile": "prop-wagon.gltf",
     "sha256": "89f019b0bf2e4a0858aa0115c63715eee2789c66e6600dd40c1b8aea0587549e",
     "fileSizeBytes": 7481616,
     "triangleCount": 1672,
@@ -1060,6 +1115,12 @@
         "sizeBytes": 103272
       },
       {
+        "path": "prop-wagon.gltf",
+        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/Prop_Wagon.gltf",
+        "sha256": "f81bf401710cd59f1325a5cdb36d335c2e5277c8416d79eefffdc646ec3fae83",
+        "sizeBytes": 2422
+      },
+      {
         "path": "T_WoodTrim_BaseColor.png",
         "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/T_WoodTrim_BaseColor.png",
         "sha256": "a59f410b07a9bc5f0664df3ba7a2c1e37acffc7979795911f3fc8730ab60e33e",
@@ -1076,13 +1137,12 @@
         "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/T_WoodTrim_Roughness.png",
         "sha256": "e888464fd4199d458d8cf39e00fa07d56f8a0bcb658aa03b4a7c95d466ceefa3",
         "sizeBytes": 1697111
-      },
-      {
-        "path": "model.gltf",
-        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/Prop_Wagon.gltf",
-        "sha256": "f81bf401710cd59f1325a5cdb36d335c2e5277c8416d79eefffdc646ec3fae83",
-        "sizeBytes": 2422
       }
+    ],
+    "pivotOffsetMeters": [
+      0.0037,
+      -0.0031,
+      1.1384
     ]
   },
   "medieval-village/prop-crate": {
@@ -1100,7 +1160,7 @@
     "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/Prop_Crate.gltf",
     "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
     "format": "gltf",
-    "modelFile": "model.gltf",
+    "modelFile": "prop-crate.gltf",
     "sha256": "70b4ea57311754a120a3aedcd9cfbae96b306af74e3cbaefbab0852ef4b632a4",
     "fileSizeBytes": 7394233,
     "triangleCount": 230,
@@ -1130,6 +1190,12 @@
         "sizeBytes": 16100
       },
       {
+        "path": "prop-crate.gltf",
+        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/Prop_Crate.gltf",
+        "sha256": "fb1d2ae668cc2761f9177110424e0c5c80a6698ef44f9cac642cb4a766d37883",
+        "sizeBytes": 2211
+      },
+      {
         "path": "T_WoodTrim_BaseColor.png",
         "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/T_WoodTrim_BaseColor.png",
         "sha256": "a59f410b07a9bc5f0664df3ba7a2c1e37acffc7979795911f3fc8730ab60e33e",
@@ -1146,13 +1212,12 @@
         "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/T_WoodTrim_Roughness.png",
         "sha256": "e888464fd4199d458d8cf39e00fa07d56f8a0bcb658aa03b4a7c95d466ceefa3",
         "sizeBytes": 1697111
-      },
-      {
-        "path": "model.gltf",
-        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/Prop_Crate.gltf",
-        "sha256": "fb1d2ae668cc2761f9177110424e0c5c80a6698ef44f9cac642cb4a766d37883",
-        "sizeBytes": 2211
       }
+    ],
+    "pivotOffsetMeters": [
+      0,
+      -0.0034,
+      0
     ]
   },
   "medieval-village/prop-wooden-fence-single": {
@@ -1170,7 +1235,7 @@
     "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/Prop_WoodenFence_Single.gltf",
     "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
     "format": "gltf",
-    "modelFile": "model.gltf",
+    "modelFile": "prop-wooden-fence-single.gltf",
     "sha256": "2e2b9a168ab3c7b475b9879907c44cdfccc661d61c1ec0def16f64c05aede71e",
     "fileSizeBytes": 7380952,
     "triangleCount": 40,
@@ -1200,6 +1265,12 @@
         "sizeBytes": 2800
       },
       {
+        "path": "prop-wooden-fence-single.gltf",
+        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/Prop_WoodenFence_Single.gltf",
+        "sha256": "c9f787c03c62dd94268da84bf3e4dacf554b2a5a9beee38314e37ff5d929c407",
+        "sizeBytes": 2230
+      },
+      {
         "path": "T_WoodTrim_BaseColor.png",
         "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/T_WoodTrim_BaseColor.png",
         "sha256": "a59f410b07a9bc5f0664df3ba7a2c1e37acffc7979795911f3fc8730ab60e33e",
@@ -1216,13 +1287,12 @@
         "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/T_WoodTrim_Roughness.png",
         "sha256": "e888464fd4199d458d8cf39e00fa07d56f8a0bcb658aa03b4a7c95d466ceefa3",
         "sizeBytes": 1697111
-      },
-      {
-        "path": "model.gltf",
-        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/Prop_WoodenFence_Single.gltf",
-        "sha256": "c9f787c03c62dd94268da84bf3e4dacf554b2a5a9beee38314e37ff5d929c407",
-        "sizeBytes": 2230
       }
+    ],
+    "pivotOffsetMeters": [
+      -0.0005,
+      0.0283,
+      0
     ]
   },
   "medieval-village/prop-chimney": {
@@ -1240,7 +1310,7 @@
     "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/Prop_Chimney.gltf",
     "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
     "format": "gltf",
-    "modelFile": "model.gltf",
+    "modelFile": "prop-chimney.gltf",
     "sha256": "1b7659633b5e809a2950ae959bb4089eb2cf9981985f14171efed9e123d15b85",
     "fileSizeBytes": 15095539,
     "triangleCount": 618,
@@ -1268,6 +1338,12 @@
         "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/Prop_Chimney.bin",
         "sha256": "d8fb86bae7360511b362240c22431c6a463a38a3519059e0abf7fc343ef920f9",
         "sizeBytes": 20476
+      },
+      {
+        "path": "prop-chimney.gltf",
+        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/Prop_Chimney.gltf",
+        "sha256": "eeda2bd328baa49ce2260b2df1f0280db4ebc3752fa784371b2da5752697c3ba",
+        "sizeBytes": 3843
       },
       {
         "path": "T_Brick_BaseColor.png",
@@ -1304,13 +1380,12 @@
         "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/T_RockTrim_ORM.png",
         "sha256": "5287dd9a4e9fb7423af8d8440a8de8bdb8910f9f37ba148f619a6eddf58d5bc8",
         "sizeBytes": 1625807
-      },
-      {
-        "path": "model.gltf",
-        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/Prop_Chimney.gltf",
-        "sha256": "eeda2bd328baa49ce2260b2df1f0280db4ebc3752fa784371b2da5752697c3ba",
-        "sizeBytes": 3843
       }
+    ],
+    "pivotOffsetMeters": [
+      0.0271,
+      0,
+      0
     ]
   },
   "stylized-nature/bush-common": {
@@ -1327,7 +1402,7 @@
     "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Bush_Common.gltf",
     "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
     "format": "gltf",
-    "modelFile": "model.gltf",
+    "modelFile": "bush-common.gltf",
     "sha256": "ab0c17f0d2f836f695ea97d4e9afb7f12677ae15c8c5b13bade4849912df913f",
     "fileSizeBytes": 164254,
     "triangleCount": 900,
@@ -1357,17 +1432,22 @@
         "sizeBytes": 91800
       },
       {
+        "path": "bush-common.gltf",
+        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Bush_Common.gltf",
+        "sha256": "77811fca92610cb254713d3d49d5029ab6cf13050c3afb61aa942786a7b2ca90",
+        "sizeBytes": 2101
+      },
+      {
         "path": "Leaves_TwistedTree_C.png",
         "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Leaves_TwistedTree_C.png",
         "sha256": "0e459b56b14c0e81b1b7cf3d1e8c6f0bb71790eb6c46bb02a76a922d8df646ea",
         "sizeBytes": 70353
-      },
-      {
-        "path": "model.gltf",
-        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Bush_Common.gltf",
-        "sha256": "77811fca92610cb254713d3d49d5029ab6cf13050c3afb61aa942786a7b2ca90",
-        "sizeBytes": 2101
       }
+    ],
+    "pivotOffsetMeters": [
+      -0.0339,
+      0.2347,
+      -0.0082
     ]
   },
   "stylized-nature/bush-common-flowers": {
@@ -1385,7 +1465,7 @@
     "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Bush_Common_Flowers.gltf",
     "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
     "format": "gltf",
-    "modelFile": "model.gltf",
+    "modelFile": "bush-common-flowers.gltf",
     "sha256": "7c0a2935389f411f4822cdae4e599f2f3c12341c7195008a13464322895262b3",
     "fileSizeBytes": 735987,
     "triangleCount": 1368,
@@ -1415,6 +1495,12 @@
         "sizeBytes": 128928
       },
       {
+        "path": "bush-common-flowers.gltf",
+        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Bush_Common_Flowers.gltf",
+        "sha256": "08768c680e3abeafd25858c9d3f369bcb7eed014661d3b6825a397f2a6a3deea",
+        "sizeBytes": 3654
+      },
+      {
         "path": "Flowers.png",
         "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Flowers.png",
         "sha256": "5c531f2329c241c625aafd6cb769de29f33b480ef2a16491c2489f3c68e62a6a",
@@ -1425,13 +1511,12 @@
         "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Leaves_NormalTree_C.png",
         "sha256": "998612bdf0b76a22f5f54d65cd7a457815d2842d89653fa4348a4ebb42933ad3",
         "sizeBytes": 158796
-      },
-      {
-        "path": "model.gltf",
-        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Bush_Common_Flowers.gltf",
-        "sha256": "08768c680e3abeafd25858c9d3f369bcb7eed014661d3b6825a397f2a6a3deea",
-        "sizeBytes": 3654
       }
+    ],
+    "pivotOffsetMeters": [
+      -0.0339,
+      0.2347,
+      -0.0082
     ]
   },
   "stylized-nature/common-tree-1": {
@@ -1448,7 +1533,7 @@
     "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/CommonTree_1.gltf",
     "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
     "format": "gltf",
-    "modelFile": "model.gltf",
+    "modelFile": "common-tree-1.gltf",
     "sha256": "5bd7d36b769f85b9d3fd45f3bf40be8222cc0183ea3d81ce0ba6193eb9ce9b79",
     "fileSizeBytes": 8933525,
     "triangleCount": 6265,
@@ -1472,16 +1557,22 @@
     "animationNames": [],
     "files": [
       {
+        "path": "Bark_NormalTree_Normal.png",
+        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Bark_NormalTree_Normal.png",
+        "sha256": "852f6155404b8c39e100e41e26970e02a6a5c81b482d3726618dab28e3ad03a2",
+        "sizeBytes": 4384496
+      },
+      {
         "path": "Bark_NormalTree.png",
         "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Bark_NormalTree.png",
         "sha256": "f36e94fdd73255347325b998e02a0b2575fdf714b0315bfe5e8ff34bc8e13603",
         "sizeBytes": 3894788
       },
       {
-        "path": "Bark_NormalTree_Normal.png",
-        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Bark_NormalTree_Normal.png",
-        "sha256": "852f6155404b8c39e100e41e26970e02a6a5c81b482d3726618dab28e3ad03a2",
-        "sizeBytes": 4384496
+        "path": "common-tree-1.gltf",
+        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/CommonTree_1.gltf",
+        "sha256": "b51cdea6545edb51d102dd6c27caafe62aa75e3c328ac8f9039f4e7bfd690bfa",
+        "sizeBytes": 3869
       },
       {
         "path": "CommonTree_1.bin",
@@ -1494,13 +1585,12 @@
         "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Leaves_NormalTree_C.png",
         "sha256": "998612bdf0b76a22f5f54d65cd7a457815d2842d89653fa4348a4ebb42933ad3",
         "sizeBytes": 158796
-      },
-      {
-        "path": "model.gltf",
-        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/CommonTree_1.gltf",
-        "sha256": "b51cdea6545edb51d102dd6c27caafe62aa75e3c328ac8f9039f4e7bfd690bfa",
-        "sizeBytes": 3869
       }
+    ],
+    "pivotOffsetMeters": [
+      0.0388,
+      0.2428,
+      -0.0644
     ]
   },
   "stylized-nature/common-tree-2": {
@@ -1517,7 +1607,7 @@
     "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/CommonTree_2.gltf",
     "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
     "format": "gltf",
-    "modelFile": "model.gltf",
+    "modelFile": "common-tree-2.gltf",
     "sha256": "aa55832b23f16d54b266f86142805d31debb723717f6b76bed798a95bcaeace3",
     "fileSizeBytes": 8864970,
     "triangleCount": 5648,
@@ -1541,16 +1631,22 @@
     "animationNames": [],
     "files": [
       {
+        "path": "Bark_NormalTree_Normal.png",
+        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Bark_NormalTree_Normal.png",
+        "sha256": "852f6155404b8c39e100e41e26970e02a6a5c81b482d3726618dab28e3ad03a2",
+        "sizeBytes": 4384496
+      },
+      {
         "path": "Bark_NormalTree.png",
         "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Bark_NormalTree.png",
         "sha256": "f36e94fdd73255347325b998e02a0b2575fdf714b0315bfe5e8ff34bc8e13603",
         "sizeBytes": 3894788
       },
       {
-        "path": "Bark_NormalTree_Normal.png",
-        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Bark_NormalTree_Normal.png",
-        "sha256": "852f6155404b8c39e100e41e26970e02a6a5c81b482d3726618dab28e3ad03a2",
-        "sizeBytes": 4384496
+        "path": "common-tree-2.gltf",
+        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/CommonTree_2.gltf",
+        "sha256": "67160975f0ac991b4a2ffb2add4ab4037b5e9c1bef9f66dac5235fcf0ba9bd52",
+        "sizeBytes": 3866
       },
       {
         "path": "CommonTree_2.bin",
@@ -1563,13 +1659,12 @@
         "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Leaves_NormalTree_C.png",
         "sha256": "998612bdf0b76a22f5f54d65cd7a457815d2842d89653fa4348a4ebb42933ad3",
         "sizeBytes": 158796
-      },
-      {
-        "path": "model.gltf",
-        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/CommonTree_2.gltf",
-        "sha256": "67160975f0ac991b4a2ffb2add4ab4037b5e9c1bef9f66dac5235fcf0ba9bd52",
-        "sizeBytes": 3866
       }
+    ],
+    "pivotOffsetMeters": [
+      -0.0091,
+      0.2428,
+      -0.2864
     ]
   },
   "stylized-nature/common-tree-3": {
@@ -1586,7 +1681,7 @@
     "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/CommonTree_3.gltf",
     "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
     "format": "gltf",
-    "modelFile": "model.gltf",
+    "modelFile": "common-tree-3.gltf",
     "sha256": "42cf852423f822d8e6690203c214ec52289c4a43a4cbd227211371e7cee0b04b",
     "fileSizeBytes": 8738928,
     "triangleCount": 3505,
@@ -1610,16 +1705,22 @@
     "animationNames": [],
     "files": [
       {
+        "path": "Bark_NormalTree_Normal.png",
+        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Bark_NormalTree_Normal.png",
+        "sha256": "852f6155404b8c39e100e41e26970e02a6a5c81b482d3726618dab28e3ad03a2",
+        "sizeBytes": 4384496
+      },
+      {
         "path": "Bark_NormalTree.png",
         "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Bark_NormalTree.png",
         "sha256": "f36e94fdd73255347325b998e02a0b2575fdf714b0315bfe5e8ff34bc8e13603",
         "sizeBytes": 3894788
       },
       {
-        "path": "Bark_NormalTree_Normal.png",
-        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Bark_NormalTree_Normal.png",
-        "sha256": "852f6155404b8c39e100e41e26970e02a6a5c81b482d3726618dab28e3ad03a2",
-        "sizeBytes": 4384496
+        "path": "common-tree-3.gltf",
+        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/CommonTree_3.gltf",
+        "sha256": "17c6537aa8042bb7255fbb501bf7aeb2b6db87c16766f794f9c37be3ce70c976",
+        "sizeBytes": 3864
       },
       {
         "path": "CommonTree_3.bin",
@@ -1632,13 +1733,12 @@
         "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Leaves_NormalTree_C.png",
         "sha256": "998612bdf0b76a22f5f54d65cd7a457815d2842d89653fa4348a4ebb42933ad3",
         "sizeBytes": 158796
-      },
-      {
-        "path": "model.gltf",
-        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/CommonTree_3.gltf",
-        "sha256": "17c6537aa8042bb7255fbb501bf7aeb2b6db87c16766f794f9c37be3ce70c976",
-        "sizeBytes": 3864
       }
+    ],
+    "pivotOffsetMeters": [
+      -0.045,
+      0.2428,
+      -0.0595
     ]
   },
   "stylized-nature/common-tree-4": {
@@ -1655,7 +1755,7 @@
     "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/CommonTree_4.gltf",
     "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
     "format": "gltf",
-    "modelFile": "model.gltf",
+    "modelFile": "common-tree-4.gltf",
     "sha256": "71803b9c0a919ddce60fa52cb4be80a07c07f5dfdf6780832878866f7a5e7dc4",
     "fileSizeBytes": 8749541,
     "triangleCount": 4066,
@@ -1679,16 +1779,22 @@
     "animationNames": [],
     "files": [
       {
+        "path": "Bark_NormalTree_Normal.png",
+        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Bark_NormalTree_Normal.png",
+        "sha256": "852f6155404b8c39e100e41e26970e02a6a5c81b482d3726618dab28e3ad03a2",
+        "sizeBytes": 4384496
+      },
+      {
         "path": "Bark_NormalTree.png",
         "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Bark_NormalTree.png",
         "sha256": "f36e94fdd73255347325b998e02a0b2575fdf714b0315bfe5e8ff34bc8e13603",
         "sizeBytes": 3894788
       },
       {
-        "path": "Bark_NormalTree_Normal.png",
-        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Bark_NormalTree_Normal.png",
-        "sha256": "852f6155404b8c39e100e41e26970e02a6a5c81b482d3726618dab28e3ad03a2",
-        "sizeBytes": 4384496
+        "path": "common-tree-4.gltf",
+        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/CommonTree_4.gltf",
+        "sha256": "ddf0e8837705702871d3f03de8cf7aeed61ad4bf8ee92052b6f95bdd771297b6",
+        "sizeBytes": 3865
       },
       {
         "path": "CommonTree_4.bin",
@@ -1701,13 +1807,12 @@
         "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Leaves_NormalTree_C.png",
         "sha256": "998612bdf0b76a22f5f54d65cd7a457815d2842d89653fa4348a4ebb42933ad3",
         "sizeBytes": 158796
-      },
-      {
-        "path": "model.gltf",
-        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/CommonTree_4.gltf",
-        "sha256": "ddf0e8837705702871d3f03de8cf7aeed61ad4bf8ee92052b6f95bdd771297b6",
-        "sizeBytes": 3865
       }
+    ],
+    "pivotOffsetMeters": [
+      -0.1157,
+      0.2428,
+      0.2019
     ]
   },
   "stylized-nature/common-tree-5": {
@@ -1724,7 +1829,7 @@
     "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/CommonTree_5.gltf",
     "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
     "format": "gltf",
-    "modelFile": "model.gltf",
+    "modelFile": "common-tree-5.gltf",
     "sha256": "dad76a0757f0f8adec2eae9948385cc408efa28ccdff861db34112a7f6b123e2",
     "fileSizeBytes": 8694936,
     "triangleCount": 3182,
@@ -1748,16 +1853,22 @@
     "animationNames": [],
     "files": [
       {
+        "path": "Bark_NormalTree_Normal.png",
+        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Bark_NormalTree_Normal.png",
+        "sha256": "852f6155404b8c39e100e41e26970e02a6a5c81b482d3726618dab28e3ad03a2",
+        "sizeBytes": 4384496
+      },
+      {
         "path": "Bark_NormalTree.png",
         "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Bark_NormalTree.png",
         "sha256": "f36e94fdd73255347325b998e02a0b2575fdf714b0315bfe5e8ff34bc8e13603",
         "sizeBytes": 3894788
       },
       {
-        "path": "Bark_NormalTree_Normal.png",
-        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Bark_NormalTree_Normal.png",
-        "sha256": "852f6155404b8c39e100e41e26970e02a6a5c81b482d3726618dab28e3ad03a2",
-        "sizeBytes": 4384496
+        "path": "common-tree-5.gltf",
+        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/CommonTree_5.gltf",
+        "sha256": "fb7061f2bf9fe850870b056431f8f66cd8fdeb443c90695c5efbcf1fe6876d53",
+        "sizeBytes": 3860
       },
       {
         "path": "CommonTree_5.bin",
@@ -1770,13 +1881,12 @@
         "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Leaves_NormalTree_C.png",
         "sha256": "998612bdf0b76a22f5f54d65cd7a457815d2842d89653fa4348a4ebb42933ad3",
         "sizeBytes": 158796
-      },
-      {
-        "path": "model.gltf",
-        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/CommonTree_5.gltf",
-        "sha256": "fb7061f2bf9fe850870b056431f8f66cd8fdeb443c90695c5efbcf1fe6876d53",
-        "sizeBytes": 3860
       }
+    ],
+    "pivotOffsetMeters": [
+      0.0768,
+      0.2428,
+      0.0526
     ]
   },
   "stylized-nature/fern-1": {
@@ -1793,7 +1903,7 @@
     "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Fern_1.gltf",
     "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
     "format": "gltf",
-    "modelFile": "model.gltf",
+    "modelFile": "fern-1.gltf",
     "sha256": "8575fbdd0acbe7ab71da5d4db1d3b05227defdc25cec3e8074f84ddd3f7f2eac",
     "fileSizeBytes": 2599938,
     "triangleCount": 288,
@@ -1823,17 +1933,22 @@
         "sizeBytes": 11448
       },
       {
+        "path": "fern-1.gltf",
+        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Fern_1.gltf",
+        "sha256": "d41915cffe9dbbde1ae88be381eb9c60f7caa2274511436cc78fe4de627468ab",
+        "sizeBytes": 2058
+      },
+      {
         "path": "Leaves.png",
         "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Leaves.png",
         "sha256": "23248cebe28a24e78add32db3c2ee2f4d7b9219e9d2467279722f0197a7b6bd5",
         "sizeBytes": 2586432
-      },
-      {
-        "path": "model.gltf",
-        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Fern_1.gltf",
-        "sha256": "d41915cffe9dbbde1ae88be381eb9c60f7caa2274511436cc78fe4de627468ab",
-        "sizeBytes": 2058
       }
+    ],
+    "pivotOffsetMeters": [
+      -0.1031,
+      0.2475,
+      -0.1524
     ]
   },
   "stylized-nature/flower-3-group": {
@@ -1850,7 +1965,7 @@
     "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Flower_3_Group.gltf",
     "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
     "format": "gltf",
-    "modelFile": "model.gltf",
+    "modelFile": "flower-3-group.gltf",
     "sha256": "db7261c6ebf7fe7025a48548e18acdc4e0c997d7e9fb0151c004596a81707d8c",
     "fileSizeBytes": 3062442,
     "triangleCount": 755,
@@ -1880,6 +1995,12 @@
         "sizeBytes": 27772
       },
       {
+        "path": "flower-3-group.gltf",
+        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Flower_3_Group.gltf",
+        "sha256": "4df1612371982c543f930d6b213967372e0d459622d7eff7fc2ed1ddbfaa3b6c",
+        "sizeBytes": 3629
+      },
+      {
         "path": "Flowers.png",
         "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Flowers.png",
         "sha256": "5c531f2329c241c625aafd6cb769de29f33b480ef2a16491c2489f3c68e62a6a",
@@ -1890,13 +2011,12 @@
         "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Leaves.png",
         "sha256": "23248cebe28a24e78add32db3c2ee2f4d7b9219e9d2467279722f0197a7b6bd5",
         "sizeBytes": 2586432
-      },
-      {
-        "path": "model.gltf",
-        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Flower_3_Group.gltf",
-        "sha256": "4df1612371982c543f930d6b213967372e0d459622d7eff7fc2ed1ddbfaa3b6c",
-        "sizeBytes": 3629
       }
+    ],
+    "pivotOffsetMeters": [
+      -0.1306,
+      0.0346,
+      0.0062
     ]
   },
   "stylized-nature/flower-4-group": {
@@ -1913,7 +2033,7 @@
     "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Flower_4_Group.gltf",
     "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
     "format": "gltf",
-    "modelFile": "model.gltf",
+    "modelFile": "flower-4-group.gltf",
     "sha256": "781170b62f04ba668bb43e81ea5d59e1bd934ceed788fbd422a99decaa685e42",
     "fileSizeBytes": 3096906,
     "triangleCount": 1690,
@@ -1943,6 +2063,12 @@
         "sizeBytes": 62220
       },
       {
+        "path": "flower-4-group.gltf",
+        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Flower_4_Group.gltf",
+        "sha256": "69ead56b36b50f06a0cf18380797fce7434302e9b2da7bf68a85014b993c6134",
+        "sizeBytes": 3645
+      },
+      {
         "path": "Flowers.png",
         "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Flowers.png",
         "sha256": "5c531f2329c241c625aafd6cb769de29f33b480ef2a16491c2489f3c68e62a6a",
@@ -1953,13 +2079,12 @@
         "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Leaves.png",
         "sha256": "23248cebe28a24e78add32db3c2ee2f4d7b9219e9d2467279722f0197a7b6bd5",
         "sizeBytes": 2586432
-      },
-      {
-        "path": "model.gltf",
-        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Flower_4_Group.gltf",
-        "sha256": "69ead56b36b50f06a0cf18380797fce7434302e9b2da7bf68a85014b993c6134",
-        "sizeBytes": 3645
       }
+    ],
+    "pivotOffsetMeters": [
+      0.0412,
+      0.057,
+      -0.0476
     ]
   },
   "stylized-nature/grass-common-short": {
@@ -1976,7 +2101,7 @@
     "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Grass_Common_Short.gltf",
     "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
     "format": "gltf",
-    "modelFile": "model.gltf",
+    "modelFile": "grass-common-short.gltf",
     "sha256": "afda7a53e2390bcf7ddf8360115f51bada799ab8750ea004ae17303ff89b525e",
     "fileSizeBytes": 42680,
     "triangleCount": 155,
@@ -2000,23 +2125,28 @@
     "animationNames": [],
     "files": [
       {
-        "path": "Grass.png",
-        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Grass.png",
-        "sha256": "5d69048193b246a73c996b892607fb36c75d0c60afcb2dab8aa12de3c0b2d9bd",
-        "sizeBytes": 33605
-      },
-      {
         "path": "Grass_Common_Short.bin",
         "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Grass_Common_Short.bin",
         "sha256": "7a0f0f7a9ac39cfa4b303bac03a6594f43e48d873b73553fa06a79e4df1271e9",
         "sizeBytes": 7052
       },
       {
-        "path": "model.gltf",
+        "path": "grass-common-short.gltf",
         "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Grass_Common_Short.gltf",
         "sha256": "6957b50622c9e26e7296c1b47ea8653bc0d957e0a547de444e2ed96f0075a21a",
         "sizeBytes": 2023
+      },
+      {
+        "path": "Grass.png",
+        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Grass.png",
+        "sha256": "5d69048193b246a73c996b892607fb36c75d0c60afcb2dab8aa12de3c0b2d9bd",
+        "sizeBytes": 33605
       }
+    ],
+    "pivotOffsetMeters": [
+      0.0362,
+      0.0224,
+      0.1107
     ]
   },
   "stylized-nature/grass-common-tall": {
@@ -2033,7 +2163,7 @@
     "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Grass_Common_Tall.gltf",
     "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
     "format": "gltf",
-    "modelFile": "model.gltf",
+    "modelFile": "grass-common-tall.gltf",
     "sha256": "64240a7330484f86dfa18cd171e90ae42ad3923a4095d3f7e36cca761bff3433",
     "fileSizeBytes": 49706,
     "triangleCount": 326,
@@ -2057,23 +2187,28 @@
     "animationNames": [],
     "files": [
       {
-        "path": "Grass.png",
-        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Grass.png",
-        "sha256": "5d69048193b246a73c996b892607fb36c75d0c60afcb2dab8aa12de3c0b2d9bd",
-        "sizeBytes": 33605
-      },
-      {
         "path": "Grass_Common_Tall.bin",
         "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Grass_Common_Tall.bin",
         "sha256": "d7422b9360dd644f4095ac77a00dfa5d1f1078af71ebf18865a28ef031651379",
         "sizeBytes": 14076
       },
       {
-        "path": "model.gltf",
+        "path": "grass-common-tall.gltf",
         "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Grass_Common_Tall.gltf",
         "sha256": "783466c838163bf7da44e10675ace3851b8c9fb83322387125df7a080b05cd70",
         "sizeBytes": 2025
+      },
+      {
+        "path": "Grass.png",
+        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Grass.png",
+        "sha256": "5d69048193b246a73c996b892607fb36c75d0c60afcb2dab8aa12de3c0b2d9bd",
+        "sizeBytes": 33605
       }
+    ],
+    "pivotOffsetMeters": [
+      -0.0439,
+      0.0314,
+      -0.0176
     ]
   },
   "stylized-nature/mushroom-common": {
@@ -2090,7 +2225,7 @@
     "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Mushroom_Common.gltf",
     "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
     "format": "gltf",
-    "modelFile": "model.gltf",
+    "modelFile": "mushroom-common.gltf",
     "sha256": "612f3e72f9c2a0cd2074250e346ec6944b338440d634317ecc0cdf629fce78c9",
     "fileSizeBytes": 1233522,
     "triangleCount": 880,
@@ -2120,17 +2255,22 @@
         "sizeBytes": 23040
       },
       {
+        "path": "mushroom-common.gltf",
+        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Mushroom_Common.gltf",
+        "sha256": "2088b39d92f2f6331f45e59a048d02814dcd8b22767b024f4d220143bc8339f4",
+        "sizeBytes": 1822
+      },
+      {
         "path": "Mushrooms.png",
         "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Mushrooms.png",
         "sha256": "e29eed2db831e44a29634fe25c62e9e31edf201e978a52912b9e5221ffd4a1f3",
         "sizeBytes": 1208660
-      },
-      {
-        "path": "model.gltf",
-        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Mushroom_Common.gltf",
-        "sha256": "2088b39d92f2f6331f45e59a048d02814dcd8b22767b024f4d220143bc8339f4",
-        "sizeBytes": 1822
       }
+    ],
+    "pivotOffsetMeters": [
+      0.0515,
+      0.0175,
+      0.0557
     ]
   },
   "stylized-nature/mushroom-laetiporus": {
@@ -2147,7 +2287,7 @@
     "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Mushroom_Laetiporus.gltf",
     "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
     "format": "gltf",
-    "modelFile": "model.gltf",
+    "modelFile": "mushroom-laetiporus.gltf",
     "sha256": "aa6d431851f6153ab8840e147312440f69fccf2cd61126731290dfc69a859602",
     "fileSizeBytes": 1287581,
     "triangleCount": 3216,
@@ -2177,17 +2317,22 @@
         "sizeBytes": 77088
       },
       {
+        "path": "mushroom-laetiporus.gltf",
+        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Mushroom_Laetiporus.gltf",
+        "sha256": "88d264df9da6b0408ec276c36ae744ae79813046ba2938f03ed0837778f66fc9",
+        "sizeBytes": 1833
+      },
+      {
         "path": "Mushrooms.png",
         "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Mushrooms.png",
         "sha256": "e29eed2db831e44a29634fe25c62e9e31edf201e978a52912b9e5221ffd4a1f3",
         "sizeBytes": 1208660
-      },
-      {
-        "path": "model.gltf",
-        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Mushroom_Laetiporus.gltf",
-        "sha256": "88d264df9da6b0408ec276c36ae744ae79813046ba2938f03ed0837778f66fc9",
-        "sizeBytes": 1833
       }
+    ],
+    "pivotOffsetMeters": [
+      -0.0332,
+      0.1602,
+      -0.2233
     ]
   },
   "stylized-nature/pebble-round-1": {
@@ -2204,7 +2349,7 @@
     "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Pebble_Round_1.gltf",
     "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
     "format": "gltf",
-    "modelFile": "model.gltf",
+    "modelFile": "pebble-round-1.gltf",
     "sha256": "b60d64bb85508f8a2d82f19e14042979cc1a091f5f57e1643ae016e19de8e0b1",
     "fileSizeBytes": 823742,
     "triangleCount": 136,
@@ -2240,11 +2385,16 @@
         "sizeBytes": 10160
       },
       {
-        "path": "model.gltf",
+        "path": "pebble-round-1.gltf",
         "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Pebble_Round_1.gltf",
         "sha256": "9f6261c81134915e73cf35eb4e37076238fd1e79434515ac686d15cbd1f779ab",
         "sizeBytes": 1850
       }
+    ],
+    "pivotOffsetMeters": [
+      -0.0302,
+      0.0078,
+      -0.0239
     ]
   },
   "stylized-nature/pebble-round-2": {
@@ -2261,7 +2411,7 @@
     "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Pebble_Round_2.gltf",
     "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
     "format": "gltf",
-    "modelFile": "model.gltf",
+    "modelFile": "pebble-round-2.gltf",
     "sha256": "4271632e9442be48ede6c95501bf0b953cbb94139b0abb36ce8a7f57953b44d8",
     "fileSizeBytes": 821048,
     "triangleCount": 114,
@@ -2297,11 +2447,16 @@
         "sizeBytes": 7468
       },
       {
-        "path": "model.gltf",
+        "path": "pebble-round-2.gltf",
         "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Pebble_Round_2.gltf",
         "sha256": "d840c072326701dd5b6c884871948b67cb38e7d10d28773c89ee2ae89da810eb",
         "sizeBytes": 1848
       }
+    ],
+    "pivotOffsetMeters": [
+      -0.0096,
+      0.003,
+      0.0168
     ]
   },
   "stylized-nature/pine-1": {
@@ -2319,7 +2474,7 @@
     "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Pine_1.gltf",
     "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
     "format": "gltf",
-    "modelFile": "model.gltf",
+    "modelFile": "pine-1.gltf",
     "sha256": "1a9798fa99c6067d9dd692ff947fa9af9936bbdcf7d3ed1ee50243f21c2ae5e3",
     "fileSizeBytes": 8628663,
     "triangleCount": 3947,
@@ -2343,16 +2498,16 @@
     "animationNames": [],
     "files": [
       {
-        "path": "Bark_NormalTree.png",
-        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Bark_NormalTree.png",
-        "sha256": "f36e94fdd73255347325b998e02a0b2575fdf714b0315bfe5e8ff34bc8e13603",
-        "sizeBytes": 3894788
-      },
-      {
         "path": "Bark_NormalTree_Normal.png",
         "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Bark_NormalTree_Normal.png",
         "sha256": "852f6155404b8c39e100e41e26970e02a6a5c81b482d3726618dab28e3ad03a2",
         "sizeBytes": 4384496
+      },
+      {
+        "path": "Bark_NormalTree.png",
+        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Bark_NormalTree.png",
+        "sha256": "f36e94fdd73255347325b998e02a0b2575fdf714b0315bfe5e8ff34bc8e13603",
+        "sizeBytes": 3894788
       },
       {
         "path": "Leaf_Pine_C.png",
@@ -2367,11 +2522,16 @@
         "sizeBytes": 275492
       },
       {
-        "path": "model.gltf",
+        "path": "pine-1.gltf",
         "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Pine_1.gltf",
         "sha256": "adc85a72e6f46f71317ca5f7630876bfb207f687427bc9e37cd97ec4af5f2cbc",
         "sizeBytes": 3832
       }
+    ],
+    "pivotOffsetMeters": [
+      -0.0235,
+      0.2351,
+      0.2077
     ]
   },
   "stylized-nature/pine-2": {
@@ -2389,7 +2549,7 @@
     "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Pine_2.gltf",
     "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
     "format": "gltf",
-    "modelFile": "model.gltf",
+    "modelFile": "pine-2.gltf",
     "sha256": "c473c49adaf6c54ae56cd2543a57b6052e1a7ef8f1b59a32897134d7d512ade8",
     "fileSizeBytes": 8611508,
     "triangleCount": 3648,
@@ -2413,16 +2573,16 @@
     "animationNames": [],
     "files": [
       {
-        "path": "Bark_NormalTree.png",
-        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Bark_NormalTree.png",
-        "sha256": "f36e94fdd73255347325b998e02a0b2575fdf714b0315bfe5e8ff34bc8e13603",
-        "sizeBytes": 3894788
-      },
-      {
         "path": "Bark_NormalTree_Normal.png",
         "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Bark_NormalTree_Normal.png",
         "sha256": "852f6155404b8c39e100e41e26970e02a6a5c81b482d3726618dab28e3ad03a2",
         "sizeBytes": 4384496
+      },
+      {
+        "path": "Bark_NormalTree.png",
+        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Bark_NormalTree.png",
+        "sha256": "f36e94fdd73255347325b998e02a0b2575fdf714b0315bfe5e8ff34bc8e13603",
+        "sizeBytes": 3894788
       },
       {
         "path": "Leaf_Pine_C.png",
@@ -2437,11 +2597,16 @@
         "sizeBytes": 258336
       },
       {
-        "path": "model.gltf",
+        "path": "pine-2.gltf",
         "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Pine_2.gltf",
         "sha256": "57bd4732170b6c7e51bcf78fe5adaabf142f95a50378d8d3051d1f20a04d3c2f",
         "sizeBytes": 3833
       }
+    ],
+    "pivotOffsetMeters": [
+      0.0279,
+      0.2351,
+      0.0831
     ]
   },
   "stylized-nature/pine-3": {
@@ -2459,7 +2624,7 @@
     "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Pine_3.gltf",
     "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
     "format": "gltf",
-    "modelFile": "model.gltf",
+    "modelFile": "pine-3.gltf",
     "sha256": "46247638c83a312eead0264a5ac6bd4f0b75cde2febd09b064d2ec5f0f82a904",
     "fileSizeBytes": 8698454,
     "triangleCount": 4964,
@@ -2483,16 +2648,16 @@
     "animationNames": [],
     "files": [
       {
-        "path": "Bark_NormalTree.png",
-        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Bark_NormalTree.png",
-        "sha256": "f36e94fdd73255347325b998e02a0b2575fdf714b0315bfe5e8ff34bc8e13603",
-        "sizeBytes": 3894788
-      },
-      {
         "path": "Bark_NormalTree_Normal.png",
         "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Bark_NormalTree_Normal.png",
         "sha256": "852f6155404b8c39e100e41e26970e02a6a5c81b482d3726618dab28e3ad03a2",
         "sizeBytes": 4384496
+      },
+      {
+        "path": "Bark_NormalTree.png",
+        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Bark_NormalTree.png",
+        "sha256": "f36e94fdd73255347325b998e02a0b2575fdf714b0315bfe5e8ff34bc8e13603",
+        "sizeBytes": 3894788
       },
       {
         "path": "Leaf_Pine_C.png",
@@ -2507,11 +2672,16 @@
         "sizeBytes": 345288
       },
       {
-        "path": "model.gltf",
+        "path": "pine-3.gltf",
         "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Pine_3.gltf",
         "sha256": "54c72a4d614f053dd4b3d4404076a361de6085ec6a34560e42a76d7e79d89830",
         "sizeBytes": 3827
       }
+    ],
+    "pivotOffsetMeters": [
+      0.308,
+      0.2351,
+      0.2944
     ]
   },
   "stylized-nature/pine-4": {
@@ -2529,7 +2699,7 @@
     "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Pine_4.gltf",
     "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
     "format": "gltf",
-    "modelFile": "model.gltf",
+    "modelFile": "pine-4.gltf",
     "sha256": "53a744faeaab49358d5f2bb85da8c3fc2220c8a52c1429a53efcdbb61a18c841",
     "fileSizeBytes": 8608014,
     "triangleCount": 3370,
@@ -2553,16 +2723,16 @@
     "animationNames": [],
     "files": [
       {
-        "path": "Bark_NormalTree.png",
-        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Bark_NormalTree.png",
-        "sha256": "f36e94fdd73255347325b998e02a0b2575fdf714b0315bfe5e8ff34bc8e13603",
-        "sizeBytes": 3894788
-      },
-      {
         "path": "Bark_NormalTree_Normal.png",
         "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Bark_NormalTree_Normal.png",
         "sha256": "852f6155404b8c39e100e41e26970e02a6a5c81b482d3726618dab28e3ad03a2",
         "sizeBytes": 4384496
+      },
+      {
+        "path": "Bark_NormalTree.png",
+        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Bark_NormalTree.png",
+        "sha256": "f36e94fdd73255347325b998e02a0b2575fdf714b0315bfe5e8ff34bc8e13603",
+        "sizeBytes": 3894788
       },
       {
         "path": "Leaf_Pine_C.png",
@@ -2577,11 +2747,16 @@
         "sizeBytes": 254844
       },
       {
-        "path": "model.gltf",
+        "path": "pine-4.gltf",
         "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Pine_4.gltf",
         "sha256": "d8978cfd5a29a22446b9277f1789f44c3f953fb6e29adb625a8f61c3dd032952",
         "sizeBytes": 3831
       }
+    ],
+    "pivotOffsetMeters": [
+      -0.0292,
+      0.2351,
+      0.2605
     ]
   },
   "stylized-nature/pine-5": {
@@ -2599,7 +2774,7 @@
     "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Pine_5.gltf",
     "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
     "format": "gltf",
-    "modelFile": "model.gltf",
+    "modelFile": "pine-5.gltf",
     "sha256": "38c4fc9ad61b1a867487b5e3cb8b202856761ca7d7358c65b1134122d0a23063",
     "fileSizeBytes": 8474150,
     "triangleCount": 1646,
@@ -2623,16 +2798,16 @@
     "animationNames": [],
     "files": [
       {
-        "path": "Bark_NormalTree.png",
-        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Bark_NormalTree.png",
-        "sha256": "f36e94fdd73255347325b998e02a0b2575fdf714b0315bfe5e8ff34bc8e13603",
-        "sizeBytes": 3894788
-      },
-      {
         "path": "Bark_NormalTree_Normal.png",
         "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Bark_NormalTree_Normal.png",
         "sha256": "852f6155404b8c39e100e41e26970e02a6a5c81b482d3726618dab28e3ad03a2",
         "sizeBytes": 4384496
+      },
+      {
+        "path": "Bark_NormalTree.png",
+        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Bark_NormalTree.png",
+        "sha256": "f36e94fdd73255347325b998e02a0b2575fdf714b0315bfe5e8ff34bc8e13603",
+        "sizeBytes": 3894788
       },
       {
         "path": "Leaf_Pine_C.png",
@@ -2647,11 +2822,16 @@
         "sizeBytes": 120996
       },
       {
-        "path": "model.gltf",
+        "path": "pine-5.gltf",
         "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Pine_5.gltf",
         "sha256": "bb060ce1420af32dc996241078d36e4c991577397474aa64f4c691362c482cfa",
         "sizeBytes": 3815
       }
+    ],
+    "pivotOffsetMeters": [
+      -0.2224,
+      0.2351,
+      0.6674
     ]
   },
   "stylized-nature/plant-1": {
@@ -2668,7 +2848,7 @@
     "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Plant_1.gltf",
     "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
     "format": "gltf",
-    "modelFile": "model.gltf",
+    "modelFile": "plant-1.gltf",
     "sha256": "ad88c9c6601d32df74c6dcc49ef997fecfef96b6096ace654247cdb8245bb4cd",
     "fileSizeBytes": 2594009,
     "triangleCount": 120,
@@ -2704,11 +2884,16 @@
         "sizeBytes": 5520
       },
       {
-        "path": "model.gltf",
+        "path": "plant-1.gltf",
         "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Plant_1.gltf",
         "sha256": "11749feb4c196bc69eaba0c0ad938fab09e3fe33c02e0d0f86b329eacf633b55",
         "sizeBytes": 2057
       }
+    ],
+    "pivotOffsetMeters": [
+      0.074,
+      0.035,
+      0.0706
     ]
   },
   "stylized-nature/rock-medium-1": {
@@ -2725,7 +2910,7 @@
     "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Rock_Medium_1.gltf",
     "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
     "format": "gltf",
-    "modelFile": "model.gltf",
+    "modelFile": "rock-medium-1.gltf",
     "sha256": "f8911762c2c48c67e869b7a1b623187cb41337531fcef1881f1394a16c0c0cc2",
     "fileSizeBytes": 2532513,
     "triangleCount": 342,
@@ -2755,17 +2940,22 @@
         "sizeBytes": 13284
       },
       {
+        "path": "rock-medium-1.gltf",
+        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Rock_Medium_1.gltf",
+        "sha256": "5d1ab1fa03218f4a908728ed0eabe6486344a7e4f510b0d3d6f837fd1d011bd8",
+        "sizeBytes": 1831
+      },
+      {
         "path": "Rocks_Diffuse.png",
         "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Rocks_Diffuse.png",
         "sha256": "b813696df6081f469a127092eb0ce45cc39d56f3ccc0699152bfcd3804810b48",
         "sizeBytes": 2517398
-      },
-      {
-        "path": "model.gltf",
-        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Rock_Medium_1.gltf",
-        "sha256": "5d1ab1fa03218f4a908728ed0eabe6486344a7e4f510b0d3d6f837fd1d011bd8",
-        "sizeBytes": 1831
       }
+    ],
+    "pivotOffsetMeters": [
+      0.1147,
+      0.2711,
+      -0.3447
     ]
   },
   "animated-animals/fox": {
@@ -2783,7 +2973,7 @@
     "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Ultimate%20Animated%20Animals%20-%20July%202021/glTF/Fox.gltf",
     "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
     "format": "gltf",
-    "modelFile": "model.gltf",
+    "modelFile": "fox.gltf",
     "sha256": "14435b2bb3d294d92b8a13f40ca93f0cd16bfea70fd046197b10e47a35d0c4ff",
     "fileSizeBytes": 3163174,
     "triangleCount": 1848,
@@ -2820,11 +3010,16 @@
     ],
     "files": [
       {
-        "path": "model.gltf",
+        "path": "fox.gltf",
         "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Ultimate%20Animated%20Animals%20-%20July%202021/glTF/Fox.gltf",
         "sha256": "2f36e3c9c75ecddda85c5f9944e98ee1e88e7c679a546534aff1cea8ecde64c7",
         "sizeBytes": 3163174
       }
+    ],
+    "pivotOffsetMeters": [
+      0,
+      0.0019,
+      0.0971
     ]
   },
   "animated-animals/horse": {
@@ -2842,7 +3037,7 @@
     "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Ultimate%20Animated%20Animals%20-%20July%202021/glTF/Horse.gltf",
     "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
     "format": "gltf",
-    "modelFile": "model.gltf",
+    "modelFile": "horse.gltf",
     "sha256": "7f7dd0ea823850726fcf96ffc6c8975303c2637aa1f6483a88ab9557bfd47c7d",
     "fileSizeBytes": 3610082,
     "triangleCount": 2182,
@@ -2880,11 +3075,16 @@
     ],
     "files": [
       {
-        "path": "model.gltf",
+        "path": "horse.gltf",
         "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Ultimate%20Animated%20Animals%20-%20July%202021/glTF/Horse.gltf",
         "sha256": "3deb61550dff1d2786d04b6e8559d63ad3907d6ab606ba28ce0af074ed96341b",
         "sizeBytes": 3610082
       }
+    ],
+    "pivotOffsetMeters": [
+      0,
+      0.0112,
+      -0.6147
     ]
   }
 }

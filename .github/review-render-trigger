@@ -1,5 +1,5 @@
 composition=TinyTown
 frames=0,30,60,90,120,150,180,210,240,270,300,330,359
-round=3
+round=4
 final=true
-# Third visual pass: keep the fox clear, distribute the vegetation, and move metadata away from the pine.
+# Fourth visual pass: close modular house walls, verify three camera angles, and bring the fox closer with a follow shot.

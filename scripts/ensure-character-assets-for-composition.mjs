@@ -12,7 +12,7 @@ const slug = compositionId
   .replace(/([a-z0-9])([A-Z])/g, "$1-$2")
   .replace(/([A-Z])([A-Z][a-z])/g, "$1-$2")
   .toLowerCase();
-const aliases = {TinyTown: "tiny-town", CharacterCastRecipeDemo: "character-cast-recipe"};
+const aliases = {CharacterCastRecipeDemo: "character-cast-recipe"};
 const compositionDirectory = path.join(ROOT, "src", "compositions", aliases[compositionId] ?? slug);
 const assetManifest = path.join(compositionDirectory, "assets.json");
 

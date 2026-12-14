@@ -36,5 +36,8 @@ export const RemotionRoot = () => (
   <Composition id="QuaterniusCharacterShowcase" component={QuaterniusCharacterShowcase} durationInFrames={QUATERNIUS_SHOWCASE_DURATION} fps={30} width={1920} height={1080}/>
   <Composition id="CaptionTest" component={CaptionTest} durationInFrames={CAPTION_TEST_DURATION} fps={CAPTION_TEST_FPS} width={1080} height={1920}/>
   <Composition id="TinyTown" component={TinyTown} durationInFrames={TINY_TOWN_DURATION} fps={30} width={1920} height={1080}/>
+  <Composition id="TinyTownFrontView" component={TinyTown} defaultProps={{cameraAngle:"front"}} durationInFrames={TINY_TOWN_DURATION} fps={30} width={1920} height={1080}/>
+  <Composition id="TinyTownSideView" component={TinyTown} defaultProps={{cameraAngle:"side"}} durationInFrames={TINY_TOWN_DURATION} fps={30} width={1920} height={1080}/>
+  <Composition id="TinyTownElevatedView" component={TinyTown} defaultProps={{cameraAngle:"elevated"}} durationInFrames={TINY_TOWN_DURATION} fps={30} width={1920} height={1080}/>
  </>
 );

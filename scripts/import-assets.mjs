@@ -257,9 +257,9 @@ for (const pack of index.packs) {
 
   for (const item of items) {
     const slug = item.id.slice(item.id.indexOf("/") + 1);
-    const directory = path.join(CACHE, pack.id, slug);
-    const sourceManifest = JSON.parse(await readFile(path.join(directory, ".source-manifest.json"), "utf8"));
-    if (sourceManifest.assetId !== item.id || sourceManifest.sourceRevision !== index.sourceRevision) {
+    const directory = path.join(CACHE, pack.id);
+    const sourceManifest = JSON.parse(await readFile(path.join(directory, ".asset-manifests", slug + ".json"), "utf8"));
+    if (sourceManifest.assetId !== item.id || sourceManifest.sourceRevision !== index.sourceRevision || sourceManifest.pack !== pack.id) {
       throw new Error("Cached source manifest does not match the pinned asset source: " + item.id);
     }
     const modelFile = sourceManifest.modelFile;
@@ -267,20 +267,25 @@ for (const pack of index.packs) {
     const parsed = readModel(modelBytes, modelFile);
     const gltf = parsed.json;
     const stats = await geometryStats(gltf, directory, parsed.binary);
-    const localFiles = (await walk(directory)).sort();
     const files = [];
     const aggregate = createHash("sha256");
     let fileSizeBytes = 0;
-    for (const relative of localFiles) {
-      const bytes = await readFile(path.join(directory, relative));
+    const seenHashes = new Set();
+    for (const record of [...sourceManifest.files].sort((a,b) => a.path.localeCompare(b.path))) {
+      const bytes = await readFile(path.join(directory, record.path));
       const sha256 = createHash("sha256").update(bytes).digest("hex");
-      const sourceUrl = sourceManifest.files[relative];
-      if (!sourceUrl) throw new Error("No pinned source URL was recorded for " + item.id + "/" + relative);
-      aggregate.update(relative).update("\0").update(sha256).update("\n");
+      if (sha256 !== record.sha256 || bytes.length !== record.sizeBytes) {
+        throw new Error("Imported cache integrity mismatch for " + item.id + "/" + record.path);
+      }
+      if (seenHashes.has(sha256)) throw new Error("Per-asset file list contains duplicate SHA-256 values: " + item.id);
+      seenHashes.add(sha256);
+      aggregate.update(record.path).update("\0").update(sha256).update("\n");
       fileSizeBytes += bytes.length;
-      files.push({path: relative, sourceUrl, sha256, sizeBytes: bytes.length});
+      const file = {path: record.path, sourceUrl: record.sourceUrl, sha256, sizeBytes: bytes.length};
+      if (record.aliases?.length) file.aliases = [...record.aliases].sort();
+      files.push(file);
     }
-    const modelUrl = sourceManifest.files[modelFile];
+    const modelUrl = sourceManifest.sourceUrl;
     const asset = {
       id: item.id,
       name: titleFromFile(item.file),
@@ -298,6 +303,11 @@ for (const pack of index.packs) {
       triangleCount: stats.triangleCount,
       boundsMeters: stats.boundsMeters,
       sizeMeters: stats.sizeMeters,
+      pivotOffsetMeters: [
+        round(-((stats.boundsMeters.min[0] + stats.boundsMeters.max[0]) / 2)),
+        round(-stats.boundsMeters.min[1]),
+        round(-((stats.boundsMeters.min[2] + stats.boundsMeters.max[2]) / 2))
+      ],
       animationNames: (gltf.animations ?? []).map((clip) => clip.name),
       files
     };
