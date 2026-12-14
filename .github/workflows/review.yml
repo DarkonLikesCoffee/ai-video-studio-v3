@@ -73,6 +73,9 @@ jobs:
             --model-dir "$HOME/.cache/ai-video-studio/kokoro-v1.0" \
             --audio-output "$AUDIO_OUTPUT" \
             --alignment-output "$ALIGNMENT_OUTPUT"
+      - name: Generate original fox woodland music and ambient soundscape
+        if: steps.inputs.outputs.composition == 'FoxWildlifeDocumentary'
+        run: python scripts/generate-fox-soundscape.py --output public/audio/fox-wildlife-documentary-soundscape.wav --duration 36
       - name: Generate original workout music bed
         if: steps.inputs.outputs.composition == 'BicepsRoutine'
         run: python scripts/generate-biceps-bed.py --output public/audio/biceps-routine-bed.wav --duration 32
