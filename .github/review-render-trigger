@@ -1,5 +1,5 @@
 composition=TinyTown
 frames=0,30,60,90,120,150,180,210,240,270,300,330,359
-round=1
-final=false
-# Retry review round 1 with validated catalogue IDs and fox scale
+round=2
+final=true
+# Round 2 fixes the fog, modular house assembly, lighting and HUD identified in round 1.
