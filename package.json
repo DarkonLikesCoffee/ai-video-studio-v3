@@ -9,6 +9,7 @@
     "sheet": "node scripts/sheet.mjs",
     "render": "node scripts/render.mjs",
     "test:recipes": "node --experimental-strip-types --test scripts/test-scene-recipes.mjs",
+    "test:captions": "node --experimental-strip-types --test src/shared/captions/caption-timing.test.mjs",
     "recipe:assemble": "node --experimental-strip-types scripts/assemble-scene-recipe.mjs"
   },
   "dependencies": {
