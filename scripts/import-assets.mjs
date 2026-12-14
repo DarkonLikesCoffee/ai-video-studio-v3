@@ -227,11 +227,7 @@ async function geometryStats(gltf, directory, glbBinary) {
   const max = [bounds.max.x,bounds.max.y,bounds.max.z].map(round);
   const size = min.map((value,i)=>round(max[i]-value));
   return {triangleCount:triangles,boundsMeters:{min,max},sizeMeters:size};
-}
-function round(value) {
-  return Math.round(value * 10000) / 10000;
-}
-function titleFromFile(file) {
+}function titleFromFile(file) {
   return file.replace(/\.(gltf|glb)$/i, "")
     .replace(/([a-z0-9])([A-Z])/g, "$1 $2")
     .replace(/_/g, " ")
