@@ -17,6 +17,7 @@ export const getActiveWordIndex = (
 
   for (let index = 0; index < words.length; index += 1) {
     const word = words[index];
+    if (!word) continue;
 
     if (seconds >= word.startSeconds && seconds <= word.endSeconds) {
       return index;
@@ -26,6 +27,7 @@ export const getActiveWordIndex = (
       if (index === 0) return -1;
 
       const previousWord = words[index - 1];
+      if (!previousWord) return -1;
       const gapSeconds = word.startSeconds - previousWord.endSeconds;
 
       return seconds > previousWord.endSeconds && gapSeconds <= shortPauseHoldSeconds
