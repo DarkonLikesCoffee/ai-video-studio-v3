@@ -1,5 +1,14 @@
 {
   "assets": [
-    "animated-animals/fox"
+    "animated-animals/fox",
+    "stylized-nature/pine-1",
+    "stylized-nature/pine-3",
+    "stylized-nature/common-tree-2",
+    "stylized-nature/fern-1",
+    "stylized-nature/rock-medium-1",
+    "stylized-nature/grass-common-tall",
+    "stylized-nature/bush-common",
+    "stylized-nature/mushroom-common",
+    "stylized-nature/pebble-round-1"
   ]
 }
