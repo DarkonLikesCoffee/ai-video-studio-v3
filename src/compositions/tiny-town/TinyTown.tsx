@@ -23,7 +23,7 @@ const roofLift=wallHeight;
 const frontDoorX=-houseHalfSpan+doorWall.sizeMeters[0]/2;
 const frontWindowX=frontDoorX+doorWall.sizeMeters[0]/2+windowWall.sizeMeters[0]/2;
 
-const House:React.FC<{position:[number,number,number];variant?:boolean}>=({position,variant=false})=>(
+const House:React.FC<{position:[number,number,number];variant?:boolean}> =({position,variant=false})=>(
  <group position={position} rotation={[0,variant?Math.PI/2:0,0]}>
   {/* Two measured modules close the rear wall; adjoining side walls use the same measured span. */}
   <AssetModel id="medieval-village/wall-plaster-straight" position={[-halfWall,0,-houseHalfSpan]}/>
@@ -105,7 +105,7 @@ const cameraAt=(frame:number,keys:CameraKey[])=>{
   target:a.target.map((v,i)=>mix(v,b.target[i])) as [number,number,number]
  };
 };
-const TinyTownCamera:React.FC<{angle:CameraAngle}>=({angle})=>{
+const TinyTownCamera:React.FC<{angle:CameraAngle}> =({angle})=>{
  const frame=useCurrentFrame();
  const {camera}=useThree();
  useFrame(()=>{
@@ -124,7 +124,7 @@ const TinyTownCamera:React.FC<{angle:CameraAngle}>=({angle})=>{
  return null;
 };
 
-export const TinyTown:React.FC<{cameraAngle?:CameraAngle}>=({cameraAngle="animated"})=>{
+export const TinyTown:React.FC<{cameraAngle?:CameraAngle}> =({cameraAngle="animated"})=>{
  const frame=useCurrentFrame();
  const fox=foxPosition(frame);
  return <AbsoluteFill style={{background:"#9eb9c4"}}>
