@@ -1,0 +1,2890 @@
+{
+  "medieval-village/wall-plaster-straight": {
+    "id": "medieval-village/wall-plaster-straight",
+    "name": "Wall Plaster Straight",
+    "category": "building",
+    "style": "stylized",
+    "tags": [
+      "wall",
+      "plaster",
+      "modular",
+      "house"
+    ],
+    "pack": "medieval-village",
+    "licenseRef": "medieval-village",
+    "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/Wall_Plaster_Straight.gltf",
+    "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
+    "format": "gltf",
+    "modelFile": "model.gltf",
+    "sha256": "fc619d7ebb22235aaf0f143130d0af54449e4f72b604b35ce38112abdfc23a37",
+    "fileSizeBytes": 17691562,
+    "triangleCount": 86,
+    "boundsMeters": {
+      "min": [
+        -1,
+        -0.0021,
+        -0.314
+      ],
+      "max": [
+        1,
+        3.1227,
+        0.0924
+      ]
+    },
+    "sizeMeters": [
+      2,
+      3.1248,
+      0.4065
+    ],
+    "animationNames": [],
+    "files": [
+      {
+        "path": "T_Plaster_BaseColor.png",
+        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/T_Plaster_BaseColor.png",
+        "sha256": "98547ca83888307e3ffa96384ce058b7622affe0a42add3b36d0b48618c5eda4",
+        "sizeBytes": 3316410
+      },
+      {
+        "path": "T_Plaster_Normal.png",
+        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/T_Plaster_Normal.png",
+        "sha256": "8b9617b561466cce00d5a0628eae7bef208dcf63445d72570e7f8e5057fed0d4",
+        "sizeBytes": 4607606
+      },
+      {
+        "path": "T_Plaster_ORM.png",
+        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/T_Plaster_ORM.png",
+        "sha256": "7be9d64a6154ba12bb7086e1d6774a7d5bbbc95775efb614f6ff40a4787fe0c7",
+        "sizeBytes": 2381579
+      },
+      {
+        "path": "T_WoodTrim_BaseColor.png",
+        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/T_WoodTrim_BaseColor.png",
+        "sha256": "a59f410b07a9bc5f0664df3ba7a2c1e37acffc7979795911f3fc8730ab60e33e",
+        "sizeBytes": 2082310
+      },
+      {
+        "path": "T_WoodTrim_Normal.png",
+        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/T_WoodTrim_Normal.png",
+        "sha256": "5847623e4ed6c206e59f32d1718ee75dcb2b49a1d55ede7ef70a254739caf4a8",
+        "sizeBytes": 3596501
+      },
+      {
+        "path": "T_WoodTrim_Roughness.png",
+        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/T_WoodTrim_Roughness.png",
+        "sha256": "e888464fd4199d458d8cf39e00fa07d56f8a0bcb658aa03b4a7c95d466ceefa3",
+        "sizeBytes": 1697111
+      },
+      {
+        "path": "Wall_Plaster_Straight.bin",
+        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/Wall_Plaster_Straight.bin",
+        "sha256": "986bf171c62e9019eea9aab709d19d07a3bd5021ff76ab749f57563f364858f3",
+        "sizeBytes": 5876
+      },
+      {
+        "path": "model.gltf",
+        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/Wall_Plaster_Straight.gltf",
+        "sha256": "3bef920cbba4d124df4ca401439d893e0569f88f56049239e3480a04008fd0ac",
+        "sizeBytes": 4169
+      }
+    ]
+  },
+  "medieval-village/wall-plaster-door-round": {
+    "id": "medieval-village/wall-plaster-door-round",
+    "name": "Wall Plaster Door Round",
+    "category": "building",
+    "style": "stylized",
+    "tags": [
+      "wall",
+      "doorway",
+      "round",
+      "house"
+    ],
+    "pack": "medieval-village",
+    "licenseRef": "medieval-village",
+    "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/Wall_Plaster_Door_Round.gltf",
+    "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
+    "format": "gltf",
+    "modelFile": "model.gltf",
+    "sha256": "dab288d8142e3a74eb1e07a05a37639a4d6f742ade838c065c643627f9d076e4",
+    "fileSizeBytes": 25156907,
+    "triangleCount": 137,
+    "boundsMeters": {
+      "min": [
+        -1,
+        0,
+        -0.314
+      ],
+      "max": [
+        1,
+        3.1227,
+        0.0924
+      ]
+    },
+    "sizeMeters": [
+      2,
+      3.1227,
+      0.4065
+    ],
+    "animationNames": [],
+    "files": [
+      {
+        "path": "T_Plaster_BaseColor.png",
+        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/T_Plaster_BaseColor.png",
+        "sha256": "98547ca83888307e3ffa96384ce058b7622affe0a42add3b36d0b48618c5eda4",
+        "sizeBytes": 3316410
+      },
+      {
+        "path": "T_Plaster_Normal.png",
+        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/T_Plaster_Normal.png",
+        "sha256": "8b9617b561466cce00d5a0628eae7bef208dcf63445d72570e7f8e5057fed0d4",
+        "sizeBytes": 4607606
+      },
+      {
+        "path": "T_Plaster_ORM.png",
+        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/T_Plaster_ORM.png",
+        "sha256": "7be9d64a6154ba12bb7086e1d6774a7d5bbbc95775efb614f6ff40a4787fe0c7",
+        "sizeBytes": 2381579
+      },
+      {
+        "path": "T_RockTrim_BaseColor.png",
+        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/T_RockTrim_BaseColor.png",
+        "sha256": "aa571cd612091a8f4c95393f8f938bd6e5d47a8cdfd9c896b60a4b37903e2c7c",
+        "sizeBytes": 1908835
+      },
+      {
+        "path": "T_RockTrim_Normal.png",
+        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/T_RockTrim_Normal.png",
+        "sha256": "f93f82f7e69aa0bf1900f8ab3f252390f091b771f0b84a345c5fefb0f0155cd3",
+        "sizeBytes": 3925938
+      },
+      {
+        "path": "T_RockTrim_ORM.png",
+        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/T_RockTrim_ORM.png",
+        "sha256": "5287dd9a4e9fb7423af8d8440a8de8bdb8910f9f37ba148f619a6eddf58d5bc8",
+        "sizeBytes": 1625807
+      },
+      {
+        "path": "T_WoodTrim_BaseColor.png",
+        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/T_WoodTrim_BaseColor.png",
+        "sha256": "a59f410b07a9bc5f0664df3ba7a2c1e37acffc7979795911f3fc8730ab60e33e",
+        "sizeBytes": 2082310
+      },
+      {
+        "path": "T_WoodTrim_Normal.png",
+        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/T_WoodTrim_Normal.png",
+        "sha256": "5847623e4ed6c206e59f32d1718ee75dcb2b49a1d55ede7ef70a254739caf4a8",
+        "sizeBytes": 3596501
+      },
+      {
+        "path": "T_WoodTrim_Roughness.png",
+        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/T_WoodTrim_Roughness.png",
+        "sha256": "e888464fd4199d458d8cf39e00fa07d56f8a0bcb658aa03b4a7c95d466ceefa3",
+        "sizeBytes": 1697111
+      },
+      {
+        "path": "Wall_Plaster_Door_Round.bin",
+        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/Wall_Plaster_Door_Round.bin",
+        "sha256": "0b347db7975bcf39d97b7df77e884e2df8877b024f396b517d0a7cb6bf56332e",
+        "sizeBytes": 8864
+      },
+      {
+        "path": "model.gltf",
+        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/Wall_Plaster_Door_Round.gltf",
+        "sha256": "15514442b52ed9e4bea685faaf83c45ca68a227810d5cec5f66b0f311f5f6fc7",
+        "sizeBytes": 5946
+      }
+    ]
+  },
+  "medieval-village/wall-plaster-window-wide-flat": {
+    "id": "medieval-village/wall-plaster-window-wide-flat",
+    "name": "Wall Plaster Window Wide Flat",
+    "category": "building",
+    "style": "stylized",
+    "tags": [
+      "wall",
+      "window",
+      "house"
+    ],
+    "pack": "medieval-village",
+    "licenseRef": "medieval-village",
+    "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/Wall_Plaster_Window_Wide_Flat.gltf",
+    "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
+    "format": "gltf",
+    "modelFile": "model.gltf",
+    "sha256": "88000a4c0d53067c1a77f0c112f8eca1812b6923bab5c49d5bc011faa4120da3",
+    "fileSizeBytes": 25303497,
+    "triangleCount": 96,
+    "boundsMeters": {
+      "min": [
+        -1,
+        0,
+        -0.314
+      ],
+      "max": [
+        1,
+        3.1227,
+        0.0924
+      ]
+    },
+    "sizeMeters": [
+      2,
+      3.1227,
+      0.4065
+    ],
+    "animationNames": [],
+    "files": [
+      {
+        "path": "T_Brick_BaseColor.png",
+        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/T_Brick_BaseColor.png",
+        "sha256": "5515f57e61767838f53f4b9e25aa83b1382ad345ff6b446482718b5140c33813",
+        "sizeBytes": 2447169
+      },
+      {
+        "path": "T_Brick_Normal.png",
+        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/T_Brick_Normal.png",
+        "sha256": "6349f1fb3eed9985e6f969c1de04b9e92490020a12ba19a44b96ea808fb27c1a",
+        "sizeBytes": 4474267
+      },
+      {
+        "path": "T_Brick_Roughness.png",
+        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/T_Brick_Roughness.png",
+        "sha256": "981e7a4f8e3119749b2fb3d557e3d0ba0551e75a39b467cff0a3a948a9392716",
+        "sizeBytes": 689204
+      },
+      {
+        "path": "T_Plaster_BaseColor.png",
+        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/T_Plaster_BaseColor.png",
+        "sha256": "98547ca83888307e3ffa96384ce058b7622affe0a42add3b36d0b48618c5eda4",
+        "sizeBytes": 3316410
+      },
+      {
+        "path": "T_Plaster_Normal.png",
+        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/T_Plaster_Normal.png",
+        "sha256": "8b9617b561466cce00d5a0628eae7bef208dcf63445d72570e7f8e5057fed0d4",
+        "sizeBytes": 4607606
+      },
+      {
+        "path": "T_Plaster_ORM.png",
+        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/T_Plaster_ORM.png",
+        "sha256": "7be9d64a6154ba12bb7086e1d6774a7d5bbbc95775efb614f6ff40a4787fe0c7",
+        "sizeBytes": 2381579
+      },
+      {
+        "path": "T_WoodTrim_BaseColor.png",
+        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/T_WoodTrim_BaseColor.png",
+        "sha256": "a59f410b07a9bc5f0664df3ba7a2c1e37acffc7979795911f3fc8730ab60e33e",
+        "sizeBytes": 2082310
+      },
+      {
+        "path": "T_WoodTrim_Normal.png",
+        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/T_WoodTrim_Normal.png",
+        "sha256": "5847623e4ed6c206e59f32d1718ee75dcb2b49a1d55ede7ef70a254739caf4a8",
+        "sizeBytes": 3596501
+      },
+      {
+        "path": "T_WoodTrim_Roughness.png",
+        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/T_WoodTrim_Roughness.png",
+        "sha256": "e888464fd4199d458d8cf39e00fa07d56f8a0bcb658aa03b4a7c95d466ceefa3",
+        "sizeBytes": 1697111
+      },
+      {
+        "path": "Wall_Plaster_Window_Wide_Flat.bin",
+        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/Wall_Plaster_Window_Wide_Flat.bin",
+        "sha256": "45e3b1de7fac151e1192926c6156c6a8c16918d3fa5b0f85e2f56eb0026f0df6",
+        "sizeBytes": 5376
+      },
+      {
+        "path": "model.gltf",
+        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/Wall_Plaster_Window_Wide_Flat.gltf",
+        "sha256": "548aab2c01d593a744a9704511068e5485d84bee6f722c50e071cf866aa2ba62",
+        "sizeBytes": 5964
+      }
+    ]
+  },
+  "medieval-village/wall-uneven-brick-straight": {
+    "id": "medieval-village/wall-uneven-brick-straight",
+    "name": "Wall Uneven Brick Straight",
+    "category": "building",
+    "style": "stylized",
+    "tags": [
+      "wall",
+      "brick",
+      "modular"
+    ],
+    "pack": "medieval-village",
+    "licenseRef": "medieval-village",
+    "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/Wall_UnevenBrick_Straight.gltf",
+    "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
+    "format": "gltf",
+    "modelFile": "model.gltf",
+    "sha256": "5c028a93922292f63583fd71d643364af22493b6c3c4a21d3781357da861f85b",
+    "fileSizeBytes": 25747807,
+    "triangleCount": 56,
+    "boundsMeters": {
+      "min": [
+        -1,
+        0,
+        -0.314
+      ],
+      "max": [
+        1,
+        3.1227,
+        0.0924
+      ]
+    },
+    "sizeMeters": [
+      2,
+      3.1227,
+      0.4065
+    ],
+    "animationNames": [],
+    "files": [
+      {
+        "path": "T_Plaster_BaseColor.png",
+        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/T_Plaster_BaseColor.png",
+        "sha256": "98547ca83888307e3ffa96384ce058b7622affe0a42add3b36d0b48618c5eda4",
+        "sizeBytes": 3316410
+      },
+      {
+        "path": "T_Plaster_Normal.png",
+        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/T_Plaster_Normal.png",
+        "sha256": "8b9617b561466cce00d5a0628eae7bef208dcf63445d72570e7f8e5057fed0d4",
+        "sizeBytes": 4607606
+      },
+      {
+        "path": "T_Plaster_ORM.png",
+        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/T_Plaster_ORM.png",
+        "sha256": "7be9d64a6154ba12bb7086e1d6774a7d5bbbc95775efb614f6ff40a4787fe0c7",
+        "sizeBytes": 2381579
+      },
+      {
+        "path": "T_UnevenBrick_BaseColor.png",
+        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/T_UnevenBrick_BaseColor.png",
+        "sha256": "ee0f096df6110e943cd9739680b61bc0ffd6fe00db752c5c3797941057a95ebc",
+        "sizeBytes": 2945342
+      },
+      {
+        "path": "T_UnevenBrick_Normal.png",
+        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/T_UnevenBrick_Normal.png",
+        "sha256": "bbf623cc35720d67a02079b20b9a6d9641c3686952b288cda97dec41e4b8acad",
+        "sizeBytes": 3866626
+      },
+      {
+        "path": "T_UnevenBrick_Roughness.png",
+        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/T_UnevenBrick_Roughness.png",
+        "sha256": "da170cb92ac5479b93ca0c0002b783f1186a146e6e3124891ce7bfe6e1a8a942",
+        "sizeBytes": 1246162
+      },
+      {
+        "path": "T_WoodTrim_BaseColor.png",
+        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/T_WoodTrim_BaseColor.png",
+        "sha256": "a59f410b07a9bc5f0664df3ba7a2c1e37acffc7979795911f3fc8730ab60e33e",
+        "sizeBytes": 2082310
+      },
+      {
+        "path": "T_WoodTrim_Normal.png",
+        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/T_WoodTrim_Normal.png",
+        "sha256": "5847623e4ed6c206e59f32d1718ee75dcb2b49a1d55ede7ef70a254739caf4a8",
+        "sizeBytes": 3596501
+      },
+      {
+        "path": "T_WoodTrim_Roughness.png",
+        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/T_WoodTrim_Roughness.png",
+        "sha256": "e888464fd4199d458d8cf39e00fa07d56f8a0bcb658aa03b4a7c95d466ceefa3",
+        "sizeBytes": 1697111
+      },
+      {
+        "path": "Wall_UnevenBrick_Straight.bin",
+        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/Wall_UnevenBrick_Straight.bin",
+        "sha256": "4d3b14acd4c5e6fe450e13d930f6c9240f719ed22b959bb2e7674e731225f103",
+        "sizeBytes": 2768
+      },
+      {
+        "path": "model.gltf",
+        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/Wall_UnevenBrick_Straight.gltf",
+        "sha256": "3b004772bace43cc43bf76f3c75d47f68dce175510a26690468efe63bfc05f95",
+        "sizeBytes": 5392
+      }
+    ]
+  },
+  "medieval-village/door-2-round": {
+    "id": "medieval-village/door-2-round",
+    "name": "Door 2 Round",
+    "category": "prop",
+    "style": "stylized",
+    "tags": [
+      "door",
+      "round",
+      "wood"
+    ],
+    "pack": "medieval-village",
+    "licenseRef": "medieval-village",
+    "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/Door_2_Round.gltf",
+    "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
+    "format": "gltf",
+    "modelFile": "model.gltf",
+    "sha256": "1cd71ce33a3895870d2c1cd78222fa851afd9779a30aa5ff5a2fc5e8805f0da2",
+    "fileSizeBytes": 8405302,
+    "triangleCount": 6188,
+    "boundsMeters": {
+      "min": [
+        -0.0427,
+        0.0283,
+        -0.1337
+      ],
+      "max": [
+        1.0728,
+        2.3558,
+        0.1272
+      ]
+    },
+    "sizeMeters": [
+      1.1154,
+      2.3275,
+      0.2609
+    ],
+    "animationNames": [],
+    "files": [
+      {
+        "path": "Door_2_Round.bin",
+        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/Door_2_Round.bin",
+        "sha256": "16d70096f9dd338171d8ca9875d51006e7a0e57a697532792ebd9ec256fa89ec",
+        "sizeBytes": 210568
+      },
+      {
+        "path": "T_MetalOrnaments_BaseColor.png",
+        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/T_MetalOrnaments_BaseColor.png",
+        "sha256": "28603125908bb443ef7ac405d6bf2978dafdd348081c1dfd21630ac09862b668",
+        "sizeBytes": 725116
+      },
+      {
+        "path": "T_MetalOrnaments_Roughness.png",
+        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/T_MetalOrnaments_Roughness.png",
+        "sha256": "2de0135d6ffc3021e2550860107f531d0e64fdd0b46b3bf06f2f85e30b818874",
+        "sizeBytes": 89547
+      },
+      {
+        "path": "T_WoodTrim_BaseColor.png",
+        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/T_WoodTrim_BaseColor.png",
+        "sha256": "a59f410b07a9bc5f0664df3ba7a2c1e37acffc7979795911f3fc8730ab60e33e",
+        "sizeBytes": 2082310
+      },
+      {
+        "path": "T_WoodTrim_Normal.png",
+        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/T_WoodTrim_Normal.png",
+        "sha256": "5847623e4ed6c206e59f32d1718ee75dcb2b49a1d55ede7ef70a254739caf4a8",
+        "sizeBytes": 3596501
+      },
+      {
+        "path": "T_WoodTrim_Roughness.png",
+        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/T_WoodTrim_Roughness.png",
+        "sha256": "e888464fd4199d458d8cf39e00fa07d56f8a0bcb658aa03b4a7c95d466ceefa3",
+        "sizeBytes": 1697111
+      },
+      {
+        "path": "model.gltf",
+        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/Door_2_Round.gltf",
+        "sha256": "6f8ae926aabc02bba3d0b6bdaa283edfb61925d475c3eb5e1468cfba9bafc118",
+        "sizeBytes": 4149
+      }
+    ]
+  },
+  "medieval-village/door-1-round": {
+    "id": "medieval-village/door-1-round",
+    "name": "Door 1 Round",
+    "category": "prop",
+    "style": "stylized",
+    "tags": [
+      "door",
+      "round",
+      "wood"
+    ],
+    "pack": "medieval-village",
+    "licenseRef": "medieval-village",
+    "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/Door_1_Round.gltf",
+    "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
+    "format": "gltf",
+    "modelFile": "model.gltf",
+    "sha256": "1e97ffbc85d43e8ef10219842502a20fad78c3bea8d8ef554c459393df585679",
+    "fileSizeBytes": 7413523,
+    "triangleCount": 470,
+    "boundsMeters": {
+      "min": [
+        -0.0463,
+        0.0331,
+        -0.0576
+      ],
+      "max": [
+        1.0737,
+        2.3513,
+        0.0631
+      ]
+    },
+    "sizeMeters": [
+      1.12,
+      2.3182,
+      0.1207
+    ],
+    "animationNames": [],
+    "files": [
+      {
+        "path": "Door_1_Round.bin",
+        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/Door_1_Round.bin",
+        "sha256": "783db477a76115724668f8846695651725b955af6b5b23a503f834b206ebc958",
+        "sizeBytes": 33700
+      },
+      {
+        "path": "T_WoodTrim_BaseColor.png",
+        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/T_WoodTrim_BaseColor.png",
+        "sha256": "a59f410b07a9bc5f0664df3ba7a2c1e37acffc7979795911f3fc8730ab60e33e",
+        "sizeBytes": 2082310
+      },
+      {
+        "path": "T_WoodTrim_Normal.png",
+        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/T_WoodTrim_Normal.png",
+        "sha256": "5847623e4ed6c206e59f32d1718ee75dcb2b49a1d55ede7ef70a254739caf4a8",
+        "sizeBytes": 3596501
+      },
+      {
+        "path": "T_WoodTrim_Roughness.png",
+        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/T_WoodTrim_Roughness.png",
+        "sha256": "e888464fd4199d458d8cf39e00fa07d56f8a0bcb658aa03b4a7c95d466ceefa3",
+        "sizeBytes": 1697111
+      },
+      {
+        "path": "model.gltf",
+        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/Door_1_Round.gltf",
+        "sha256": "243fe5e3418e2459bcab858055d34e5441b60180a5efaadef440419e25cc27aa",
+        "sizeBytes": 3901
+      }
+    ]
+  },
+  "medieval-village/roof-round-tiles-4x4": {
+    "id": "medieval-village/roof-round-tiles-4x4",
+    "name": "Roof Round Tiles 4x4",
+    "category": "building",
+    "style": "stylized",
+    "tags": [
+      "roof",
+      "tiles",
+      "modular"
+    ],
+    "pack": "medieval-village",
+    "licenseRef": "medieval-village",
+    "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/Roof_RoundTiles_4x4.gltf",
+    "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
+    "format": "gltf",
+    "modelFile": "model.gltf",
+    "sha256": "a20029aadc39539d95637e26f37f510ef73d7a3e0abc7c1e48a0cc312fb51b70",
+    "fileSizeBytes": 17256498,
+    "triangleCount": 1996,
+    "boundsMeters": {
+      "min": [
+        -2.7565,
+        -0.5157,
+        -2.7399
+      ],
+      "max": [
+        2.7565,
+        3.7337,
+        2.8216
+      ]
+    },
+    "sizeMeters": [
+      5.5131,
+      4.2494,
+      5.5615
+    ],
+    "animationNames": [],
+    "files": [
+      {
+        "path": "Roof_RoundTiles_4x4.bin",
+        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/Roof_RoundTiles_4x4.bin",
+        "sha256": "414067398f08e15e7c5c2c56b648770d3d49427489f073b0078ffde81673af67",
+        "sizeBytes": 107176
+      },
+      {
+        "path": "T_RoundTiles_BaseColor.png",
+        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/T_RoundTiles_BaseColor.png",
+        "sha256": "acf388ebd1a97346e1e5b59091cfc609ed15b4f70b83a626089f12a82a2d9997",
+        "sizeBytes": 4352034
+      },
+      {
+        "path": "T_RoundTiles_Normal.png",
+        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/T_RoundTiles_Normal.png",
+        "sha256": "e8cf202fbc1ec36c3f5389a25ab9c99f015d49ae0ca963d0404614c3e1e8f687",
+        "sizeBytes": 3792369
+      },
+      {
+        "path": "T_RoundTiles_Roughness.png",
+        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/T_RoundTiles_Roughness.png",
+        "sha256": "02c5cdbb6768de6ac674a343265c020c5bd6ef70fd7ba555d9b9dc7445179366",
+        "sizeBytes": 1624660
+      },
+      {
+        "path": "T_WoodTrim_BaseColor.png",
+        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/T_WoodTrim_BaseColor.png",
+        "sha256": "a59f410b07a9bc5f0664df3ba7a2c1e37acffc7979795911f3fc8730ab60e33e",
+        "sizeBytes": 2082310
+      },
+      {
+        "path": "T_WoodTrim_Normal.png",
+        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/T_WoodTrim_Normal.png",
+        "sha256": "5847623e4ed6c206e59f32d1718ee75dcb2b49a1d55ede7ef70a254739caf4a8",
+        "sizeBytes": 3596501
+      },
+      {
+        "path": "T_WoodTrim_Roughness.png",
+        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/T_WoodTrim_Roughness.png",
+        "sha256": "e888464fd4199d458d8cf39e00fa07d56f8a0bcb658aa03b4a7c95d466ceefa3",
+        "sizeBytes": 1697111
+      },
+      {
+        "path": "model.gltf",
+        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/Roof_RoundTiles_4x4.gltf",
+        "sha256": "c6a7ce0649b897a7746929b44c448f4343f55ccd969ca1e4462f2f18b61676e4",
+        "sizeBytes": 4337
+      }
+    ]
+  },
+  "medieval-village/roof-dormer-round-tile": {
+    "id": "medieval-village/roof-dormer-round-tile",
+    "name": "Roof Dormer Round Tile",
+    "category": "building",
+    "style": "stylized",
+    "tags": [
+      "roof",
+      "dormer",
+      "tiles"
+    ],
+    "pack": "medieval-village",
+    "licenseRef": "medieval-village",
+    "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/Roof_Dormer_RoundTile.gltf",
+    "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
+    "format": "gltf",
+    "modelFile": "model.gltf",
+    "sha256": "9351432a7fc95fed9a26abbc0102776ba0e82b3f9e0e8d7590bdeb957991b544",
+    "fileSizeBytes": 27519366,
+    "triangleCount": 904,
+    "boundsMeters": {
+      "min": [
+        -0.0663,
+        0.0297,
+        -1.2195
+      ],
+      "max": [
+        1.9001,
+        2.7028,
+        1.2196
+      ]
+    },
+    "sizeMeters": [
+      1.9664,
+      2.6731,
+      2.4392
+    ],
+    "animationNames": [],
+    "files": [
+      {
+        "path": "Roof_Dormer_RoundTile.bin",
+        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/Roof_Dormer_RoundTile.bin",
+        "sha256": "0872bb87dde47c9ef7b240bbc7ac328d63626bfe6ad375675ff0fb86b964afb9",
+        "sizeBytes": 61104
+      },
+      {
+        "path": "T_Plaster_BaseColor.png",
+        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/T_Plaster_BaseColor.png",
+        "sha256": "98547ca83888307e3ffa96384ce058b7622affe0a42add3b36d0b48618c5eda4",
+        "sizeBytes": 3316410
+      },
+      {
+        "path": "T_Plaster_Normal.png",
+        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/T_Plaster_Normal.png",
+        "sha256": "8b9617b561466cce00d5a0628eae7bef208dcf63445d72570e7f8e5057fed0d4",
+        "sizeBytes": 4607606
+      },
+      {
+        "path": "T_Plaster_ORM.png",
+        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/T_Plaster_ORM.png",
+        "sha256": "7be9d64a6154ba12bb7086e1d6774a7d5bbbc95775efb614f6ff40a4787fe0c7",
+        "sizeBytes": 2381579
+      },
+      {
+        "path": "T_RoundTiles_BaseColor.png",
+        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/T_RoundTiles_BaseColor.png",
+        "sha256": "acf388ebd1a97346e1e5b59091cfc609ed15b4f70b83a626089f12a82a2d9997",
+        "sizeBytes": 4352034
+      },
+      {
+        "path": "T_RoundTiles_Normal.png",
+        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/T_RoundTiles_Normal.png",
+        "sha256": "e8cf202fbc1ec36c3f5389a25ab9c99f015d49ae0ca963d0404614c3e1e8f687",
+        "sizeBytes": 3792369
+      },
+      {
+        "path": "T_RoundTiles_Roughness.png",
+        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/T_RoundTiles_Roughness.png",
+        "sha256": "02c5cdbb6768de6ac674a343265c020c5bd6ef70fd7ba555d9b9dc7445179366",
+        "sizeBytes": 1624660
+      },
+      {
+        "path": "T_WoodTrim_BaseColor.png",
+        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/T_WoodTrim_BaseColor.png",
+        "sha256": "a59f410b07a9bc5f0664df3ba7a2c1e37acffc7979795911f3fc8730ab60e33e",
+        "sizeBytes": 2082310
+      },
+      {
+        "path": "T_WoodTrim_Normal.png",
+        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/T_WoodTrim_Normal.png",
+        "sha256": "5847623e4ed6c206e59f32d1718ee75dcb2b49a1d55ede7ef70a254739caf4a8",
+        "sizeBytes": 3596501
+      },
+      {
+        "path": "T_WoodTrim_Roughness.png",
+        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/T_WoodTrim_Roughness.png",
+        "sha256": "e888464fd4199d458d8cf39e00fa07d56f8a0bcb658aa03b4a7c95d466ceefa3",
+        "sizeBytes": 1697111
+      },
+      {
+        "path": "model.gltf",
+        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/Roof_Dormer_RoundTile.gltf",
+        "sha256": "c204215f437c2b231aadb287c45392125afc71e8e4bf80fcefdd31de00223483",
+        "sizeBytes": 7682
+      }
+    ]
+  },
+  "medieval-village/roof-front-brick4": {
+    "id": "medieval-village/roof-front-brick4",
+    "name": "Roof Front Brick4",
+    "category": "building",
+    "style": "stylized",
+    "tags": [
+      "roof",
+      "gable",
+      "brick"
+    ],
+    "pack": "medieval-village",
+    "licenseRef": "medieval-village",
+    "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/Roof_Front_Brick4.gltf",
+    "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
+    "format": "gltf",
+    "modelFile": "model.gltf",
+    "sha256": "81c11af60b7a3a39250e12f67bfdebcd6aee785494d5bd710a8ea00152f901df",
+    "fileSizeBytes": 17698673,
+    "triangleCount": 252,
+    "boundsMeters": {
+      "min": [
+        -2.1838,
+        -0.1318,
+        -0.335
+      ],
+      "max": [
+        2.216,
+        2.9367,
+        0.7941
+      ]
+    },
+    "sizeMeters": [
+      4.3998,
+      3.0685,
+      1.1291
+    ],
+    "animationNames": [],
+    "files": [
+      {
+        "path": "Roof_Front_Brick4.bin",
+        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/Roof_Front_Brick4.bin",
+        "sha256": "749472d85fbbe9996b20162c8d58dbb49b7271a7d865b3856e761d0a288cc8e5",
+        "sizeBytes": 13288
+      },
+      {
+        "path": "T_Plaster_BaseColor.png",
+        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/T_Plaster_BaseColor.png",
+        "sha256": "98547ca83888307e3ffa96384ce058b7622affe0a42add3b36d0b48618c5eda4",
+        "sizeBytes": 3316410
+      },
+      {
+        "path": "T_Plaster_Normal.png",
+        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/T_Plaster_Normal.png",
+        "sha256": "8b9617b561466cce00d5a0628eae7bef208dcf63445d72570e7f8e5057fed0d4",
+        "sizeBytes": 4607606
+      },
+      {
+        "path": "T_Plaster_ORM.png",
+        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/T_Plaster_ORM.png",
+        "sha256": "7be9d64a6154ba12bb7086e1d6774a7d5bbbc95775efb614f6ff40a4787fe0c7",
+        "sizeBytes": 2381579
+      },
+      {
+        "path": "T_WoodTrim_BaseColor.png",
+        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/T_WoodTrim_BaseColor.png",
+        "sha256": "a59f410b07a9bc5f0664df3ba7a2c1e37acffc7979795911f3fc8730ab60e33e",
+        "sizeBytes": 2082310
+      },
+      {
+        "path": "T_WoodTrim_Normal.png",
+        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/T_WoodTrim_Normal.png",
+        "sha256": "5847623e4ed6c206e59f32d1718ee75dcb2b49a1d55ede7ef70a254739caf4a8",
+        "sizeBytes": 3596501
+      },
+      {
+        "path": "T_WoodTrim_Roughness.png",
+        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/T_WoodTrim_Roughness.png",
+        "sha256": "e888464fd4199d458d8cf39e00fa07d56f8a0bcb658aa03b4a7c95d466ceefa3",
+        "sizeBytes": 1697111
+      },
+      {
+        "path": "model.gltf",
+        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/Roof_Front_Brick4.gltf",
+        "sha256": "a231d35e4929f087526a6126a25a2732efa3799be6119d55107c241ca124564f",
+        "sizeBytes": 3868
+      }
+    ]
+  },
+  "medieval-village/stairs-exterior-straight": {
+    "id": "medieval-village/stairs-exterior-straight",
+    "name": "Stairs Exterior Straight",
+    "category": "building",
+    "style": "stylized",
+    "tags": [
+      "stairs",
+      "exterior"
+    ],
+    "pack": "medieval-village",
+    "licenseRef": "medieval-village",
+    "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/Stairs_Exterior_Straight.gltf",
+    "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
+    "format": "gltf",
+    "modelFile": "model.gltf",
+    "sha256": "35cb930e5e8490c9189680bf9ea1641e74d9c82506eb9421c970725a31616b8e",
+    "fileSizeBytes": 15079188,
+    "triangleCount": 62,
+    "boundsMeters": {
+      "min": [
+        -1,
+        -0.2037,
+        -1.0772
+      ],
+      "max": [
+        1,
+        1,
+        1.0007
+      ]
+    },
+    "sizeMeters": [
+      2,
+      1.2037,
+      2.0779
+    ],
+    "animationNames": [],
+    "files": [
+      {
+        "path": "Stairs_Exterior_Straight.bin",
+        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/Stairs_Exterior_Straight.bin",
+        "sha256": "2b09708cd0334b8dfcdf66d6121aa1196ef192e7ac40cf56250b99c69f50988a",
+        "sizeBytes": 4148
+      },
+      {
+        "path": "T_Brick_BaseColor.png",
+        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/T_Brick_BaseColor.png",
+        "sha256": "5515f57e61767838f53f4b9e25aa83b1382ad345ff6b446482718b5140c33813",
+        "sizeBytes": 2447169
+      },
+      {
+        "path": "T_Brick_Normal.png",
+        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/T_Brick_Normal.png",
+        "sha256": "6349f1fb3eed9985e6f969c1de04b9e92490020a12ba19a44b96ea808fb27c1a",
+        "sizeBytes": 4474267
+      },
+      {
+        "path": "T_Brick_Roughness.png",
+        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/T_Brick_Roughness.png",
+        "sha256": "981e7a4f8e3119749b2fb3d557e3d0ba0551e75a39b467cff0a3a948a9392716",
+        "sizeBytes": 689204
+      },
+      {
+        "path": "T_RockTrim_BaseColor.png",
+        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/T_RockTrim_BaseColor.png",
+        "sha256": "aa571cd612091a8f4c95393f8f938bd6e5d47a8cdfd9c896b60a4b37903e2c7c",
+        "sizeBytes": 1908835
+      },
+      {
+        "path": "T_RockTrim_Normal.png",
+        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/T_RockTrim_Normal.png",
+        "sha256": "f93f82f7e69aa0bf1900f8ab3f252390f091b771f0b84a345c5fefb0f0155cd3",
+        "sizeBytes": 3925938
+      },
+      {
+        "path": "T_RockTrim_ORM.png",
+        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/T_RockTrim_ORM.png",
+        "sha256": "5287dd9a4e9fb7423af8d8440a8de8bdb8910f9f37ba148f619a6eddf58d5bc8",
+        "sizeBytes": 1625807
+      },
+      {
+        "path": "model.gltf",
+        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/Stairs_Exterior_Straight.gltf",
+        "sha256": "6fc0e396d3441eb06d451690bb50244b047f8d73e9d1ff61c429fb5c46e9e3c7",
+        "sizeBytes": 3820
+      }
+    ]
+  },
+  "medieval-village/stairs-exterior-platform": {
+    "id": "medieval-village/stairs-exterior-platform",
+    "name": "Stairs Exterior Platform",
+    "category": "building",
+    "style": "stylized",
+    "tags": [
+      "stairs",
+      "platform"
+    ],
+    "pack": "medieval-village",
+    "licenseRef": "medieval-village",
+    "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/Stairs_Exterior_Platform.gltf",
+    "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
+    "format": "gltf",
+    "modelFile": "model.gltf",
+    "sha256": "8a1053a49b520ace91aaf72cb7e9b555b0343a537a759bdf2874eb82d6afcbab",
+    "fileSizeBytes": 15077220,
+    "triangleCount": 32,
+    "boundsMeters": {
+      "min": [
+        -1,
+        0,
+        -1.0007
+      ],
+      "max": [
+        1,
+        1,
+        1.0007
+      ]
+    },
+    "sizeMeters": [
+      2,
+      1,
+      2.0013
+    ],
+    "animationNames": [],
+    "files": [
+      {
+        "path": "Stairs_Exterior_Platform.bin",
+        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/Stairs_Exterior_Platform.bin",
+        "sha256": "13c119f96bec9fa597008b1b267734f69b50c9356eef9297954f9ae78c299903",
+        "sizeBytes": 2208
+      },
+      {
+        "path": "T_Brick_BaseColor.png",
+        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/T_Brick_BaseColor.png",
+        "sha256": "5515f57e61767838f53f4b9e25aa83b1382ad345ff6b446482718b5140c33813",
+        "sizeBytes": 2447169
+      },
+      {
+        "path": "T_Brick_Normal.png",
+        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/T_Brick_Normal.png",
+        "sha256": "6349f1fb3eed9985e6f969c1de04b9e92490020a12ba19a44b96ea808fb27c1a",
+        "sizeBytes": 4474267
+      },
+      {
+        "path": "T_Brick_Roughness.png",
+        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/T_Brick_Roughness.png",
+        "sha256": "981e7a4f8e3119749b2fb3d557e3d0ba0551e75a39b467cff0a3a948a9392716",
+        "sizeBytes": 689204
+      },
+      {
+        "path": "T_RockTrim_BaseColor.png",
+        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/T_RockTrim_BaseColor.png",
+        "sha256": "aa571cd612091a8f4c95393f8f938bd6e5d47a8cdfd9c896b60a4b37903e2c7c",
+        "sizeBytes": 1908835
+      },
+      {
+        "path": "T_RockTrim_Normal.png",
+        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/T_RockTrim_Normal.png",
+        "sha256": "f93f82f7e69aa0bf1900f8ab3f252390f091b771f0b84a345c5fefb0f0155cd3",
+        "sizeBytes": 3925938
+      },
+      {
+        "path": "T_RockTrim_ORM.png",
+        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/T_RockTrim_ORM.png",
+        "sha256": "5287dd9a4e9fb7423af8d8440a8de8bdb8910f9f37ba148f619a6eddf58d5bc8",
+        "sizeBytes": 1625807
+      },
+      {
+        "path": "model.gltf",
+        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/Stairs_Exterior_Platform.gltf",
+        "sha256": "6793dfacd6cd556d22b6d698aa47acab9490b51209eff743092518eae579715f",
+        "sizeBytes": 3792
+      }
+    ]
+  },
+  "medieval-village/prop-wagon": {
+    "id": "medieval-village/prop-wagon",
+    "name": "Prop Wagon",
+    "category": "vehicle",
+    "style": "stylized",
+    "tags": [
+      "wagon",
+      "cart",
+      "wood"
+    ],
+    "pack": "medieval-village",
+    "licenseRef": "medieval-village",
+    "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/Prop_Wagon.gltf",
+    "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
+    "format": "gltf",
+    "modelFile": "model.gltf",
+    "sha256": "89f019b0bf2e4a0858aa0115c63715eee2789c66e6600dd40c1b8aea0587549e",
+    "fileSizeBytes": 7481616,
+    "triangleCount": 1672,
+    "boundsMeters": {
+      "min": [
+        -0.9794,
+        0.0031,
+        -3.1504
+      ],
+      "max": [
+        0.972,
+        1.5323,
+        0.8736
+      ]
+    },
+    "sizeMeters": [
+      1.9514,
+      1.5292,
+      4.024
+    ],
+    "animationNames": [],
+    "files": [
+      {
+        "path": "Prop_Wagon.bin",
+        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/Prop_Wagon.bin",
+        "sha256": "2b5e35c01572b1447bdd3dcf4246fefe5aa5415d4685451b4747b80048d8f544",
+        "sizeBytes": 103272
+      },
+      {
+        "path": "T_WoodTrim_BaseColor.png",
+        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/T_WoodTrim_BaseColor.png",
+        "sha256": "a59f410b07a9bc5f0664df3ba7a2c1e37acffc7979795911f3fc8730ab60e33e",
+        "sizeBytes": 2082310
+      },
+      {
+        "path": "T_WoodTrim_Normal.png",
+        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/T_WoodTrim_Normal.png",
+        "sha256": "5847623e4ed6c206e59f32d1718ee75dcb2b49a1d55ede7ef70a254739caf4a8",
+        "sizeBytes": 3596501
+      },
+      {
+        "path": "T_WoodTrim_Roughness.png",
+        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/T_WoodTrim_Roughness.png",
+        "sha256": "e888464fd4199d458d8cf39e00fa07d56f8a0bcb658aa03b4a7c95d466ceefa3",
+        "sizeBytes": 1697111
+      },
+      {
+        "path": "model.gltf",
+        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/Prop_Wagon.gltf",
+        "sha256": "f81bf401710cd59f1325a5cdb36d335c2e5277c8416d79eefffdc646ec3fae83",
+        "sizeBytes": 2422
+      }
+    ]
+  },
+  "medieval-village/prop-crate": {
+    "id": "medieval-village/prop-crate",
+    "name": "Prop Crate",
+    "category": "prop",
+    "style": "stylized",
+    "tags": [
+      "crate",
+      "wood",
+      "market"
+    ],
+    "pack": "medieval-village",
+    "licenseRef": "medieval-village",
+    "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/Prop_Crate.gltf",
+    "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
+    "format": "gltf",
+    "modelFile": "model.gltf",
+    "sha256": "70b4ea57311754a120a3aedcd9cfbae96b306af74e3cbaefbab0852ef4b632a4",
+    "fileSizeBytes": 7394233,
+    "triangleCount": 230,
+    "boundsMeters": {
+      "min": [
+        -0.5418,
+        0.0034,
+        -0.5418
+      ],
+      "max": [
+        0.5418,
+        1.0629,
+        0.5418
+      ]
+    },
+    "sizeMeters": [
+      1.0836,
+      1.0596,
+      1.0836
+    ],
+    "animationNames": [],
+    "files": [
+      {
+        "path": "Prop_Crate.bin",
+        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/Prop_Crate.bin",
+        "sha256": "b7dbddf64868c84abd62515caac55ac1a9cd70d897d9bf8a6b9b7191210365c4",
+        "sizeBytes": 16100
+      },
+      {
+        "path": "T_WoodTrim_BaseColor.png",
+        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/T_WoodTrim_BaseColor.png",
+        "sha256": "a59f410b07a9bc5f0664df3ba7a2c1e37acffc7979795911f3fc8730ab60e33e",
+        "sizeBytes": 2082310
+      },
+      {
+        "path": "T_WoodTrim_Normal.png",
+        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/T_WoodTrim_Normal.png",
+        "sha256": "5847623e4ed6c206e59f32d1718ee75dcb2b49a1d55ede7ef70a254739caf4a8",
+        "sizeBytes": 3596501
+      },
+      {
+        "path": "T_WoodTrim_Roughness.png",
+        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/T_WoodTrim_Roughness.png",
+        "sha256": "e888464fd4199d458d8cf39e00fa07d56f8a0bcb658aa03b4a7c95d466ceefa3",
+        "sizeBytes": 1697111
+      },
+      {
+        "path": "model.gltf",
+        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/Prop_Crate.gltf",
+        "sha256": "fb1d2ae668cc2761f9177110424e0c5c80a6698ef44f9cac642cb4a766d37883",
+        "sizeBytes": 2211
+      }
+    ]
+  },
+  "medieval-village/prop-wooden-fence-single": {
+    "id": "medieval-village/prop-wooden-fence-single",
+    "name": "Prop Wooden Fence Single",
+    "category": "prop",
+    "style": "stylized",
+    "tags": [
+      "fence",
+      "wood",
+      "barrier"
+    ],
+    "pack": "medieval-village",
+    "licenseRef": "medieval-village",
+    "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/Prop_WoodenFence_Single.gltf",
+    "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
+    "format": "gltf",
+    "modelFile": "model.gltf",
+    "sha256": "2e2b9a168ab3c7b475b9879907c44cdfccc661d61c1ec0def16f64c05aede71e",
+    "fileSizeBytes": 7380952,
+    "triangleCount": 40,
+    "boundsMeters": {
+      "min": [
+        -1.0315,
+        -0.0283,
+        -0.0599
+      ],
+      "max": [
+        1.0326,
+        0.8099,
+        0.0599
+      ]
+    },
+    "sizeMeters": [
+      2.0641,
+      0.8381,
+      0.1198
+    ],
+    "animationNames": [],
+    "files": [
+      {
+        "path": "Prop_WoodenFence_Single.bin",
+        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/Prop_WoodenFence_Single.bin",
+        "sha256": "aac37141af8f33e762b330486fd1cbd1c12a96b2978f491be4a58e24f1fe9ec1",
+        "sizeBytes": 2800
+      },
+      {
+        "path": "T_WoodTrim_BaseColor.png",
+        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/T_WoodTrim_BaseColor.png",
+        "sha256": "a59f410b07a9bc5f0664df3ba7a2c1e37acffc7979795911f3fc8730ab60e33e",
+        "sizeBytes": 2082310
+      },
+      {
+        "path": "T_WoodTrim_Normal.png",
+        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/T_WoodTrim_Normal.png",
+        "sha256": "5847623e4ed6c206e59f32d1718ee75dcb2b49a1d55ede7ef70a254739caf4a8",
+        "sizeBytes": 3596501
+      },
+      {
+        "path": "T_WoodTrim_Roughness.png",
+        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/T_WoodTrim_Roughness.png",
+        "sha256": "e888464fd4199d458d8cf39e00fa07d56f8a0bcb658aa03b4a7c95d466ceefa3",
+        "sizeBytes": 1697111
+      },
+      {
+        "path": "model.gltf",
+        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/Prop_WoodenFence_Single.gltf",
+        "sha256": "c9f787c03c62dd94268da84bf3e4dacf554b2a5a9beee38314e37ff5d929c407",
+        "sizeBytes": 2230
+      }
+    ]
+  },
+  "medieval-village/prop-chimney": {
+    "id": "medieval-village/prop-chimney",
+    "name": "Prop Chimney",
+    "category": "prop",
+    "style": "stylized",
+    "tags": [
+      "chimney",
+      "roof",
+      "brick"
+    ],
+    "pack": "medieval-village",
+    "licenseRef": "medieval-village",
+    "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/Prop_Chimney.gltf",
+    "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
+    "format": "gltf",
+    "modelFile": "model.gltf",
+    "sha256": "1b7659633b5e809a2950ae959bb4089eb2cf9981985f14171efed9e123d15b85",
+    "fileSizeBytes": 15095539,
+    "triangleCount": 618,
+    "boundsMeters": {
+      "min": [
+        -0.5,
+        0,
+        -0.5
+      ],
+      "max": [
+        0.4458,
+        3.1779,
+        0.5
+      ]
+    },
+    "sizeMeters": [
+      0.9458,
+      3.1779,
+      1
+    ],
+    "animationNames": [],
+    "files": [
+      {
+        "path": "Prop_Chimney.bin",
+        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/Prop_Chimney.bin",
+        "sha256": "d8fb86bae7360511b362240c22431c6a463a38a3519059e0abf7fc343ef920f9",
+        "sizeBytes": 20476
+      },
+      {
+        "path": "T_Brick_BaseColor.png",
+        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/T_Brick_BaseColor.png",
+        "sha256": "5515f57e61767838f53f4b9e25aa83b1382ad345ff6b446482718b5140c33813",
+        "sizeBytes": 2447169
+      },
+      {
+        "path": "T_Brick_Normal.png",
+        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/T_Brick_Normal.png",
+        "sha256": "6349f1fb3eed9985e6f969c1de04b9e92490020a12ba19a44b96ea808fb27c1a",
+        "sizeBytes": 4474267
+      },
+      {
+        "path": "T_Brick_Roughness.png",
+        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/T_Brick_Roughness.png",
+        "sha256": "981e7a4f8e3119749b2fb3d557e3d0ba0551e75a39b467cff0a3a948a9392716",
+        "sizeBytes": 689204
+      },
+      {
+        "path": "T_RockTrim_BaseColor.png",
+        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/T_RockTrim_BaseColor.png",
+        "sha256": "aa571cd612091a8f4c95393f8f938bd6e5d47a8cdfd9c896b60a4b37903e2c7c",
+        "sizeBytes": 1908835
+      },
+      {
+        "path": "T_RockTrim_Normal.png",
+        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/T_RockTrim_Normal.png",
+        "sha256": "f93f82f7e69aa0bf1900f8ab3f252390f091b771f0b84a345c5fefb0f0155cd3",
+        "sizeBytes": 3925938
+      },
+      {
+        "path": "T_RockTrim_ORM.png",
+        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/T_RockTrim_ORM.png",
+        "sha256": "5287dd9a4e9fb7423af8d8440a8de8bdb8910f9f37ba148f619a6eddf58d5bc8",
+        "sizeBytes": 1625807
+      },
+      {
+        "path": "model.gltf",
+        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/Prop_Chimney.gltf",
+        "sha256": "eeda2bd328baa49ce2260b2df1f0280db4ebc3752fa784371b2da5752697c3ba",
+        "sizeBytes": 3843
+      }
+    ]
+  },
+  "stylized-nature/bush-common": {
+    "id": "stylized-nature/bush-common",
+    "name": "Bush Common",
+    "category": "nature",
+    "style": "stylized",
+    "tags": [
+      "bush",
+      "greenery"
+    ],
+    "pack": "stylized-nature",
+    "licenseRef": "stylized-nature",
+    "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Bush_Common.gltf",
+    "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
+    "format": "gltf",
+    "modelFile": "model.gltf",
+    "sha256": "ab0c17f0d2f836f695ea97d4e9afb7f12677ae15c8c5b13bade4849912df913f",
+    "fileSizeBytes": 164254,
+    "triangleCount": 900,
+    "boundsMeters": {
+      "min": [
+        -0.9235,
+        -0.2347,
+        -0.9744
+      ],
+      "max": [
+        0.9914,
+        1.3471,
+        0.9908
+      ]
+    },
+    "sizeMeters": [
+      1.9148,
+      1.5818,
+      1.9651
+    ],
+    "animationNames": [],
+    "files": [
+      {
+        "path": "Bush_Common.bin",
+        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Bush_Common.bin",
+        "sha256": "a5e1a773c8ba78fd9c05a8b342131eba4879302a8fddd2c5186cab9ee1ef4966",
+        "sizeBytes": 91800
+      },
+      {
+        "path": "Leaves_TwistedTree_C.png",
+        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Leaves_TwistedTree_C.png",
+        "sha256": "0e459b56b14c0e81b1b7cf3d1e8c6f0bb71790eb6c46bb02a76a922d8df646ea",
+        "sizeBytes": 70353
+      },
+      {
+        "path": "model.gltf",
+        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Bush_Common.gltf",
+        "sha256": "77811fca92610cb254713d3d49d5029ab6cf13050c3afb61aa942786a7b2ca90",
+        "sizeBytes": 2101
+      }
+    ]
+  },
+  "stylized-nature/bush-common-flowers": {
+    "id": "stylized-nature/bush-common-flowers",
+    "name": "Bush Common Flowers",
+    "category": "nature",
+    "style": "stylized",
+    "tags": [
+      "bush",
+      "flowers",
+      "greenery"
+    ],
+    "pack": "stylized-nature",
+    "licenseRef": "stylized-nature",
+    "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Bush_Common_Flowers.gltf",
+    "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
+    "format": "gltf",
+    "modelFile": "model.gltf",
+    "sha256": "7c0a2935389f411f4822cdae4e599f2f3c12341c7195008a13464322895262b3",
+    "fileSizeBytes": 735987,
+    "triangleCount": 1368,
+    "boundsMeters": {
+      "min": [
+        -0.9235,
+        -0.2347,
+        -0.9744
+      ],
+      "max": [
+        0.9914,
+        1.3471,
+        0.9908
+      ]
+    },
+    "sizeMeters": [
+      1.9148,
+      1.5818,
+      1.9651
+    ],
+    "animationNames": [],
+    "files": [
+      {
+        "path": "Bush_Common_Flowers.bin",
+        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Bush_Common_Flowers.bin",
+        "sha256": "15f56a013afe0eecaded0eb97fd8f323305af11e1f0f7bb9b68472ec4cdc20d5",
+        "sizeBytes": 128928
+      },
+      {
+        "path": "Flowers.png",
+        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Flowers.png",
+        "sha256": "5c531f2329c241c625aafd6cb769de29f33b480ef2a16491c2489f3c68e62a6a",
+        "sizeBytes": 444609
+      },
+      {
+        "path": "Leaves_NormalTree_C.png",
+        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Leaves_NormalTree_C.png",
+        "sha256": "998612bdf0b76a22f5f54d65cd7a457815d2842d89653fa4348a4ebb42933ad3",
+        "sizeBytes": 158796
+      },
+      {
+        "path": "model.gltf",
+        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Bush_Common_Flowers.gltf",
+        "sha256": "08768c680e3abeafd25858c9d3f369bcb7eed014661d3b6825a397f2a6a3deea",
+        "sizeBytes": 3654
+      }
+    ]
+  },
+  "stylized-nature/common-tree-1": {
+    "id": "stylized-nature/common-tree-1",
+    "name": "Common Tree 1",
+    "category": "nature",
+    "style": "stylized",
+    "tags": [
+      "tree",
+      "deciduous"
+    ],
+    "pack": "stylized-nature",
+    "licenseRef": "stylized-nature",
+    "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/CommonTree_1.gltf",
+    "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
+    "format": "gltf",
+    "modelFile": "model.gltf",
+    "sha256": "5bd7d36b769f85b9d3fd45f3bf40be8222cc0183ea3d81ce0ba6193eb9ce9b79",
+    "fileSizeBytes": 8933525,
+    "triangleCount": 6265,
+    "boundsMeters": {
+      "min": [
+        -2.1945,
+        -0.2428,
+        -2.2245
+      ],
+      "max": [
+        2.117,
+        7.022,
+        2.3532
+      ]
+    },
+    "sizeMeters": [
+      4.3114,
+      7.2648,
+      4.5777
+    ],
+    "animationNames": [],
+    "files": [
+      {
+        "path": "Bark_NormalTree.png",
+        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Bark_NormalTree.png",
+        "sha256": "f36e94fdd73255347325b998e02a0b2575fdf714b0315bfe5e8ff34bc8e13603",
+        "sizeBytes": 3894788
+      },
+      {
+        "path": "Bark_NormalTree_Normal.png",
+        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Bark_NormalTree_Normal.png",
+        "sha256": "852f6155404b8c39e100e41e26970e02a6a5c81b482d3726618dab28e3ad03a2",
+        "sizeBytes": 4384496
+      },
+      {
+        "path": "CommonTree_1.bin",
+        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/CommonTree_1.bin",
+        "sha256": "9dd689e84e1aa2f5b08db8def591254d582783c73737af54ba0d89b3e549c3ae",
+        "sizeBytes": 491576
+      },
+      {
+        "path": "Leaves_NormalTree_C.png",
+        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Leaves_NormalTree_C.png",
+        "sha256": "998612bdf0b76a22f5f54d65cd7a457815d2842d89653fa4348a4ebb42933ad3",
+        "sizeBytes": 158796
+      },
+      {
+        "path": "model.gltf",
+        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/CommonTree_1.gltf",
+        "sha256": "b51cdea6545edb51d102dd6c27caafe62aa75e3c328ac8f9039f4e7bfd690bfa",
+        "sizeBytes": 3869
+      }
+    ]
+  },
+  "stylized-nature/common-tree-2": {
+    "id": "stylized-nature/common-tree-2",
+    "name": "Common Tree 2",
+    "category": "nature",
+    "style": "stylized",
+    "tags": [
+      "tree",
+      "deciduous"
+    ],
+    "pack": "stylized-nature",
+    "licenseRef": "stylized-nature",
+    "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/CommonTree_2.gltf",
+    "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
+    "format": "gltf",
+    "modelFile": "model.gltf",
+    "sha256": "aa55832b23f16d54b266f86142805d31debb723717f6b76bed798a95bcaeace3",
+    "fileSizeBytes": 8864970,
+    "triangleCount": 5648,
+    "boundsMeters": {
+      "min": [
+        -2.223,
+        -0.2428,
+        -1.8515
+      ],
+      "max": [
+        2.2413,
+        7.4002,
+        2.4244
+      ]
+    },
+    "sizeMeters": [
+      4.4643,
+      7.643,
+      4.2759
+    ],
+    "animationNames": [],
+    "files": [
+      {
+        "path": "Bark_NormalTree.png",
+        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Bark_NormalTree.png",
+        "sha256": "f36e94fdd73255347325b998e02a0b2575fdf714b0315bfe5e8ff34bc8e13603",
+        "sizeBytes": 3894788
+      },
+      {
+        "path": "Bark_NormalTree_Normal.png",
+        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Bark_NormalTree_Normal.png",
+        "sha256": "852f6155404b8c39e100e41e26970e02a6a5c81b482d3726618dab28e3ad03a2",
+        "sizeBytes": 4384496
+      },
+      {
+        "path": "CommonTree_2.bin",
+        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/CommonTree_2.bin",
+        "sha256": "a273d69de31a675a9d7e3eb3c43f804aef2d1b031692111b9e76eb3b0b686d0c",
+        "sizeBytes": 423024
+      },
+      {
+        "path": "Leaves_NormalTree_C.png",
+        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Leaves_NormalTree_C.png",
+        "sha256": "998612bdf0b76a22f5f54d65cd7a457815d2842d89653fa4348a4ebb42933ad3",
+        "sizeBytes": 158796
+      },
+      {
+        "path": "model.gltf",
+        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/CommonTree_2.gltf",
+        "sha256": "67160975f0ac991b4a2ffb2add4ab4037b5e9c1bef9f66dac5235fcf0ba9bd52",
+        "sizeBytes": 3866
+      }
+    ]
+  },
+  "stylized-nature/common-tree-3": {
+    "id": "stylized-nature/common-tree-3",
+    "name": "Common Tree 3",
+    "category": "nature",
+    "style": "stylized",
+    "tags": [
+      "tree",
+      "deciduous"
+    ],
+    "pack": "stylized-nature",
+    "licenseRef": "stylized-nature",
+    "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/CommonTree_3.gltf",
+    "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
+    "format": "gltf",
+    "modelFile": "model.gltf",
+    "sha256": "42cf852423f822d8e6690203c214ec52289c4a43a4cbd227211371e7cee0b04b",
+    "fileSizeBytes": 8738928,
+    "triangleCount": 3505,
+    "boundsMeters": {
+      "min": [
+        -1.9865,
+        -0.2428,
+        -2.061
+      ],
+      "max": [
+        2.0764,
+        9.1824,
+        2.1801
+      ]
+    },
+    "sizeMeters": [
+      4.0628,
+      9.4252,
+      4.2411
+    ],
+    "animationNames": [],
+    "files": [
+      {
+        "path": "Bark_NormalTree.png",
+        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Bark_NormalTree.png",
+        "sha256": "f36e94fdd73255347325b998e02a0b2575fdf714b0315bfe5e8ff34bc8e13603",
+        "sizeBytes": 3894788
+      },
+      {
+        "path": "Bark_NormalTree_Normal.png",
+        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Bark_NormalTree_Normal.png",
+        "sha256": "852f6155404b8c39e100e41e26970e02a6a5c81b482d3726618dab28e3ad03a2",
+        "sizeBytes": 4384496
+      },
+      {
+        "path": "CommonTree_3.bin",
+        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/CommonTree_3.bin",
+        "sha256": "24541f46fd9553e2389aba15575f2697009226e82118ed76868284114fd12b49",
+        "sizeBytes": 296984
+      },
+      {
+        "path": "Leaves_NormalTree_C.png",
+        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Leaves_NormalTree_C.png",
+        "sha256": "998612bdf0b76a22f5f54d65cd7a457815d2842d89653fa4348a4ebb42933ad3",
+        "sizeBytes": 158796
+      },
+      {
+        "path": "model.gltf",
+        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/CommonTree_3.gltf",
+        "sha256": "17c6537aa8042bb7255fbb501bf7aeb2b6db87c16766f794f9c37be3ce70c976",
+        "sizeBytes": 3864
+      }
+    ]
+  },
+  "stylized-nature/common-tree-4": {
+    "id": "stylized-nature/common-tree-4",
+    "name": "Common Tree 4",
+    "category": "nature",
+    "style": "stylized",
+    "tags": [
+      "tree",
+      "deciduous"
+    ],
+    "pack": "stylized-nature",
+    "licenseRef": "stylized-nature",
+    "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/CommonTree_4.gltf",
+    "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
+    "format": "gltf",
+    "modelFile": "model.gltf",
+    "sha256": "71803b9c0a919ddce60fa52cb4be80a07c07f5dfdf6780832878866f7a5e7dc4",
+    "fileSizeBytes": 8749541,
+    "triangleCount": 4066,
+    "boundsMeters": {
+      "min": [
+        -1.7971,
+        -0.2428,
+        -2.0796
+      ],
+      "max": [
+        2.0284,
+        9.1956,
+        1.6758
+      ]
+    },
+    "sizeMeters": [
+      3.8255,
+      9.4384,
+      3.7554
+    ],
+    "animationNames": [],
+    "files": [
+      {
+        "path": "Bark_NormalTree.png",
+        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Bark_NormalTree.png",
+        "sha256": "f36e94fdd73255347325b998e02a0b2575fdf714b0315bfe5e8ff34bc8e13603",
+        "sizeBytes": 3894788
+      },
+      {
+        "path": "Bark_NormalTree_Normal.png",
+        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Bark_NormalTree_Normal.png",
+        "sha256": "852f6155404b8c39e100e41e26970e02a6a5c81b482d3726618dab28e3ad03a2",
+        "sizeBytes": 4384496
+      },
+      {
+        "path": "CommonTree_4.bin",
+        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/CommonTree_4.bin",
+        "sha256": "4fa52cc5bb9aa42d5ce1eee6cffca0f0a7f25dd07fe4431e371548e89bc30233",
+        "sizeBytes": 307596
+      },
+      {
+        "path": "Leaves_NormalTree_C.png",
+        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Leaves_NormalTree_C.png",
+        "sha256": "998612bdf0b76a22f5f54d65cd7a457815d2842d89653fa4348a4ebb42933ad3",
+        "sizeBytes": 158796
+      },
+      {
+        "path": "model.gltf",
+        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/CommonTree_4.gltf",
+        "sha256": "ddf0e8837705702871d3f03de8cf7aeed61ad4bf8ee92052b6f95bdd771297b6",
+        "sizeBytes": 3865
+      }
+    ]
+  },
+  "stylized-nature/common-tree-5": {
+    "id": "stylized-nature/common-tree-5",
+    "name": "Common Tree 5",
+    "category": "nature",
+    "style": "stylized",
+    "tags": [
+      "tree",
+      "deciduous"
+    ],
+    "pack": "stylized-nature",
+    "licenseRef": "stylized-nature",
+    "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/CommonTree_5.gltf",
+    "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
+    "format": "gltf",
+    "modelFile": "model.gltf",
+    "sha256": "dad76a0757f0f8adec2eae9948385cc408efa28ccdff861db34112a7f6b123e2",
+    "fileSizeBytes": 8694936,
+    "triangleCount": 3182,
+    "boundsMeters": {
+      "min": [
+        -1.9124,
+        -0.2428,
+        -2.1624
+      ],
+      "max": [
+        1.7588,
+        6.7635,
+        2.0572
+      ]
+    },
+    "sizeMeters": [
+      3.6712,
+      7.0062,
+      4.2197
+    ],
+    "animationNames": [],
+    "files": [
+      {
+        "path": "Bark_NormalTree.png",
+        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Bark_NormalTree.png",
+        "sha256": "f36e94fdd73255347325b998e02a0b2575fdf714b0315bfe5e8ff34bc8e13603",
+        "sizeBytes": 3894788
+      },
+      {
+        "path": "Bark_NormalTree_Normal.png",
+        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Bark_NormalTree_Normal.png",
+        "sha256": "852f6155404b8c39e100e41e26970e02a6a5c81b482d3726618dab28e3ad03a2",
+        "sizeBytes": 4384496
+      },
+      {
+        "path": "CommonTree_5.bin",
+        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/CommonTree_5.bin",
+        "sha256": "0e617612d50e6bb2ca3c64338383f8938ce9e04d55b548ff11cec7a7b7d8f072",
+        "sizeBytes": 252996
+      },
+      {
+        "path": "Leaves_NormalTree_C.png",
+        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Leaves_NormalTree_C.png",
+        "sha256": "998612bdf0b76a22f5f54d65cd7a457815d2842d89653fa4348a4ebb42933ad3",
+        "sizeBytes": 158796
+      },
+      {
+        "path": "model.gltf",
+        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/CommonTree_5.gltf",
+        "sha256": "fb7061f2bf9fe850870b056431f8f66cd8fdeb443c90695c5efbcf1fe6876d53",
+        "sizeBytes": 3860
+      }
+    ]
+  },
+  "stylized-nature/fern-1": {
+    "id": "stylized-nature/fern-1",
+    "name": "Fern 1",
+    "category": "nature",
+    "style": "stylized",
+    "tags": [
+      "fern",
+      "plant"
+    ],
+    "pack": "stylized-nature",
+    "licenseRef": "stylized-nature",
+    "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Fern_1.gltf",
+    "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
+    "format": "gltf",
+    "modelFile": "model.gltf",
+    "sha256": "8575fbdd0acbe7ab71da5d4db1d3b05227defdc25cec3e8074f84ddd3f7f2eac",
+    "fileSizeBytes": 2599938,
+    "triangleCount": 288,
+    "boundsMeters": {
+      "min": [
+        -4.42,
+        -0.2475,
+        -4.0913
+      ],
+      "max": [
+        4.6262,
+        2.4413,
+        4.3961
+      ]
+    },
+    "sizeMeters": [
+      9.0462,
+      2.6888,
+      8.4874
+    ],
+    "animationNames": [],
+    "files": [
+      {
+        "path": "Fern_1.bin",
+        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Fern_1.bin",
+        "sha256": "5e92b87a27f81a69fe15347a533df3c77d567b48298dceeef43168ccb7c22853",
+        "sizeBytes": 11448
+      },
+      {
+        "path": "Leaves.png",
+        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Leaves.png",
+        "sha256": "23248cebe28a24e78add32db3c2ee2f4d7b9219e9d2467279722f0197a7b6bd5",
+        "sizeBytes": 2586432
+      },
+      {
+        "path": "model.gltf",
+        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Fern_1.gltf",
+        "sha256": "d41915cffe9dbbde1ae88be381eb9c60f7caa2274511436cc78fe4de627468ab",
+        "sizeBytes": 2058
+      }
+    ]
+  },
+  "stylized-nature/flower-3-group": {
+    "id": "stylized-nature/flower-3-group",
+    "name": "Flower 3 Group",
+    "category": "nature",
+    "style": "stylized",
+    "tags": [
+      "flowers",
+      "flower-bed"
+    ],
+    "pack": "stylized-nature",
+    "licenseRef": "stylized-nature",
+    "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Flower_3_Group.gltf",
+    "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
+    "format": "gltf",
+    "modelFile": "model.gltf",
+    "sha256": "db7261c6ebf7fe7025a48548e18acdc4e0c997d7e9fb0151c004596a81707d8c",
+    "fileSizeBytes": 3062442,
+    "triangleCount": 755,
+    "boundsMeters": {
+      "min": [
+        -0.6136,
+        -0.0346,
+        -0.8018
+      ],
+      "max": [
+        0.8749,
+        2.0203,
+        0.7894
+      ]
+    },
+    "sizeMeters": [
+      1.4885,
+      2.0548,
+      1.5911
+    ],
+    "animationNames": [],
+    "files": [
+      {
+        "path": "Flower_3_Group.bin",
+        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Flower_3_Group.bin",
+        "sha256": "5ab387dd3d6fe181df3af4eeac4df85533e4c27e77545ae39a61e0c2aaaab248",
+        "sizeBytes": 27772
+      },
+      {
+        "path": "Flowers.png",
+        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Flowers.png",
+        "sha256": "5c531f2329c241c625aafd6cb769de29f33b480ef2a16491c2489f3c68e62a6a",
+        "sizeBytes": 444609
+      },
+      {
+        "path": "Leaves.png",
+        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Leaves.png",
+        "sha256": "23248cebe28a24e78add32db3c2ee2f4d7b9219e9d2467279722f0197a7b6bd5",
+        "sizeBytes": 2586432
+      },
+      {
+        "path": "model.gltf",
+        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Flower_3_Group.gltf",
+        "sha256": "4df1612371982c543f930d6b213967372e0d459622d7eff7fc2ed1ddbfaa3b6c",
+        "sizeBytes": 3629
+      }
+    ]
+  },
+  "stylized-nature/flower-4-group": {
+    "id": "stylized-nature/flower-4-group",
+    "name": "Flower 4 Group",
+    "category": "nature",
+    "style": "stylized",
+    "tags": [
+      "flowers",
+      "flower-bed"
+    ],
+    "pack": "stylized-nature",
+    "licenseRef": "stylized-nature",
+    "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Flower_4_Group.gltf",
+    "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
+    "format": "gltf",
+    "modelFile": "model.gltf",
+    "sha256": "781170b62f04ba668bb43e81ea5d59e1bd934ceed788fbd422a99decaa685e42",
+    "fileSizeBytes": 3096906,
+    "triangleCount": 1690,
+    "boundsMeters": {
+      "min": [
+        -0.9314,
+        -0.057,
+        -0.6362
+      ],
+      "max": [
+        0.8491,
+        2.4298,
+        0.7314
+      ]
+    },
+    "sizeMeters": [
+      1.7805,
+      2.4868,
+      1.3675
+    ],
+    "animationNames": [],
+    "files": [
+      {
+        "path": "Flower_4_Group.bin",
+        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Flower_4_Group.bin",
+        "sha256": "3ac30b4c9eaa5078a17c061aa29e2e9618cc9eb58cb6d5d2ab0c07fa0b851ae1",
+        "sizeBytes": 62220
+      },
+      {
+        "path": "Flowers.png",
+        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Flowers.png",
+        "sha256": "5c531f2329c241c625aafd6cb769de29f33b480ef2a16491c2489f3c68e62a6a",
+        "sizeBytes": 444609
+      },
+      {
+        "path": "Leaves.png",
+        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Leaves.png",
+        "sha256": "23248cebe28a24e78add32db3c2ee2f4d7b9219e9d2467279722f0197a7b6bd5",
+        "sizeBytes": 2586432
+      },
+      {
+        "path": "model.gltf",
+        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Flower_4_Group.gltf",
+        "sha256": "69ead56b36b50f06a0cf18380797fce7434302e9b2da7bf68a85014b993c6134",
+        "sizeBytes": 3645
+      }
+    ]
+  },
+  "stylized-nature/grass-common-short": {
+    "id": "stylized-nature/grass-common-short",
+    "name": "Grass Common Short",
+    "category": "nature",
+    "style": "stylized",
+    "tags": [
+      "grass",
+      "ground-cover"
+    ],
+    "pack": "stylized-nature",
+    "licenseRef": "stylized-nature",
+    "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Grass_Common_Short.gltf",
+    "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
+    "format": "gltf",
+    "modelFile": "model.gltf",
+    "sha256": "afda7a53e2390bcf7ddf8360115f51bada799ab8750ea004ae17303ff89b525e",
+    "fileSizeBytes": 42680,
+    "triangleCount": 155,
+    "boundsMeters": {
+      "min": [
+        -0.3556,
+        -0.0224,
+        -0.4794
+      ],
+      "max": [
+        0.2832,
+        1.3117,
+        0.2579
+      ]
+    },
+    "sizeMeters": [
+      0.6389,
+      1.3341,
+      0.7373
+    ],
+    "animationNames": [],
+    "files": [
+      {
+        "path": "Grass.png",
+        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Grass.png",
+        "sha256": "5d69048193b246a73c996b892607fb36c75d0c60afcb2dab8aa12de3c0b2d9bd",
+        "sizeBytes": 33605
+      },
+      {
+        "path": "Grass_Common_Short.bin",
+        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Grass_Common_Short.bin",
+        "sha256": "7a0f0f7a9ac39cfa4b303bac03a6594f43e48d873b73553fa06a79e4df1271e9",
+        "sizeBytes": 7052
+      },
+      {
+        "path": "model.gltf",
+        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Grass_Common_Short.gltf",
+        "sha256": "6957b50622c9e26e7296c1b47ea8653bc0d957e0a547de444e2ed96f0075a21a",
+        "sizeBytes": 2023
+      }
+    ]
+  },
+  "stylized-nature/grass-common-tall": {
+    "id": "stylized-nature/grass-common-tall",
+    "name": "Grass Common Tall",
+    "category": "nature",
+    "style": "stylized",
+    "tags": [
+      "grass",
+      "ground-cover"
+    ],
+    "pack": "stylized-nature",
+    "licenseRef": "stylized-nature",
+    "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Grass_Common_Tall.gltf",
+    "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
+    "format": "gltf",
+    "modelFile": "model.gltf",
+    "sha256": "64240a7330484f86dfa18cd171e90ae42ad3923a4095d3f7e36cca761bff3433",
+    "fileSizeBytes": 49706,
+    "triangleCount": 326,
+    "boundsMeters": {
+      "min": [
+        -0.4036,
+        -0.0314,
+        -0.479
+      ],
+      "max": [
+        0.4915,
+        1.8413,
+        0.5141
+      ]
+    },
+    "sizeMeters": [
+      0.8951,
+      1.8727,
+      0.9931
+    ],
+    "animationNames": [],
+    "files": [
+      {
+        "path": "Grass.png",
+        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Grass.png",
+        "sha256": "5d69048193b246a73c996b892607fb36c75d0c60afcb2dab8aa12de3c0b2d9bd",
+        "sizeBytes": 33605
+      },
+      {
+        "path": "Grass_Common_Tall.bin",
+        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Grass_Common_Tall.bin",
+        "sha256": "d7422b9360dd644f4095ac77a00dfa5d1f1078af71ebf18865a28ef031651379",
+        "sizeBytes": 14076
+      },
+      {
+        "path": "model.gltf",
+        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Grass_Common_Tall.gltf",
+        "sha256": "783466c838163bf7da44e10675ace3851b8c9fb83322387125df7a080b05cd70",
+        "sizeBytes": 2025
+      }
+    ]
+  },
+  "stylized-nature/mushroom-common": {
+    "id": "stylized-nature/mushroom-common",
+    "name": "Mushroom Common",
+    "category": "nature",
+    "style": "stylized",
+    "tags": [
+      "mushroom",
+      "forest"
+    ],
+    "pack": "stylized-nature",
+    "licenseRef": "stylized-nature",
+    "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Mushroom_Common.gltf",
+    "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
+    "format": "gltf",
+    "modelFile": "model.gltf",
+    "sha256": "612f3e72f9c2a0cd2074250e346ec6944b338440d634317ecc0cdf629fce78c9",
+    "fileSizeBytes": 1233522,
+    "triangleCount": 880,
+    "boundsMeters": {
+      "min": [
+        -0.3334,
+        -0.0175,
+        -0.4452
+      ],
+      "max": [
+        0.2303,
+        0.446,
+        0.3339
+      ]
+    },
+    "sizeMeters": [
+      0.5637,
+      0.4635,
+      0.7791
+    ],
+    "animationNames": [],
+    "files": [
+      {
+        "path": "Mushroom_Common.bin",
+        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Mushroom_Common.bin",
+        "sha256": "e4cee9f2570505a172990a2754d52ed5775a4d75857a832fffa1b573e38a4051",
+        "sizeBytes": 23040
+      },
+      {
+        "path": "Mushrooms.png",
+        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Mushrooms.png",
+        "sha256": "e29eed2db831e44a29634fe25c62e9e31edf201e978a52912b9e5221ffd4a1f3",
+        "sizeBytes": 1208660
+      },
+      {
+        "path": "model.gltf",
+        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Mushroom_Common.gltf",
+        "sha256": "2088b39d92f2f6331f45e59a048d02814dcd8b22767b024f4d220143bc8339f4",
+        "sizeBytes": 1822
+      }
+    ]
+  },
+  "stylized-nature/mushroom-laetiporus": {
+    "id": "stylized-nature/mushroom-laetiporus",
+    "name": "Mushroom Laetiporus",
+    "category": "nature",
+    "style": "stylized",
+    "tags": [
+      "mushroom",
+      "forest"
+    ],
+    "pack": "stylized-nature",
+    "licenseRef": "stylized-nature",
+    "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Mushroom_Laetiporus.gltf",
+    "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
+    "format": "gltf",
+    "modelFile": "model.gltf",
+    "sha256": "aa6d431851f6153ab8840e147312440f69fccf2cd61126731290dfc69a859602",
+    "fileSizeBytes": 1287581,
+    "triangleCount": 3216,
+    "boundsMeters": {
+      "min": [
+        -0.6498,
+        -0.1602,
+        -0.3283
+      ],
+      "max": [
+        0.7162,
+        0.6067,
+        0.7749
+      ]
+    },
+    "sizeMeters": [
+      1.366,
+      0.767,
+      1.1032
+    ],
+    "animationNames": [],
+    "files": [
+      {
+        "path": "Mushroom_Laetiporus.bin",
+        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Mushroom_Laetiporus.bin",
+        "sha256": "14f4835745947e7088bf706fbbbfde6b800f89bebf36122f40582fc8d45bb1ae",
+        "sizeBytes": 77088
+      },
+      {
+        "path": "Mushrooms.png",
+        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Mushrooms.png",
+        "sha256": "e29eed2db831e44a29634fe25c62e9e31edf201e978a52912b9e5221ffd4a1f3",
+        "sizeBytes": 1208660
+      },
+      {
+        "path": "model.gltf",
+        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Mushroom_Laetiporus.gltf",
+        "sha256": "88d264df9da6b0408ec276c36ae744ae79813046ba2938f03ed0837778f66fc9",
+        "sizeBytes": 1833
+      }
+    ]
+  },
+  "stylized-nature/pebble-round-1": {
+    "id": "stylized-nature/pebble-round-1",
+    "name": "Pebble Round 1",
+    "category": "nature",
+    "style": "stylized",
+    "tags": [
+      "pebble",
+      "stone"
+    ],
+    "pack": "stylized-nature",
+    "licenseRef": "stylized-nature",
+    "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Pebble_Round_1.gltf",
+    "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
+    "format": "gltf",
+    "modelFile": "model.gltf",
+    "sha256": "b60d64bb85508f8a2d82f19e14042979cc1a091f5f57e1643ae016e19de8e0b1",
+    "fileSizeBytes": 823742,
+    "triangleCount": 136,
+    "boundsMeters": {
+      "min": [
+        -0.2198,
+        -0.0078,
+        -0.1596
+      ],
+      "max": [
+        0.2802,
+        0.0877,
+        0.2074
+      ]
+    },
+    "sizeMeters": [
+      0.5,
+      0.0955,
+      0.367
+    ],
+    "animationNames": [],
+    "files": [
+      {
+        "path": "PathRocks_Diffuse.png",
+        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/PathRocks_Diffuse.png",
+        "sha256": "85a04abb2c136fee53b376daf3b7d7f96fdf3966de0258dff6fe2b24da792b23",
+        "sizeBytes": 811732
+      },
+      {
+        "path": "Pebble_Round_1.bin",
+        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Pebble_Round_1.bin",
+        "sha256": "f3dacef3243ccaaad7df2beb5c72574a38fb3eae45357e1b5e2b40200d51c375",
+        "sizeBytes": 10160
+      },
+      {
+        "path": "model.gltf",
+        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Pebble_Round_1.gltf",
+        "sha256": "9f6261c81134915e73cf35eb4e37076238fd1e79434515ac686d15cbd1f779ab",
+        "sizeBytes": 1850
+      }
+    ]
+  },
+  "stylized-nature/pebble-round-2": {
+    "id": "stylized-nature/pebble-round-2",
+    "name": "Pebble Round 2",
+    "category": "nature",
+    "style": "stylized",
+    "tags": [
+      "pebble",
+      "stone"
+    ],
+    "pack": "stylized-nature",
+    "licenseRef": "stylized-nature",
+    "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Pebble_Round_2.gltf",
+    "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
+    "format": "gltf",
+    "modelFile": "model.gltf",
+    "sha256": "4271632e9442be48ede6c95501bf0b953cbb94139b0abb36ce8a7f57953b44d8",
+    "fileSizeBytes": 821048,
+    "triangleCount": 114,
+    "boundsMeters": {
+      "min": [
+        -0.2152,
+        -0.003,
+        -0.2223
+      ],
+      "max": [
+        0.2343,
+        0.0912,
+        0.1888
+      ]
+    },
+    "sizeMeters": [
+      0.4495,
+      0.0942,
+      0.4111
+    ],
+    "animationNames": [],
+    "files": [
+      {
+        "path": "PathRocks_Diffuse.png",
+        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/PathRocks_Diffuse.png",
+        "sha256": "85a04abb2c136fee53b376daf3b7d7f96fdf3966de0258dff6fe2b24da792b23",
+        "sizeBytes": 811732
+      },
+      {
+        "path": "Pebble_Round_2.bin",
+        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Pebble_Round_2.bin",
+        "sha256": "1bfde4a0934efd627c559a93d7ec28614b029efc48ce92c86060a6284ea911a9",
+        "sizeBytes": 7468
+      },
+      {
+        "path": "model.gltf",
+        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Pebble_Round_2.gltf",
+        "sha256": "d840c072326701dd5b6c884871948b67cb38e7d10d28773c89ee2ae89da810eb",
+        "sizeBytes": 1848
+      }
+    ]
+  },
+  "stylized-nature/pine-1": {
+    "id": "stylized-nature/pine-1",
+    "name": "Pine 1",
+    "category": "nature",
+    "style": "stylized",
+    "tags": [
+      "pine",
+      "tree",
+      "evergreen"
+    ],
+    "pack": "stylized-nature",
+    "licenseRef": "stylized-nature",
+    "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Pine_1.gltf",
+    "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
+    "format": "gltf",
+    "modelFile": "model.gltf",
+    "sha256": "1a9798fa99c6067d9dd692ff947fa9af9936bbdcf7d3ed1ee50243f21c2ae5e3",
+    "fileSizeBytes": 8628663,
+    "triangleCount": 3947,
+    "boundsMeters": {
+      "min": [
+        -2.4488,
+        -0.2351,
+        -2.4769
+      ],
+      "max": [
+        2.4959,
+        7.0818,
+        2.0615
+      ]
+    },
+    "sizeMeters": [
+      4.9447,
+      7.3169,
+      4.5384
+    ],
+    "animationNames": [],
+    "files": [
+      {
+        "path": "Bark_NormalTree.png",
+        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Bark_NormalTree.png",
+        "sha256": "f36e94fdd73255347325b998e02a0b2575fdf714b0315bfe5e8ff34bc8e13603",
+        "sizeBytes": 3894788
+      },
+      {
+        "path": "Bark_NormalTree_Normal.png",
+        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Bark_NormalTree_Normal.png",
+        "sha256": "852f6155404b8c39e100e41e26970e02a6a5c81b482d3726618dab28e3ad03a2",
+        "sizeBytes": 4384496
+      },
+      {
+        "path": "Leaf_Pine_C.png",
+        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Leaf_Pine_C.png",
+        "sha256": "86f7ff7a214f5424de48d269568f36a15485e61c80677e426c7be9f45181eef9",
+        "sizeBytes": 70055
+      },
+      {
+        "path": "Pine_1.bin",
+        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Pine_1.bin",
+        "sha256": "0cc0900d156359cab7028d87cd5d8897fbcb0479ddf1ddf524d5462c11e17af2",
+        "sizeBytes": 275492
+      },
+      {
+        "path": "model.gltf",
+        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Pine_1.gltf",
+        "sha256": "adc85a72e6f46f71317ca5f7630876bfb207f687427bc9e37cd97ec4af5f2cbc",
+        "sizeBytes": 3832
+      }
+    ]
+  },
+  "stylized-nature/pine-2": {
+    "id": "stylized-nature/pine-2",
+    "name": "Pine 2",
+    "category": "nature",
+    "style": "stylized",
+    "tags": [
+      "pine",
+      "tree",
+      "evergreen"
+    ],
+    "pack": "stylized-nature",
+    "licenseRef": "stylized-nature",
+    "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Pine_2.gltf",
+    "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
+    "format": "gltf",
+    "modelFile": "model.gltf",
+    "sha256": "c473c49adaf6c54ae56cd2543a57b6052e1a7ef8f1b59a32897134d7d512ade8",
+    "fileSizeBytes": 8611508,
+    "triangleCount": 3648,
+    "boundsMeters": {
+      "min": [
+        -2.892,
+        -0.2351,
+        -2.6937
+      ],
+      "max": [
+        2.8361,
+        7.1411,
+        2.5275
+      ]
+    },
+    "sizeMeters": [
+      5.7281,
+      7.3762,
+      5.2212
+    ],
+    "animationNames": [],
+    "files": [
+      {
+        "path": "Bark_NormalTree.png",
+        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Bark_NormalTree.png",
+        "sha256": "f36e94fdd73255347325b998e02a0b2575fdf714b0315bfe5e8ff34bc8e13603",
+        "sizeBytes": 3894788
+      },
+      {
+        "path": "Bark_NormalTree_Normal.png",
+        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Bark_NormalTree_Normal.png",
+        "sha256": "852f6155404b8c39e100e41e26970e02a6a5c81b482d3726618dab28e3ad03a2",
+        "sizeBytes": 4384496
+      },
+      {
+        "path": "Leaf_Pine_C.png",
+        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Leaf_Pine_C.png",
+        "sha256": "86f7ff7a214f5424de48d269568f36a15485e61c80677e426c7be9f45181eef9",
+        "sizeBytes": 70055
+      },
+      {
+        "path": "Pine_2.bin",
+        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Pine_2.bin",
+        "sha256": "5ba81ed2b131243bf02f5fb18e278083205ce16b0f30c364ccbe9355e7637c60",
+        "sizeBytes": 258336
+      },
+      {
+        "path": "model.gltf",
+        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Pine_2.gltf",
+        "sha256": "57bd4732170b6c7e51bcf78fe5adaabf142f95a50378d8d3051d1f20a04d3c2f",
+        "sizeBytes": 3833
+      }
+    ]
+  },
+  "stylized-nature/pine-3": {
+    "id": "stylized-nature/pine-3",
+    "name": "Pine 3",
+    "category": "nature",
+    "style": "stylized",
+    "tags": [
+      "pine",
+      "tree",
+      "evergreen"
+    ],
+    "pack": "stylized-nature",
+    "licenseRef": "stylized-nature",
+    "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Pine_3.gltf",
+    "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
+    "format": "gltf",
+    "modelFile": "model.gltf",
+    "sha256": "46247638c83a312eead0264a5ac6bd4f0b75cde2febd09b064d2ec5f0f82a904",
+    "fileSizeBytes": 8698454,
+    "triangleCount": 4964,
+    "boundsMeters": {
+      "min": [
+        -2.1137,
+        -0.2351,
+        -2.2923
+      ],
+      "max": [
+        1.4977,
+        7.1571,
+        1.7035
+      ]
+    },
+    "sizeMeters": [
+      3.6114,
+      7.3922,
+      3.9958
+    ],
+    "animationNames": [],
+    "files": [
+      {
+        "path": "Bark_NormalTree.png",
+        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Bark_NormalTree.png",
+        "sha256": "f36e94fdd73255347325b998e02a0b2575fdf714b0315bfe5e8ff34bc8e13603",
+        "sizeBytes": 3894788
+      },
+      {
+        "path": "Bark_NormalTree_Normal.png",
+        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Bark_NormalTree_Normal.png",
+        "sha256": "852f6155404b8c39e100e41e26970e02a6a5c81b482d3726618dab28e3ad03a2",
+        "sizeBytes": 4384496
+      },
+      {
+        "path": "Leaf_Pine_C.png",
+        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Leaf_Pine_C.png",
+        "sha256": "86f7ff7a214f5424de48d269568f36a15485e61c80677e426c7be9f45181eef9",
+        "sizeBytes": 70055
+      },
+      {
+        "path": "Pine_3.bin",
+        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Pine_3.bin",
+        "sha256": "73edd69d7e789b12bfa32ab202c62d74ae98f0bba67975205211bf51906d8c82",
+        "sizeBytes": 345288
+      },
+      {
+        "path": "model.gltf",
+        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Pine_3.gltf",
+        "sha256": "54c72a4d614f053dd4b3d4404076a361de6085ec6a34560e42a76d7e79d89830",
+        "sizeBytes": 3827
+      }
+    ]
+  },
+  "stylized-nature/pine-4": {
+    "id": "stylized-nature/pine-4",
+    "name": "Pine 4",
+    "category": "nature",
+    "style": "stylized",
+    "tags": [
+      "pine",
+      "tree",
+      "evergreen"
+    ],
+    "pack": "stylized-nature",
+    "licenseRef": "stylized-nature",
+    "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Pine_4.gltf",
+    "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
+    "format": "gltf",
+    "modelFile": "model.gltf",
+    "sha256": "53a744faeaab49358d5f2bb85da8c3fc2220c8a52c1429a53efcdbb61a18c841",
+    "fileSizeBytes": 8608014,
+    "triangleCount": 3370,
+    "boundsMeters": {
+      "min": [
+        -2.8718,
+        -0.2351,
+        -2.9459
+      ],
+      "max": [
+        2.9302,
+        10.0013,
+        2.4249
+      ]
+    },
+    "sizeMeters": [
+      5.802,
+      10.2364,
+      5.3708
+    ],
+    "animationNames": [],
+    "files": [
+      {
+        "path": "Bark_NormalTree.png",
+        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Bark_NormalTree.png",
+        "sha256": "f36e94fdd73255347325b998e02a0b2575fdf714b0315bfe5e8ff34bc8e13603",
+        "sizeBytes": 3894788
+      },
+      {
+        "path": "Bark_NormalTree_Normal.png",
+        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Bark_NormalTree_Normal.png",
+        "sha256": "852f6155404b8c39e100e41e26970e02a6a5c81b482d3726618dab28e3ad03a2",
+        "sizeBytes": 4384496
+      },
+      {
+        "path": "Leaf_Pine_C.png",
+        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Leaf_Pine_C.png",
+        "sha256": "86f7ff7a214f5424de48d269568f36a15485e61c80677e426c7be9f45181eef9",
+        "sizeBytes": 70055
+      },
+      {
+        "path": "Pine_4.bin",
+        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Pine_4.bin",
+        "sha256": "0a04c88f619924d9d4df10281e994da9d8e429c1a19fae2086ed6f1ebd1ba88a",
+        "sizeBytes": 254844
+      },
+      {
+        "path": "model.gltf",
+        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Pine_4.gltf",
+        "sha256": "d8978cfd5a29a22446b9277f1789f44c3f953fb6e29adb625a8f61c3dd032952",
+        "sizeBytes": 3831
+      }
+    ]
+  },
+  "stylized-nature/pine-5": {
+    "id": "stylized-nature/pine-5",
+    "name": "Pine 5",
+    "category": "nature",
+    "style": "stylized",
+    "tags": [
+      "pine",
+      "tree",
+      "evergreen"
+    ],
+    "pack": "stylized-nature",
+    "licenseRef": "stylized-nature",
+    "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Pine_5.gltf",
+    "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
+    "format": "gltf",
+    "modelFile": "model.gltf",
+    "sha256": "38c4fc9ad61b1a867487b5e3cb8b202856761ca7d7358c65b1134122d0a23063",
+    "fileSizeBytes": 8474150,
+    "triangleCount": 1646,
+    "boundsMeters": {
+      "min": [
+        -2.9877,
+        -0.2351,
+        -3.7784
+      ],
+      "max": [
+        3.4324,
+        8.4887,
+        2.4436
+      ]
+    },
+    "sizeMeters": [
+      6.4201,
+      8.7238,
+      6.222
+    ],
+    "animationNames": [],
+    "files": [
+      {
+        "path": "Bark_NormalTree.png",
+        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Bark_NormalTree.png",
+        "sha256": "f36e94fdd73255347325b998e02a0b2575fdf714b0315bfe5e8ff34bc8e13603",
+        "sizeBytes": 3894788
+      },
+      {
+        "path": "Bark_NormalTree_Normal.png",
+        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Bark_NormalTree_Normal.png",
+        "sha256": "852f6155404b8c39e100e41e26970e02a6a5c81b482d3726618dab28e3ad03a2",
+        "sizeBytes": 4384496
+      },
+      {
+        "path": "Leaf_Pine_C.png",
+        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Leaf_Pine_C.png",
+        "sha256": "86f7ff7a214f5424de48d269568f36a15485e61c80677e426c7be9f45181eef9",
+        "sizeBytes": 70055
+      },
+      {
+        "path": "Pine_5.bin",
+        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Pine_5.bin",
+        "sha256": "18982d7f6c430d1a42568d4ef62017398dedb1ddc60dfbab047f8cddea9cf797",
+        "sizeBytes": 120996
+      },
+      {
+        "path": "model.gltf",
+        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Pine_5.gltf",
+        "sha256": "bb060ce1420af32dc996241078d36e4c991577397474aa64f4c691362c482cfa",
+        "sizeBytes": 3815
+      }
+    ]
+  },
+  "stylized-nature/plant-1": {
+    "id": "stylized-nature/plant-1",
+    "name": "Plant 1",
+    "category": "nature",
+    "style": "stylized",
+    "tags": [
+      "plant",
+      "foliage"
+    ],
+    "pack": "stylized-nature",
+    "licenseRef": "stylized-nature",
+    "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Plant_1.gltf",
+    "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
+    "format": "gltf",
+    "modelFile": "model.gltf",
+    "sha256": "ad88c9c6601d32df74c6dcc49ef997fecfef96b6096ace654247cdb8245bb4cd",
+    "fileSizeBytes": 2594009,
+    "triangleCount": 120,
+    "boundsMeters": {
+      "min": [
+        -0.7107,
+        -0.035,
+        -0.7636
+      ],
+      "max": [
+        0.5627,
+        0.9785,
+        0.6224
+      ]
+    },
+    "sizeMeters": [
+      1.2734,
+      1.0136,
+      1.386
+    ],
+    "animationNames": [],
+    "files": [
+      {
+        "path": "Leaves.png",
+        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Leaves.png",
+        "sha256": "23248cebe28a24e78add32db3c2ee2f4d7b9219e9d2467279722f0197a7b6bd5",
+        "sizeBytes": 2586432
+      },
+      {
+        "path": "Plant_1.bin",
+        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Plant_1.bin",
+        "sha256": "cc36c3e6e3473e13ce93ddb7f5efbfa57db43106f1036a8b8ea00edeedfde322",
+        "sizeBytes": 5520
+      },
+      {
+        "path": "model.gltf",
+        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Plant_1.gltf",
+        "sha256": "11749feb4c196bc69eaba0c0ad938fab09e3fe33c02e0d0f86b329eacf633b55",
+        "sizeBytes": 2057
+      }
+    ]
+  },
+  "stylized-nature/rock-medium-1": {
+    "id": "stylized-nature/rock-medium-1",
+    "name": "Rock Medium 1",
+    "category": "nature",
+    "style": "stylized",
+    "tags": [
+      "rock",
+      "stone"
+    ],
+    "pack": "stylized-nature",
+    "licenseRef": "stylized-nature",
+    "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Rock_Medium_1.gltf",
+    "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
+    "format": "gltf",
+    "modelFile": "model.gltf",
+    "sha256": "f8911762c2c48c67e869b7a1b623187cb41337531fcef1881f1394a16c0c0cc2",
+    "fileSizeBytes": 2532513,
+    "triangleCount": 342,
+    "boundsMeters": {
+      "min": [
+        -1.7273,
+        -0.2711,
+        -1.1499
+      ],
+      "max": [
+        1.4979,
+        1.9887,
+        1.8393
+      ]
+    },
+    "sizeMeters": [
+      3.2251,
+      2.2598,
+      2.9891
+    ],
+    "animationNames": [],
+    "files": [
+      {
+        "path": "Rock_Medium_1.bin",
+        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Rock_Medium_1.bin",
+        "sha256": "ea79527d4c2b3bdb7a28bf589bf0c1fd96d192a4d0738636753911dd58681e99",
+        "sizeBytes": 13284
+      },
+      {
+        "path": "Rocks_Diffuse.png",
+        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Rocks_Diffuse.png",
+        "sha256": "b813696df6081f469a127092eb0ce45cc39d56f3ccc0699152bfcd3804810b48",
+        "sizeBytes": 2517398
+      },
+      {
+        "path": "model.gltf",
+        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Stylized%20Nature%20MegaKit%5BStandard%5D/glTF/Rock_Medium_1.gltf",
+        "sha256": "5d1ab1fa03218f4a908728ed0eabe6486344a7e4f510b0d3d6f837fd1d011bd8",
+        "sizeBytes": 1831
+      }
+    ]
+  },
+  "animated-animals/fox": {
+    "id": "animated-animals/fox",
+    "name": "Fox",
+    "category": "animal",
+    "style": "stylized",
+    "tags": [
+      "fox",
+      "wildlife",
+      "animated"
+    ],
+    "pack": "animated-animals",
+    "licenseRef": "animated-animals",
+    "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Ultimate%20Animated%20Animals%20-%20July%202021/glTF/Fox.gltf",
+    "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
+    "format": "gltf",
+    "modelFile": "model.gltf",
+    "sha256": "14435b2bb3d294d92b8a13f40ca93f0cd16bfea70fd046197b10e47a35d0c4ff",
+    "fileSizeBytes": 3163174,
+    "triangleCount": 1848,
+    "boundsMeters": {
+      "min": [
+        -0.5308,
+        -0.0019,
+        -3.1803
+      ],
+      "max": [
+        0.5308,
+        2.6748,
+        2.7027
+      ]
+    },
+    "sizeMeters": [
+      1.0617,
+      2.6767,
+      5.8831
+    ],
+    "animationNames": [
+      "Attack",
+      "Death",
+      "Eating",
+      "Gallop",
+      "Gallop_Jump",
+      "Idle",
+      "Idle_2",
+      "Idle_2_HeadLow",
+      "Idle_HitReact1",
+      "Idle_HitReact2",
+      "Jump_ToIdle",
+      "Walk"
+    ],
+    "files": [
+      {
+        "path": "model.gltf",
+        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Ultimate%20Animated%20Animals%20-%20July%202021/glTF/Fox.gltf",
+        "sha256": "2f36e3c9c75ecddda85c5f9944e98ee1e88e7c679a546534aff1cea8ecde64c7",
+        "sizeBytes": 3163174
+      }
+    ]
+  },
+  "animated-animals/horse": {
+    "id": "animated-animals/horse",
+    "name": "Horse",
+    "category": "animal",
+    "style": "stylized",
+    "tags": [
+      "horse",
+      "farm",
+      "animated"
+    ],
+    "pack": "animated-animals",
+    "licenseRef": "animated-animals",
+    "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Ultimate%20Animated%20Animals%20-%20July%202021/glTF/Horse.gltf",
+    "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
+    "format": "gltf",
+    "modelFile": "model.gltf",
+    "sha256": "7f7dd0ea823850726fcf96ffc6c8975303c2637aa1f6483a88ab9557bfd47c7d",
+    "fileSizeBytes": 3610082,
+    "triangleCount": 2182,
+    "boundsMeters": {
+      "min": [
+        -0.7035,
+        -0.0112,
+        -2.2233
+      ],
+      "max": [
+        0.7035,
+        4.8127,
+        3.4528
+      ]
+    },
+    "sizeMeters": [
+      1.4069,
+      4.8239,
+      5.6761
+    ],
+    "animationNames": [
+      "Attack_Headbutt",
+      "Attack_Kick",
+      "Death",
+      "Eating",
+      "Gallop",
+      "Gallop_Jump",
+      "Idle",
+      "Idle_2",
+      "Idle_Headlow",
+      "Idle_HitReact1",
+      "Idle_HitReact2",
+      "Jump_toIdle",
+      "Walk"
+    ],
+    "files": [
+      {
+        "path": "model.gltf",
+        "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Ultimate%20Animated%20Animals%20-%20July%202021/glTF/Horse.gltf",
+        "sha256": "3deb61550dff1d2786d04b6e8559d63ad3907d6ab606ba28ce0af074ed96341b",
+        "sizeBytes": 3610082
+      }
+    ]
+  }
+}

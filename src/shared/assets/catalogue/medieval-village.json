@@ -1,0 +1,1343 @@
+{
+  "pack": {
+    "id": "medieval-village",
+    "category": [
+      "building",
+      "prop",
+      "vehicle"
+    ],
+    "style": "stylized",
+    "tags": [
+      "medieval",
+      "village",
+      "modular",
+      "architecture",
+      "props"
+    ],
+    "assetCount": 15,
+    "sourceDirectory": "Medieval Village MegaKit[Standard]/glTF",
+    "sourceUrl": "https://github.com/agentkaerf/FreeModels/tree/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF",
+    "officialPackUrl": "https://quaternius.com/packs/medievalvillagemegakit.html",
+    "license": {
+      "name": "CC0 1.0 Universal",
+      "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "verifiedAt": "2026-12-14"
+    }
+  },
+  "assets": [
+    {
+      "id": "medieval-village/wall-plaster-straight",
+      "name": "Wall Plaster Straight",
+      "category": "building",
+      "style": "stylized",
+      "tags": [
+        "wall",
+        "plaster",
+        "modular",
+        "house"
+      ],
+      "pack": "medieval-village",
+      "licenseRef": "medieval-village",
+      "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/Wall_Plaster_Straight.gltf",
+      "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
+      "format": "gltf",
+      "modelFile": "model.gltf",
+      "sha256": "fc619d7ebb22235aaf0f143130d0af54449e4f72b604b35ce38112abdfc23a37",
+      "fileSizeBytes": 17691562,
+      "triangleCount": 86,
+      "boundsMeters": {
+        "min": [
+          -1,
+          -0.0021,
+          -0.314
+        ],
+        "max": [
+          1,
+          3.1227,
+          0.0924
+        ]
+      },
+      "sizeMeters": [
+        2,
+        3.1248,
+        0.4065
+      ],
+      "animationNames": [],
+      "files": [
+        {
+          "path": "T_Plaster_BaseColor.png",
+          "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/T_Plaster_BaseColor.png",
+          "sha256": "98547ca83888307e3ffa96384ce058b7622affe0a42add3b36d0b48618c5eda4",
+          "sizeBytes": 3316410
+        },
+        {
+          "path": "T_Plaster_Normal.png",
+          "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/T_Plaster_Normal.png",
+          "sha256": "8b9617b561466cce00d5a0628eae7bef208dcf63445d72570e7f8e5057fed0d4",
+          "sizeBytes": 4607606
+        },
+        {
+          "path": "T_Plaster_ORM.png",
+          "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/T_Plaster_ORM.png",
+          "sha256": "7be9d64a6154ba12bb7086e1d6774a7d5bbbc95775efb614f6ff40a4787fe0c7",
+          "sizeBytes": 2381579
+        },
+        {
+          "path": "T_WoodTrim_BaseColor.png",
+          "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/T_WoodTrim_BaseColor.png",
+          "sha256": "a59f410b07a9bc5f0664df3ba7a2c1e37acffc7979795911f3fc8730ab60e33e",
+          "sizeBytes": 2082310
+        },
+        {
+          "path": "T_WoodTrim_Normal.png",
+          "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/T_WoodTrim_Normal.png",
+          "sha256": "5847623e4ed6c206e59f32d1718ee75dcb2b49a1d55ede7ef70a254739caf4a8",
+          "sizeBytes": 3596501
+        },
+        {
+          "path": "T_WoodTrim_Roughness.png",
+          "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/T_WoodTrim_Roughness.png",
+          "sha256": "e888464fd4199d458d8cf39e00fa07d56f8a0bcb658aa03b4a7c95d466ceefa3",
+          "sizeBytes": 1697111
+        },
+        {
+          "path": "Wall_Plaster_Straight.bin",
+          "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/Wall_Plaster_Straight.bin",
+          "sha256": "986bf171c62e9019eea9aab709d19d07a3bd5021ff76ab749f57563f364858f3",
+          "sizeBytes": 5876
+        },
+        {
+          "path": "model.gltf",
+          "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/Wall_Plaster_Straight.gltf",
+          "sha256": "3bef920cbba4d124df4ca401439d893e0569f88f56049239e3480a04008fd0ac",
+          "sizeBytes": 4169
+        }
+      ]
+    },
+    {
+      "id": "medieval-village/wall-plaster-door-round",
+      "name": "Wall Plaster Door Round",
+      "category": "building",
+      "style": "stylized",
+      "tags": [
+        "wall",
+        "doorway",
+        "round",
+        "house"
+      ],
+      "pack": "medieval-village",
+      "licenseRef": "medieval-village",
+      "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/Wall_Plaster_Door_Round.gltf",
+      "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
+      "format": "gltf",
+      "modelFile": "model.gltf",
+      "sha256": "dab288d8142e3a74eb1e07a05a37639a4d6f742ade838c065c643627f9d076e4",
+      "fileSizeBytes": 25156907,
+      "triangleCount": 137,
+      "boundsMeters": {
+        "min": [
+          -1,
+          0,
+          -0.314
+        ],
+        "max": [
+          1,
+          3.1227,
+          0.0924
+        ]
+      },
+      "sizeMeters": [
+        2,
+        3.1227,
+        0.4065
+      ],
+      "animationNames": [],
+      "files": [
+        {
+          "path": "T_Plaster_BaseColor.png",
+          "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/T_Plaster_BaseColor.png",
+          "sha256": "98547ca83888307e3ffa96384ce058b7622affe0a42add3b36d0b48618c5eda4",
+          "sizeBytes": 3316410
+        },
+        {
+          "path": "T_Plaster_Normal.png",
+          "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/T_Plaster_Normal.png",
+          "sha256": "8b9617b561466cce00d5a0628eae7bef208dcf63445d72570e7f8e5057fed0d4",
+          "sizeBytes": 4607606
+        },
+        {
+          "path": "T_Plaster_ORM.png",
+          "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/T_Plaster_ORM.png",
+          "sha256": "7be9d64a6154ba12bb7086e1d6774a7d5bbbc95775efb614f6ff40a4787fe0c7",
+          "sizeBytes": 2381579
+        },
+        {
+          "path": "T_RockTrim_BaseColor.png",
+          "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/T_RockTrim_BaseColor.png",
+          "sha256": "aa571cd612091a8f4c95393f8f938bd6e5d47a8cdfd9c896b60a4b37903e2c7c",
+          "sizeBytes": 1908835
+        },
+        {
+          "path": "T_RockTrim_Normal.png",
+          "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/T_RockTrim_Normal.png",
+          "sha256": "f93f82f7e69aa0bf1900f8ab3f252390f091b771f0b84a345c5fefb0f0155cd3",
+          "sizeBytes": 3925938
+        },
+        {
+          "path": "T_RockTrim_ORM.png",
+          "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/T_RockTrim_ORM.png",
+          "sha256": "5287dd9a4e9fb7423af8d8440a8de8bdb8910f9f37ba148f619a6eddf58d5bc8",
+          "sizeBytes": 1625807
+        },
+        {
+          "path": "T_WoodTrim_BaseColor.png",
+          "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/T_WoodTrim_BaseColor.png",
+          "sha256": "a59f410b07a9bc5f0664df3ba7a2c1e37acffc7979795911f3fc8730ab60e33e",
+          "sizeBytes": 2082310
+        },
+        {
+          "path": "T_WoodTrim_Normal.png",
+          "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/T_WoodTrim_Normal.png",
+          "sha256": "5847623e4ed6c206e59f32d1718ee75dcb2b49a1d55ede7ef70a254739caf4a8",
+          "sizeBytes": 3596501
+        },
+        {
+          "path": "T_WoodTrim_Roughness.png",
+          "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/T_WoodTrim_Roughness.png",
+          "sha256": "e888464fd4199d458d8cf39e00fa07d56f8a0bcb658aa03b4a7c95d466ceefa3",
+          "sizeBytes": 1697111
+        },
+        {
+          "path": "Wall_Plaster_Door_Round.bin",
+          "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/Wall_Plaster_Door_Round.bin",
+          "sha256": "0b347db7975bcf39d97b7df77e884e2df8877b024f396b517d0a7cb6bf56332e",
+          "sizeBytes": 8864
+        },
+        {
+          "path": "model.gltf",
+          "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/Wall_Plaster_Door_Round.gltf",
+          "sha256": "15514442b52ed9e4bea685faaf83c45ca68a227810d5cec5f66b0f311f5f6fc7",
+          "sizeBytes": 5946
+        }
+      ]
+    },
+    {
+      "id": "medieval-village/wall-plaster-window-wide-flat",
+      "name": "Wall Plaster Window Wide Flat",
+      "category": "building",
+      "style": "stylized",
+      "tags": [
+        "wall",
+        "window",
+        "house"
+      ],
+      "pack": "medieval-village",
+      "licenseRef": "medieval-village",
+      "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/Wall_Plaster_Window_Wide_Flat.gltf",
+      "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
+      "format": "gltf",
+      "modelFile": "model.gltf",
+      "sha256": "88000a4c0d53067c1a77f0c112f8eca1812b6923bab5c49d5bc011faa4120da3",
+      "fileSizeBytes": 25303497,
+      "triangleCount": 96,
+      "boundsMeters": {
+        "min": [
+          -1,
+          0,
+          -0.314
+        ],
+        "max": [
+          1,
+          3.1227,
+          0.0924
+        ]
+      },
+      "sizeMeters": [
+        2,
+        3.1227,
+        0.4065
+      ],
+      "animationNames": [],
+      "files": [
+        {
+          "path": "T_Brick_BaseColor.png",
+          "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/T_Brick_BaseColor.png",
+          "sha256": "5515f57e61767838f53f4b9e25aa83b1382ad345ff6b446482718b5140c33813",
+          "sizeBytes": 2447169
+        },
+        {
+          "path": "T_Brick_Normal.png",
+          "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/T_Brick_Normal.png",
+          "sha256": "6349f1fb3eed9985e6f969c1de04b9e92490020a12ba19a44b96ea808fb27c1a",
+          "sizeBytes": 4474267
+        },
+        {
+          "path": "T_Brick_Roughness.png",
+          "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/T_Brick_Roughness.png",
+          "sha256": "981e7a4f8e3119749b2fb3d557e3d0ba0551e75a39b467cff0a3a948a9392716",
+          "sizeBytes": 689204
+        },
+        {
+          "path": "T_Plaster_BaseColor.png",
+          "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/T_Plaster_BaseColor.png",
+          "sha256": "98547ca83888307e3ffa96384ce058b7622affe0a42add3b36d0b48618c5eda4",
+          "sizeBytes": 3316410
+        },
+        {
+          "path": "T_Plaster_Normal.png",
+          "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/T_Plaster_Normal.png",
+          "sha256": "8b9617b561466cce00d5a0628eae7bef208dcf63445d72570e7f8e5057fed0d4",
+          "sizeBytes": 4607606
+        },
+        {
+          "path": "T_Plaster_ORM.png",
+          "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/T_Plaster_ORM.png",
+          "sha256": "7be9d64a6154ba12bb7086e1d6774a7d5bbbc95775efb614f6ff40a4787fe0c7",
+          "sizeBytes": 2381579
+        },
+        {
+          "path": "T_WoodTrim_BaseColor.png",
+          "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/T_WoodTrim_BaseColor.png",
+          "sha256": "a59f410b07a9bc5f0664df3ba7a2c1e37acffc7979795911f3fc8730ab60e33e",
+          "sizeBytes": 2082310
+        },
+        {
+          "path": "T_WoodTrim_Normal.png",
+          "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/T_WoodTrim_Normal.png",
+          "sha256": "5847623e4ed6c206e59f32d1718ee75dcb2b49a1d55ede7ef70a254739caf4a8",
+          "sizeBytes": 3596501
+        },
+        {
+          "path": "T_WoodTrim_Roughness.png",
+          "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/T_WoodTrim_Roughness.png",
+          "sha256": "e888464fd4199d458d8cf39e00fa07d56f8a0bcb658aa03b4a7c95d466ceefa3",
+          "sizeBytes": 1697111
+        },
+        {
+          "path": "Wall_Plaster_Window_Wide_Flat.bin",
+          "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/Wall_Plaster_Window_Wide_Flat.bin",
+          "sha256": "45e3b1de7fac151e1192926c6156c6a8c16918d3fa5b0f85e2f56eb0026f0df6",
+          "sizeBytes": 5376
+        },
+        {
+          "path": "model.gltf",
+          "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/Wall_Plaster_Window_Wide_Flat.gltf",
+          "sha256": "548aab2c01d593a744a9704511068e5485d84bee6f722c50e071cf866aa2ba62",
+          "sizeBytes": 5964
+        }
+      ]
+    },
+    {
+      "id": "medieval-village/wall-uneven-brick-straight",
+      "name": "Wall Uneven Brick Straight",
+      "category": "building",
+      "style": "stylized",
+      "tags": [
+        "wall",
+        "brick",
+        "modular"
+      ],
+      "pack": "medieval-village",
+      "licenseRef": "medieval-village",
+      "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/Wall_UnevenBrick_Straight.gltf",
+      "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
+      "format": "gltf",
+      "modelFile": "model.gltf",
+      "sha256": "5c028a93922292f63583fd71d643364af22493b6c3c4a21d3781357da861f85b",
+      "fileSizeBytes": 25747807,
+      "triangleCount": 56,
+      "boundsMeters": {
+        "min": [
+          -1,
+          0,
+          -0.314
+        ],
+        "max": [
+          1,
+          3.1227,
+          0.0924
+        ]
+      },
+      "sizeMeters": [
+        2,
+        3.1227,
+        0.4065
+      ],
+      "animationNames": [],
+      "files": [
+        {
+          "path": "T_Plaster_BaseColor.png",
+          "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/T_Plaster_BaseColor.png",
+          "sha256": "98547ca83888307e3ffa96384ce058b7622affe0a42add3b36d0b48618c5eda4",
+          "sizeBytes": 3316410
+        },
+        {
+          "path": "T_Plaster_Normal.png",
+          "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/T_Plaster_Normal.png",
+          "sha256": "8b9617b561466cce00d5a0628eae7bef208dcf63445d72570e7f8e5057fed0d4",
+          "sizeBytes": 4607606
+        },
+        {
+          "path": "T_Plaster_ORM.png",
+          "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/T_Plaster_ORM.png",
+          "sha256": "7be9d64a6154ba12bb7086e1d6774a7d5bbbc95775efb614f6ff40a4787fe0c7",
+          "sizeBytes": 2381579
+        },
+        {
+          "path": "T_UnevenBrick_BaseColor.png",
+          "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/T_UnevenBrick_BaseColor.png",
+          "sha256": "ee0f096df6110e943cd9739680b61bc0ffd6fe00db752c5c3797941057a95ebc",
+          "sizeBytes": 2945342
+        },
+        {
+          "path": "T_UnevenBrick_Normal.png",
+          "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/T_UnevenBrick_Normal.png",
+          "sha256": "bbf623cc35720d67a02079b20b9a6d9641c3686952b288cda97dec41e4b8acad",
+          "sizeBytes": 3866626
+        },
+        {
+          "path": "T_UnevenBrick_Roughness.png",
+          "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/T_UnevenBrick_Roughness.png",
+          "sha256": "da170cb92ac5479b93ca0c0002b783f1186a146e6e3124891ce7bfe6e1a8a942",
+          "sizeBytes": 1246162
+        },
+        {
+          "path": "T_WoodTrim_BaseColor.png",
+          "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/T_WoodTrim_BaseColor.png",
+          "sha256": "a59f410b07a9bc5f0664df3ba7a2c1e37acffc7979795911f3fc8730ab60e33e",
+          "sizeBytes": 2082310
+        },
+        {
+          "path": "T_WoodTrim_Normal.png",
+          "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/T_WoodTrim_Normal.png",
+          "sha256": "5847623e4ed6c206e59f32d1718ee75dcb2b49a1d55ede7ef70a254739caf4a8",
+          "sizeBytes": 3596501
+        },
+        {
+          "path": "T_WoodTrim_Roughness.png",
+          "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/T_WoodTrim_Roughness.png",
+          "sha256": "e888464fd4199d458d8cf39e00fa07d56f8a0bcb658aa03b4a7c95d466ceefa3",
+          "sizeBytes": 1697111
+        },
+        {
+          "path": "Wall_UnevenBrick_Straight.bin",
+          "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/Wall_UnevenBrick_Straight.bin",
+          "sha256": "4d3b14acd4c5e6fe450e13d930f6c9240f719ed22b959bb2e7674e731225f103",
+          "sizeBytes": 2768
+        },
+        {
+          "path": "model.gltf",
+          "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/Wall_UnevenBrick_Straight.gltf",
+          "sha256": "3b004772bace43cc43bf76f3c75d47f68dce175510a26690468efe63bfc05f95",
+          "sizeBytes": 5392
+        }
+      ]
+    },
+    {
+      "id": "medieval-village/door-2-round",
+      "name": "Door 2 Round",
+      "category": "prop",
+      "style": "stylized",
+      "tags": [
+        "door",
+        "round",
+        "wood"
+      ],
+      "pack": "medieval-village",
+      "licenseRef": "medieval-village",
+      "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/Door_2_Round.gltf",
+      "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
+      "format": "gltf",
+      "modelFile": "model.gltf",
+      "sha256": "1cd71ce33a3895870d2c1cd78222fa851afd9779a30aa5ff5a2fc5e8805f0da2",
+      "fileSizeBytes": 8405302,
+      "triangleCount": 6188,
+      "boundsMeters": {
+        "min": [
+          -0.0427,
+          0.0283,
+          -0.1337
+        ],
+        "max": [
+          1.0728,
+          2.3558,
+          0.1272
+        ]
+      },
+      "sizeMeters": [
+        1.1154,
+        2.3275,
+        0.2609
+      ],
+      "animationNames": [],
+      "files": [
+        {
+          "path": "Door_2_Round.bin",
+          "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/Door_2_Round.bin",
+          "sha256": "16d70096f9dd338171d8ca9875d51006e7a0e57a697532792ebd9ec256fa89ec",
+          "sizeBytes": 210568
+        },
+        {
+          "path": "T_MetalOrnaments_BaseColor.png",
+          "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/T_MetalOrnaments_BaseColor.png",
+          "sha256": "28603125908bb443ef7ac405d6bf2978dafdd348081c1dfd21630ac09862b668",
+          "sizeBytes": 725116
+        },
+        {
+          "path": "T_MetalOrnaments_Roughness.png",
+          "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/T_MetalOrnaments_Roughness.png",
+          "sha256": "2de0135d6ffc3021e2550860107f531d0e64fdd0b46b3bf06f2f85e30b818874",
+          "sizeBytes": 89547
+        },
+        {
+          "path": "T_WoodTrim_BaseColor.png",
+          "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/T_WoodTrim_BaseColor.png",
+          "sha256": "a59f410b07a9bc5f0664df3ba7a2c1e37acffc7979795911f3fc8730ab60e33e",
+          "sizeBytes": 2082310
+        },
+        {
+          "path": "T_WoodTrim_Normal.png",
+          "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/T_WoodTrim_Normal.png",
+          "sha256": "5847623e4ed6c206e59f32d1718ee75dcb2b49a1d55ede7ef70a254739caf4a8",
+          "sizeBytes": 3596501
+        },
+        {
+          "path": "T_WoodTrim_Roughness.png",
+          "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/T_WoodTrim_Roughness.png",
+          "sha256": "e888464fd4199d458d8cf39e00fa07d56f8a0bcb658aa03b4a7c95d466ceefa3",
+          "sizeBytes": 1697111
+        },
+        {
+          "path": "model.gltf",
+          "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/Door_2_Round.gltf",
+          "sha256": "6f8ae926aabc02bba3d0b6bdaa283edfb61925d475c3eb5e1468cfba9bafc118",
+          "sizeBytes": 4149
+        }
+      ]
+    },
+    {
+      "id": "medieval-village/door-1-round",
+      "name": "Door 1 Round",
+      "category": "prop",
+      "style": "stylized",
+      "tags": [
+        "door",
+        "round",
+        "wood"
+      ],
+      "pack": "medieval-village",
+      "licenseRef": "medieval-village",
+      "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/Door_1_Round.gltf",
+      "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
+      "format": "gltf",
+      "modelFile": "model.gltf",
+      "sha256": "1e97ffbc85d43e8ef10219842502a20fad78c3bea8d8ef554c459393df585679",
+      "fileSizeBytes": 7413523,
+      "triangleCount": 470,
+      "boundsMeters": {
+        "min": [
+          -0.0463,
+          0.0331,
+          -0.0576
+        ],
+        "max": [
+          1.0737,
+          2.3513,
+          0.0631
+        ]
+      },
+      "sizeMeters": [
+        1.12,
+        2.3182,
+        0.1207
+      ],
+      "animationNames": [],
+      "files": [
+        {
+          "path": "Door_1_Round.bin",
+          "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/Door_1_Round.bin",
+          "sha256": "783db477a76115724668f8846695651725b955af6b5b23a503f834b206ebc958",
+          "sizeBytes": 33700
+        },
+        {
+          "path": "T_WoodTrim_BaseColor.png",
+          "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/T_WoodTrim_BaseColor.png",
+          "sha256": "a59f410b07a9bc5f0664df3ba7a2c1e37acffc7979795911f3fc8730ab60e33e",
+          "sizeBytes": 2082310
+        },
+        {
+          "path": "T_WoodTrim_Normal.png",
+          "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/T_WoodTrim_Normal.png",
+          "sha256": "5847623e4ed6c206e59f32d1718ee75dcb2b49a1d55ede7ef70a254739caf4a8",
+          "sizeBytes": 3596501
+        },
+        {
+          "path": "T_WoodTrim_Roughness.png",
+          "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/T_WoodTrim_Roughness.png",
+          "sha256": "e888464fd4199d458d8cf39e00fa07d56f8a0bcb658aa03b4a7c95d466ceefa3",
+          "sizeBytes": 1697111
+        },
+        {
+          "path": "model.gltf",
+          "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/Door_1_Round.gltf",
+          "sha256": "243fe5e3418e2459bcab858055d34e5441b60180a5efaadef440419e25cc27aa",
+          "sizeBytes": 3901
+        }
+      ]
+    },
+    {
+      "id": "medieval-village/roof-round-tiles-4x4",
+      "name": "Roof Round Tiles 4x4",
+      "category": "building",
+      "style": "stylized",
+      "tags": [
+        "roof",
+        "tiles",
+        "modular"
+      ],
+      "pack": "medieval-village",
+      "licenseRef": "medieval-village",
+      "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/Roof_RoundTiles_4x4.gltf",
+      "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
+      "format": "gltf",
+      "modelFile": "model.gltf",
+      "sha256": "a20029aadc39539d95637e26f37f510ef73d7a3e0abc7c1e48a0cc312fb51b70",
+      "fileSizeBytes": 17256498,
+      "triangleCount": 1996,
+      "boundsMeters": {
+        "min": [
+          -2.7565,
+          -0.5157,
+          -2.7399
+        ],
+        "max": [
+          2.7565,
+          3.7337,
+          2.8216
+        ]
+      },
+      "sizeMeters": [
+        5.5131,
+        4.2494,
+        5.5615
+      ],
+      "animationNames": [],
+      "files": [
+        {
+          "path": "Roof_RoundTiles_4x4.bin",
+          "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/Roof_RoundTiles_4x4.bin",
+          "sha256": "414067398f08e15e7c5c2c56b648770d3d49427489f073b0078ffde81673af67",
+          "sizeBytes": 107176
+        },
+        {
+          "path": "T_RoundTiles_BaseColor.png",
+          "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/T_RoundTiles_BaseColor.png",
+          "sha256": "acf388ebd1a97346e1e5b59091cfc609ed15b4f70b83a626089f12a82a2d9997",
+          "sizeBytes": 4352034
+        },
+        {
+          "path": "T_RoundTiles_Normal.png",
+          "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/T_RoundTiles_Normal.png",
+          "sha256": "e8cf202fbc1ec36c3f5389a25ab9c99f015d49ae0ca963d0404614c3e1e8f687",
+          "sizeBytes": 3792369
+        },
+        {
+          "path": "T_RoundTiles_Roughness.png",
+          "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/T_RoundTiles_Roughness.png",
+          "sha256": "02c5cdbb6768de6ac674a343265c020c5bd6ef70fd7ba555d9b9dc7445179366",
+          "sizeBytes": 1624660
+        },
+        {
+          "path": "T_WoodTrim_BaseColor.png",
+          "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/T_WoodTrim_BaseColor.png",
+          "sha256": "a59f410b07a9bc5f0664df3ba7a2c1e37acffc7979795911f3fc8730ab60e33e",
+          "sizeBytes": 2082310
+        },
+        {
+          "path": "T_WoodTrim_Normal.png",
+          "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/T_WoodTrim_Normal.png",
+          "sha256": "5847623e4ed6c206e59f32d1718ee75dcb2b49a1d55ede7ef70a254739caf4a8",
+          "sizeBytes": 3596501
+        },
+        {
+          "path": "T_WoodTrim_Roughness.png",
+          "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/T_WoodTrim_Roughness.png",
+          "sha256": "e888464fd4199d458d8cf39e00fa07d56f8a0bcb658aa03b4a7c95d466ceefa3",
+          "sizeBytes": 1697111
+        },
+        {
+          "path": "model.gltf",
+          "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/Roof_RoundTiles_4x4.gltf",
+          "sha256": "c6a7ce0649b897a7746929b44c448f4343f55ccd969ca1e4462f2f18b61676e4",
+          "sizeBytes": 4337
+        }
+      ]
+    },
+    {
+      "id": "medieval-village/roof-dormer-round-tile",
+      "name": "Roof Dormer Round Tile",
+      "category": "building",
+      "style": "stylized",
+      "tags": [
+        "roof",
+        "dormer",
+        "tiles"
+      ],
+      "pack": "medieval-village",
+      "licenseRef": "medieval-village",
+      "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/Roof_Dormer_RoundTile.gltf",
+      "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
+      "format": "gltf",
+      "modelFile": "model.gltf",
+      "sha256": "9351432a7fc95fed9a26abbc0102776ba0e82b3f9e0e8d7590bdeb957991b544",
+      "fileSizeBytes": 27519366,
+      "triangleCount": 904,
+      "boundsMeters": {
+        "min": [
+          -0.0663,
+          0.0297,
+          -1.2195
+        ],
+        "max": [
+          1.9001,
+          2.7028,
+          1.2196
+        ]
+      },
+      "sizeMeters": [
+        1.9664,
+        2.6731,
+        2.4392
+      ],
+      "animationNames": [],
+      "files": [
+        {
+          "path": "Roof_Dormer_RoundTile.bin",
+          "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/Roof_Dormer_RoundTile.bin",
+          "sha256": "0872bb87dde47c9ef7b240bbc7ac328d63626bfe6ad375675ff0fb86b964afb9",
+          "sizeBytes": 61104
+        },
+        {
+          "path": "T_Plaster_BaseColor.png",
+          "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/T_Plaster_BaseColor.png",
+          "sha256": "98547ca83888307e3ffa96384ce058b7622affe0a42add3b36d0b48618c5eda4",
+          "sizeBytes": 3316410
+        },
+        {
+          "path": "T_Plaster_Normal.png",
+          "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/T_Plaster_Normal.png",
+          "sha256": "8b9617b561466cce00d5a0628eae7bef208dcf63445d72570e7f8e5057fed0d4",
+          "sizeBytes": 4607606
+        },
+        {
+          "path": "T_Plaster_ORM.png",
+          "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/T_Plaster_ORM.png",
+          "sha256": "7be9d64a6154ba12bb7086e1d6774a7d5bbbc95775efb614f6ff40a4787fe0c7",
+          "sizeBytes": 2381579
+        },
+        {
+          "path": "T_RoundTiles_BaseColor.png",
+          "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/T_RoundTiles_BaseColor.png",
+          "sha256": "acf388ebd1a97346e1e5b59091cfc609ed15b4f70b83a626089f12a82a2d9997",
+          "sizeBytes": 4352034
+        },
+        {
+          "path": "T_RoundTiles_Normal.png",
+          "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/T_RoundTiles_Normal.png",
+          "sha256": "e8cf202fbc1ec36c3f5389a25ab9c99f015d49ae0ca963d0404614c3e1e8f687",
+          "sizeBytes": 3792369
+        },
+        {
+          "path": "T_RoundTiles_Roughness.png",
+          "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/T_RoundTiles_Roughness.png",
+          "sha256": "02c5cdbb6768de6ac674a343265c020c5bd6ef70fd7ba555d9b9dc7445179366",
+          "sizeBytes": 1624660
+        },
+        {
+          "path": "T_WoodTrim_BaseColor.png",
+          "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/T_WoodTrim_BaseColor.png",
+          "sha256": "a59f410b07a9bc5f0664df3ba7a2c1e37acffc7979795911f3fc8730ab60e33e",
+          "sizeBytes": 2082310
+        },
+        {
+          "path": "T_WoodTrim_Normal.png",
+          "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/T_WoodTrim_Normal.png",
+          "sha256": "5847623e4ed6c206e59f32d1718ee75dcb2b49a1d55ede7ef70a254739caf4a8",
+          "sizeBytes": 3596501
+        },
+        {
+          "path": "T_WoodTrim_Roughness.png",
+          "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/T_WoodTrim_Roughness.png",
+          "sha256": "e888464fd4199d458d8cf39e00fa07d56f8a0bcb658aa03b4a7c95d466ceefa3",
+          "sizeBytes": 1697111
+        },
+        {
+          "path": "model.gltf",
+          "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/Roof_Dormer_RoundTile.gltf",
+          "sha256": "c204215f437c2b231aadb287c45392125afc71e8e4bf80fcefdd31de00223483",
+          "sizeBytes": 7682
+        }
+      ]
+    },
+    {
+      "id": "medieval-village/roof-front-brick4",
+      "name": "Roof Front Brick4",
+      "category": "building",
+      "style": "stylized",
+      "tags": [
+        "roof",
+        "gable",
+        "brick"
+      ],
+      "pack": "medieval-village",
+      "licenseRef": "medieval-village",
+      "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/Roof_Front_Brick4.gltf",
+      "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
+      "format": "gltf",
+      "modelFile": "model.gltf",
+      "sha256": "81c11af60b7a3a39250e12f67bfdebcd6aee785494d5bd710a8ea00152f901df",
+      "fileSizeBytes": 17698673,
+      "triangleCount": 252,
+      "boundsMeters": {
+        "min": [
+          -2.1838,
+          -0.1318,
+          -0.335
+        ],
+        "max": [
+          2.216,
+          2.9367,
+          0.7941
+        ]
+      },
+      "sizeMeters": [
+        4.3998,
+        3.0685,
+        1.1291
+      ],
+      "animationNames": [],
+      "files": [
+        {
+          "path": "Roof_Front_Brick4.bin",
+          "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/Roof_Front_Brick4.bin",
+          "sha256": "749472d85fbbe9996b20162c8d58dbb49b7271a7d865b3856e761d0a288cc8e5",
+          "sizeBytes": 13288
+        },
+        {
+          "path": "T_Plaster_BaseColor.png",
+          "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/T_Plaster_BaseColor.png",
+          "sha256": "98547ca83888307e3ffa96384ce058b7622affe0a42add3b36d0b48618c5eda4",
+          "sizeBytes": 3316410
+        },
+        {
+          "path": "T_Plaster_Normal.png",
+          "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/T_Plaster_Normal.png",
+          "sha256": "8b9617b561466cce00d5a0628eae7bef208dcf63445d72570e7f8e5057fed0d4",
+          "sizeBytes": 4607606
+        },
+        {
+          "path": "T_Plaster_ORM.png",
+          "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/T_Plaster_ORM.png",
+          "sha256": "7be9d64a6154ba12bb7086e1d6774a7d5bbbc95775efb614f6ff40a4787fe0c7",
+          "sizeBytes": 2381579
+        },
+        {
+          "path": "T_WoodTrim_BaseColor.png",
+          "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/T_WoodTrim_BaseColor.png",
+          "sha256": "a59f410b07a9bc5f0664df3ba7a2c1e37acffc7979795911f3fc8730ab60e33e",
+          "sizeBytes": 2082310
+        },
+        {
+          "path": "T_WoodTrim_Normal.png",
+          "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/T_WoodTrim_Normal.png",
+          "sha256": "5847623e4ed6c206e59f32d1718ee75dcb2b49a1d55ede7ef70a254739caf4a8",
+          "sizeBytes": 3596501
+        },
+        {
+          "path": "T_WoodTrim_Roughness.png",
+          "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/T_WoodTrim_Roughness.png",
+          "sha256": "e888464fd4199d458d8cf39e00fa07d56f8a0bcb658aa03b4a7c95d466ceefa3",
+          "sizeBytes": 1697111
+        },
+        {
+          "path": "model.gltf",
+          "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/Roof_Front_Brick4.gltf",
+          "sha256": "a231d35e4929f087526a6126a25a2732efa3799be6119d55107c241ca124564f",
+          "sizeBytes": 3868
+        }
+      ]
+    },
+    {
+      "id": "medieval-village/stairs-exterior-straight",
+      "name": "Stairs Exterior Straight",
+      "category": "building",
+      "style": "stylized",
+      "tags": [
+        "stairs",
+        "exterior"
+      ],
+      "pack": "medieval-village",
+      "licenseRef": "medieval-village",
+      "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/Stairs_Exterior_Straight.gltf",
+      "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
+      "format": "gltf",
+      "modelFile": "model.gltf",
+      "sha256": "35cb930e5e8490c9189680bf9ea1641e74d9c82506eb9421c970725a31616b8e",
+      "fileSizeBytes": 15079188,
+      "triangleCount": 62,
+      "boundsMeters": {
+        "min": [
+          -1,
+          -0.2037,
+          -1.0772
+        ],
+        "max": [
+          1,
+          1,
+          1.0007
+        ]
+      },
+      "sizeMeters": [
+        2,
+        1.2037,
+        2.0779
+      ],
+      "animationNames": [],
+      "files": [
+        {
+          "path": "Stairs_Exterior_Straight.bin",
+          "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/Stairs_Exterior_Straight.bin",
+          "sha256": "2b09708cd0334b8dfcdf66d6121aa1196ef192e7ac40cf56250b99c69f50988a",
+          "sizeBytes": 4148
+        },
+        {
+          "path": "T_Brick_BaseColor.png",
+          "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/T_Brick_BaseColor.png",
+          "sha256": "5515f57e61767838f53f4b9e25aa83b1382ad345ff6b446482718b5140c33813",
+          "sizeBytes": 2447169
+        },
+        {
+          "path": "T_Brick_Normal.png",
+          "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/T_Brick_Normal.png",
+          "sha256": "6349f1fb3eed9985e6f969c1de04b9e92490020a12ba19a44b96ea808fb27c1a",
+          "sizeBytes": 4474267
+        },
+        {
+          "path": "T_Brick_Roughness.png",
+          "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/T_Brick_Roughness.png",
+          "sha256": "981e7a4f8e3119749b2fb3d557e3d0ba0551e75a39b467cff0a3a948a9392716",
+          "sizeBytes": 689204
+        },
+        {
+          "path": "T_RockTrim_BaseColor.png",
+          "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/T_RockTrim_BaseColor.png",
+          "sha256": "aa571cd612091a8f4c95393f8f938bd6e5d47a8cdfd9c896b60a4b37903e2c7c",
+          "sizeBytes": 1908835
+        },
+        {
+          "path": "T_RockTrim_Normal.png",
+          "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/T_RockTrim_Normal.png",
+          "sha256": "f93f82f7e69aa0bf1900f8ab3f252390f091b771f0b84a345c5fefb0f0155cd3",
+          "sizeBytes": 3925938
+        },
+        {
+          "path": "T_RockTrim_ORM.png",
+          "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/T_RockTrim_ORM.png",
+          "sha256": "5287dd9a4e9fb7423af8d8440a8de8bdb8910f9f37ba148f619a6eddf58d5bc8",
+          "sizeBytes": 1625807
+        },
+        {
+          "path": "model.gltf",
+          "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/Stairs_Exterior_Straight.gltf",
+          "sha256": "6fc0e396d3441eb06d451690bb50244b047f8d73e9d1ff61c429fb5c46e9e3c7",
+          "sizeBytes": 3820
+        }
+      ]
+    },
+    {
+      "id": "medieval-village/stairs-exterior-platform",
+      "name": "Stairs Exterior Platform",
+      "category": "building",
+      "style": "stylized",
+      "tags": [
+        "stairs",
+        "platform"
+      ],
+      "pack": "medieval-village",
+      "licenseRef": "medieval-village",
+      "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/Stairs_Exterior_Platform.gltf",
+      "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
+      "format": "gltf",
+      "modelFile": "model.gltf",
+      "sha256": "8a1053a49b520ace91aaf72cb7e9b555b0343a537a759bdf2874eb82d6afcbab",
+      "fileSizeBytes": 15077220,
+      "triangleCount": 32,
+      "boundsMeters": {
+        "min": [
+          -1,
+          0,
+          -1.0007
+        ],
+        "max": [
+          1,
+          1,
+          1.0007
+        ]
+      },
+      "sizeMeters": [
+        2,
+        1,
+        2.0013
+      ],
+      "animationNames": [],
+      "files": [
+        {
+          "path": "Stairs_Exterior_Platform.bin",
+          "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/Stairs_Exterior_Platform.bin",
+          "sha256": "13c119f96bec9fa597008b1b267734f69b50c9356eef9297954f9ae78c299903",
+          "sizeBytes": 2208
+        },
+        {
+          "path": "T_Brick_BaseColor.png",
+          "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/T_Brick_BaseColor.png",
+          "sha256": "5515f57e61767838f53f4b9e25aa83b1382ad345ff6b446482718b5140c33813",
+          "sizeBytes": 2447169
+        },
+        {
+          "path": "T_Brick_Normal.png",
+          "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/T_Brick_Normal.png",
+          "sha256": "6349f1fb3eed9985e6f969c1de04b9e92490020a12ba19a44b96ea808fb27c1a",
+          "sizeBytes": 4474267
+        },
+        {
+          "path": "T_Brick_Roughness.png",
+          "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/T_Brick_Roughness.png",
+          "sha256": "981e7a4f8e3119749b2fb3d557e3d0ba0551e75a39b467cff0a3a948a9392716",
+          "sizeBytes": 689204
+        },
+        {
+          "path": "T_RockTrim_BaseColor.png",
+          "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/T_RockTrim_BaseColor.png",
+          "sha256": "aa571cd612091a8f4c95393f8f938bd6e5d47a8cdfd9c896b60a4b37903e2c7c",
+          "sizeBytes": 1908835
+        },
+        {
+          "path": "T_RockTrim_Normal.png",
+          "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/T_RockTrim_Normal.png",
+          "sha256": "f93f82f7e69aa0bf1900f8ab3f252390f091b771f0b84a345c5fefb0f0155cd3",
+          "sizeBytes": 3925938
+        },
+        {
+          "path": "T_RockTrim_ORM.png",
+          "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/T_RockTrim_ORM.png",
+          "sha256": "5287dd9a4e9fb7423af8d8440a8de8bdb8910f9f37ba148f619a6eddf58d5bc8",
+          "sizeBytes": 1625807
+        },
+        {
+          "path": "model.gltf",
+          "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/Stairs_Exterior_Platform.gltf",
+          "sha256": "6793dfacd6cd556d22b6d698aa47acab9490b51209eff743092518eae579715f",
+          "sizeBytes": 3792
+        }
+      ]
+    },
+    {
+      "id": "medieval-village/prop-wagon",
+      "name": "Prop Wagon",
+      "category": "vehicle",
+      "style": "stylized",
+      "tags": [
+        "wagon",
+        "cart",
+        "wood"
+      ],
+      "pack": "medieval-village",
+      "licenseRef": "medieval-village",
+      "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/Prop_Wagon.gltf",
+      "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
+      "format": "gltf",
+      "modelFile": "model.gltf",
+      "sha256": "89f019b0bf2e4a0858aa0115c63715eee2789c66e6600dd40c1b8aea0587549e",
+      "fileSizeBytes": 7481616,
+      "triangleCount": 1672,
+      "boundsMeters": {
+        "min": [
+          -0.9794,
+          0.0031,
+          -3.1504
+        ],
+        "max": [
+          0.972,
+          1.5323,
+          0.8736
+        ]
+      },
+      "sizeMeters": [
+        1.9514,
+        1.5292,
+        4.024
+      ],
+      "animationNames": [],
+      "files": [
+        {
+          "path": "Prop_Wagon.bin",
+          "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/Prop_Wagon.bin",
+          "sha256": "2b5e35c01572b1447bdd3dcf4246fefe5aa5415d4685451b4747b80048d8f544",
+          "sizeBytes": 103272
+        },
+        {
+          "path": "T_WoodTrim_BaseColor.png",
+          "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/T_WoodTrim_BaseColor.png",
+          "sha256": "a59f410b07a9bc5f0664df3ba7a2c1e37acffc7979795911f3fc8730ab60e33e",
+          "sizeBytes": 2082310
+        },
+        {
+          "path": "T_WoodTrim_Normal.png",
+          "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/T_WoodTrim_Normal.png",
+          "sha256": "5847623e4ed6c206e59f32d1718ee75dcb2b49a1d55ede7ef70a254739caf4a8",
+          "sizeBytes": 3596501
+        },
+        {
+          "path": "T_WoodTrim_Roughness.png",
+          "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/T_WoodTrim_Roughness.png",
+          "sha256": "e888464fd4199d458d8cf39e00fa07d56f8a0bcb658aa03b4a7c95d466ceefa3",
+          "sizeBytes": 1697111
+        },
+        {
+          "path": "model.gltf",
+          "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/Prop_Wagon.gltf",
+          "sha256": "f81bf401710cd59f1325a5cdb36d335c2e5277c8416d79eefffdc646ec3fae83",
+          "sizeBytes": 2422
+        }
+      ]
+    },
+    {
+      "id": "medieval-village/prop-crate",
+      "name": "Prop Crate",
+      "category": "prop",
+      "style": "stylized",
+      "tags": [
+        "crate",
+        "wood",
+        "market"
+      ],
+      "pack": "medieval-village",
+      "licenseRef": "medieval-village",
+      "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/Prop_Crate.gltf",
+      "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
+      "format": "gltf",
+      "modelFile": "model.gltf",
+      "sha256": "70b4ea57311754a120a3aedcd9cfbae96b306af74e3cbaefbab0852ef4b632a4",
+      "fileSizeBytes": 7394233,
+      "triangleCount": 230,
+      "boundsMeters": {
+        "min": [
+          -0.5418,
+          0.0034,
+          -0.5418
+        ],
+        "max": [
+          0.5418,
+          1.0629,
+          0.5418
+        ]
+      },
+      "sizeMeters": [
+        1.0836,
+        1.0596,
+        1.0836
+      ],
+      "animationNames": [],
+      "files": [
+        {
+          "path": "Prop_Crate.bin",
+          "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/Prop_Crate.bin",
+          "sha256": "b7dbddf64868c84abd62515caac55ac1a9cd70d897d9bf8a6b9b7191210365c4",
+          "sizeBytes": 16100
+        },
+        {
+          "path": "T_WoodTrim_BaseColor.png",
+          "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/T_WoodTrim_BaseColor.png",
+          "sha256": "a59f410b07a9bc5f0664df3ba7a2c1e37acffc7979795911f3fc8730ab60e33e",
+          "sizeBytes": 2082310
+        },
+        {
+          "path": "T_WoodTrim_Normal.png",
+          "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/T_WoodTrim_Normal.png",
+          "sha256": "5847623e4ed6c206e59f32d1718ee75dcb2b49a1d55ede7ef70a254739caf4a8",
+          "sizeBytes": 3596501
+        },
+        {
+          "path": "T_WoodTrim_Roughness.png",
+          "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/T_WoodTrim_Roughness.png",
+          "sha256": "e888464fd4199d458d8cf39e00fa07d56f8a0bcb658aa03b4a7c95d466ceefa3",
+          "sizeBytes": 1697111
+        },
+        {
+          "path": "model.gltf",
+          "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/Prop_Crate.gltf",
+          "sha256": "fb1d2ae668cc2761f9177110424e0c5c80a6698ef44f9cac642cb4a766d37883",
+          "sizeBytes": 2211
+        }
+      ]
+    },
+    {
+      "id": "medieval-village/prop-wooden-fence-single",
+      "name": "Prop Wooden Fence Single",
+      "category": "prop",
+      "style": "stylized",
+      "tags": [
+        "fence",
+        "wood",
+        "barrier"
+      ],
+      "pack": "medieval-village",
+      "licenseRef": "medieval-village",
+      "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/Prop_WoodenFence_Single.gltf",
+      "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
+      "format": "gltf",
+      "modelFile": "model.gltf",
+      "sha256": "2e2b9a168ab3c7b475b9879907c44cdfccc661d61c1ec0def16f64c05aede71e",
+      "fileSizeBytes": 7380952,
+      "triangleCount": 40,
+      "boundsMeters": {
+        "min": [
+          -1.0315,
+          -0.0283,
+          -0.0599
+        ],
+        "max": [
+          1.0326,
+          0.8099,
+          0.0599
+        ]
+      },
+      "sizeMeters": [
+        2.0641,
+        0.8381,
+        0.1198
+      ],
+      "animationNames": [],
+      "files": [
+        {
+          "path": "Prop_WoodenFence_Single.bin",
+          "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/Prop_WoodenFence_Single.bin",
+          "sha256": "aac37141af8f33e762b330486fd1cbd1c12a96b2978f491be4a58e24f1fe9ec1",
+          "sizeBytes": 2800
+        },
+        {
+          "path": "T_WoodTrim_BaseColor.png",
+          "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/T_WoodTrim_BaseColor.png",
+          "sha256": "a59f410b07a9bc5f0664df3ba7a2c1e37acffc7979795911f3fc8730ab60e33e",
+          "sizeBytes": 2082310
+        },
+        {
+          "path": "T_WoodTrim_Normal.png",
+          "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/T_WoodTrim_Normal.png",
+          "sha256": "5847623e4ed6c206e59f32d1718ee75dcb2b49a1d55ede7ef70a254739caf4a8",
+          "sizeBytes": 3596501
+        },
+        {
+          "path": "T_WoodTrim_Roughness.png",
+          "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/T_WoodTrim_Roughness.png",
+          "sha256": "e888464fd4199d458d8cf39e00fa07d56f8a0bcb658aa03b4a7c95d466ceefa3",
+          "sizeBytes": 1697111
+        },
+        {
+          "path": "model.gltf",
+          "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/Prop_WoodenFence_Single.gltf",
+          "sha256": "c9f787c03c62dd94268da84bf3e4dacf554b2a5a9beee38314e37ff5d929c407",
+          "sizeBytes": 2230
+        }
+      ]
+    },
+    {
+      "id": "medieval-village/prop-chimney",
+      "name": "Prop Chimney",
+      "category": "prop",
+      "style": "stylized",
+      "tags": [
+        "chimney",
+        "roof",
+        "brick"
+      ],
+      "pack": "medieval-village",
+      "licenseRef": "medieval-village",
+      "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/Prop_Chimney.gltf",
+      "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
+      "format": "gltf",
+      "modelFile": "model.gltf",
+      "sha256": "1b7659633b5e809a2950ae959bb4089eb2cf9981985f14171efed9e123d15b85",
+      "fileSizeBytes": 15095539,
+      "triangleCount": 618,
+      "boundsMeters": {
+        "min": [
+          -0.5,
+          0,
+          -0.5
+        ],
+        "max": [
+          0.4458,
+          3.1779,
+          0.5
+        ]
+      },
+      "sizeMeters": [
+        0.9458,
+        3.1779,
+        1
+      ],
+      "animationNames": [],
+      "files": [
+        {
+          "path": "Prop_Chimney.bin",
+          "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/Prop_Chimney.bin",
+          "sha256": "d8fb86bae7360511b362240c22431c6a463a38a3519059e0abf7fc343ef920f9",
+          "sizeBytes": 20476
+        },
+        {
+          "path": "T_Brick_BaseColor.png",
+          "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/T_Brick_BaseColor.png",
+          "sha256": "5515f57e61767838f53f4b9e25aa83b1382ad345ff6b446482718b5140c33813",
+          "sizeBytes": 2447169
+        },
+        {
+          "path": "T_Brick_Normal.png",
+          "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/T_Brick_Normal.png",
+          "sha256": "6349f1fb3eed9985e6f969c1de04b9e92490020a12ba19a44b96ea808fb27c1a",
+          "sizeBytes": 4474267
+        },
+        {
+          "path": "T_Brick_Roughness.png",
+          "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/T_Brick_Roughness.png",
+          "sha256": "981e7a4f8e3119749b2fb3d557e3d0ba0551e75a39b467cff0a3a948a9392716",
+          "sizeBytes": 689204
+        },
+        {
+          "path": "T_RockTrim_BaseColor.png",
+          "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/T_RockTrim_BaseColor.png",
+          "sha256": "aa571cd612091a8f4c95393f8f938bd6e5d47a8cdfd9c896b60a4b37903e2c7c",
+          "sizeBytes": 1908835
+        },
+        {
+          "path": "T_RockTrim_Normal.png",
+          "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/T_RockTrim_Normal.png",
+          "sha256": "f93f82f7e69aa0bf1900f8ab3f252390f091b771f0b84a345c5fefb0f0155cd3",
+          "sizeBytes": 3925938
+        },
+        {
+          "path": "T_RockTrim_ORM.png",
+          "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/T_RockTrim_ORM.png",
+          "sha256": "5287dd9a4e9fb7423af8d8440a8de8bdb8910f9f37ba148f619a6eddf58d5bc8",
+          "sizeBytes": 1625807
+        },
+        {
+          "path": "model.gltf",
+          "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Medieval%20Village%20MegaKit%5BStandard%5D/glTF/Prop_Chimney.gltf",
+          "sha256": "eeda2bd328baa49ce2260b2df1f0280db4ebc3752fa784371b2da5752697c3ba",
+          "sizeBytes": 3843
+        }
+      ]
+    }
+  ]
+}

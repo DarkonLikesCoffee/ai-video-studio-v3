@@ -1,0 +1,145 @@
+{
+  "pack": {
+    "id": "animated-animals",
+    "category": [
+      "animal"
+    ],
+    "style": "stylized",
+    "tags": [
+      "animal",
+      "animated",
+      "wildlife",
+      "creature"
+    ],
+    "assetCount": 2,
+    "sourceDirectory": "Ultimate Animated Animals - July 2021/glTF",
+    "sourceUrl": "https://github.com/agentkaerf/FreeModels/tree/db3df04d1e4714298a09510b26fb6de6645138a2/Ultimate%20Animated%20Animals%20-%20July%202021/glTF",
+    "officialPackUrl": "https://quaternius.com/packs/ultimateanimatedanimals.html",
+    "license": {
+      "name": "CC0 1.0 Universal",
+      "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "verifiedAt": "2026-12-14"
+    }
+  },
+  "assets": [
+    {
+      "id": "animated-animals/fox",
+      "name": "Fox",
+      "category": "animal",
+      "style": "stylized",
+      "tags": [
+        "fox",
+        "wildlife",
+        "animated"
+      ],
+      "pack": "animated-animals",
+      "licenseRef": "animated-animals",
+      "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Ultimate%20Animated%20Animals%20-%20July%202021/glTF/Fox.gltf",
+      "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
+      "format": "gltf",
+      "modelFile": "model.gltf",
+      "sha256": "14435b2bb3d294d92b8a13f40ca93f0cd16bfea70fd046197b10e47a35d0c4ff",
+      "fileSizeBytes": 3163174,
+      "triangleCount": 1848,
+      "boundsMeters": {
+        "min": [
+          -0.5308,
+          -0.0019,
+          -3.1803
+        ],
+        "max": [
+          0.5308,
+          2.6748,
+          2.7027
+        ]
+      },
+      "sizeMeters": [
+        1.0617,
+        2.6767,
+        5.8831
+      ],
+      "animationNames": [
+        "Attack",
+        "Death",
+        "Eating",
+        "Gallop",
+        "Gallop_Jump",
+        "Idle",
+        "Idle_2",
+        "Idle_2_HeadLow",
+        "Idle_HitReact1",
+        "Idle_HitReact2",
+        "Jump_ToIdle",
+        "Walk"
+      ],
+      "files": [
+        {
+          "path": "model.gltf",
+          "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Ultimate%20Animated%20Animals%20-%20July%202021/glTF/Fox.gltf",
+          "sha256": "2f36e3c9c75ecddda85c5f9944e98ee1e88e7c679a546534aff1cea8ecde64c7",
+          "sizeBytes": 3163174
+        }
+      ]
+    },
+    {
+      "id": "animated-animals/horse",
+      "name": "Horse",
+      "category": "animal",
+      "style": "stylized",
+      "tags": [
+        "horse",
+        "farm",
+        "animated"
+      ],
+      "pack": "animated-animals",
+      "licenseRef": "animated-animals",
+      "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Ultimate%20Animated%20Animals%20-%20July%202021/glTF/Horse.gltf",
+      "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
+      "format": "gltf",
+      "modelFile": "model.gltf",
+      "sha256": "7f7dd0ea823850726fcf96ffc6c8975303c2637aa1f6483a88ab9557bfd47c7d",
+      "fileSizeBytes": 3610082,
+      "triangleCount": 2182,
+      "boundsMeters": {
+        "min": [
+          -0.7035,
+          -0.0112,
+          -2.2233
+        ],
+        "max": [
+          0.7035,
+          4.8127,
+          3.4528
+        ]
+      },
+      "sizeMeters": [
+        1.4069,
+        4.8239,
+        5.6761
+      ],
+      "animationNames": [
+        "Attack_Headbutt",
+        "Attack_Kick",
+        "Death",
+        "Eating",
+        "Gallop",
+        "Gallop_Jump",
+        "Idle",
+        "Idle_2",
+        "Idle_Headlow",
+        "Idle_HitReact1",
+        "Idle_HitReact2",
+        "Jump_toIdle",
+        "Walk"
+      ],
+      "files": [
+        {
+          "path": "model.gltf",
+          "sourceUrl": "https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Ultimate%20Animated%20Animals%20-%20July%202021/glTF/Horse.gltf",
+          "sha256": "3deb61550dff1d2786d04b6e8559d63ad3907d6ab606ba28ce0af074ed96341b",
+          "sizeBytes": 3610082
+        }
+      ]
+    }
+  ]
+}
