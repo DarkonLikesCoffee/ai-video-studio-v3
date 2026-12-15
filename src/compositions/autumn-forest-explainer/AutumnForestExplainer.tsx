@@ -9,18 +9,18 @@ export type ForestView="wide"|"mid"|"low";
 export const AUTUMN_FOREST_DURATION=90;
 
 const treeRows=[
- {id:"ultimate-stylized-nature-may-2022/maple-tree-1",position:[-10,0,-5] as [number,number,number],scale:1.05},
- {id:"ultimate-stylized-nature-may-2022/maple-tree-3",position:[10,0,-7] as [number,number,number],scale:0.92},
- {id:"ultimate-stylized-nature-may-2022/birch-tree-2",position:[-6.4,0,-11] as [number,number,number],scale:0.9},
- {id:"ultimate-stylized-nature-may-2022/maple-tree-5",position:[6.5,0,-13] as [number,number,number],scale:0.9},
- {id:"ultimate-stylized-nature-may-2022/birch-tree-4",position:[-13,0,-17] as [number,number,number],scale:1.15},
- {id:"ultimate-stylized-nature-may-2022/maple-tree-2",position:[13,0,-19] as [number,number,number],scale:0.88},
- {id:"ultimate-stylized-nature-may-2022/birch-tree-1",position:[-8.8,0,-23] as [number,number,number],scale:0.82},
- {id:"ultimate-stylized-nature-may-2022/maple-tree-1",position:[8.5,0,-26] as [number,number,number],scale:0.82},
- {id:"stylized-nature/pine-1",position:[-17,0,-13] as [number,number,number],scale:1.45},
- {id:"stylized-nature/pine-1",position:[17,0,-25] as [number,number,number],scale:1.55},
- {id:"stylized-nature/pine-1",position:[-14,0,-31] as [number,number,number],scale:1.3},
- {id:"stylized-nature/pine-1",position:[14,0,-36] as [number,number,number],scale:1.35}
+ {id:"ultimate-stylized-nature-may-2022/maple-tree-1",position:[-5.3,0,-3] as [number,number,number],scale:1.02},
+ {id:"ultimate-stylized-nature-may-2022/maple-tree-3",position:[5.3,0,-5] as [number,number,number],scale:0.94},
+ {id:"ultimate-stylized-nature-may-2022/birch-tree-2",position:[-4.1,0,-10] as [number,number,number],scale:0.9},
+ {id:"ultimate-stylized-nature-may-2022/maple-tree-5",position:[4.2,0,-13] as [number,number,number],scale:0.9},
+ {id:"ultimate-stylized-nature-may-2022/birch-tree-4",position:[-6.1,0,-18] as [number,number,number],scale:1.08},
+ {id:"ultimate-stylized-nature-may-2022/maple-tree-2",position:[6.2,0,-21] as [number,number,number],scale:0.9},
+ {id:"ultimate-stylized-nature-may-2022/birch-tree-1",position:[-4.5,0,-26] as [number,number,number],scale:0.85},
+ {id:"ultimate-stylized-nature-may-2022/maple-tree-1",position:[4.5,0,-30] as [number,number,number],scale:0.84},
+ {id:"stylized-nature/pine-1",position:[-7.5,0,-13] as [number,number,number],scale:1.35},
+ {id:"stylized-nature/pine-1",position:[7.4,0,-25] as [number,number,number],scale:1.42},
+ {id:"stylized-nature/pine-1",position:[-6.8,0,-34] as [number,number,number],scale:1.25},
+ {id:"stylized-nature/pine-1",position:[6.8,0,-38] as [number,number,number],scale:1.3}
 ] as const;
 
 const understory=[
@@ -44,13 +44,13 @@ const understory=[
 const ForestGround:React.FC=()=>(
  <group>
   <mesh rotation={[-Math.PI/2,0,0]} position={[0,-0.12,-13]}>
-   <planeGeometry args={[42,58]}/><meshStandardMaterial color="#574c35" roughness={1}/>
+   <planeGeometry args={[42,58]}/><meshStandardMaterial color="#48513a" roughness={1}/>
   </mesh>
   <mesh rotation={[-Math.PI/2,0,0]} position={[0,-0.055,-14]}>
-   <planeGeometry args={[4.5,54]}/><meshStandardMaterial color="#8c704d" roughness={1}/>
+   <planeGeometry args={[4.5,54]}/><meshStandardMaterial color="#806246" roughness={1}/>
   </mesh>
   <mesh rotation={[-Math.PI/2,0,0]} position={[0,-0.035,-14]}>
-   <planeGeometry args={[3.1,54]}/><meshStandardMaterial color="#a98b60" roughness={1}/>
+   <planeGeometry args={[3.1,54]}/><meshStandardMaterial color="#9d7951" roughness={1}/>
   </mesh>
   <mesh rotation={[-Math.PI/2,0,0]} position={[0,-0.025,-14]}>
    <planeGeometry args={[0.06,54]}/><meshStandardMaterial color="#d2b37c" roughness={1}/>
