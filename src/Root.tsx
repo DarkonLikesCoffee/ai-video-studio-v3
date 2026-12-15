@@ -9,6 +9,7 @@ import { ProceduralForestValley } from "./compositions/procedural-forest-valley"
 import { ForestEnvironmentV1, ForestConfigurationShowcase } from "./compositions/forest-environment-v1/ForestEnvironmentV1";
 import { ForestEnvironmentModelFree } from "./compositions/forest-environment-v1/ForestEnvironmentModelFree";
 import { DesertEnvironmentV1 } from "./compositions/desert-environment-v1/DesertEnvironmentV1";
+import { VillageEnvironmentV1 } from "./compositions/village-environment-v1/VillageEnvironmentV1";
 import { MedievalCity } from "./compositions/medieval-city/MedievalCity";
 import { OrbitalHangar } from "./compositions/orbital-hangar/OrbitalHangar";
 import {SceneRecipeComposition} from "./compositions/scene-recipe/SceneRecipe";
@@ -34,6 +35,7 @@ export const RemotionRoot = () => (
   <Composition id="ForestConfigurationShowcase" component={ForestConfigurationShowcase} durationInFrames={3} fps={30} width={1920} height={1080}/>
   <Composition id="ForestEnvironmentModelFree" component={ForestEnvironmentModelFree} durationInFrames={4} fps={30} width={1920} height={1080}/>
   <Composition id="DesertEnvironmentV1" component={DesertEnvironmentV1} durationInFrames={1} fps={30} width={1920} height={1080}/>
+  <Composition id="VillageEnvironmentV1" component={VillageEnvironmentV1} durationInFrames={1} fps={30} width={1920} height={1080}/>
   <Composition id="MedievalCity" component={MedievalCity} durationInFrames={450} fps={30} width={1920} height={1080}/>
   <Composition id="OrbitalHangar" component={OrbitalHangar} durationInFrames={450} fps={30} width={1920} height={1080}/>
   <Composition id="SceneRecipe" component={SceneRecipeComposition} durationInFrames={450} fps={30} width={1920} height={1080}/>
