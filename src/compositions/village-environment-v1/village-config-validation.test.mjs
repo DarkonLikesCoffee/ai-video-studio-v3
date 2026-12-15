@@ -6,6 +6,7 @@ import {assertVillageConfigValid,validateVillageConfig} from "./village-config-v
 import {generateVillageWorld} from "./village-world.ts";
 import {buildVillageAssetPlacements} from "./village-asset-placement.ts";
 import {VILLAGE_BUILDING_GEOMETRY as building,VILLAGE_BUILDING_HALF_EXTENT} from "./village-building-geometry.ts";
+import {createEnvironmentWorldFields} from "../../shared/world/environment-world.ts";
 
 const catalogue=JSON.parse(await readFile(new URL("../../shared/assets/catalogue.json",import.meta.url),"utf8"));
 const manifest=JSON.parse(await readFile(new URL("./assets.json",import.meta.url),"utf8"));
@@ -120,7 +121,6 @@ test("catalogue dimensions drive wall layout and roof seating",()=>{
 test("house footprints are level and blend smoothly back into shared terrain",()=>{
   const world=generateVillageWorld(VILLAGE_CONFIG);
   const raw=VILLAGE_CONFIG.world;
-  const {createEnvironmentWorldFields}=await import("../../shared/world/environment-world.ts");
   const original=createEnvironmentWorldFields(raw);
   for(const lot of world.lots){
     for(const localX of [-VILLAGE_BUILDING_HALF_EXTENT,0,VILLAGE_BUILDING_HALF_EXTENT]){
