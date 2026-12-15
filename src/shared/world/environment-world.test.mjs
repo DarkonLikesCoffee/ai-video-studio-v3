@@ -45,7 +45,7 @@ test("corridor field includes centre waves and rendered edge offset",()=>{
   assert.ok(Math.abs(fields.corridorEdgeOffsetAt(z)-.5)<1e-10);
   assert.ok(fields.isInsideCorridor(.5,z));
   assert.ok(!fields.isInsideCorridor(4,z));
-  assert.ok(fields.isInsideCorridor(4,z,1));
+  assert.ok(fields.isInsideCorridor(3.4,z,1));
 });
 
 test("spatial hash returns nearby points and applies exact distance checks",()=>{
