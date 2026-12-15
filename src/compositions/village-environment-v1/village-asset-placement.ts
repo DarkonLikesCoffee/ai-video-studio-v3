@@ -2,6 +2,7 @@ import {createSeededRandom} from "../../shared/three/core/seeded-random.ts";
 import type {EnvironmentAssetBatchData,EnvironmentAssetInstance} from "../../shared/world/environment-asset-types.ts";
 import type {VillageWorld,VillageLot} from "./village-world.ts";
 import type {VillageConfig} from "./village-config.ts";
+import {VILLAGE_BUILDING_GEOMETRY as building} from "./village-building-geometry.ts";
 
 const ids={
   wall:"medieval-village/wall-plaster-straight",
@@ -33,8 +34,10 @@ export const buildVillageAssetPlacements=(world:VillageWorld,config:VillageConfi
       ],rotation,scale);
     };
     // Street-facing facade: doorway and window modules share the same local house basis.
-    place(ids.door,-1,2,theta);
-    place(ids.window,1,2,theta);
+    const moduleWidth=building.wallModuleWidth;
+    const halfExtent=building.wallModuleWidth;
+    place(ids.door,-moduleWidth/2,halfExtent,theta);
+    place(ids.window,moduleWidth/2,halfExtent,theta);
     // Rear wall, opposite the street-facing facade.
     place(ids.wall,-1,-2,theta+Math.PI);
     place(ids.wall,1,-2,theta+Math.PI);
@@ -44,9 +47,9 @@ export const buildVillageAssetPlacements=(world:VillageWorld,config:VillageConfi
     place(ids.wall,-2,-1,theta-Math.PI/2);
     place(ids.wall,-2,1,theta-Math.PI/2);
     const roofScale=config.placement.assets.roofScale[0]+random()*(config.placement.assets.roofScale[1]-config.placement.assets.roofScale[0]);
-    add(ids.roof,[lot.x,lot.y+2.75,lot.z],0,roofScale);
+    add(ids.roof,[lot.x,lot.y+building.wallHeight-building.roofSeatOverlap,lot.z],0,roofScale);
     if(random()<config.placement.assets.crateProbability){
-      place(ids.crate,2.8,-3.1,random()*Math.PI*2,0.72+random()*0.22);
+      place(ids.crate,halfExtent+0.8,-(halfExtent+1.1),random()*Math.PI*2,0.72+random()*0.22);
     }
   }
   // One wagon on the street; orient it along the local street tangent.
