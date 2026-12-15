@@ -11,6 +11,10 @@ const tinyTownManifest=JSON.parse(await readFile(path.join(root,"src/composition
 const tinyTownSource=await readFile(path.join(root,"src/compositions/tiny-town/TinyTown.tsx"),"utf8");
 const reviewWorkflow=await readFile(path.join(root,".github/workflows/review.yml"),"utf8");
 const importWorkflow=await readFile(path.join(root,".github/workflows/asset-import.yml"),"utf8");
+const assetModelSource=await readFile(path.join(root,"src/shared/assets/AssetModel.tsx"),"utf8");
+const importerSource=await readFile(path.join(root,"scripts/import-assets.mjs"),"utf8");
+const horseForestSource=await readFile(path.join(root,"src/compositions/horse-forest-asset-test/HorseForestAssetTest.tsx"),"utf8");
+const orientationTestSource=await readFile(path.join(root,"src/compositions/asset-orientation-test/AssetOrientationTest.tsx"),"utf8");
 
 test("v1 catalogue contains 40 generated entries across at least two packs",()=>{
  assert.equal(Object.keys(catalogue).length,40);
@@ -26,6 +30,8 @@ test("catalogue entries contain pinned files, measured bounds, and derived pivot
   assert.ok(asset.triangleCount>0);
   assert.ok(asset.sizeMeters.every(value=>Number.isFinite(value)&&value>=0));
   assert.ok(asset.pivotOffsetMeters?.length===3&&asset.pivotOffsetMeters.every(Number.isFinite));
+  assert.ok(asset.facing?.length===2&&asset.facing.every(Number.isFinite),"Missing facing vector: "+id);
+  assert.ok(["skeleton","gltf-convention"].includes(asset.facingSource),"Missing facing source: "+id);
   assert.ok(Array.isArray(asset.animationNames));
   assert.ok(asset.files.length>0);
   assert.ok(asset.licenseRef);
@@ -39,6 +45,32 @@ test("catalogue entries contain pinned files, measured bounds, and derived pivot
   ];
   expected.forEach((value,i)=>assert.ok(Math.abs(value-asset.pivotOffsetMeters[i])<0.00011));
  }
+});
+test("animated animal facing is skeleton-derived and other assets are explicitly unverified +Z",()=>{
+ for(const id of ["animated-animals/horse","animated-animals/fox"]){
+  assert.deepEqual(catalogue[id].facing,[0,1],id+" should face +Z from its skeleton");
+  assert.equal(catalogue[id].facingSource,"skeleton");
+ }
+ for(const [id,asset] of Object.entries(catalogue)){
+  if(!id.startsWith("animated-animals/")) {
+   assert.deepEqual(asset.facing,[0,1],id+" should use the documented +Z fallback");
+   assert.equal(asset.facingSource,"gltf-convention");
+  }
+ }
+ assert.match(importerSource,/findBone\("head"\)/);
+ assert.match(importerSource,/findBone\("tail"\)/);
+ assert.match(importerSource,/facingSource: "skeleton"/);
+ assert.match(importerSource,/Facing disagreement/);
+});
+test("directional AssetModel instances use heading and orientation regression scenes cover both axes",()=>{
+ assert.match(assetModelSource,/heading\?:\[number,0,number\]/);
+ assert.match(assetModelSource,/Math\.atan2\(heading\[0\],heading\[2\]\)/);
+ assert.match(assetModelSource,/requires heading/);
+ assert.match(horseForestSource,/heading=\{\[0,0,-1\]\}/);
+ assert.doesNotMatch(horseForestSource,/animated-animals\/horse"[^>]*rotation=/);
+ assert.match(tinyTownSource,/animated-animals\/fox" position=\{fox\} heading=\{\[1,0,0\]\}/);
+ assert.match(orientationTestSource,/negative-z/);
+ assert.match(orientationTestSource,/positive-x/);
 });
 test("every pack has an explicitly verified CC0 license and matching entry count",()=>{
  for(const pack of index.packs){
