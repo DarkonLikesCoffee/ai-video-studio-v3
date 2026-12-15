@@ -10,7 +10,8 @@ const straightWall=catalogue["medieval-village/wall-plaster-straight"];
 const doorWall=catalogue["medieval-village/wall-plaster-door-round"];
 const windowWall=catalogue["medieval-village/wall-plaster-window-wide-flat"];
 const roof=catalogue["medieval-village/roof-round-tiles-4x4"];
-if(!straightWall||!doorWall||!windowWall||!roof)throw new Error("Village building geometry assets are missing from the shared catalogue");
+const fence=catalogue["medieval-village/prop-wooden-fence-single"];
+if(!straightWall||!doorWall||!windowWall||!roof||!fence)throw new Error("Village building geometry assets are missing from the shared catalogue");
 
 const topOf=(asset:CatalogueGeometryAsset)=>asset.boundsMeters.max[1]+asset.pivotOffsetMeters[1];
 const bottomOf=(asset:CatalogueGeometryAsset)=>asset.boundsMeters.min[1]+asset.pivotOffsetMeters[1];
@@ -25,6 +26,9 @@ export const VILLAGE_BUILDING_GEOMETRY={
   roofWidth:roof.sizeMeters[0],
   roofDepth:roof.sizeMeters[2],
   roofBaseOffset:bottomOf(roof),
+  fenceWidth:fence.sizeMeters[0],
+  yardFenceGateWidth:1.15,
+  yardFenceFrontOffset:2.8,
   /** A small 4 cm overlap hides tiny seams without burying the roof in the walls. */
   roofSeatOverlap:0.04,
 } as const;
