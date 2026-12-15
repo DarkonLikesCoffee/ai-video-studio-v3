@@ -5,6 +5,7 @@ import {VILLAGE_CONFIG} from "./village-config.ts";
 import {assertVillageConfigValid,validateVillageConfig} from "./village-config-validation.ts";
 import {generateVillageWorld} from "./village-world.ts";
 import {buildVillageAssetPlacements} from "./village-asset-placement.ts";
+import {VILLAGE_BUILDING_GEOMETRY as building,VILLAGE_BUILDING_HALF_EXTENT} from "./village-building-geometry.ts";
 
 const catalogue=JSON.parse(await readFile(new URL("../../shared/assets/catalogue.json",import.meta.url),"utf8"));
 const manifest=JSON.parse(await readFile(new URL("./assets.json",import.meta.url),"utf8"));
@@ -98,4 +99,45 @@ test("modular building batches use only manifest assets and deterministic valid 
   }
   assert.equal(first.find(batch=>batch.id==="medieval-village/prop-wagon")?.instances.length,1);
   assert.ok(total>=world.lots.length*9);
+});
+
+test("catalogue dimensions drive wall layout and roof seating",()=>{
+  assert.equal(building.wallModuleWidth,catalogue["medieval-village/wall-plaster-straight"].sizeMeters[0]);
+  assert.equal(building.wallHeight,catalogue["medieval-village/wall-plaster-straight"].sizeMeters[1]);
+  assert.equal(building.roofWidth,catalogue["medieval-village/roof-round-tiles-4x4"].sizeMeters[0]);
+  assert.equal(VILLAGE_BUILDING_HALF_EXTENT,building.wallModuleWidth);
+  const world=generateVillageWorld(VILLAGE_CONFIG);
+  const batches=buildVillageAssetPlacements(world,VILLAGE_CONFIG);
+  const roof=batches.find(batch=>batch.id==="medieval-village/roof-round-tiles-4x4");
+  assert.equal(roof.instances.length,world.lots.length);
+  for(let i=0;i<world.lots.length;i++){
+    const lot=world.lots[i];
+    const roofInstance=roof.instances[i];
+    assert.ok(Math.abs(roofInstance.position[1]-(lot.y+building.wallHeight-building.roofSeatOverlap))<1e-9);
+  }
+});
+
+test("house footprints are level and blend smoothly back into shared terrain",()=>{
+  const world=generateVillageWorld(VILLAGE_CONFIG);
+  const raw=VILLAGE_CONFIG.world;
+  const {createEnvironmentWorldFields}=await import("../../shared/world/environment-world.ts");
+  const original=createEnvironmentWorldFields(raw);
+  for(const lot of world.lots){
+    for(const localX of [-VILLAGE_BUILDING_HALF_EXTENT,0,VILLAGE_BUILDING_HALF_EXTENT]){
+      for(const localZ of [-VILLAGE_BUILDING_HALF_EXTENT,0,VILLAGE_BUILDING_HALF_EXTENT]){
+        const x=lot.x+Math.cos(lot.rotation)*localX+Math.sin(lot.rotation)*localZ;
+        const z=lot.z-Math.sin(lot.rotation)*localX+Math.cos(lot.rotation)*localZ;
+        assert.ok(Math.abs(world.heightAt(x,z)-lot.y)<1e-8,"house footprint must be level at its wall edges and corners");
+      }
+    }
+    const localX=VILLAGE_BUILDING_HALF_EXTENT+1.25,localZ=0;
+    const x=lot.x+Math.cos(lot.rotation)*localX+Math.sin(lot.rotation)*localZ;
+    const z=lot.z-Math.sin(lot.rotation)*localX+Math.cos(lot.rotation)*localZ;
+    assert.ok(Math.abs(world.heightAt(x,z)-original.heightAt(x,z))<1e-8,"terrain must return to the shared field outside the foundation blend");
+    const blendX=lot.x+Math.cos(lot.rotation)*(VILLAGE_BUILDING_HALF_EXTENT+0.5);
+    const blendZ=lot.z-Math.sin(lot.rotation)*(VILLAGE_BUILDING_HALF_EXTENT+0.5);
+    const blended=world.heightAt(blendX,blendZ);
+    const rawHeight=original.heightAt(blendX,blendZ);
+    assert.ok(blended>=Math.min(lot.y,rawHeight)-1e-8&&blended<=Math.max(lot.y,rawHeight)+1e-8);
+  }
 });
