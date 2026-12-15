@@ -49,7 +49,9 @@ export const generateForestWorld=(config:ForestConfig=DEFAULT_FOREST_CONFIG):For
     const clearings=density.clearings.reduce((sum,feature)=>sum+feature.strength*gaussian(x,z,feature),0);
     return clamp(woodland+clusters-clearings,density.min,density.max);
   };
-  const pathClear=(x:number,z:number,margin:number)=>Math.abs(x-pathCenterAt(z))<pathHalfWidthAt(z)+margin;
+  // Match the exact lateral offset used by the rendered path so clearance applies to its visible surface.
+  const pathClear=(x:number,z:number,margin:number)=>
+    Math.abs(x-(pathCenterAt(z)+pathEdgeOffsetAt(z)))<pathHalfWidthAt(z)+margin;
   const random=createSeededRandom(config.placement.trees.seed);
   const placements:WorldPlacement[]=[];
   const canopy:WorldPlacement[]=[];
