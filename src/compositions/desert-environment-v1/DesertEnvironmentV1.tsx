@@ -10,12 +10,14 @@ import {EnvironmentAssetBatch} from "../../shared/three/environment/EnvironmentA
 import {DESERT_CONFIG} from "./desert-config";
 import {generateDesertWorld,type DesertWorld} from "./desert-world";
 import {buildDesertAssetPlacements} from "./desert-asset-placement";
+import {assertDesertConfigValid} from "./desert-config-validation";
 
 type PreparedDesert={world:DesertWorld;batches:EnvironmentAssetBatchData[];rocks:number};
 const catalogueIds=new Set(Object.keys(catalogueJson));
 const manifestIds=new Set(assetManifest.assets);
 
 const prepareDesert=():PreparedDesert=>{
+  assertDesertConfigValid(DESERT_CONFIG,{catalogueIds,compositionAssetIds:manifestIds});
   for(const choice of DESERT_CONFIG.assets.choices){
     if(!catalogueIds.has(choice.id))throw new Error("Desert asset missing from catalogue: "+choice.id);
     if(!manifestIds.has(choice.id))throw new Error("Desert asset missing from assets.json: "+choice.id);
