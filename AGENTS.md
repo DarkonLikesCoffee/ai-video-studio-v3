@@ -19,6 +19,10 @@
 14. Motion check every round in `problems.md`: state the direction the subject faces and the direction it travels across the sampled frames; they must match (vehicles move nose-first). Compare at least two consecutive stills and confirm every moving subject faces its travel direction. If 3 or more consecutive one-second samples are nearly identical, list insufficient motion as an aesthetic problem. Never hold a static frame for more than about 2 seconds.
 15. Complete at least two review/fix rounds. Never say output looks good unless you viewed its rendered frames.
 
+## External tool lanes
+
+Before adding or combining an external production tool (for example Manim, Blender, or image generation), follow [`docs/TOOL_LANES.md`](docs/TOOL_LANES.md). It documents the current lanes, the composition-local lane contract, CI constraints, review requirements, and known `review.yml` exceptions.
+
 ## Rendering and delivery
 16. For review renders, edit `.github/review-render-trigger` on a `review/**` branch with `composition=<id>`, `frames=<comma-separated-frames>`, `round=<n>`, and `final=true|false`, then push the commit. The review workflow runs only when this file changes; it renders stills/contact sheet and, when final=true, MP4 plus measured elapsed time. Ordinary work commits should not touch the trigger file unless a render is requested.
 17. Use `npm run still -- <id> <frames>`, `npm run sheet -- <id>`, and finally `npm run render -- <id>`. CI uses `--gl=swangle`.
