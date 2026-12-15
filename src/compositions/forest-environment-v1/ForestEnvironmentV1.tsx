@@ -42,10 +42,6 @@ const prepareForest=(config:ForestConfig):PreparedForest=>{
   };
 };
 
-// Prepared once for deterministic, repeatable Remotion renders.
-const DEFAULT_PREPARED=prepareForest(DEFAULT_FOREST_CONFIG);
-const PRESET_PREPARED=FOREST_CONFIG_PRESETS.map(preset=>({...preset,prepared:prepareForest(preset.config)}));
-
 const Ground:React.FC<{config:ForestConfig;world:ForestWorld}> = ({config,world})=>{
  const settings=config.presentation.ground;
  const geometry=useMemo(()=>{
@@ -133,23 +129,25 @@ const Counts:React.FC<{counts:PreparedForest["counts"]}> = ({counts})=><div styl
 </div>;
 
 export const ForestEnvironmentV1:React.FC=()=>{
+ const prepared=useMemo(()=>prepareForest(DEFAULT_FOREST_CONFIG),[]);
  const frame=useCurrentFrame(),views=DEFAULT_FOREST_CONFIG.presentation.camera.views;
  const viewIndex=Math.min(frame,views.length-1);
  const atmosphere=DEFAULT_FOREST_CONFIG.presentation.atmosphere;
  return <AbsoluteFill style={{background:atmosphere.background}}>
-  <ForestScene config={DEFAULT_FOREST_CONFIG} prepared={DEFAULT_PREPARED} viewIndex={viewIndex}/>
+  <ForestScene config={DEFAULT_FOREST_CONFIG} prepared={prepared} viewIndex={viewIndex}/>
   <div style={{position:"absolute",top:22,left:28,color:"#fff",font:"700 20px Arial",letterSpacing:1.5,textShadow:"0 2px 6px #15251c"}}>
    FOREST ENVIRONMENT · {views[viewIndex]!.name}
   </div>
-  <Counts counts={DEFAULT_PREPARED.counts}/>
+  <Counts counts={prepared.counts}/>
  </AbsoluteFill>;
 };
 
 /** Three-frame A/B/C comparison: one unchanged camera view, three different configs. */
 export const ForestConfigurationShowcase:React.FC=()=>{
+ const preparedPresets=useMemo(()=>FOREST_CONFIG_PRESETS.map(preset=>({...preset,prepared:prepareForest(preset.config)})),[]);
  const frame=useCurrentFrame();
- const index=Math.min(frame,PRESET_PREPARED.length-1);
- const preset=PRESET_PREPARED[index]!;
+ const index=Math.min(frame,preparedPresets.length-1);
+ const preset=preparedPresets[index]!;
  const atmosphere=preset.config.presentation.atmosphere;
  // Use the same wide camera angle for all presets so only configuration changes.
  const wideViewIndex=Math.max(0,preset.config.presentation.camera.views.findIndex(view=>view.name==="WIDE FOREST VIEW"));
