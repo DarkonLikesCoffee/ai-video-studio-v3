@@ -17,8 +17,8 @@ const CameraRig: React.FC<CameraRigProps> = ({from = [5, 3, 8], to = [3.8, 2.5, 
 };
 
 type ThreeSceneProps = {children?: React.ReactNode; background?: string; fog?: string; shadows?: boolean; defaultLighting?: boolean; cameraFrom?: [number, number, number]; cameraTo?: [number, number, number]; cameraFov?: number; cameraAnimation?: boolean; durationInFrames?: number};
-export const ThreeScene: React.FC<ThreeSceneProps> = ({children, background = "#111a2a", fog, shadows = false, defaultLighting = true, cameraFrom, cameraTo, cameraFov = 38, cameraAnimation = true, durationInFrames}) => (
-  <ThreeCanvas width={1920} height={1080} shadows={shadows} camera={{position: cameraFrom ?? [5, 3, 8], fov: cameraFov}}>
+export const ThreeScene: React.FC<ThreeSceneProps> = ({children, background = "#111a2a", fog, shadows = false, defaultLighting = true, cameraFrom, cameraTo, cameraFov = 38, cameraAnimation = true, durationInFrames}) => {\n  const {width, height} = useVideoConfig();\n  return (
+  <ThreeCanvas width={width} height={height} shadows={shadows} camera={{position: cameraFrom ?? [5, 3, 8], fov: cameraFov}}>
     <color attach="background" args={[background]} />
     {fog ? <fog attach="fog" args={[fog, 8, 26]} /> : null}
     {defaultLighting ? <>
