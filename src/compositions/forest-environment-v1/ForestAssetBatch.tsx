@@ -50,7 +50,7 @@ export const ForestAssetBatch:React.FC<Props>=({id,instances})=>{
       const materials=Array.isArray(source.material)?source.material:[source.material];
       // The supplied tree GLTFs separate Bark_NormalTree and Leaves_NormalTree into
       // distinct primitives. Preserve bark; recolour only the deciduous leaf primitive.
-      const isDeciduousFoliage=materials.length>0&&materials.every(material=>/leaves|foliage/i.test(material.name));
+      const isDeciduousFoliage=materials.length>0&&materials.every(material=>/^Leaves_NormalTree$/i.test(material.name));
       const batchMaterial=isDeciduousFoliage
         ?(Array.isArray(source.material)?source.material.map(makeAutumnMaterial):makeAutumnMaterial(source.material))
         :source.material;

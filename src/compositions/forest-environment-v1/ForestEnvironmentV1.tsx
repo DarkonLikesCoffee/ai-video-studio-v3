@@ -9,13 +9,15 @@ import {ForestAssetBatch} from "./ForestAssetBatch";
 
 const world=generateForestWorld();
 const assetBatches=buildForestAssetPlacements(world);
+const canopyPoints=world.placements.filter(point=>point.layer==="canopy");
 const groundPoints=world.placements.filter(point=>point.layer==="understory");
-const localGroundDensity=(candidate:{x:number;z:number})=>{
-  let nearby=0;
-  for(const point of groundPoints){const dx=point.x-candidate.x,dz=point.z-candidate.z;if(dx*dx+dz*dz<25)nearby++;}
-  return nearby;
+const groundInspectionScore=(candidate:{x:number;z:number})=>{
+  let nearbyGround=0,nearestTree=Infinity;
+  for(const point of groundPoints){const dx=point.x-candidate.x,dz=point.z-candidate.z;if(dx*dx+dz*dz<25)nearbyGround++;}
+  for(const tree of canopyPoints){const dx=tree.x-candidate.x,dz=tree.z-candidate.z;nearestTree=Math.min(nearestTree,Math.hypot(dx,dz));}
+  return nearbyGround+Math.min(nearestTree,6)*1.15;
 };
-const groundFocusPoint=groundPoints.reduce((best,point)=>localGroundDensity(point)>localGroundDensity(best)?point:best);
+const groundFocusPoint=groundPoints.reduce((best,point)=>groundInspectionScore(point)>groundInspectionScore(best)?point:best);
 const groundFocus:[number,number,number]=[groundFocusPoint.x,world.heightAt(groundFocusPoint.x,groundFocusPoint.z)+.04,groundFocusPoint.z];
 const counts={
   trees:world.placements.filter(point=>point.layer==="canopy").length,
@@ -62,7 +64,7 @@ const VIEWS=[
  {name:"WIDE FOREST VIEW",position:[0,36,68] as [number,number,number],target:[0,0,-10] as [number,number,number],fov:46},
  {name:"AERIAL DISTRIBUTION",position:[0,90,4] as [number,number,number],target:[0,0,-12] as [number,number,number],fov:38,top:true},
  {name:"ELEVATED DIAGONAL VIEW",position:[46,43,54] as [number,number,number],target:[0,1,-18] as [number,number,number],fov:38},
- {name:"GROUND-COVER CLOSE-UP",position:[groundFocus[0]-1.4,groundFocus[1]+4.3,groundFocus[2]+7] as [number,number,number],target:groundFocus,fov:54}
+ {name:"GROUND-COVER CLOSE-UP",position:[groundFocus[0]-3.2,groundFocus[1]+8.5,groundFocus[2]+9] as [number,number,number],target:groundFocus,fov:46}
 ] as const;
 const Camera:React.FC=()=>{
  const {camera}=useThree(),frame=useCurrentFrame(),view=VIEWS[Math.min(frame,VIEWS.length-1)]!;

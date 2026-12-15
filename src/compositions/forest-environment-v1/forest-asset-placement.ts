@@ -27,8 +27,8 @@ const CONIFERS=[
 
 // Muted copper, russet, ember and orange tones: variation between trees, not a single flat colour.
 const AUTUMN_FOLIAGE=[
-  "#c65332","#d36a2e","#b64632","#dc8737",
-  "#a94632","#d45c2f","#c77b36","#e08a3d",
+  "#dc6a32","#e98438","#c84a32","#e49a43",
+  "#b94b32","#d65b2f","#c97a3b","#ea7e32",
 ] as const;
 
 type GroundChoice={id:string;minScale:number;maxScale:number;weight:number};
