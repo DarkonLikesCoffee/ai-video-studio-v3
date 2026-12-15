@@ -1,19 +1,32 @@
 import catalogueJson from "../../shared/assets/catalogue.json" with {type:"json"};
 
-type CatalogueGeometryAsset={sizeMeters:[number,number,number]};
+type CatalogueGeometryAsset={
+  boundsMeters:{min:[number,number,number];max:[number,number,number]};
+  pivotOffsetMeters:[number,number,number];
+  sizeMeters:[number,number,number];
+};
 const catalogue=catalogueJson as unknown as Record<string,CatalogueGeometryAsset>;
-const wall=catalogue["medieval-village/wall-plaster-straight"];
+const straightWall=catalogue["medieval-village/wall-plaster-straight"];
+const doorWall=catalogue["medieval-village/wall-plaster-door-round"];
+const windowWall=catalogue["medieval-village/wall-plaster-window-wide-flat"];
 const roof=catalogue["medieval-village/roof-round-tiles-4x4"];
-if(!wall||!roof)throw new Error("Village building geometry assets are missing from the shared catalogue");
+if(!straightWall||!doorWall||!windowWall||!roof)throw new Error("Village building geometry assets are missing from the shared catalogue");
 
-/** Dimensions are sourced from the catalogue so modular placement follows real model bounds. */
+const topOf=(asset:CatalogueGeometryAsset)=>asset.boundsMeters.max[1]+asset.pivotOffsetMeters[1];
+const bottomOf=(asset:CatalogueGeometryAsset)=>asset.boundsMeters.min[1]+asset.pivotOffsetMeters[1];
+
+/**
+ * Geometry is expressed relative to the renderer's catalogue pivot transform.
+ * This makes assembly offsets agree with the actual imported GLTF bounds.
+ */
 export const VILLAGE_BUILDING_GEOMETRY={
-  wallModuleWidth:wall.sizeMeters[0],
-  wallHeight:wall.sizeMeters[1],
+  wallModuleWidth:straightWall.sizeMeters[0],
+  wallHeight:Math.max(topOf(straightWall),topOf(doorWall),topOf(windowWall)),
   roofWidth:roof.sizeMeters[0],
   roofDepth:roof.sizeMeters[2],
-  /** Small intentional overlap seats the roof onto the wall tops. */
-  roofSeatOverlap:wall.sizeMeters[1]*0.12,
+  roofBaseOffset:bottomOf(roof),
+  /** A small 4 cm overlap hides tiny seams without burying the roof in the walls. */
+  roofSeatOverlap:0.04,
 } as const;
 
 export const VILLAGE_BUILDING_HALF_EXTENT=VILLAGE_BUILDING_GEOMETRY.wallModuleWidth;
