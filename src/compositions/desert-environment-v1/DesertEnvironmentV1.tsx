@@ -6,7 +6,7 @@ import * as THREE from "three";
 import catalogueJson from "../../shared/assets/catalogue.json";
 import assetManifest from "./assets.json";
 import type {EnvironmentAssetBatchData} from "../../shared/world/environment-asset-types";
-import {EnvironmentAssetBatch} from "../forest-environment-v1/ForestAssetBatch";
+import {EnvironmentAssetBatch} from "../../shared/three/environment/EnvironmentAssetBatch";
 import {DESERT_CONFIG} from "./desert-config";
 import {generateDesertWorld,type DesertWorld} from "./desert-world";
 import {buildDesertAssetPlacements} from "./desert-asset-placement";
