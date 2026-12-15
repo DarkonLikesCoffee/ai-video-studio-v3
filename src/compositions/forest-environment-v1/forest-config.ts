@@ -48,7 +48,6 @@ export type ForestConfig = {
       treeClearance: number;
       understoryClearance: number;
       surfaceOffset: number;
-      color: string;
     };
   };
   placement: {
@@ -126,7 +125,7 @@ export type ForestConfig = {
       fillPosition: [number, number, number]; fillIntensity: number; fillColor: string;
     };
     camera: {
-      near: number; far: number; initialPosition: [number, number, number];
+      near: number; far: number; initialFov: number; initialPosition: [number, number, number];
       views: Array<{
         name: string;
         position: [number, number, number];
@@ -205,7 +204,6 @@ export const DEFAULT_FOREST_CONFIG: ForestConfig = {
       treeClearance: 1.8,
       understoryClearance: 1.25,
       surfaceOffset: 0.075,
-      color: "#66513d",
     },
   },
   placement: {
@@ -311,6 +309,7 @@ export const DEFAULT_FOREST_CONFIG: ForestConfig = {
     camera: {
       near: 0.1,
       far: 260,
+      initialFov: 45,
       initialPosition: [0, 13, 35],
       views: [
         { name: "GROUND-LEVEL VIEW", position: [0, 13, 35], target: [0, -5, -22], fov: 45 },
