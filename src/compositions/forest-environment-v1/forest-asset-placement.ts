@@ -1,15 +1,10 @@
 import {createSeededRandom} from "../../shared/three/core/seeded-random.ts";
 import {DEFAULT_FOREST_CONFIG,type ForestConfig} from "./forest-config.ts";
+import type {EnvironmentAssetInstance,EnvironmentAssetBatchData} from "../../shared/world/environment-asset-types";
 import type {ForestWorld,WorldPlacement} from "./forest-world";
 
-export type ForestAssetInstance={
-  position:[number,number,number];
-  rotation:number;
-  scale:number;
-  /** Used only by deciduous leaf sub-meshes. */
-  foliageColor?:string;
-};
-export type ForestAssetBatchData={id:string;instances:ForestAssetInstance[]};
+export type ForestAssetInstance=EnvironmentAssetInstance;
+export type ForestAssetBatchData=EnvironmentAssetBatchData;
 
 type GroundChoice={id:string;minScale:number;maxScale:number;weight:number};
 const chooseGroundAsset=(random:()=>number,density:number,config:ForestConfig):GroundChoice=>{
