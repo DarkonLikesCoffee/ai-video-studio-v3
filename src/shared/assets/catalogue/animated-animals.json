@@ -38,7 +38,7 @@
       "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
       "format": "gltf",
       "modelFile": "fox.gltf",
-      "sha256": "14435b2bb3d294d92b8a13f40ca93f0cd16bfea70fd046197b10e47a35d0c4ff",
+      "sha256": "9b7b678e80519d1dd0511f361e33e31cdfb6f6ad03b195d8ecca4481dfd58cdf",
       "fileSizeBytes": 3163174,
       "triangleCount": 1848,
       "boundsMeters": {
@@ -57,6 +57,16 @@
         1.0544,
         2.6666,
         5.5996
+      ],
+      "facing": [
+        0,
+        1
+      ],
+      "facingSource": "skeleton",
+      "pivotOffsetMeters": [
+        0,
+        0.0019,
+        0.0971
       ],
       "animationNames": [
         "Attack",
@@ -79,17 +89,7 @@
           "sha256": "2f36e3c9c75ecddda85c5f9944e98ee1e88e7c679a546534aff1cea8ecde64c7",
           "sizeBytes": 3163174
         }
-      ],
-      "pivotOffsetMeters": [
-        0,
-        0.0019,
-        0.0971
-      ],
-      "facing": [
-        0,
-        1
-      ],
-      "facingSource": "skeleton"
+      ]
     },
     {
       "id": "animated-animals/horse",
@@ -107,7 +107,7 @@
       "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
       "format": "gltf",
       "modelFile": "horse.gltf",
-      "sha256": "7f7dd0ea823850726fcf96ffc6c8975303c2637aa1f6483a88ab9557bfd47c7d",
+      "sha256": "47b69d7abc9d2f8c8dca2f0e39aef348e680057d372272c2ada4c7769b54ab1f",
       "fileSizeBytes": 3610082,
       "triangleCount": 2182,
       "boundsMeters": {
@@ -126,6 +126,16 @@
         1.4114,
         4.8239,
         5.6761
+      ],
+      "facing": [
+        0,
+        1
+      ],
+      "facingSource": "skeleton",
+      "pivotOffsetMeters": [
+        0,
+        0.0112,
+        -0.6147
       ],
       "animationNames": [
         "Attack_Headbutt",
@@ -149,17 +159,7 @@
           "sha256": "3deb61550dff1d2786d04b6e8559d63ad3907d6ab606ba28ce0af074ed96341b",
           "sizeBytes": 3610082
         }
-      ],
-      "pivotOffsetMeters": [
-        0,
-        0.0112,
-        -0.6147
-      ],
-      "facing": [
-        0,
-        1
-      ],
-      "facingSource": "skeleton"
+      ]
     }
   ]
 }

@@ -16,7 +16,7 @@
     "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
     "format": "gltf",
     "modelFile": "wall-plaster-straight.gltf",
-    "sha256": "fc619d7ebb22235aaf0f143130d0af54449e4f72b604b35ce38112abdfc23a37",
+    "sha256": "9c2544f4e7a4688399dec774d7f0c7eecb2f5a1aa971f7cf3f6b8f6d0c4151c6",
     "fileSizeBytes": 17691562,
     "triangleCount": 86,
     "boundsMeters": {
@@ -35,6 +35,16 @@
       2,
       3.1248,
       0.4064
+    ],
+    "facing": [
+      0,
+      1
+    ],
+    "facingSource": "gltf-convention",
+    "pivotOffsetMeters": [
+      0,
+      0.0021,
+      0.1108
     ],
     "animationNames": [],
     "files": [
@@ -86,17 +96,7 @@
         "sha256": "3bef920cbba4d124df4ca401439d893e0569f88f56049239e3480a04008fd0ac",
         "sizeBytes": 4169
       }
-    ],
-    "pivotOffsetMeters": [
-      0,
-      0.0021,
-      0.1108
-    ],
-    "facing": [
-      0,
-      1
-    ],
-    "facingSource": "gltf-convention"
+    ]
   },
   "medieval-village/wall-plaster-door-round": {
     "id": "medieval-village/wall-plaster-door-round",
@@ -115,7 +115,7 @@
     "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
     "format": "gltf",
     "modelFile": "wall-plaster-door-round.gltf",
-    "sha256": "dab288d8142e3a74eb1e07a05a37639a4d6f742ade838c065c643627f9d076e4",
+    "sha256": "a68ecfc82ad6694e07aeda12136822d10a5c4d0a0765768085a19daa278e42ff",
     "fileSizeBytes": 25156907,
     "triangleCount": 137,
     "boundsMeters": {
@@ -134,6 +134,16 @@
       2,
       3.1227,
       0.4064
+    ],
+    "facing": [
+      0,
+      1
+    ],
+    "facingSource": "gltf-convention",
+    "pivotOffsetMeters": [
+      0,
+      0,
+      0.1108
     ],
     "animationNames": [],
     "files": [
@@ -203,17 +213,7 @@
         "sha256": "15514442b52ed9e4bea685faaf83c45ca68a227810d5cec5f66b0f311f5f6fc7",
         "sizeBytes": 5946
       }
-    ],
-    "pivotOffsetMeters": [
-      0,
-      0,
-      0.1108
-    ],
-    "facing": [
-      0,
-      1
-    ],
-    "facingSource": "gltf-convention"
+    ]
   },
   "medieval-village/wall-plaster-window-wide-flat": {
     "id": "medieval-village/wall-plaster-window-wide-flat",
@@ -231,7 +231,7 @@
     "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
     "format": "gltf",
     "modelFile": "wall-plaster-window-wide-flat.gltf",
-    "sha256": "88000a4c0d53067c1a77f0c112f8eca1812b6923bab5c49d5bc011faa4120da3",
+    "sha256": "267fc570ed38642c365fbb96b0e47715a71d3491ca6cd06adbfb3a780bd40919",
     "fileSizeBytes": 25303497,
     "triangleCount": 96,
     "boundsMeters": {
@@ -250,6 +250,16 @@
       2,
       3.1227,
       0.4064
+    ],
+    "facing": [
+      0,
+      1
+    ],
+    "facingSource": "gltf-convention",
+    "pivotOffsetMeters": [
+      0,
+      0,
+      0.1108
     ],
     "animationNames": [],
     "files": [
@@ -319,17 +329,7 @@
         "sha256": "548aab2c01d593a744a9704511068e5485d84bee6f722c50e071cf866aa2ba62",
         "sizeBytes": 5964
       }
-    ],
-    "pivotOffsetMeters": [
-      0,
-      0,
-      0.1108
-    ],
-    "facing": [
-      0,
-      1
-    ],
-    "facingSource": "gltf-convention"
+    ]
   },
   "medieval-village/wall-uneven-brick-straight": {
     "id": "medieval-village/wall-uneven-brick-straight",
@@ -347,7 +347,7 @@
     "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
     "format": "gltf",
     "modelFile": "wall-uneven-brick-straight.gltf",
-    "sha256": "5c028a93922292f63583fd71d643364af22493b6c3c4a21d3781357da861f85b",
+    "sha256": "7fd321b04a671b862a8a43704bf326728027d5dd0dab84956b04e9c94c445d2c",
     "fileSizeBytes": 25747807,
     "triangleCount": 56,
     "boundsMeters": {
@@ -366,6 +366,16 @@
       2,
       3.1227,
       0.4064
+    ],
+    "facing": [
+      0,
+      1
+    ],
+    "facingSource": "gltf-convention",
+    "pivotOffsetMeters": [
+      0,
+      0,
+      0.1108
     ],
     "animationNames": [],
     "files": [
@@ -435,17 +445,7 @@
         "sha256": "3b004772bace43cc43bf76f3c75d47f68dce175510a26690468efe63bfc05f95",
         "sizeBytes": 5392
       }
-    ],
-    "pivotOffsetMeters": [
-      0,
-      0,
-      0.1108
-    ],
-    "facing": [
-      0,
-      1
-    ],
-    "facingSource": "gltf-convention"
+    ]
   },
   "medieval-village/door-2-round": {
     "id": "medieval-village/door-2-round",
@@ -463,7 +463,7 @@
     "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
     "format": "gltf",
     "modelFile": "door-2-round.gltf",
-    "sha256": "1cd71ce33a3895870d2c1cd78222fa851afd9779a30aa5ff5a2fc5e8805f0da2",
+    "sha256": "a6a5798459901b00c1f42306f7a4415c2f989a87eeea05164980235667bf0954",
     "fileSizeBytes": 8405302,
     "triangleCount": 6188,
     "boundsMeters": {
@@ -482,6 +482,16 @@
       1.1155,
       2.3275,
       0.2609
+    ],
+    "facing": [
+      0,
+      1
+    ],
+    "facingSource": "gltf-convention",
+    "pivotOffsetMeters": [
+      -0.515,
+      -0.0283,
+      0.0033
     ],
     "animationNames": [],
     "files": [
@@ -527,17 +537,7 @@
         "sha256": "e888464fd4199d458d8cf39e00fa07d56f8a0bcb658aa03b4a7c95d466ceefa3",
         "sizeBytes": 1697111
       }
-    ],
-    "pivotOffsetMeters": [
-      -0.515,
-      -0.0283,
-      0.0033
-    ],
-    "facing": [
-      0,
-      1
-    ],
-    "facingSource": "gltf-convention"
+    ]
   },
   "medieval-village/door-1-round": {
     "id": "medieval-village/door-1-round",
@@ -555,7 +555,7 @@
     "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
     "format": "gltf",
     "modelFile": "door-1-round.gltf",
-    "sha256": "1e97ffbc85d43e8ef10219842502a20fad78c3bea8d8ef554c459393df585679",
+    "sha256": "5338e6918e4e76f43f620303d77afcb7eaa15d82bc15c19293851fb66dae8944",
     "fileSizeBytes": 7413523,
     "triangleCount": 470,
     "boundsMeters": {
@@ -574,6 +574,16 @@
       1.12,
       2.3182,
       0.1207
+    ],
+    "facing": [
+      0,
+      1
+    ],
+    "facingSource": "gltf-convention",
+    "pivotOffsetMeters": [
+      -0.5137,
+      -0.0331,
+      -0.0028
     ],
     "animationNames": [],
     "files": [
@@ -607,17 +617,7 @@
         "sha256": "e888464fd4199d458d8cf39e00fa07d56f8a0bcb658aa03b4a7c95d466ceefa3",
         "sizeBytes": 1697111
       }
-    ],
-    "pivotOffsetMeters": [
-      -0.5137,
-      -0.0331,
-      -0.0028
-    ],
-    "facing": [
-      0,
-      1
-    ],
-    "facingSource": "gltf-convention"
+    ]
   },
   "medieval-village/roof-round-tiles-4x4": {
     "id": "medieval-village/roof-round-tiles-4x4",
@@ -635,7 +635,7 @@
     "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
     "format": "gltf",
     "modelFile": "roof-round-tiles-4x4.gltf",
-    "sha256": "a20029aadc39539d95637e26f37f510ef73d7a3e0abc7c1e48a0cc312fb51b70",
+    "sha256": "404a49aa1ee3a51783898205629e5865e12b3dceee8fb69c0cf0e512e5c371d5",
     "fileSizeBytes": 17256498,
     "triangleCount": 1996,
     "boundsMeters": {
@@ -654,6 +654,16 @@
       5.513,
       4.2494,
       5.5615
+    ],
+    "facing": [
+      0,
+      1
+    ],
+    "facingSource": "gltf-convention",
+    "pivotOffsetMeters": [
+      0,
+      0.5157,
+      -0.0409
     ],
     "animationNames": [],
     "files": [
@@ -705,17 +715,7 @@
         "sha256": "e888464fd4199d458d8cf39e00fa07d56f8a0bcb658aa03b4a7c95d466ceefa3",
         "sizeBytes": 1697111
       }
-    ],
-    "pivotOffsetMeters": [
-      0,
-      0.5157,
-      -0.0409
-    ],
-    "facing": [
-      0,
-      1
-    ],
-    "facingSource": "gltf-convention"
+    ]
   },
   "medieval-village/roof-dormer-round-tile": {
     "id": "medieval-village/roof-dormer-round-tile",
@@ -733,7 +733,7 @@
     "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
     "format": "gltf",
     "modelFile": "roof-dormer-round-tile.gltf",
-    "sha256": "9351432a7fc95fed9a26abbc0102776ba0e82b3f9e0e8d7590bdeb957991b544",
+    "sha256": "e8914a7c542e60ff5c54b04df9bee7f8a0cb9e16028968b341f6072bd152bc29",
     "fileSizeBytes": 27519366,
     "triangleCount": 904,
     "boundsMeters": {
@@ -752,6 +752,16 @@
       1.9664,
       2.6731,
       2.4391
+    ],
+    "facing": [
+      0,
+      1
+    ],
+    "facingSource": "gltf-convention",
+    "pivotOffsetMeters": [
+      -0.9169,
+      -0.0297,
+      0
     ],
     "animationNames": [],
     "files": [
@@ -821,17 +831,7 @@
         "sha256": "e888464fd4199d458d8cf39e00fa07d56f8a0bcb658aa03b4a7c95d466ceefa3",
         "sizeBytes": 1697111
       }
-    ],
-    "pivotOffsetMeters": [
-      -0.9169,
-      -0.0297,
-      0
-    ],
-    "facing": [
-      0,
-      1
-    ],
-    "facingSource": "gltf-convention"
+    ]
   },
   "medieval-village/roof-front-brick4": {
     "id": "medieval-village/roof-front-brick4",
@@ -849,7 +849,7 @@
     "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
     "format": "gltf",
     "modelFile": "roof-front-brick4.gltf",
-    "sha256": "81c11af60b7a3a39250e12f67bfdebcd6aee785494d5bd710a8ea00152f901df",
+    "sha256": "f97a347fdd7ac36190cc4f4cf6db015bee1ac6aab821a548333cbd5a6eee0ce7",
     "fileSizeBytes": 17698673,
     "triangleCount": 252,
     "boundsMeters": {
@@ -868,6 +868,16 @@
       4.3998,
       3.0685,
       1.1291
+    ],
+    "facing": [
+      0,
+      1
+    ],
+    "facingSource": "gltf-convention",
+    "pivotOffsetMeters": [
+      -0.0161,
+      0.1318,
+      -0.2295
     ],
     "animationNames": [],
     "files": [
@@ -919,17 +929,7 @@
         "sha256": "e888464fd4199d458d8cf39e00fa07d56f8a0bcb658aa03b4a7c95d466ceefa3",
         "sizeBytes": 1697111
       }
-    ],
-    "pivotOffsetMeters": [
-      -0.0161,
-      0.1318,
-      -0.2295
-    ],
-    "facing": [
-      0,
-      1
-    ],
-    "facingSource": "gltf-convention"
+    ]
   },
   "medieval-village/stairs-exterior-straight": {
     "id": "medieval-village/stairs-exterior-straight",
@@ -946,7 +946,7 @@
     "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
     "format": "gltf",
     "modelFile": "stairs-exterior-straight.gltf",
-    "sha256": "35cb930e5e8490c9189680bf9ea1641e74d9c82506eb9421c970725a31616b8e",
+    "sha256": "cd13b46a82e21f2ca02ee673cd7dc54dba9b3b4537b9b46f7b873d711a1a549c",
     "fileSizeBytes": 15079188,
     "triangleCount": 62,
     "boundsMeters": {
@@ -965,6 +965,16 @@
       2,
       1.2037,
       2.0779
+    ],
+    "facing": [
+      0,
+      1
+    ],
+    "facingSource": "gltf-convention",
+    "pivotOffsetMeters": [
+      0,
+      0.2037,
+      0.0383
     ],
     "animationNames": [],
     "files": [
@@ -1016,17 +1026,7 @@
         "sha256": "5287dd9a4e9fb7423af8d8440a8de8bdb8910f9f37ba148f619a6eddf58d5bc8",
         "sizeBytes": 1625807
       }
-    ],
-    "pivotOffsetMeters": [
-      0,
-      0.2037,
-      0.0383
-    ],
-    "facing": [
-      0,
-      1
-    ],
-    "facingSource": "gltf-convention"
+    ]
   },
   "medieval-village/stairs-exterior-platform": {
     "id": "medieval-village/stairs-exterior-platform",
@@ -1043,7 +1043,7 @@
     "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
     "format": "gltf",
     "modelFile": "stairs-exterior-platform.gltf",
-    "sha256": "8a1053a49b520ace91aaf72cb7e9b555b0343a537a759bdf2874eb82d6afcbab",
+    "sha256": "dbea1b319bf2fa46728b139af8e3e22e5d0e9a01463e16b93c1c6ebd45cb85b6",
     "fileSizeBytes": 15077220,
     "triangleCount": 32,
     "boundsMeters": {
@@ -1062,6 +1062,16 @@
       2,
       1,
       2.0014
+    ],
+    "facing": [
+      0,
+      1
+    ],
+    "facingSource": "gltf-convention",
+    "pivotOffsetMeters": [
+      0,
+      0,
+      0
     ],
     "animationNames": [],
     "files": [
@@ -1113,17 +1123,7 @@
         "sha256": "5287dd9a4e9fb7423af8d8440a8de8bdb8910f9f37ba148f619a6eddf58d5bc8",
         "sizeBytes": 1625807
       }
-    ],
-    "pivotOffsetMeters": [
-      0,
-      0,
-      0
-    ],
-    "facing": [
-      0,
-      1
-    ],
-    "facingSource": "gltf-convention"
+    ]
   },
   "medieval-village/prop-wagon": {
     "id": "medieval-village/prop-wagon",
@@ -1141,7 +1141,7 @@
     "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
     "format": "gltf",
     "modelFile": "prop-wagon.gltf",
-    "sha256": "89f019b0bf2e4a0858aa0115c63715eee2789c66e6600dd40c1b8aea0587549e",
+    "sha256": "fade467570f66f2b7eae4f3be7afba5c12ca662eee4747b4476cd97a39788cee",
     "fileSizeBytes": 7481616,
     "triangleCount": 1672,
     "boundsMeters": {
@@ -1160,6 +1160,16 @@
       1.9514,
       1.5292,
       4.024
+    ],
+    "facing": [
+      0,
+      1
+    ],
+    "facingSource": "gltf-convention",
+    "pivotOffsetMeters": [
+      0.0037,
+      -0.0031,
+      1.1384
     ],
     "animationNames": [],
     "files": [
@@ -1193,17 +1203,7 @@
         "sha256": "e888464fd4199d458d8cf39e00fa07d56f8a0bcb658aa03b4a7c95d466ceefa3",
         "sizeBytes": 1697111
       }
-    ],
-    "pivotOffsetMeters": [
-      0.0037,
-      -0.0031,
-      1.1384
-    ],
-    "facing": [
-      0,
-      1
-    ],
-    "facingSource": "gltf-convention"
+    ]
   },
   "medieval-village/prop-crate": {
     "id": "medieval-village/prop-crate",
@@ -1221,7 +1221,7 @@
     "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
     "format": "gltf",
     "modelFile": "prop-crate.gltf",
-    "sha256": "70b4ea57311754a120a3aedcd9cfbae96b306af74e3cbaefbab0852ef4b632a4",
+    "sha256": "d7bf5ad460a455320b8c9b7dca8e29b590110e019719f43718b6e85ab7e3b4cb",
     "fileSizeBytes": 7394233,
     "triangleCount": 230,
     "boundsMeters": {
@@ -1240,6 +1240,16 @@
       1.0836,
       1.0595,
       1.0836
+    ],
+    "facing": [
+      0,
+      1
+    ],
+    "facingSource": "gltf-convention",
+    "pivotOffsetMeters": [
+      0,
+      -0.0034,
+      0
     ],
     "animationNames": [],
     "files": [
@@ -1273,17 +1283,7 @@
         "sha256": "e888464fd4199d458d8cf39e00fa07d56f8a0bcb658aa03b4a7c95d466ceefa3",
         "sizeBytes": 1697111
       }
-    ],
-    "pivotOffsetMeters": [
-      0,
-      -0.0034,
-      0
-    ],
-    "facing": [
-      0,
-      1
-    ],
-    "facingSource": "gltf-convention"
+    ]
   },
   "medieval-village/prop-wooden-fence-single": {
     "id": "medieval-village/prop-wooden-fence-single",
@@ -1301,7 +1301,7 @@
     "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
     "format": "gltf",
     "modelFile": "prop-wooden-fence-single.gltf",
-    "sha256": "2e2b9a168ab3c7b475b9879907c44cdfccc661d61c1ec0def16f64c05aede71e",
+    "sha256": "a667e41342a80641806fa5484c137d3c2e23518376e144057e915c915a8bda76",
     "fileSizeBytes": 7380952,
     "triangleCount": 40,
     "boundsMeters": {
@@ -1320,6 +1320,16 @@
       2.0641,
       0.8382,
       0.1198
+    ],
+    "facing": [
+      0,
+      1
+    ],
+    "facingSource": "gltf-convention",
+    "pivotOffsetMeters": [
+      -0.0005,
+      0.0283,
+      0
     ],
     "animationNames": [],
     "files": [
@@ -1353,17 +1363,7 @@
         "sha256": "e888464fd4199d458d8cf39e00fa07d56f8a0bcb658aa03b4a7c95d466ceefa3",
         "sizeBytes": 1697111
       }
-    ],
-    "pivotOffsetMeters": [
-      -0.0005,
-      0.0283,
-      0
-    ],
-    "facing": [
-      0,
-      1
-    ],
-    "facingSource": "gltf-convention"
+    ]
   },
   "medieval-village/prop-chimney": {
     "id": "medieval-village/prop-chimney",
@@ -1381,7 +1381,7 @@
     "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
     "format": "gltf",
     "modelFile": "prop-chimney.gltf",
-    "sha256": "1b7659633b5e809a2950ae959bb4089eb2cf9981985f14171efed9e123d15b85",
+    "sha256": "9d8c9c485a6a2e726d1a6fac2ecb694e4714d735a62ed07d809e600a1e99b0fa",
     "fileSizeBytes": 15095539,
     "triangleCount": 618,
     "boundsMeters": {
@@ -1400,6 +1400,16 @@
       0.9458,
       3.1779,
       1
+    ],
+    "facing": [
+      0,
+      1
+    ],
+    "facingSource": "gltf-convention",
+    "pivotOffsetMeters": [
+      0.0271,
+      0,
+      0
     ],
     "animationNames": [],
     "files": [
@@ -1451,17 +1461,7 @@
         "sha256": "5287dd9a4e9fb7423af8d8440a8de8bdb8910f9f37ba148f619a6eddf58d5bc8",
         "sizeBytes": 1625807
       }
-    ],
-    "pivotOffsetMeters": [
-      0.0271,
-      0,
-      0
-    ],
-    "facing": [
-      0,
-      1
-    ],
-    "facingSource": "gltf-convention"
+    ]
   },
   "stylized-nature/bush-common": {
     "id": "stylized-nature/bush-common",
@@ -1478,7 +1478,7 @@
     "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
     "format": "gltf",
     "modelFile": "bush-common.gltf",
-    "sha256": "ab0c17f0d2f836f695ea97d4e9afb7f12677ae15c8c5b13bade4849912df913f",
+    "sha256": "4907012c4c2213e605affeba37eb97119f155ca35d95e94b01c224a006e5894d",
     "fileSizeBytes": 164254,
     "triangleCount": 900,
     "boundsMeters": {
@@ -1497,6 +1497,16 @@
       1.9149,
       1.5818,
       1.9652
+    ],
+    "facing": [
+      0,
+      1
+    ],
+    "facingSource": "gltf-convention",
+    "pivotOffsetMeters": [
+      -0.0339,
+      0.2347,
+      -0.0082
     ],
     "animationNames": [],
     "files": [
@@ -1518,17 +1528,7 @@
         "sha256": "0e459b56b14c0e81b1b7cf3d1e8c6f0bb71790eb6c46bb02a76a922d8df646ea",
         "sizeBytes": 70353
       }
-    ],
-    "pivotOffsetMeters": [
-      -0.0339,
-      0.2347,
-      -0.0082
-    ],
-    "facing": [
-      0,
-      1
-    ],
-    "facingSource": "gltf-convention"
+    ]
   },
   "stylized-nature/bush-common-flowers": {
     "id": "stylized-nature/bush-common-flowers",
@@ -1546,7 +1546,7 @@
     "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
     "format": "gltf",
     "modelFile": "bush-common-flowers.gltf",
-    "sha256": "7c0a2935389f411f4822cdae4e599f2f3c12341c7195008a13464322895262b3",
+    "sha256": "61d6c8c4b3f0782f095808e3fdacc89841bacb67991811dc5ff1612c3d2b5296",
     "fileSizeBytes": 735987,
     "triangleCount": 1368,
     "boundsMeters": {
@@ -1565,6 +1565,16 @@
       1.9149,
       1.5818,
       1.9652
+    ],
+    "facing": [
+      0,
+      1
+    ],
+    "facingSource": "gltf-convention",
+    "pivotOffsetMeters": [
+      -0.0339,
+      0.2347,
+      -0.0082
     ],
     "animationNames": [],
     "files": [
@@ -1592,17 +1602,7 @@
         "sha256": "998612bdf0b76a22f5f54d65cd7a457815d2842d89653fa4348a4ebb42933ad3",
         "sizeBytes": 158796
       }
-    ],
-    "pivotOffsetMeters": [
-      -0.0339,
-      0.2347,
-      -0.0082
-    ],
-    "facing": [
-      0,
-      1
-    ],
-    "facingSource": "gltf-convention"
+    ]
   },
   "stylized-nature/common-tree-1": {
     "id": "stylized-nature/common-tree-1",
@@ -1619,7 +1619,7 @@
     "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
     "format": "gltf",
     "modelFile": "common-tree-1.gltf",
-    "sha256": "5bd7d36b769f85b9d3fd45f3bf40be8222cc0183ea3d81ce0ba6193eb9ce9b79",
+    "sha256": "7e72ce856614c75b18195204124731a718e4036f65830d53be87539a9e14cc66",
     "fileSizeBytes": 8933525,
     "triangleCount": 6265,
     "boundsMeters": {
@@ -1638,6 +1638,16 @@
       4.3115,
       7.2648,
       4.5777
+    ],
+    "facing": [
+      0,
+      1
+    ],
+    "facingSource": "gltf-convention",
+    "pivotOffsetMeters": [
+      0.0388,
+      0.2428,
+      -0.0644
     ],
     "animationNames": [],
     "files": [
@@ -1671,17 +1681,7 @@
         "sha256": "998612bdf0b76a22f5f54d65cd7a457815d2842d89653fa4348a4ebb42933ad3",
         "sizeBytes": 158796
       }
-    ],
-    "pivotOffsetMeters": [
-      0.0388,
-      0.2428,
-      -0.0644
-    ],
-    "facing": [
-      0,
-      1
-    ],
-    "facingSource": "gltf-convention"
+    ]
   },
   "stylized-nature/common-tree-2": {
     "id": "stylized-nature/common-tree-2",
@@ -1698,7 +1698,7 @@
     "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
     "format": "gltf",
     "modelFile": "common-tree-2.gltf",
-    "sha256": "aa55832b23f16d54b266f86142805d31debb723717f6b76bed798a95bcaeace3",
+    "sha256": "dac3c942b76b17fb5ef7ce20ffbfba0636db8d999e34499a6968efab52185105",
     "fileSizeBytes": 8864970,
     "triangleCount": 5648,
     "boundsMeters": {
@@ -1717,6 +1717,16 @@
       4.4643,
       7.643,
       4.2759
+    ],
+    "facing": [
+      0,
+      1
+    ],
+    "facingSource": "gltf-convention",
+    "pivotOffsetMeters": [
+      -0.0091,
+      0.2428,
+      -0.2864
     ],
     "animationNames": [],
     "files": [
@@ -1750,17 +1760,7 @@
         "sha256": "998612bdf0b76a22f5f54d65cd7a457815d2842d89653fa4348a4ebb42933ad3",
         "sizeBytes": 158796
       }
-    ],
-    "pivotOffsetMeters": [
-      -0.0091,
-      0.2428,
-      -0.2864
-    ],
-    "facing": [
-      0,
-      1
-    ],
-    "facingSource": "gltf-convention"
+    ]
   },
   "stylized-nature/common-tree-3": {
     "id": "stylized-nature/common-tree-3",
@@ -1777,7 +1777,7 @@
     "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
     "format": "gltf",
     "modelFile": "common-tree-3.gltf",
-    "sha256": "42cf852423f822d8e6690203c214ec52289c4a43a4cbd227211371e7cee0b04b",
+    "sha256": "2d80369c69b90a3337f3b2634612d0816005ca0bc47a20de202e3b9925e34096",
     "fileSizeBytes": 8738928,
     "triangleCount": 3505,
     "boundsMeters": {
@@ -1796,6 +1796,16 @@
       4.0629,
       9.4252,
       4.2411
+    ],
+    "facing": [
+      0,
+      1
+    ],
+    "facingSource": "gltf-convention",
+    "pivotOffsetMeters": [
+      -0.045,
+      0.2428,
+      -0.0595
     ],
     "animationNames": [],
     "files": [
@@ -1829,17 +1839,7 @@
         "sha256": "998612bdf0b76a22f5f54d65cd7a457815d2842d89653fa4348a4ebb42933ad3",
         "sizeBytes": 158796
       }
-    ],
-    "pivotOffsetMeters": [
-      -0.045,
-      0.2428,
-      -0.0595
-    ],
-    "facing": [
-      0,
-      1
-    ],
-    "facingSource": "gltf-convention"
+    ]
   },
   "stylized-nature/common-tree-4": {
     "id": "stylized-nature/common-tree-4",
@@ -1856,7 +1856,7 @@
     "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
     "format": "gltf",
     "modelFile": "common-tree-4.gltf",
-    "sha256": "71803b9c0a919ddce60fa52cb4be80a07c07f5dfdf6780832878866f7a5e7dc4",
+    "sha256": "5b2f3a1c015acdf44339c1a6faf4551b7bbd971e8b6d6dd33c9942a4ce1ccc49",
     "fileSizeBytes": 8749541,
     "triangleCount": 4066,
     "boundsMeters": {
@@ -1875,6 +1875,16 @@
       3.8255,
       9.4384,
       3.7554
+    ],
+    "facing": [
+      0,
+      1
+    ],
+    "facingSource": "gltf-convention",
+    "pivotOffsetMeters": [
+      -0.1157,
+      0.2428,
+      0.2019
     ],
     "animationNames": [],
     "files": [
@@ -1908,17 +1918,7 @@
         "sha256": "998612bdf0b76a22f5f54d65cd7a457815d2842d89653fa4348a4ebb42933ad3",
         "sizeBytes": 158796
       }
-    ],
-    "pivotOffsetMeters": [
-      -0.1157,
-      0.2428,
-      0.2019
-    ],
-    "facing": [
-      0,
-      1
-    ],
-    "facingSource": "gltf-convention"
+    ]
   },
   "stylized-nature/common-tree-5": {
     "id": "stylized-nature/common-tree-5",
@@ -1935,7 +1935,7 @@
     "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
     "format": "gltf",
     "modelFile": "common-tree-5.gltf",
-    "sha256": "dad76a0757f0f8adec2eae9948385cc408efa28ccdff861db34112a7f6b123e2",
+    "sha256": "54db662a81829c478ead7cb9c55fd888436d564bdb0816798736eaea17475c13",
     "fileSizeBytes": 8694936,
     "triangleCount": 3182,
     "boundsMeters": {
@@ -1954,6 +1954,16 @@
       3.6712,
       7.0063,
       4.2196
+    ],
+    "facing": [
+      0,
+      1
+    ],
+    "facingSource": "gltf-convention",
+    "pivotOffsetMeters": [
+      0.0768,
+      0.2428,
+      0.0526
     ],
     "animationNames": [],
     "files": [
@@ -1987,17 +1997,7 @@
         "sha256": "998612bdf0b76a22f5f54d65cd7a457815d2842d89653fa4348a4ebb42933ad3",
         "sizeBytes": 158796
       }
-    ],
-    "pivotOffsetMeters": [
-      0.0768,
-      0.2428,
-      0.0526
-    ],
-    "facing": [
-      0,
-      1
-    ],
-    "facingSource": "gltf-convention"
+    ]
   },
   "stylized-nature/fern-1": {
     "id": "stylized-nature/fern-1",
@@ -2014,7 +2014,7 @@
     "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
     "format": "gltf",
     "modelFile": "fern-1.gltf",
-    "sha256": "8575fbdd0acbe7ab71da5d4db1d3b05227defdc25cec3e8074f84ddd3f7f2eac",
+    "sha256": "5d0889b00a6d324decc90faccd403c43437ccb5e7c81adb465865a30487179d2",
     "fileSizeBytes": 2599938,
     "triangleCount": 288,
     "boundsMeters": {
@@ -2033,6 +2033,16 @@
       9.0462,
       2.6888,
       8.4874
+    ],
+    "facing": [
+      0,
+      1
+    ],
+    "facingSource": "gltf-convention",
+    "pivotOffsetMeters": [
+      -0.1031,
+      0.2475,
+      -0.1524
     ],
     "animationNames": [],
     "files": [
@@ -2054,17 +2064,7 @@
         "sha256": "23248cebe28a24e78add32db3c2ee2f4d7b9219e9d2467279722f0197a7b6bd5",
         "sizeBytes": 2586432
       }
-    ],
-    "pivotOffsetMeters": [
-      -0.1031,
-      0.2475,
-      -0.1524
-    ],
-    "facing": [
-      0,
-      1
-    ],
-    "facingSource": "gltf-convention"
+    ]
   },
   "stylized-nature/flower-3-group": {
     "id": "stylized-nature/flower-3-group",
@@ -2081,7 +2081,7 @@
     "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
     "format": "gltf",
     "modelFile": "flower-3-group.gltf",
-    "sha256": "db7261c6ebf7fe7025a48548e18acdc4e0c997d7e9fb0151c004596a81707d8c",
+    "sha256": "272a60bc8375b084733f2c742f9e28fd41390b7bdc957e38253549b19141b6f0",
     "fileSizeBytes": 3062442,
     "triangleCount": 755,
     "boundsMeters": {
@@ -2100,6 +2100,16 @@
       1.4885,
       2.0549,
       1.5912
+    ],
+    "facing": [
+      0,
+      1
+    ],
+    "facingSource": "gltf-convention",
+    "pivotOffsetMeters": [
+      -0.1306,
+      0.0346,
+      0.0062
     ],
     "animationNames": [],
     "files": [
@@ -2127,17 +2137,7 @@
         "sha256": "23248cebe28a24e78add32db3c2ee2f4d7b9219e9d2467279722f0197a7b6bd5",
         "sizeBytes": 2586432
       }
-    ],
-    "pivotOffsetMeters": [
-      -0.1306,
-      0.0346,
-      0.0062
-    ],
-    "facing": [
-      0,
-      1
-    ],
-    "facingSource": "gltf-convention"
+    ]
   },
   "stylized-nature/flower-4-group": {
     "id": "stylized-nature/flower-4-group",
@@ -2154,7 +2154,7 @@
     "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
     "format": "gltf",
     "modelFile": "flower-4-group.gltf",
-    "sha256": "781170b62f04ba668bb43e81ea5d59e1bd934ceed788fbd422a99decaa685e42",
+    "sha256": "48ef13c278a5cb425bba1da7144294aa7edb0098f373bd95bc53880e213c9bc7",
     "fileSizeBytes": 3096906,
     "triangleCount": 1690,
     "boundsMeters": {
@@ -2173,6 +2173,16 @@
       1.7805,
       2.4868,
       1.3676
+    ],
+    "facing": [
+      0,
+      1
+    ],
+    "facingSource": "gltf-convention",
+    "pivotOffsetMeters": [
+      0.0412,
+      0.057,
+      -0.0476
     ],
     "animationNames": [],
     "files": [
@@ -2200,17 +2210,7 @@
         "sha256": "23248cebe28a24e78add32db3c2ee2f4d7b9219e9d2467279722f0197a7b6bd5",
         "sizeBytes": 2586432
       }
-    ],
-    "pivotOffsetMeters": [
-      0.0412,
-      0.057,
-      -0.0476
-    ],
-    "facing": [
-      0,
-      1
-    ],
-    "facingSource": "gltf-convention"
+    ]
   },
   "stylized-nature/grass-common-short": {
     "id": "stylized-nature/grass-common-short",
@@ -2227,7 +2227,7 @@
     "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
     "format": "gltf",
     "modelFile": "grass-common-short.gltf",
-    "sha256": "afda7a53e2390bcf7ddf8360115f51bada799ab8750ea004ae17303ff89b525e",
+    "sha256": "73f27007983ad36fff30737a8b71d76980de8dcec78f0d5b2e8ffccc1848a1c8",
     "fileSizeBytes": 42680,
     "triangleCount": 155,
     "boundsMeters": {
@@ -2246,6 +2246,16 @@
       0.6388,
       1.3341,
       0.7373
+    ],
+    "facing": [
+      0,
+      1
+    ],
+    "facingSource": "gltf-convention",
+    "pivotOffsetMeters": [
+      0.0362,
+      0.0224,
+      0.1107
     ],
     "animationNames": [],
     "files": [
@@ -2267,17 +2277,7 @@
         "sha256": "5d69048193b246a73c996b892607fb36c75d0c60afcb2dab8aa12de3c0b2d9bd",
         "sizeBytes": 33605
       }
-    ],
-    "pivotOffsetMeters": [
-      0.0362,
-      0.0224,
-      0.1107
-    ],
-    "facing": [
-      0,
-      1
-    ],
-    "facingSource": "gltf-convention"
+    ]
   },
   "stylized-nature/grass-common-tall": {
     "id": "stylized-nature/grass-common-tall",
@@ -2294,7 +2294,7 @@
     "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
     "format": "gltf",
     "modelFile": "grass-common-tall.gltf",
-    "sha256": "64240a7330484f86dfa18cd171e90ae42ad3923a4095d3f7e36cca761bff3433",
+    "sha256": "b356c41a725f49585502bc3b5e1ffeea8b9c14fd4a88d55a16ecc94ebee9f84b",
     "fileSizeBytes": 49706,
     "triangleCount": 326,
     "boundsMeters": {
@@ -2313,6 +2313,16 @@
       0.8951,
       1.8727,
       0.9931
+    ],
+    "facing": [
+      0,
+      1
+    ],
+    "facingSource": "gltf-convention",
+    "pivotOffsetMeters": [
+      -0.0439,
+      0.0314,
+      -0.0176
     ],
     "animationNames": [],
     "files": [
@@ -2334,17 +2344,7 @@
         "sha256": "5d69048193b246a73c996b892607fb36c75d0c60afcb2dab8aa12de3c0b2d9bd",
         "sizeBytes": 33605
       }
-    ],
-    "pivotOffsetMeters": [
-      -0.0439,
-      0.0314,
-      -0.0176
-    ],
-    "facing": [
-      0,
-      1
-    ],
-    "facingSource": "gltf-convention"
+    ]
   },
   "stylized-nature/mushroom-common": {
     "id": "stylized-nature/mushroom-common",
@@ -2361,7 +2361,7 @@
     "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
     "format": "gltf",
     "modelFile": "mushroom-common.gltf",
-    "sha256": "612f3e72f9c2a0cd2074250e346ec6944b338440d634317ecc0cdf629fce78c9",
+    "sha256": "fede2353ca0a52cdf053b169c9fa2fbf54b5efbb5588a49d395e6de2116fe8f8",
     "fileSizeBytes": 1233522,
     "triangleCount": 880,
     "boundsMeters": {
@@ -2380,6 +2380,16 @@
       0.5637,
       0.4635,
       0.7791
+    ],
+    "facing": [
+      0,
+      1
+    ],
+    "facingSource": "gltf-convention",
+    "pivotOffsetMeters": [
+      0.0515,
+      0.0175,
+      0.0557
     ],
     "animationNames": [],
     "files": [
@@ -2401,17 +2411,7 @@
         "sha256": "e29eed2db831e44a29634fe25c62e9e31edf201e978a52912b9e5221ffd4a1f3",
         "sizeBytes": 1208660
       }
-    ],
-    "pivotOffsetMeters": [
-      0.0515,
-      0.0175,
-      0.0557
-    ],
-    "facing": [
-      0,
-      1
-    ],
-    "facingSource": "gltf-convention"
+    ]
   },
   "stylized-nature/mushroom-laetiporus": {
     "id": "stylized-nature/mushroom-laetiporus",
@@ -2428,7 +2428,7 @@
     "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
     "format": "gltf",
     "modelFile": "mushroom-laetiporus.gltf",
-    "sha256": "aa6d431851f6153ab8840e147312440f69fccf2cd61126731290dfc69a859602",
+    "sha256": "c5f26eadc0989b03ee20c7fac9fb4389d1b1017f73a247b0d136c58aa5a7e748",
     "fileSizeBytes": 1287581,
     "triangleCount": 3216,
     "boundsMeters": {
@@ -2447,6 +2447,16 @@
       1.366,
       0.7669,
       1.1032
+    ],
+    "facing": [
+      0,
+      1
+    ],
+    "facingSource": "gltf-convention",
+    "pivotOffsetMeters": [
+      -0.0332,
+      0.1602,
+      -0.2233
     ],
     "animationNames": [],
     "files": [
@@ -2468,17 +2478,7 @@
         "sha256": "e29eed2db831e44a29634fe25c62e9e31edf201e978a52912b9e5221ffd4a1f3",
         "sizeBytes": 1208660
       }
-    ],
-    "pivotOffsetMeters": [
-      -0.0332,
-      0.1602,
-      -0.2233
-    ],
-    "facing": [
-      0,
-      1
-    ],
-    "facingSource": "gltf-convention"
+    ]
   },
   "stylized-nature/pebble-round-1": {
     "id": "stylized-nature/pebble-round-1",
@@ -2495,7 +2495,7 @@
     "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
     "format": "gltf",
     "modelFile": "pebble-round-1.gltf",
-    "sha256": "b60d64bb85508f8a2d82f19e14042979cc1a091f5f57e1643ae016e19de8e0b1",
+    "sha256": "34fbec49bf01f98694d5f15be6e8bbe3e9b2c0a47130e494fd38bbe61b6396df",
     "fileSizeBytes": 823742,
     "triangleCount": 136,
     "boundsMeters": {
@@ -2514,6 +2514,16 @@
       0.5,
       0.0955,
       0.367
+    ],
+    "facing": [
+      0,
+      1
+    ],
+    "facingSource": "gltf-convention",
+    "pivotOffsetMeters": [
+      -0.0302,
+      0.0078,
+      -0.0239
     ],
     "animationNames": [],
     "files": [
@@ -2535,17 +2545,7 @@
         "sha256": "9f6261c81134915e73cf35eb4e37076238fd1e79434515ac686d15cbd1f779ab",
         "sizeBytes": 1850
       }
-    ],
-    "pivotOffsetMeters": [
-      -0.0302,
-      0.0078,
-      -0.0239
-    ],
-    "facing": [
-      0,
-      1
-    ],
-    "facingSource": "gltf-convention"
+    ]
   },
   "stylized-nature/pebble-round-2": {
     "id": "stylized-nature/pebble-round-2",
@@ -2562,7 +2562,7 @@
     "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
     "format": "gltf",
     "modelFile": "pebble-round-2.gltf",
-    "sha256": "4271632e9442be48ede6c95501bf0b953cbb94139b0abb36ce8a7f57953b44d8",
+    "sha256": "be54e3603b7eda86054774cc827cdcac5854b98b6a98836a54376c3b8b7cdeee",
     "fileSizeBytes": 821048,
     "triangleCount": 114,
     "boundsMeters": {
@@ -2581,6 +2581,16 @@
       0.4495,
       0.0942,
       0.4111
+    ],
+    "facing": [
+      0,
+      1
+    ],
+    "facingSource": "gltf-convention",
+    "pivotOffsetMeters": [
+      -0.0096,
+      0.003,
+      0.0168
     ],
     "animationNames": [],
     "files": [
@@ -2602,17 +2612,7 @@
         "sha256": "d840c072326701dd5b6c884871948b67cb38e7d10d28773c89ee2ae89da810eb",
         "sizeBytes": 1848
       }
-    ],
-    "pivotOffsetMeters": [
-      -0.0096,
-      0.003,
-      0.0168
-    ],
-    "facing": [
-      0,
-      1
-    ],
-    "facingSource": "gltf-convention"
+    ]
   },
   "stylized-nature/pine-1": {
     "id": "stylized-nature/pine-1",
@@ -2630,7 +2630,7 @@
     "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
     "format": "gltf",
     "modelFile": "pine-1.gltf",
-    "sha256": "1a9798fa99c6067d9dd692ff947fa9af9936bbdcf7d3ed1ee50243f21c2ae5e3",
+    "sha256": "99434f3cb482fd75ecc965f5d0326a18f3e097d0c1becc13d94608ca5d0e67c2",
     "fileSizeBytes": 8628663,
     "triangleCount": 3947,
     "boundsMeters": {
@@ -2649,6 +2649,16 @@
       4.9447,
       7.3169,
       4.5384
+    ],
+    "facing": [
+      0,
+      1
+    ],
+    "facingSource": "gltf-convention",
+    "pivotOffsetMeters": [
+      -0.0235,
+      0.2351,
+      0.2077
     ],
     "animationNames": [],
     "files": [
@@ -2682,17 +2692,7 @@
         "sha256": "adc85a72e6f46f71317ca5f7630876bfb207f687427bc9e37cd97ec4af5f2cbc",
         "sizeBytes": 3832
       }
-    ],
-    "pivotOffsetMeters": [
-      -0.0235,
-      0.2351,
-      0.2077
-    ],
-    "facing": [
-      0,
-      1
-    ],
-    "facingSource": "gltf-convention"
+    ]
   },
   "stylized-nature/pine-2": {
     "id": "stylized-nature/pine-2",
@@ -2710,7 +2710,7 @@
     "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
     "format": "gltf",
     "modelFile": "pine-2.gltf",
-    "sha256": "c473c49adaf6c54ae56cd2543a57b6052e1a7ef8f1b59a32897134d7d512ade8",
+    "sha256": "8bd436896c754abe11dff715e0000b3c2b7f10fff356d839f84726d50fbb025c",
     "fileSizeBytes": 8611508,
     "triangleCount": 3648,
     "boundsMeters": {
@@ -2729,6 +2729,16 @@
       5.7281,
       7.3762,
       5.2212
+    ],
+    "facing": [
+      0,
+      1
+    ],
+    "facingSource": "gltf-convention",
+    "pivotOffsetMeters": [
+      0.0279,
+      0.2351,
+      0.0831
     ],
     "animationNames": [],
     "files": [
@@ -2762,17 +2772,7 @@
         "sha256": "57bd4732170b6c7e51bcf78fe5adaabf142f95a50378d8d3051d1f20a04d3c2f",
         "sizeBytes": 3833
       }
-    ],
-    "pivotOffsetMeters": [
-      0.0279,
-      0.2351,
-      0.0831
-    ],
-    "facing": [
-      0,
-      1
-    ],
-    "facingSource": "gltf-convention"
+    ]
   },
   "stylized-nature/pine-3": {
     "id": "stylized-nature/pine-3",
@@ -2790,7 +2790,7 @@
     "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
     "format": "gltf",
     "modelFile": "pine-3.gltf",
-    "sha256": "46247638c83a312eead0264a5ac6bd4f0b75cde2febd09b064d2ec5f0f82a904",
+    "sha256": "03b6c6ae0c9f81f7c74b2c2c95a6d20b839eda97518d8feb0ba4b8944dc55263",
     "fileSizeBytes": 8698454,
     "triangleCount": 4964,
     "boundsMeters": {
@@ -2809,6 +2809,16 @@
       3.6114,
       7.3922,
       3.9958
+    ],
+    "facing": [
+      0,
+      1
+    ],
+    "facingSource": "gltf-convention",
+    "pivotOffsetMeters": [
+      0.308,
+      0.2351,
+      0.2944
     ],
     "animationNames": [],
     "files": [
@@ -2842,17 +2852,7 @@
         "sha256": "54c72a4d614f053dd4b3d4404076a361de6085ec6a34560e42a76d7e79d89830",
         "sizeBytes": 3827
       }
-    ],
-    "pivotOffsetMeters": [
-      0.308,
-      0.2351,
-      0.2944
-    ],
-    "facing": [
-      0,
-      1
-    ],
-    "facingSource": "gltf-convention"
+    ]
   },
   "stylized-nature/pine-4": {
     "id": "stylized-nature/pine-4",
@@ -2870,7 +2870,7 @@
     "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
     "format": "gltf",
     "modelFile": "pine-4.gltf",
-    "sha256": "53a744faeaab49358d5f2bb85da8c3fc2220c8a52c1429a53efcdbb61a18c841",
+    "sha256": "4c3312778d5762b5e7d8f36c0370a580a714619f98b0da6e585b91d44b8eac87",
     "fileSizeBytes": 8608014,
     "triangleCount": 3370,
     "boundsMeters": {
@@ -2889,6 +2889,16 @@
       5.802,
       10.2364,
       5.3708
+    ],
+    "facing": [
+      0,
+      1
+    ],
+    "facingSource": "gltf-convention",
+    "pivotOffsetMeters": [
+      -0.0292,
+      0.2351,
+      0.2605
     ],
     "animationNames": [],
     "files": [
@@ -2922,17 +2932,7 @@
         "sha256": "d8978cfd5a29a22446b9277f1789f44c3f953fb6e29adb625a8f61c3dd032952",
         "sizeBytes": 3831
       }
-    ],
-    "pivotOffsetMeters": [
-      -0.0292,
-      0.2351,
-      0.2605
-    ],
-    "facing": [
-      0,
-      1
-    ],
-    "facingSource": "gltf-convention"
+    ]
   },
   "stylized-nature/pine-5": {
     "id": "stylized-nature/pine-5",
@@ -2950,7 +2950,7 @@
     "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
     "format": "gltf",
     "modelFile": "pine-5.gltf",
-    "sha256": "38c4fc9ad61b1a867487b5e3cb8b202856761ca7d7358c65b1134122d0a23063",
+    "sha256": "971f135018ee9e181d23209cb75558c24631f191e0110c7df9bf224dc1170f97",
     "fileSizeBytes": 8474150,
     "triangleCount": 1646,
     "boundsMeters": {
@@ -2969,6 +2969,16 @@
       6.4201,
       8.7238,
       6.222
+    ],
+    "facing": [
+      0,
+      1
+    ],
+    "facingSource": "gltf-convention",
+    "pivotOffsetMeters": [
+      -0.2224,
+      0.2351,
+      0.6674
     ],
     "animationNames": [],
     "files": [
@@ -3002,17 +3012,7 @@
         "sha256": "bb060ce1420af32dc996241078d36e4c991577397474aa64f4c691362c482cfa",
         "sizeBytes": 3815
       }
-    ],
-    "pivotOffsetMeters": [
-      -0.2224,
-      0.2351,
-      0.6674
-    ],
-    "facing": [
-      0,
-      1
-    ],
-    "facingSource": "gltf-convention"
+    ]
   },
   "stylized-nature/plant-1": {
     "id": "stylized-nature/plant-1",
@@ -3029,7 +3029,7 @@
     "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
     "format": "gltf",
     "modelFile": "plant-1.gltf",
-    "sha256": "ad88c9c6601d32df74c6dcc49ef997fecfef96b6096ace654247cdb8245bb4cd",
+    "sha256": "cd30bf504c63703f528715983a920b12c7c7e2b480f86b1c1d4b23e8a102d0a0",
     "fileSizeBytes": 2594009,
     "triangleCount": 120,
     "boundsMeters": {
@@ -3048,6 +3048,16 @@
       1.2734,
       1.0135,
       1.386
+    ],
+    "facing": [
+      0,
+      1
+    ],
+    "facingSource": "gltf-convention",
+    "pivotOffsetMeters": [
+      0.074,
+      0.035,
+      0.0706
     ],
     "animationNames": [],
     "files": [
@@ -3069,17 +3079,7 @@
         "sha256": "11749feb4c196bc69eaba0c0ad938fab09e3fe33c02e0d0f86b329eacf633b55",
         "sizeBytes": 2057
       }
-    ],
-    "pivotOffsetMeters": [
-      0.074,
-      0.035,
-      0.0706
-    ],
-    "facing": [
-      0,
-      1
-    ],
-    "facingSource": "gltf-convention"
+    ]
   },
   "stylized-nature/rock-medium-1": {
     "id": "stylized-nature/rock-medium-1",
@@ -3096,7 +3096,7 @@
     "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
     "format": "gltf",
     "modelFile": "rock-medium-1.gltf",
-    "sha256": "f8911762c2c48c67e869b7a1b623187cb41337531fcef1881f1394a16c0c0cc2",
+    "sha256": "0b4c91caa81f13541b0176d19041fc0cf6cd5a55bb9224832c5c1339c993f15a",
     "fileSizeBytes": 2532513,
     "triangleCount": 342,
     "boundsMeters": {
@@ -3115,6 +3115,16 @@
       3.2252,
       2.2598,
       2.9892
+    ],
+    "facing": [
+      0,
+      1
+    ],
+    "facingSource": "gltf-convention",
+    "pivotOffsetMeters": [
+      0.1147,
+      0.2711,
+      -0.3447
     ],
     "animationNames": [],
     "files": [
@@ -3136,17 +3146,7 @@
         "sha256": "b813696df6081f469a127092eb0ce45cc39d56f3ccc0699152bfcd3804810b48",
         "sizeBytes": 2517398
       }
-    ],
-    "pivotOffsetMeters": [
-      0.1147,
-      0.2711,
-      -0.3447
-    ],
-    "facing": [
-      0,
-      1
-    ],
-    "facingSource": "gltf-convention"
+    ]
   },
   "animated-animals/fox": {
     "id": "animated-animals/fox",
@@ -3164,7 +3164,7 @@
     "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
     "format": "gltf",
     "modelFile": "fox.gltf",
-    "sha256": "14435b2bb3d294d92b8a13f40ca93f0cd16bfea70fd046197b10e47a35d0c4ff",
+    "sha256": "9b7b678e80519d1dd0511f361e33e31cdfb6f6ad03b195d8ecca4481dfd58cdf",
     "fileSizeBytes": 3163174,
     "triangleCount": 1848,
     "boundsMeters": {
@@ -3183,6 +3183,16 @@
       1.0544,
       2.6666,
       5.5996
+    ],
+    "facing": [
+      0,
+      1
+    ],
+    "facingSource": "skeleton",
+    "pivotOffsetMeters": [
+      0,
+      0.0019,
+      0.0971
     ],
     "animationNames": [
       "Attack",
@@ -3205,17 +3215,7 @@
         "sha256": "2f36e3c9c75ecddda85c5f9944e98ee1e88e7c679a546534aff1cea8ecde64c7",
         "sizeBytes": 3163174
       }
-    ],
-    "pivotOffsetMeters": [
-      0,
-      0.0019,
-      0.0971
-    ],
-    "facing": [
-      0,
-      1
-    ],
-    "facingSource": "skeleton"
+    ]
   },
   "animated-animals/horse": {
     "id": "animated-animals/horse",
@@ -3233,7 +3233,7 @@
     "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
     "format": "gltf",
     "modelFile": "horse.gltf",
-    "sha256": "7f7dd0ea823850726fcf96ffc6c8975303c2637aa1f6483a88ab9557bfd47c7d",
+    "sha256": "47b69d7abc9d2f8c8dca2f0e39aef348e680057d372272c2ada4c7769b54ab1f",
     "fileSizeBytes": 3610082,
     "triangleCount": 2182,
     "boundsMeters": {
@@ -3252,6 +3252,16 @@
       1.4114,
       4.8239,
       5.6761
+    ],
+    "facing": [
+      0,
+      1
+    ],
+    "facingSource": "skeleton",
+    "pivotOffsetMeters": [
+      0,
+      0.0112,
+      -0.6147
     ],
     "animationNames": [
       "Attack_Headbutt",
@@ -3275,16 +3285,1737 @@
         "sha256": "3deb61550dff1d2786d04b6e8559d63ad3907d6ab606ba28ce0af074ed96341b",
         "sizeBytes": 3610082
       }
+    ]
+  },
+  "ultimate-stylized-nature-may-2022/maple-tree-1": {
+    "id": "ultimate-stylized-nature-may-2022/maple-tree-1",
+    "name": "Maple Tree 1",
+    "category": "nature",
+    "style": "stylized",
+    "tags": [
+      "tree",
+      "deciduous",
+      "maple",
+      "autumn",
+      "forest"
     ],
-    "pivotOffsetMeters": [
-      0,
-      0.0112,
-      -0.6147
+    "pack": "ultimate-stylized-nature-may-2022",
+    "licenseRef": "ultimate-stylized-nature-may-2022",
+    "sourceUrl": "https://raw.githubusercontent.com/DarkonLikesCoffee/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Ultimate%20Stylized%20Nature%20-%20May%202022/glTF/MapleTree_1.gltf",
+    "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
+    "format": "gltf",
+    "modelFile": "maple-tree-1.gltf",
+    "sha256": "9a09941ec5579e2760f7ef760896c42b63939a12ea13b427bcc6d26b314cb89d",
+    "fileSizeBytes": 23233480,
+    "triangleCount": 3848,
+    "boundsMeters": {
+      "min": [
+        -2.0759,
+        0.0007,
+        -2.4495
+      ],
+      "max": [
+        4.1532,
+        6.6448,
+        2.4543
+      ]
+    },
+    "sizeMeters": [
+      6.2291,
+      6.6441,
+      4.9038
     ],
     "facing": [
       0,
       1
     ],
-    "facingSource": "skeleton"
+    "facingSource": "gltf-convention",
+    "pivotOffsetMeters": [
+      -1.0386,
+      -0.0007,
+      -0.0024
+    ],
+    "animationNames": [],
+    "files": [
+      {
+        "path": "maple-tree-1.gltf",
+        "sourceUrl": "https://raw.githubusercontent.com/DarkonLikesCoffee/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Ultimate%20Stylized%20Nature%20-%20May%202022/glTF/MapleTree_1.gltf",
+        "sha256": "3a67c42011c57f21d73c599f7a3d5dd2f438602f8c5ee4d921514923acab1ca3",
+        "sizeBytes": 3415
+      },
+      {
+        "path": "MapleTree_1.bin",
+        "sourceUrl": "https://raw.githubusercontent.com/DarkonLikesCoffee/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Ultimate%20Stylized%20Nature%20-%20May%202022/glTF/MapleTree_1.bin",
+        "sha256": "03cfea606b55f8f38220f2922e28efb92d724abac801f76191ba062c398bf09c",
+        "sizeBytes": 136464
+      },
+      {
+        "path": "MapleTree_Bark_Normal.png",
+        "sourceUrl": "https://raw.githubusercontent.com/DarkonLikesCoffee/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Ultimate%20Stylized%20Nature%20-%20May%202022/glTF/MapleTree_Bark_Normal.png",
+        "sha256": "2e3d97d57838d6e8203f0fab2858bada8ad1e6d6f240c0e898f8e88c110f2f5d",
+        "sizeBytes": 22064128
+      },
+      {
+        "path": "MapleTree_Bark.jpg",
+        "sourceUrl": "https://raw.githubusercontent.com/DarkonLikesCoffee/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Ultimate%20Stylized%20Nature%20-%20May%202022/glTF/MapleTree_Bark.jpg",
+        "sha256": "be9d53e27f5af458a8122bfb6a88c93020fd5707f697d2288ea0af04b3019a97",
+        "sizeBytes": 817140
+      },
+      {
+        "path": "MapleTree_Leaves.png",
+        "sourceUrl": "https://raw.githubusercontent.com/DarkonLikesCoffee/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Ultimate%20Stylized%20Nature%20-%20May%202022/glTF/MapleTree_Leaves.png",
+        "sha256": "915f0836e9889e28032662c7aa0d0eb9601ba999eda042c9a4e38690786d6c7b",
+        "sizeBytes": 212333
+      }
+    ]
+  },
+  "ultimate-stylized-nature-may-2022/maple-tree-2": {
+    "id": "ultimate-stylized-nature-may-2022/maple-tree-2",
+    "name": "Maple Tree 2",
+    "category": "nature",
+    "style": "stylized",
+    "tags": [
+      "tree",
+      "deciduous",
+      "maple",
+      "autumn",
+      "forest"
+    ],
+    "pack": "ultimate-stylized-nature-may-2022",
+    "licenseRef": "ultimate-stylized-nature-may-2022",
+    "sourceUrl": "https://raw.githubusercontent.com/DarkonLikesCoffee/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Ultimate%20Stylized%20Nature%20-%20May%202022/glTF/MapleTree_2.gltf",
+    "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
+    "format": "gltf",
+    "modelFile": "maple-tree-2.gltf",
+    "sha256": "8bab89b58cda08f5de1a898a2569adf1c7c4181f8edeb4eb5c7ce8023b16057a",
+    "fileSizeBytes": 23276666,
+    "triangleCount": 4800,
+    "boundsMeters": {
+      "min": [
+        -4.342,
+        0.0007,
+        -3.4952
+      ],
+      "max": [
+        2.3588,
+        6.7145,
+        2.7487
+      ]
+    },
+    "sizeMeters": [
+      6.7008,
+      6.7138,
+      6.2439
+    ],
+    "facing": [
+      0,
+      1
+    ],
+    "facingSource": "gltf-convention",
+    "pivotOffsetMeters": [
+      0.9916,
+      -0.0007,
+      0.3733
+    ],
+    "animationNames": [],
+    "files": [
+      {
+        "path": "maple-tree-2.gltf",
+        "sourceUrl": "https://raw.githubusercontent.com/DarkonLikesCoffee/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Ultimate%20Stylized%20Nature%20-%20May%202022/glTF/MapleTree_2.gltf",
+        "sha256": "f72e286b236c57c5327e33b993d2400791f08003f3845c768aaf0fba822c6263",
+        "sizeBytes": 3417
+      },
+      {
+        "path": "MapleTree_2.bin",
+        "sourceUrl": "https://raw.githubusercontent.com/DarkonLikesCoffee/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Ultimate%20Stylized%20Nature%20-%20May%202022/glTF/MapleTree_2.bin",
+        "sha256": "aae075e90e9117c88cd3674d671ef415510002a60f4adcff8d2e729c5be2b8ac",
+        "sizeBytes": 179648
+      },
+      {
+        "path": "MapleTree_Bark_Normal.png",
+        "sourceUrl": "https://raw.githubusercontent.com/DarkonLikesCoffee/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Ultimate%20Stylized%20Nature%20-%20May%202022/glTF/MapleTree_Bark_Normal.png",
+        "sha256": "2e3d97d57838d6e8203f0fab2858bada8ad1e6d6f240c0e898f8e88c110f2f5d",
+        "sizeBytes": 22064128
+      },
+      {
+        "path": "MapleTree_Bark.jpg",
+        "sourceUrl": "https://raw.githubusercontent.com/DarkonLikesCoffee/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Ultimate%20Stylized%20Nature%20-%20May%202022/glTF/MapleTree_Bark.jpg",
+        "sha256": "be9d53e27f5af458a8122bfb6a88c93020fd5707f697d2288ea0af04b3019a97",
+        "sizeBytes": 817140
+      },
+      {
+        "path": "MapleTree_Leaves.png",
+        "sourceUrl": "https://raw.githubusercontent.com/DarkonLikesCoffee/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Ultimate%20Stylized%20Nature%20-%20May%202022/glTF/MapleTree_Leaves.png",
+        "sha256": "915f0836e9889e28032662c7aa0d0eb9601ba999eda042c9a4e38690786d6c7b",
+        "sizeBytes": 212333
+      }
+    ]
+  },
+  "ultimate-stylized-nature-may-2022/maple-tree-3": {
+    "id": "ultimate-stylized-nature-may-2022/maple-tree-3",
+    "name": "Maple Tree 3",
+    "category": "nature",
+    "style": "stylized",
+    "tags": [
+      "tree",
+      "deciduous",
+      "maple",
+      "autumn",
+      "forest"
+    ],
+    "pack": "ultimate-stylized-nature-may-2022",
+    "licenseRef": "ultimate-stylized-nature-may-2022",
+    "sourceUrl": "https://raw.githubusercontent.com/DarkonLikesCoffee/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Ultimate%20Stylized%20Nature%20-%20May%202022/glTF/MapleTree_3.gltf",
+    "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
+    "format": "gltf",
+    "modelFile": "maple-tree-3.gltf",
+    "sha256": "7d6b41ee4a1a4b2e4fa2e373aba6333355524348b05d3e7c0caab67f7722474d",
+    "fileSizeBytes": 23344028,
+    "triangleCount": 6678,
+    "boundsMeters": {
+      "min": [
+        -4.4102,
+        0.0007,
+        -3.9358
+      ],
+      "max": [
+        4.5695,
+        6.9874,
+        2.6776
+      ]
+    },
+    "sizeMeters": [
+      8.9797,
+      6.9867,
+      6.6134
+    ],
+    "facing": [
+      0,
+      1
+    ],
+    "facingSource": "gltf-convention",
+    "pivotOffsetMeters": [
+      -0.0796,
+      -0.0007,
+      0.6291
+    ],
+    "animationNames": [],
+    "files": [
+      {
+        "path": "maple-tree-3.gltf",
+        "sourceUrl": "https://raw.githubusercontent.com/DarkonLikesCoffee/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Ultimate%20Stylized%20Nature%20-%20May%202022/glTF/MapleTree_3.gltf",
+        "sha256": "e988b3db822dada94d86de5fe3b0376ab58f222f33ceceeb20c98e4ed33feee6",
+        "sizeBytes": 3415
+      },
+      {
+        "path": "MapleTree_3.bin",
+        "sourceUrl": "https://raw.githubusercontent.com/DarkonLikesCoffee/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Ultimate%20Stylized%20Nature%20-%20May%202022/glTF/MapleTree_3.bin",
+        "sha256": "c26fd0be6947b3d955a1b64e3f7a57d2d521d652618380d354042621c1b23be1",
+        "sizeBytes": 247012
+      },
+      {
+        "path": "MapleTree_Bark_Normal.png",
+        "sourceUrl": "https://raw.githubusercontent.com/DarkonLikesCoffee/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Ultimate%20Stylized%20Nature%20-%20May%202022/glTF/MapleTree_Bark_Normal.png",
+        "sha256": "2e3d97d57838d6e8203f0fab2858bada8ad1e6d6f240c0e898f8e88c110f2f5d",
+        "sizeBytes": 22064128
+      },
+      {
+        "path": "MapleTree_Bark.jpg",
+        "sourceUrl": "https://raw.githubusercontent.com/DarkonLikesCoffee/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Ultimate%20Stylized%20Nature%20-%20May%202022/glTF/MapleTree_Bark.jpg",
+        "sha256": "be9d53e27f5af458a8122bfb6a88c93020fd5707f697d2288ea0af04b3019a97",
+        "sizeBytes": 817140
+      },
+      {
+        "path": "MapleTree_Leaves.png",
+        "sourceUrl": "https://raw.githubusercontent.com/DarkonLikesCoffee/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Ultimate%20Stylized%20Nature%20-%20May%202022/glTF/MapleTree_Leaves.png",
+        "sha256": "915f0836e9889e28032662c7aa0d0eb9601ba999eda042c9a4e38690786d6c7b",
+        "sizeBytes": 212333
+      }
+    ]
+  },
+  "ultimate-stylized-nature-may-2022/maple-tree-4": {
+    "id": "ultimate-stylized-nature-may-2022/maple-tree-4",
+    "name": "Maple Tree 4",
+    "category": "nature",
+    "style": "stylized",
+    "tags": [
+      "tree",
+      "deciduous",
+      "maple",
+      "autumn",
+      "forest"
+    ],
+    "pack": "ultimate-stylized-nature-may-2022",
+    "licenseRef": "ultimate-stylized-nature-may-2022",
+    "sourceUrl": "https://raw.githubusercontent.com/DarkonLikesCoffee/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Ultimate%20Stylized%20Nature%20-%20May%202022/glTF/MapleTree_4.gltf",
+    "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
+    "format": "gltf",
+    "modelFile": "maple-tree-4.gltf",
+    "sha256": "812bbdf7791b795f56f284a8ac4a751510c3b0ec1b94ce39c6cf4602ee31be40",
+    "fileSizeBytes": 23148542,
+    "triangleCount": 1256,
+    "boundsMeters": {
+      "min": [
+        -1.1284,
+        -0.0053,
+        -1.3129
+      ],
+      "max": [
+        1.6416,
+        3.5891,
+        1.1221
+      ]
+    },
+    "sizeMeters": [
+      2.77,
+      3.5944,
+      2.435
+    ],
+    "facing": [
+      0,
+      1
+    ],
+    "facingSource": "gltf-convention",
+    "pivotOffsetMeters": [
+      -0.2566,
+      0.0053,
+      0.0954
+    ],
+    "animationNames": [],
+    "files": [
+      {
+        "path": "maple-tree-4.gltf",
+        "sourceUrl": "https://raw.githubusercontent.com/DarkonLikesCoffee/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Ultimate%20Stylized%20Nature%20-%20May%202022/glTF/MapleTree_4.gltf",
+        "sha256": "1fbba6645e7fdaf9340b01428ede1929a090240f507e2e3d387febacda5edbd4",
+        "sizeBytes": 3405
+      },
+      {
+        "path": "MapleTree_4.bin",
+        "sourceUrl": "https://raw.githubusercontent.com/DarkonLikesCoffee/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Ultimate%20Stylized%20Nature%20-%20May%202022/glTF/MapleTree_4.bin",
+        "sha256": "c13b4a772246f7e530301c47ea58d0832310a87c7c9bfd8a72d6d437bf0098ae",
+        "sizeBytes": 51536
+      },
+      {
+        "path": "MapleTree_Bark_Normal.png",
+        "sourceUrl": "https://raw.githubusercontent.com/DarkonLikesCoffee/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Ultimate%20Stylized%20Nature%20-%20May%202022/glTF/MapleTree_Bark_Normal.png",
+        "sha256": "2e3d97d57838d6e8203f0fab2858bada8ad1e6d6f240c0e898f8e88c110f2f5d",
+        "sizeBytes": 22064128
+      },
+      {
+        "path": "MapleTree_Bark.jpg",
+        "sourceUrl": "https://raw.githubusercontent.com/DarkonLikesCoffee/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Ultimate%20Stylized%20Nature%20-%20May%202022/glTF/MapleTree_Bark.jpg",
+        "sha256": "be9d53e27f5af458a8122bfb6a88c93020fd5707f697d2288ea0af04b3019a97",
+        "sizeBytes": 817140
+      },
+      {
+        "path": "MapleTree_Leaves.png",
+        "sourceUrl": "https://raw.githubusercontent.com/DarkonLikesCoffee/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Ultimate%20Stylized%20Nature%20-%20May%202022/glTF/MapleTree_Leaves.png",
+        "sha256": "915f0836e9889e28032662c7aa0d0eb9601ba999eda042c9a4e38690786d6c7b",
+        "sizeBytes": 212333
+      }
+    ]
+  },
+  "ultimate-stylized-nature-may-2022/maple-tree-5": {
+    "id": "ultimate-stylized-nature-may-2022/maple-tree-5",
+    "name": "Maple Tree 5",
+    "category": "nature",
+    "style": "stylized",
+    "tags": [
+      "tree",
+      "deciduous",
+      "maple",
+      "autumn",
+      "forest"
+    ],
+    "pack": "ultimate-stylized-nature-may-2022",
+    "licenseRef": "ultimate-stylized-nature-may-2022",
+    "sourceUrl": "https://raw.githubusercontent.com/DarkonLikesCoffee/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Ultimate%20Stylized%20Nature%20-%20May%202022/glTF/MapleTree_5.gltf",
+    "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
+    "format": "gltf",
+    "modelFile": "maple-tree-5.gltf",
+    "sha256": "7174c81d29c8cbd59f14766621209e4c3216f1b7a1170640035c3d7cd2091c68",
+    "fileSizeBytes": 23269450,
+    "triangleCount": 4504,
+    "boundsMeters": {
+      "min": [
+        -3.6092,
+        0.0007,
+        -2.4302
+      ],
+      "max": [
+        3.4032,
+        7.2806,
+        2.6457
+      ]
+    },
+    "sizeMeters": [
+      7.0124,
+      7.2799,
+      5.0759
+    ],
+    "facing": [
+      0,
+      1
+    ],
+    "facingSource": "gltf-convention",
+    "pivotOffsetMeters": [
+      0.103,
+      -0.0007,
+      -0.1078
+    ],
+    "animationNames": [],
+    "files": [
+      {
+        "path": "maple-tree-5.gltf",
+        "sourceUrl": "https://raw.githubusercontent.com/DarkonLikesCoffee/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Ultimate%20Stylized%20Nature%20-%20May%202022/glTF/MapleTree_5.gltf",
+        "sha256": "c8ebfba58c17b599bc4c6ce9542154874e619199bd68a286dac7e2463d358013",
+        "sizeBytes": 3417
+      },
+      {
+        "path": "MapleTree_5.bin",
+        "sourceUrl": "https://raw.githubusercontent.com/DarkonLikesCoffee/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Ultimate%20Stylized%20Nature%20-%20May%202022/glTF/MapleTree_5.bin",
+        "sha256": "ccabdf8936019ffade3677971eaa889140d0d88b047c3fba67b6e81279e53399",
+        "sizeBytes": 172432
+      },
+      {
+        "path": "MapleTree_Bark_Normal.png",
+        "sourceUrl": "https://raw.githubusercontent.com/DarkonLikesCoffee/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Ultimate%20Stylized%20Nature%20-%20May%202022/glTF/MapleTree_Bark_Normal.png",
+        "sha256": "2e3d97d57838d6e8203f0fab2858bada8ad1e6d6f240c0e898f8e88c110f2f5d",
+        "sizeBytes": 22064128
+      },
+      {
+        "path": "MapleTree_Bark.jpg",
+        "sourceUrl": "https://raw.githubusercontent.com/DarkonLikesCoffee/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Ultimate%20Stylized%20Nature%20-%20May%202022/glTF/MapleTree_Bark.jpg",
+        "sha256": "be9d53e27f5af458a8122bfb6a88c93020fd5707f697d2288ea0af04b3019a97",
+        "sizeBytes": 817140
+      },
+      {
+        "path": "MapleTree_Leaves.png",
+        "sourceUrl": "https://raw.githubusercontent.com/DarkonLikesCoffee/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Ultimate%20Stylized%20Nature%20-%20May%202022/glTF/MapleTree_Leaves.png",
+        "sha256": "915f0836e9889e28032662c7aa0d0eb9601ba999eda042c9a4e38690786d6c7b",
+        "sizeBytes": 212333
+      }
+    ]
+  },
+  "ultimate-stylized-nature-may-2022/birch-tree-1": {
+    "id": "ultimate-stylized-nature-may-2022/birch-tree-1",
+    "name": "Birch Tree 1",
+    "category": "nature",
+    "style": "stylized",
+    "tags": [
+      "tree",
+      "deciduous",
+      "birch",
+      "forest"
+    ],
+    "pack": "ultimate-stylized-nature-may-2022",
+    "licenseRef": "ultimate-stylized-nature-may-2022",
+    "sourceUrl": "https://raw.githubusercontent.com/DarkonLikesCoffee/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Ultimate%20Stylized%20Nature%20-%20May%202022/glTF/BirchTree_1.gltf",
+    "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
+    "format": "gltf",
+    "modelFile": "birch-tree-1.gltf",
+    "sha256": "80dc31da1e895f7fa2ab884f19277e7b79fa3385cf33008da7e9bf95928f0416",
+    "fileSizeBytes": 24020058,
+    "triangleCount": 4596,
+    "boundsMeters": {
+      "min": [
+        -1.3419,
+        -0.0177,
+        -0.8737
+      ],
+      "max": [
+        1.3659,
+        5.4351,
+        1.0688
+      ]
+    },
+    "sizeMeters": [
+      2.7078,
+      5.4528,
+      1.9425
+    ],
+    "facing": [
+      0,
+      1
+    ],
+    "facingSource": "gltf-convention",
+    "pivotOffsetMeters": [
+      -0.012,
+      0.0177,
+      -0.0975
+    ],
+    "animationNames": [],
+    "files": [
+      {
+        "path": "birch-tree-1.gltf",
+        "sourceUrl": "https://raw.githubusercontent.com/DarkonLikesCoffee/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Ultimate%20Stylized%20Nature%20-%20May%202022/glTF/BirchTree_1.gltf",
+        "sha256": "8dbf9fd8b6402bfffdbe370a8c4337e8dae27fa3da5fbacbfd4fae6482ad50fa",
+        "sizeBytes": 3420
+      },
+      {
+        "path": "BirchTree_1.bin",
+        "sourceUrl": "https://raw.githubusercontent.com/DarkonLikesCoffee/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Ultimate%20Stylized%20Nature%20-%20May%202022/glTF/BirchTree_1.bin",
+        "sha256": "a1b14d1c82ebb8153991de4156b77ceaa1143d64469679147c0ee249c8b90b83",
+        "sizeBytes": 201976
+      },
+      {
+        "path": "BirchTree_Bark_Normal.png",
+        "sourceUrl": "https://raw.githubusercontent.com/DarkonLikesCoffee/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Ultimate%20Stylized%20Nature%20-%20May%202022/glTF/BirchTree_Bark_Normal.png",
+        "sha256": "e30ee9c7561742523340d5657056f8392bc0f944da5145f0af7690cd1d2e6a11",
+        "sizeBytes": 22721595
+      },
+      {
+        "path": "BirchTree_Bark.jpg",
+        "sourceUrl": "https://raw.githubusercontent.com/DarkonLikesCoffee/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Ultimate%20Stylized%20Nature%20-%20May%202022/glTF/BirchTree_Bark.jpg",
+        "sha256": "f796f02e47bc5afddd17dc2385bbef53a352628ceb348deb1188ef04fe5deff9",
+        "sizeBytes": 1015231
+      },
+      {
+        "path": "BirchTree_Leaves.png",
+        "sourceUrl": "https://raw.githubusercontent.com/DarkonLikesCoffee/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Ultimate%20Stylized%20Nature%20-%20May%202022/glTF/BirchTree_Leaves.png",
+        "sha256": "8b674a02017d987f8ec0448bd2a52ad788d1235f91b7f00499b4ca071f8e69fe",
+        "sizeBytes": 77836
+      }
+    ]
+  },
+  "ultimate-stylized-nature-may-2022/birch-tree-2": {
+    "id": "ultimate-stylized-nature-may-2022/birch-tree-2",
+    "name": "Birch Tree 2",
+    "category": "nature",
+    "style": "stylized",
+    "tags": [
+      "tree",
+      "deciduous",
+      "birch",
+      "forest"
+    ],
+    "pack": "ultimate-stylized-nature-may-2022",
+    "licenseRef": "ultimate-stylized-nature-may-2022",
+    "sourceUrl": "https://raw.githubusercontent.com/DarkonLikesCoffee/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Ultimate%20Stylized%20Nature%20-%20May%202022/glTF/BirchTree_2.gltf",
+    "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
+    "format": "gltf",
+    "modelFile": "birch-tree-2.gltf",
+    "sha256": "d67678da9d25327327f669572b6308999e6519aed5335e9e2221f81e6aae5c53",
+    "fileSizeBytes": 24111561,
+    "triangleCount": 7660,
+    "boundsMeters": {
+      "min": [
+        -1.7011,
+        -0.0305,
+        -1.2782
+      ],
+      "max": [
+        1.6454,
+        7.54,
+        1.5347
+      ]
+    },
+    "sizeMeters": [
+      3.3465,
+      7.5705,
+      2.8129
+    ],
+    "facing": [
+      0,
+      1
+    ],
+    "facingSource": "gltf-convention",
+    "pivotOffsetMeters": [
+      0.0279,
+      0.0305,
+      -0.1282
+    ],
+    "animationNames": [],
+    "files": [
+      {
+        "path": "birch-tree-2.gltf",
+        "sourceUrl": "https://raw.githubusercontent.com/DarkonLikesCoffee/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Ultimate%20Stylized%20Nature%20-%20May%202022/glTF/BirchTree_2.gltf",
+        "sha256": "b5cc615a47f372ed464ef62c4896d9705144dfe8d203f807b8881b59824de55d",
+        "sizeBytes": 3419
+      },
+      {
+        "path": "BirchTree_2.bin",
+        "sourceUrl": "https://raw.githubusercontent.com/DarkonLikesCoffee/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Ultimate%20Stylized%20Nature%20-%20May%202022/glTF/BirchTree_2.bin",
+        "sha256": "3b134532c604274ec9607c3da722f50affedfc4d87dba64ff2518e1af9908d91",
+        "sizeBytes": 293480
+      },
+      {
+        "path": "BirchTree_Bark_Normal.png",
+        "sourceUrl": "https://raw.githubusercontent.com/DarkonLikesCoffee/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Ultimate%20Stylized%20Nature%20-%20May%202022/glTF/BirchTree_Bark_Normal.png",
+        "sha256": "e30ee9c7561742523340d5657056f8392bc0f944da5145f0af7690cd1d2e6a11",
+        "sizeBytes": 22721595
+      },
+      {
+        "path": "BirchTree_Bark.jpg",
+        "sourceUrl": "https://raw.githubusercontent.com/DarkonLikesCoffee/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Ultimate%20Stylized%20Nature%20-%20May%202022/glTF/BirchTree_Bark.jpg",
+        "sha256": "f796f02e47bc5afddd17dc2385bbef53a352628ceb348deb1188ef04fe5deff9",
+        "sizeBytes": 1015231
+      },
+      {
+        "path": "BirchTree_Leaves.png",
+        "sourceUrl": "https://raw.githubusercontent.com/DarkonLikesCoffee/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Ultimate%20Stylized%20Nature%20-%20May%202022/glTF/BirchTree_Leaves.png",
+        "sha256": "8b674a02017d987f8ec0448bd2a52ad788d1235f91b7f00499b4ca071f8e69fe",
+        "sizeBytes": 77836
+      }
+    ]
+  },
+  "ultimate-stylized-nature-may-2022/birch-tree-3": {
+    "id": "ultimate-stylized-nature-may-2022/birch-tree-3",
+    "name": "Birch Tree 3",
+    "category": "nature",
+    "style": "stylized",
+    "tags": [
+      "tree",
+      "deciduous",
+      "birch",
+      "forest"
+    ],
+    "pack": "ultimate-stylized-nature-may-2022",
+    "licenseRef": "ultimate-stylized-nature-may-2022",
+    "sourceUrl": "https://raw.githubusercontent.com/DarkonLikesCoffee/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Ultimate%20Stylized%20Nature%20-%20May%202022/glTF/BirchTree_3.gltf",
+    "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
+    "format": "gltf",
+    "modelFile": "birch-tree-3.gltf",
+    "sha256": "ce597184c33eac9fde64a1457a76b49599058ff98e7120a4a70298b997e840e8",
+    "fileSizeBytes": 24256264,
+    "triangleCount": 6818,
+    "boundsMeters": {
+      "min": [
+        -1.6634,
+        -0.0085,
+        -0.9254
+      ],
+      "max": [
+        1.7694,
+        5.7457,
+        1.3417
+      ]
+    },
+    "sizeMeters": [
+      3.4328,
+      5.7542,
+      2.2671
+    ],
+    "facing": [
+      0,
+      1
+    ],
+    "facingSource": "gltf-convention",
+    "pivotOffsetMeters": [
+      -0.053,
+      0.0085,
+      -0.2081
+    ],
+    "animationNames": [],
+    "files": [
+      {
+        "path": "birch-tree-3.gltf",
+        "sourceUrl": "https://raw.githubusercontent.com/DarkonLikesCoffee/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Ultimate%20Stylized%20Nature%20-%20May%202022/glTF/BirchTree_3.gltf",
+        "sha256": "0b8c042a35073de46c4e73c81c23df9af412460d59f90178e4491d9353bb2b9c",
+        "sizeBytes": 3814
+      },
+      {
+        "path": "BirchTree_3.bin",
+        "sourceUrl": "https://raw.githubusercontent.com/DarkonLikesCoffee/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Ultimate%20Stylized%20Nature%20-%20May%202022/glTF/BirchTree_3.bin",
+        "sha256": "98d3a00145beeab868c0e7eb8dbb1118115cb00a44a8a801244eae837805d602",
+        "sizeBytes": 437788
+      },
+      {
+        "path": "BirchTree_Bark_Normal.png",
+        "sourceUrl": "https://raw.githubusercontent.com/DarkonLikesCoffee/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Ultimate%20Stylized%20Nature%20-%20May%202022/glTF/BirchTree_Bark_Normal.png",
+        "sha256": "e30ee9c7561742523340d5657056f8392bc0f944da5145f0af7690cd1d2e6a11",
+        "sizeBytes": 22721595
+      },
+      {
+        "path": "BirchTree_Bark.jpg",
+        "sourceUrl": "https://raw.githubusercontent.com/DarkonLikesCoffee/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Ultimate%20Stylized%20Nature%20-%20May%202022/glTF/BirchTree_Bark.jpg",
+        "sha256": "f796f02e47bc5afddd17dc2385bbef53a352628ceb348deb1188ef04fe5deff9",
+        "sizeBytes": 1015231
+      },
+      {
+        "path": "BirchTree_Leaves.png",
+        "sourceUrl": "https://raw.githubusercontent.com/DarkonLikesCoffee/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Ultimate%20Stylized%20Nature%20-%20May%202022/glTF/BirchTree_Leaves.png",
+        "sha256": "8b674a02017d987f8ec0448bd2a52ad788d1235f91b7f00499b4ca071f8e69fe",
+        "sizeBytes": 77836
+      }
+    ]
+  },
+  "ultimate-stylized-nature-may-2022/birch-tree-4": {
+    "id": "ultimate-stylized-nature-may-2022/birch-tree-4",
+    "name": "Birch Tree 4",
+    "category": "nature",
+    "style": "stylized",
+    "tags": [
+      "tree",
+      "deciduous",
+      "birch",
+      "forest"
+    ],
+    "pack": "ultimate-stylized-nature-may-2022",
+    "licenseRef": "ultimate-stylized-nature-may-2022",
+    "sourceUrl": "https://raw.githubusercontent.com/DarkonLikesCoffee/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Ultimate%20Stylized%20Nature%20-%20May%202022/glTF/BirchTree_4.gltf",
+    "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
+    "format": "gltf",
+    "modelFile": "birch-tree-4.gltf",
+    "sha256": "d7c55f9957b23865dfa3d2c87b8676cd39f0217bb22fc0c49ce93693056a67d0",
+    "fileSizeBytes": 23957917,
+    "triangleCount": 3562,
+    "boundsMeters": {
+      "min": [
+        -1.3528,
+        -0.0126,
+        -0.8726
+      ],
+      "max": [
+        1.4235,
+        4.2024,
+        0.9663
+      ]
+    },
+    "sizeMeters": [
+      2.7763,
+      4.215,
+      1.8389
+    ],
+    "facing": [
+      0,
+      1
+    ],
+    "facingSource": "gltf-convention",
+    "pivotOffsetMeters": [
+      -0.0353,
+      0.0126,
+      -0.0468
+    ],
+    "animationNames": [],
+    "files": [
+      {
+        "path": "birch-tree-4.gltf",
+        "sourceUrl": "https://raw.githubusercontent.com/DarkonLikesCoffee/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Ultimate%20Stylized%20Nature%20-%20May%202022/glTF/BirchTree_4.gltf",
+        "sha256": "164d23579653290ff6b751b61a492f7c99c60a152bed7b5cc129b0f123aee827",
+        "sizeBytes": 3419
+      },
+      {
+        "path": "BirchTree_4.bin",
+        "sourceUrl": "https://raw.githubusercontent.com/DarkonLikesCoffee/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Ultimate%20Stylized%20Nature%20-%20May%202022/glTF/BirchTree_4.bin",
+        "sha256": "daa5ab88ec334e2f0ff0d85f774126858a7ec23e1cf524eb1a901d14b0441f1f",
+        "sizeBytes": 139836
+      },
+      {
+        "path": "BirchTree_Bark_Normal.png",
+        "sourceUrl": "https://raw.githubusercontent.com/DarkonLikesCoffee/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Ultimate%20Stylized%20Nature%20-%20May%202022/glTF/BirchTree_Bark_Normal.png",
+        "sha256": "e30ee9c7561742523340d5657056f8392bc0f944da5145f0af7690cd1d2e6a11",
+        "sizeBytes": 22721595
+      },
+      {
+        "path": "BirchTree_Bark.jpg",
+        "sourceUrl": "https://raw.githubusercontent.com/DarkonLikesCoffee/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Ultimate%20Stylized%20Nature%20-%20May%202022/glTF/BirchTree_Bark.jpg",
+        "sha256": "f796f02e47bc5afddd17dc2385bbef53a352628ceb348deb1188ef04fe5deff9",
+        "sizeBytes": 1015231
+      },
+      {
+        "path": "BirchTree_Leaves.png",
+        "sourceUrl": "https://raw.githubusercontent.com/DarkonLikesCoffee/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Ultimate%20Stylized%20Nature%20-%20May%202022/glTF/BirchTree_Leaves.png",
+        "sha256": "8b674a02017d987f8ec0448bd2a52ad788d1235f91b7f00499b4ca071f8e69fe",
+        "sizeBytes": 77836
+      }
+    ]
+  },
+  "ultimate-stylized-nature-may-2022/birch-tree-5": {
+    "id": "ultimate-stylized-nature-may-2022/birch-tree-5",
+    "name": "Birch Tree 5",
+    "category": "nature",
+    "style": "stylized",
+    "tags": [
+      "tree",
+      "deciduous",
+      "birch",
+      "forest"
+    ],
+    "pack": "ultimate-stylized-nature-may-2022",
+    "licenseRef": "ultimate-stylized-nature-may-2022",
+    "sourceUrl": "https://raw.githubusercontent.com/DarkonLikesCoffee/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Ultimate%20Stylized%20Nature%20-%20May%202022/glTF/BirchTree_5.gltf",
+    "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
+    "format": "gltf",
+    "modelFile": "birch-tree-5.gltf",
+    "sha256": "ad8cd0b8d77927b0abb596ae4f5143d73fccc7fba78d596831c3424fac167c8e",
+    "fileSizeBytes": 23998800,
+    "triangleCount": 4520,
+    "boundsMeters": {
+      "min": [
+        -1.6923,
+        -0.0142,
+        -1.7524
+      ],
+      "max": [
+        1.8895,
+        5.5082,
+        1.7624
+      ]
+    },
+    "sizeMeters": [
+      3.5818,
+      5.5224,
+      3.5148
+    ],
+    "facing": [
+      0,
+      1
+    ],
+    "facingSource": "gltf-convention",
+    "pivotOffsetMeters": [
+      -0.0986,
+      0.0142,
+      -0.005
+    ],
+    "animationNames": [],
+    "files": [
+      {
+        "path": "birch-tree-5.gltf",
+        "sourceUrl": "https://raw.githubusercontent.com/DarkonLikesCoffee/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Ultimate%20Stylized%20Nature%20-%20May%202022/glTF/BirchTree_5.gltf",
+        "sha256": "5b752e7b487fe952ca34a02e3e6117c881202179d301257346439188e671e49e",
+        "sizeBytes": 3418
+      },
+      {
+        "path": "BirchTree_5.bin",
+        "sourceUrl": "https://raw.githubusercontent.com/DarkonLikesCoffee/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Ultimate%20Stylized%20Nature%20-%20May%202022/glTF/BirchTree_5.bin",
+        "sha256": "7d1f1009a7609ae1b59b3e0131d63c9b8660aa0fac1aea01ebd7caaa2e6ddab5",
+        "sizeBytes": 180720
+      },
+      {
+        "path": "BirchTree_Bark_Normal.png",
+        "sourceUrl": "https://raw.githubusercontent.com/DarkonLikesCoffee/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Ultimate%20Stylized%20Nature%20-%20May%202022/glTF/BirchTree_Bark_Normal.png",
+        "sha256": "e30ee9c7561742523340d5657056f8392bc0f944da5145f0af7690cd1d2e6a11",
+        "sizeBytes": 22721595
+      },
+      {
+        "path": "BirchTree_Bark.jpg",
+        "sourceUrl": "https://raw.githubusercontent.com/DarkonLikesCoffee/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Ultimate%20Stylized%20Nature%20-%20May%202022/glTF/BirchTree_Bark.jpg",
+        "sha256": "f796f02e47bc5afddd17dc2385bbef53a352628ceb348deb1188ef04fe5deff9",
+        "sizeBytes": 1015231
+      },
+      {
+        "path": "BirchTree_Leaves.png",
+        "sourceUrl": "https://raw.githubusercontent.com/DarkonLikesCoffee/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Ultimate%20Stylized%20Nature%20-%20May%202022/glTF/BirchTree_Leaves.png",
+        "sha256": "8b674a02017d987f8ec0448bd2a52ad788d1235f91b7f00499b4ca071f8e69fe",
+        "sizeBytes": 77836
+      }
+    ]
+  },
+  "ultimate-stylized-nature-may-2022/bush": {
+    "id": "ultimate-stylized-nature-may-2022/bush",
+    "name": "Bush",
+    "category": "nature",
+    "style": "stylized",
+    "tags": [
+      "bush",
+      "shrub",
+      "foliage",
+      "forest"
+    ],
+    "pack": "ultimate-stylized-nature-may-2022",
+    "licenseRef": "ultimate-stylized-nature-may-2022",
+    "sourceUrl": "https://raw.githubusercontent.com/DarkonLikesCoffee/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Ultimate%20Stylized%20Nature%20-%20May%202022/glTF/Bush.gltf",
+    "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
+    "format": "gltf",
+    "modelFile": "bush.gltf",
+    "sha256": "64dbc6edb6b13186a2715d5ff4dabd7973e395c1effffda277e38915968913df",
+    "fileSizeBytes": 104800,
+    "triangleCount": 400,
+    "boundsMeters": {
+      "min": [
+        -0.9305,
+        -0.5674,
+        -0.8595
+      ],
+      "max": [
+        0.9269,
+        0.903,
+        0.9109
+      ]
+    },
+    "sizeMeters": [
+      1.8574,
+      1.4704,
+      1.7704
+    ],
+    "facing": [
+      0,
+      1
+    ],
+    "facingSource": "gltf-convention",
+    "pivotOffsetMeters": [
+      0.0018,
+      0.5674,
+      -0.0257
+    ],
+    "animationNames": [],
+    "files": [
+      {
+        "path": "Bush_Leaves.png",
+        "sourceUrl": "https://raw.githubusercontent.com/DarkonLikesCoffee/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Ultimate%20Stylized%20Nature%20-%20May%202022/glTF/Bush_Leaves.png",
+        "sha256": "9f662296a285ca56b1ed56e952a198b93b466ae39ab7b6ee1c1ac1bd1c46242f",
+        "sizeBytes": 74828
+      },
+      {
+        "path": "Bush.bin",
+        "sourceUrl": "https://raw.githubusercontent.com/DarkonLikesCoffee/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Ultimate%20Stylized%20Nature%20-%20May%202022/glTF/Bush.bin",
+        "sha256": "c8a583d0741f37ec5e256d8dfc05d82f94689cf93bf3fb7b95e716d1e05ba11f",
+        "sizeBytes": 28000
+      },
+      {
+        "path": "bush.gltf",
+        "sourceUrl": "https://raw.githubusercontent.com/DarkonLikesCoffee/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Ultimate%20Stylized%20Nature%20-%20May%202022/glTF/Bush.gltf",
+        "sha256": "21cd315cf71b454d9ddd54eb07c5289a0258ec0d48a6727beefa1b94a96d6c8f",
+        "sizeBytes": 1972
+      }
+    ]
+  },
+  "ultimate-stylized-nature-may-2022/bush-flowers": {
+    "id": "ultimate-stylized-nature-may-2022/bush-flowers",
+    "name": "Bush Flowers",
+    "category": "nature",
+    "style": "stylized",
+    "tags": [
+      "bush",
+      "shrub",
+      "foliage",
+      "forest",
+      "flowers"
+    ],
+    "pack": "ultimate-stylized-nature-may-2022",
+    "licenseRef": "ultimate-stylized-nature-may-2022",
+    "sourceUrl": "https://raw.githubusercontent.com/DarkonLikesCoffee/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Ultimate%20Stylized%20Nature%20-%20May%202022/glTF/Bush_Flowers.gltf",
+    "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
+    "format": "gltf",
+    "modelFile": "bush-flowers.gltf",
+    "sha256": "707f7a5176b64dd3e3bbbd02f3c0cdfc7587f5b617cff9a41790d45c3e186bf2",
+    "fileSizeBytes": 427548,
+    "triangleCount": 478,
+    "boundsMeters": {
+      "min": [
+        -0.9305,
+        -0.5674,
+        -0.8595
+      ],
+      "max": [
+        0.9269,
+        0.9044,
+        0.9109
+      ]
+    },
+    "sizeMeters": [
+      1.8574,
+      1.4718,
+      1.7704
+    ],
+    "facing": [
+      0,
+      1
+    ],
+    "facingSource": "gltf-convention",
+    "pivotOffsetMeters": [
+      0.0018,
+      0.5674,
+      -0.0257
+    ],
+    "animationNames": [],
+    "files": [
+      {
+        "path": "Bush_Flowers.bin",
+        "sourceUrl": "https://raw.githubusercontent.com/DarkonLikesCoffee/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Ultimate%20Stylized%20Nature%20-%20May%202022/glTF/Bush_Flowers.bin",
+        "sha256": "d0b734b66250927042c6b00cf567cc11095fac72a5719cb1c05edaad4d665e0e",
+        "sizeBytes": 31380
+      },
+      {
+        "path": "Bush_Leaves.png",
+        "sourceUrl": "https://raw.githubusercontent.com/DarkonLikesCoffee/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Ultimate%20Stylized%20Nature%20-%20May%202022/glTF/Bush_Leaves.png",
+        "sha256": "9f662296a285ca56b1ed56e952a198b93b466ae39ab7b6ee1c1ac1bd1c46242f",
+        "sizeBytes": 74828
+      },
+      {
+        "path": "bush-flowers.gltf",
+        "sourceUrl": "https://raw.githubusercontent.com/DarkonLikesCoffee/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Ultimate%20Stylized%20Nature%20-%20May%202022/glTF/Bush_Flowers.gltf",
+        "sha256": "3a390979e6ed8f5f1d4897267b0e46751cf806559dd55fc993bb0d4b798da559",
+        "sizeBytes": 3319
+      },
+      {
+        "path": "Flowers.png",
+        "sourceUrl": "https://raw.githubusercontent.com/DarkonLikesCoffee/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Ultimate%20Stylized%20Nature%20-%20May%202022/glTF/Flowers.png",
+        "sha256": "23673fc87e55d8f7cbc699581a164cffec505376bd8b0b90b593dc387aa569fd",
+        "sizeBytes": 318021
+      }
+    ]
+  },
+  "ultimate-stylized-nature-may-2022/bush-large": {
+    "id": "ultimate-stylized-nature-may-2022/bush-large",
+    "name": "Bush Large",
+    "category": "nature",
+    "style": "stylized",
+    "tags": [
+      "bush",
+      "shrub",
+      "foliage",
+      "forest"
+    ],
+    "pack": "ultimate-stylized-nature-may-2022",
+    "licenseRef": "ultimate-stylized-nature-may-2022",
+    "sourceUrl": "https://raw.githubusercontent.com/DarkonLikesCoffee/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Ultimate%20Stylized%20Nature%20-%20May%202022/glTF/Bush_Large.gltf",
+    "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
+    "format": "gltf",
+    "modelFile": "bush-large.gltf",
+    "sha256": "53b64696161e907bb8535b58935315635c1b2e0d6239815f4e3c294848f5c277",
+    "fileSizeBytes": 96132,
+    "triangleCount": 276,
+    "boundsMeters": {
+      "min": [
+        -1.3324,
+        -0.828,
+        -1.2124
+      ],
+      "max": [
+        1.3069,
+        1.6123,
+        1.2285
+      ]
+    },
+    "sizeMeters": [
+      2.6393,
+      2.4403,
+      2.4409
+    ],
+    "facing": [
+      0,
+      1
+    ],
+    "facingSource": "gltf-convention",
+    "pivotOffsetMeters": [
+      0.0128,
+      0.828,
+      -0.0081
+    ],
+    "animationNames": [],
+    "files": [
+      {
+        "path": "Bush_Large.bin",
+        "sourceUrl": "https://raw.githubusercontent.com/DarkonLikesCoffee/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Ultimate%20Stylized%20Nature%20-%20May%202022/glTF/Bush_Large.bin",
+        "sha256": "66a186d555b9e79e33a4baf878ea3a33c7d9e48cf6568a7578cd2b5819c5948c",
+        "sizeBytes": 19320
+      },
+      {
+        "path": "Bush_Leaves.png",
+        "sourceUrl": "https://raw.githubusercontent.com/DarkonLikesCoffee/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Ultimate%20Stylized%20Nature%20-%20May%202022/glTF/Bush_Leaves.png",
+        "sha256": "9f662296a285ca56b1ed56e952a198b93b466ae39ab7b6ee1c1ac1bd1c46242f",
+        "sizeBytes": 74828
+      },
+      {
+        "path": "bush-large.gltf",
+        "sourceUrl": "https://raw.githubusercontent.com/DarkonLikesCoffee/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Ultimate%20Stylized%20Nature%20-%20May%202022/glTF/Bush_Large.gltf",
+        "sha256": "36b8ffbe73a5d6c0d5a9be84e611dc3879e259eb0f2325e0b2225f8521534be4",
+        "sizeBytes": 1984
+      }
+    ]
+  },
+  "ultimate-stylized-nature-may-2022/bush-large-flowers": {
+    "id": "ultimate-stylized-nature-may-2022/bush-large-flowers",
+    "name": "Bush Large Flowers",
+    "category": "nature",
+    "style": "stylized",
+    "tags": [
+      "bush",
+      "shrub",
+      "foliage",
+      "forest",
+      "flowers"
+    ],
+    "pack": "ultimate-stylized-nature-may-2022",
+    "licenseRef": "ultimate-stylized-nature-may-2022",
+    "sourceUrl": "https://raw.githubusercontent.com/DarkonLikesCoffee/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Ultimate%20Stylized%20Nature%20-%20May%202022/glTF/Bush_Large_Flowers.gltf",
+    "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
+    "format": "gltf",
+    "modelFile": "bush-large-flowers.gltf",
+    "sha256": "99b1acb0b937da3b8a849e8790862c55894fe8e8d2e42e143c7a85da2f0aa0af",
+    "fileSizeBytes": 420964,
+    "triangleCount": 402,
+    "boundsMeters": {
+      "min": [
+        -1.3069,
+        -0.828,
+        -1.2285
+      ],
+      "max": [
+        1.3324,
+        1.6687,
+        1.2124
+      ]
+    },
+    "sizeMeters": [
+      2.6393,
+      2.4967,
+      2.4409
+    ],
+    "facing": [
+      0,
+      1
+    ],
+    "facingSource": "gltf-convention",
+    "pivotOffsetMeters": [
+      -0.0128,
+      0.828,
+      0.0081
+    ],
+    "animationNames": [],
+    "files": [
+      {
+        "path": "Bush_Large_Flowers.bin",
+        "sourceUrl": "https://raw.githubusercontent.com/DarkonLikesCoffee/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Ultimate%20Stylized%20Nature%20-%20May%202022/glTF/Bush_Large_Flowers.bin",
+        "sha256": "780b50270f5bb264c5642eae514191a372a7799eafc444cc9afb5ce501b9109a",
+        "sizeBytes": 24780
+      },
+      {
+        "path": "Bush_Leaves.png",
+        "sourceUrl": "https://raw.githubusercontent.com/DarkonLikesCoffee/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Ultimate%20Stylized%20Nature%20-%20May%202022/glTF/Bush_Leaves.png",
+        "sha256": "9f662296a285ca56b1ed56e952a198b93b466ae39ab7b6ee1c1ac1bd1c46242f",
+        "sizeBytes": 74828
+      },
+      {
+        "path": "bush-large-flowers.gltf",
+        "sourceUrl": "https://raw.githubusercontent.com/DarkonLikesCoffee/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Ultimate%20Stylized%20Nature%20-%20May%202022/glTF/Bush_Large_Flowers.gltf",
+        "sha256": "cc63ec8946ee072b06d4d57e845042ed9df46efaef8de26b0a640fbe557dda12",
+        "sizeBytes": 3335
+      },
+      {
+        "path": "Flowers.png",
+        "sourceUrl": "https://raw.githubusercontent.com/DarkonLikesCoffee/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Ultimate%20Stylized%20Nature%20-%20May%202022/glTF/Flowers.png",
+        "sha256": "23673fc87e55d8f7cbc699581a164cffec505376bd8b0b90b593dc387aa569fd",
+        "sizeBytes": 318021
+      }
+    ]
+  },
+  "ultimate-stylized-nature-may-2022/bush-small": {
+    "id": "ultimate-stylized-nature-may-2022/bush-small",
+    "name": "Bush Small",
+    "category": "nature",
+    "style": "stylized",
+    "tags": [
+      "bush",
+      "shrub",
+      "foliage",
+      "forest"
+    ],
+    "pack": "ultimate-stylized-nature-may-2022",
+    "licenseRef": "ultimate-stylized-nature-may-2022",
+    "sourceUrl": "https://raw.githubusercontent.com/DarkonLikesCoffee/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Ultimate%20Stylized%20Nature%20-%20May%202022/glTF/Bush_Small.gltf",
+    "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
+    "format": "gltf",
+    "modelFile": "bush-small.gltf",
+    "sha256": "91ee322392b9a9057be67280ae25089aee90e299650535e7b299d5a5f40b014a",
+    "fileSizeBytes": 90111,
+    "triangleCount": 190,
+    "boundsMeters": {
+      "min": [
+        -1.202,
+        -0.9064,
+        -1.0722
+      ],
+      "max": [
+        1.1663,
+        1.1086,
+        1.075
+      ]
+    },
+    "sizeMeters": [
+      2.3683,
+      2.015,
+      2.1472
+    ],
+    "facing": [
+      0,
+      1
+    ],
+    "facingSource": "gltf-convention",
+    "pivotOffsetMeters": [
+      0.0179,
+      0.9064,
+      -0.0014
+    ],
+    "animationNames": [],
+    "files": [
+      {
+        "path": "Bush_Leaves.png",
+        "sourceUrl": "https://raw.githubusercontent.com/DarkonLikesCoffee/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Ultimate%20Stylized%20Nature%20-%20May%202022/glTF/Bush_Leaves.png",
+        "sha256": "9f662296a285ca56b1ed56e952a198b93b466ae39ab7b6ee1c1ac1bd1c46242f",
+        "sizeBytes": 74828
+      },
+      {
+        "path": "Bush_Small.bin",
+        "sourceUrl": "https://raw.githubusercontent.com/DarkonLikesCoffee/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Ultimate%20Stylized%20Nature%20-%20May%202022/glTF/Bush_Small.bin",
+        "sha256": "56a41780a3da0e5dc9717182ac983294320bc4927a684efc0b79d967b8ab55ef",
+        "sizeBytes": 13300
+      },
+      {
+        "path": "bush-small.gltf",
+        "sourceUrl": "https://raw.githubusercontent.com/DarkonLikesCoffee/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Ultimate%20Stylized%20Nature%20-%20May%202022/glTF/Bush_Small.gltf",
+        "sha256": "fd7e4efb44e897403235c11271a77732b0f552a46060eec0084d36b3c41749ea",
+        "sizeBytes": 1983
+      }
+    ]
+  },
+  "ultimate-stylized-nature-may-2022/bush-small-flowers": {
+    "id": "ultimate-stylized-nature-may-2022/bush-small-flowers",
+    "name": "Bush Small Flowers",
+    "category": "nature",
+    "style": "stylized",
+    "tags": [
+      "bush",
+      "shrub",
+      "foliage",
+      "forest",
+      "flowers"
+    ],
+    "pack": "ultimate-stylized-nature-may-2022",
+    "licenseRef": "ultimate-stylized-nature-may-2022",
+    "sourceUrl": "https://raw.githubusercontent.com/DarkonLikesCoffee/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Ultimate%20Stylized%20Nature%20-%20May%202022/glTF/Bush_Small_Flowers.gltf",
+    "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
+    "format": "gltf",
+    "modelFile": "bush-small-flowers.gltf",
+    "sha256": "709636d72300ef1dd38a98fe584819d6adf129af1a46caa5f40c6ecb6a0a10f1",
+    "fileSizeBytes": 413119,
+    "triangleCount": 274,
+    "boundsMeters": {
+      "min": [
+        -1.202,
+        -0.9064,
+        -1.0722
+      ],
+      "max": [
+        1.1663,
+        1.1615,
+        1.075
+      ]
+    },
+    "sizeMeters": [
+      2.3683,
+      2.0679,
+      2.1472
+    ],
+    "facing": [
+      0,
+      1
+    ],
+    "facingSource": "gltf-convention",
+    "pivotOffsetMeters": [
+      0.0179,
+      0.9064,
+      -0.0014
+    ],
+    "animationNames": [],
+    "files": [
+      {
+        "path": "Bush_Leaves.png",
+        "sourceUrl": "https://raw.githubusercontent.com/DarkonLikesCoffee/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Ultimate%20Stylized%20Nature%20-%20May%202022/glTF/Bush_Leaves.png",
+        "sha256": "9f662296a285ca56b1ed56e952a198b93b466ae39ab7b6ee1c1ac1bd1c46242f",
+        "sizeBytes": 74828
+      },
+      {
+        "path": "Bush_Small_Flowers.bin",
+        "sourceUrl": "https://raw.githubusercontent.com/DarkonLikesCoffee/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Ultimate%20Stylized%20Nature%20-%20May%202022/glTF/Bush_Small_Flowers.bin",
+        "sha256": "fad6f6fb060b3c515b963a3b66bd3c006d0d781a6c4d1bd72c580c57a2864d37",
+        "sizeBytes": 16940
+      },
+      {
+        "path": "bush-small-flowers.gltf",
+        "sourceUrl": "https://raw.githubusercontent.com/DarkonLikesCoffee/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Ultimate%20Stylized%20Nature%20-%20May%202022/glTF/Bush_Small_Flowers.gltf",
+        "sha256": "a269cb0296f08677b29162aedddc3e23c02302c5582d7a83c8960cc7c547d183",
+        "sizeBytes": 3330
+      },
+      {
+        "path": "Flowers.png",
+        "sourceUrl": "https://raw.githubusercontent.com/DarkonLikesCoffee/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Ultimate%20Stylized%20Nature%20-%20May%202022/glTF/Flowers.png",
+        "sha256": "23673fc87e55d8f7cbc699581a164cffec505376bd8b0b90b593dc387aa569fd",
+        "sizeBytes": 318021
+      }
+    ]
+  },
+  "ultimate-stylized-nature-may-2022/flower-1-clump": {
+    "id": "ultimate-stylized-nature-may-2022/flower-1-clump",
+    "name": "Flower 1 Clump",
+    "category": "nature",
+    "style": "stylized",
+    "tags": [
+      "flower",
+      "flower-clump",
+      "ground-cover",
+      "forest"
+    ],
+    "pack": "ultimate-stylized-nature-may-2022",
+    "licenseRef": "ultimate-stylized-nature-may-2022",
+    "sourceUrl": "https://raw.githubusercontent.com/DarkonLikesCoffee/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Ultimate%20Stylized%20Nature%20-%20May%202022/glTF/Flower_1_Clump.gltf",
+    "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
+    "format": "gltf",
+    "modelFile": "flower-1-clump.gltf",
+    "sha256": "38676e517a724494b0ba1e7729cc21760d535588a194e1473a3603d070750e6e",
+    "fileSizeBytes": 343254,
+    "triangleCount": 620,
+    "boundsMeters": {
+      "min": [
+        -0.2386,
+        -0.0049,
+        -0.2223
+      ],
+      "max": [
+        0.2325,
+        0.6665,
+        0.2129
+      ]
+    },
+    "sizeMeters": [
+      0.4711,
+      0.6714,
+      0.4352
+    ],
+    "facing": [
+      0,
+      1
+    ],
+    "facingSource": "gltf-convention",
+    "pivotOffsetMeters": [
+      0.003,
+      0.0049,
+      0.0047
+    ],
+    "animationNames": [],
+    "files": [
+      {
+        "path": "Flower_1_Clump.bin",
+        "sourceUrl": "https://raw.githubusercontent.com/DarkonLikesCoffee/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Ultimate%20Stylized%20Nature%20-%20May%202022/glTF/Flower_1_Clump.bin",
+        "sha256": "26d8534f5e7a9e843270acd397dca7b0ca1926a108a75f0dff18ca90cc449d2f",
+        "sizeBytes": 23368
+      },
+      {
+        "path": "flower-1-clump.gltf",
+        "sourceUrl": "https://raw.githubusercontent.com/DarkonLikesCoffee/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Ultimate%20Stylized%20Nature%20-%20May%202022/glTF/Flower_1_Clump.gltf",
+        "sha256": "6f5a0e6d00bb1b58a03bcc03bd066ed4720cd6ad15540eb8a861baabdb8fd4ed",
+        "sizeBytes": 1865
+      },
+      {
+        "path": "Flowers.png",
+        "sourceUrl": "https://raw.githubusercontent.com/DarkonLikesCoffee/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Ultimate%20Stylized%20Nature%20-%20May%202022/glTF/Flowers.png",
+        "sha256": "23673fc87e55d8f7cbc699581a164cffec505376bd8b0b90b593dc387aa569fd",
+        "sizeBytes": 318021
+      }
+    ]
+  },
+  "ultimate-stylized-nature-may-2022/flower-2-clump": {
+    "id": "ultimate-stylized-nature-may-2022/flower-2-clump",
+    "name": "Flower 2 Clump",
+    "category": "nature",
+    "style": "stylized",
+    "tags": [
+      "flower",
+      "flower-clump",
+      "ground-cover",
+      "forest"
+    ],
+    "pack": "ultimate-stylized-nature-may-2022",
+    "licenseRef": "ultimate-stylized-nature-may-2022",
+    "sourceUrl": "https://raw.githubusercontent.com/DarkonLikesCoffee/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Ultimate%20Stylized%20Nature%20-%20May%202022/glTF/Flower_2_Clump.gltf",
+    "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
+    "format": "gltf",
+    "modelFile": "flower-2-clump.gltf",
+    "sha256": "a21c00e2a9740e483adacf3c30174454b61d79bda8f2f1b9e48b36445763b7d9",
+    "fileSizeBytes": 323684,
+    "triangleCount": 136,
+    "boundsMeters": {
+      "min": [
+        -0.1892,
+        0.0009,
+        -0.1898
+      ],
+      "max": [
+        0.2368,
+        0.4517,
+        0.1837
+      ]
+    },
+    "sizeMeters": [
+      0.426,
+      0.4508,
+      0.3735
+    ],
+    "facing": [
+      0,
+      1
+    ],
+    "facingSource": "gltf-convention",
+    "pivotOffsetMeters": [
+      -0.0238,
+      -0.0009,
+      0.003
+    ],
+    "animationNames": [],
+    "files": [
+      {
+        "path": "Flower_2_Clump.bin",
+        "sourceUrl": "https://raw.githubusercontent.com/DarkonLikesCoffee/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Ultimate%20Stylized%20Nature%20-%20May%202022/glTF/Flower_2_Clump.bin",
+        "sha256": "8a01c10f325ab84f6376182b87786172829592f5391814294a38d733bbe6afa0",
+        "sizeBytes": 3760
+      },
+      {
+        "path": "flower-2-clump.gltf",
+        "sourceUrl": "https://raw.githubusercontent.com/DarkonLikesCoffee/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Ultimate%20Stylized%20Nature%20-%20May%202022/glTF/Flower_2_Clump.gltf",
+        "sha256": "1b72869bc54f86bec502051e28ec3e3af0d6d6560c656d83512e5d634cff565d",
+        "sizeBytes": 1903
+      },
+      {
+        "path": "Flowers.png",
+        "sourceUrl": "https://raw.githubusercontent.com/DarkonLikesCoffee/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Ultimate%20Stylized%20Nature%20-%20May%202022/glTF/Flowers.png",
+        "sha256": "23673fc87e55d8f7cbc699581a164cffec505376bd8b0b90b593dc387aa569fd",
+        "sizeBytes": 318021
+      }
+    ]
+  },
+  "ultimate-stylized-nature-may-2022/flower-3-clump": {
+    "id": "ultimate-stylized-nature-may-2022/flower-3-clump",
+    "name": "Flower 3 Clump",
+    "category": "nature",
+    "style": "stylized",
+    "tags": [
+      "flower",
+      "flower-clump",
+      "ground-cover",
+      "forest"
+    ],
+    "pack": "ultimate-stylized-nature-may-2022",
+    "licenseRef": "ultimate-stylized-nature-may-2022",
+    "sourceUrl": "https://raw.githubusercontent.com/DarkonLikesCoffee/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Ultimate%20Stylized%20Nature%20-%20May%202022/glTF/Flower_3_Clump.gltf",
+    "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
+    "format": "gltf",
+    "modelFile": "flower-3-clump.gltf",
+    "sha256": "de0185c10e2da6d63f8ffc044724cb9317fe74f1d8764752d83955c47e683d86",
+    "fileSizeBytes": 323684,
+    "triangleCount": 136,
+    "boundsMeters": {
+      "min": [
+        -0.1892,
+        0.0009,
+        -0.1898
+      ],
+      "max": [
+        0.2368,
+        0.4517,
+        0.1837
+      ]
+    },
+    "sizeMeters": [
+      0.426,
+      0.4508,
+      0.3735
+    ],
+    "facing": [
+      0,
+      1
+    ],
+    "facingSource": "gltf-convention",
+    "pivotOffsetMeters": [
+      -0.0238,
+      -0.0009,
+      0.003
+    ],
+    "animationNames": [],
+    "files": [
+      {
+        "path": "Flower_3_Clump.bin",
+        "sourceUrl": "https://raw.githubusercontent.com/DarkonLikesCoffee/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Ultimate%20Stylized%20Nature%20-%20May%202022/glTF/Flower_3_Clump.bin",
+        "sha256": "67a3fd037f3c20223a6fdc1b90de7942f3d6e6ff3f10fb348181d652a2336bdb",
+        "sizeBytes": 3760
+      },
+      {
+        "path": "flower-3-clump.gltf",
+        "sourceUrl": "https://raw.githubusercontent.com/DarkonLikesCoffee/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Ultimate%20Stylized%20Nature%20-%20May%202022/glTF/Flower_3_Clump.gltf",
+        "sha256": "6f61887368b68e6125e8b8db73aff95976fa4705e82374837926457e48bf66df",
+        "sizeBytes": 1903
+      },
+      {
+        "path": "Flowers.png",
+        "sourceUrl": "https://raw.githubusercontent.com/DarkonLikesCoffee/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Ultimate%20Stylized%20Nature%20-%20May%202022/glTF/Flowers.png",
+        "sha256": "23673fc87e55d8f7cbc699581a164cffec505376bd8b0b90b593dc387aa569fd",
+        "sizeBytes": 318021
+      }
+    ]
+  },
+  "ultimate-stylized-nature-may-2022/flower-4-clump": {
+    "id": "ultimate-stylized-nature-may-2022/flower-4-clump",
+    "name": "Flower 4 Clump",
+    "category": "nature",
+    "style": "stylized",
+    "tags": [
+      "flower",
+      "flower-clump",
+      "ground-cover",
+      "forest"
+    ],
+    "pack": "ultimate-stylized-nature-may-2022",
+    "licenseRef": "ultimate-stylized-nature-may-2022",
+    "sourceUrl": "https://raw.githubusercontent.com/DarkonLikesCoffee/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Ultimate%20Stylized%20Nature%20-%20May%202022/glTF/Flower_4_Clump.gltf",
+    "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
+    "format": "gltf",
+    "modelFile": "flower-4-clump.gltf",
+    "sha256": "7dc4eac0c2a4cded2f54ceb096bb226b0c73b817c64b0dffc805b90d715eaf1d",
+    "fileSizeBytes": 323636,
+    "triangleCount": 136,
+    "boundsMeters": {
+      "min": [
+        -0.2523,
+        0.0012,
+        -0.253
+      ],
+      "max": [
+        0.3157,
+        0.6022,
+        0.2449
+      ]
+    },
+    "sizeMeters": [
+      0.568,
+      0.601,
+      0.4979
+    ],
+    "facing": [
+      0,
+      1
+    ],
+    "facingSource": "gltf-convention",
+    "pivotOffsetMeters": [
+      -0.0317,
+      -0.0012,
+      0.004
+    ],
+    "animationNames": [],
+    "files": [
+      {
+        "path": "Flower_4_Clump.bin",
+        "sourceUrl": "https://raw.githubusercontent.com/DarkonLikesCoffee/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Ultimate%20Stylized%20Nature%20-%20May%202022/glTF/Flower_4_Clump.bin",
+        "sha256": "174f2e1a4c63b6d22ed997af806b541523a3e825a015453392edfeaf30695310",
+        "sizeBytes": 3760
+      },
+      {
+        "path": "flower-4-clump.gltf",
+        "sourceUrl": "https://raw.githubusercontent.com/DarkonLikesCoffee/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Ultimate%20Stylized%20Nature%20-%20May%202022/glTF/Flower_4_Clump.gltf",
+        "sha256": "154975646b62e28206337cfe7442a4eaa8047c56a6613ae9863dbf1cb67ffca5",
+        "sizeBytes": 1855
+      },
+      {
+        "path": "Flowers.png",
+        "sourceUrl": "https://raw.githubusercontent.com/DarkonLikesCoffee/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Ultimate%20Stylized%20Nature%20-%20May%202022/glTF/Flowers.png",
+        "sha256": "23673fc87e55d8f7cbc699581a164cffec505376bd8b0b90b593dc387aa569fd",
+        "sizeBytes": 318021
+      }
+    ]
+  },
+  "ultimate-stylized-nature-may-2022/flower-5-clump": {
+    "id": "ultimate-stylized-nature-may-2022/flower-5-clump",
+    "name": "Flower 5 Clump",
+    "category": "nature",
+    "style": "stylized",
+    "tags": [
+      "flower",
+      "flower-clump",
+      "ground-cover",
+      "forest"
+    ],
+    "pack": "ultimate-stylized-nature-may-2022",
+    "licenseRef": "ultimate-stylized-nature-may-2022",
+    "sourceUrl": "https://raw.githubusercontent.com/DarkonLikesCoffee/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Ultimate%20Stylized%20Nature%20-%20May%202022/glTF/Flower_5_Clump.gltf",
+    "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
+    "format": "gltf",
+    "modelFile": "flower-5-clump.gltf",
+    "sha256": "0df6324e7253047ec43f810f4de44590a940ce36a6e7d4ba407949b77d3370f2",
+    "fileSizeBytes": 323632,
+    "triangleCount": 136,
+    "boundsMeters": {
+      "min": [
+        -0.1892,
+        0.0009,
+        -0.1898
+      ],
+      "max": [
+        0.2368,
+        0.4517,
+        0.1837
+      ]
+    },
+    "sizeMeters": [
+      0.426,
+      0.4508,
+      0.3735
+    ],
+    "facing": [
+      0,
+      1
+    ],
+    "facingSource": "gltf-convention",
+    "pivotOffsetMeters": [
+      -0.0238,
+      -0.0009,
+      0.003
+    ],
+    "animationNames": [],
+    "files": [
+      {
+        "path": "Flower_5_Clump.bin",
+        "sourceUrl": "https://raw.githubusercontent.com/DarkonLikesCoffee/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Ultimate%20Stylized%20Nature%20-%20May%202022/glTF/Flower_5_Clump.bin",
+        "sha256": "aaf5f948a41d9f91eff94c3116735db54a2fb5e9271595864fe238ee420ab6a5",
+        "sizeBytes": 3760
+      },
+      {
+        "path": "flower-5-clump.gltf",
+        "sourceUrl": "https://raw.githubusercontent.com/DarkonLikesCoffee/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Ultimate%20Stylized%20Nature%20-%20May%202022/glTF/Flower_5_Clump.gltf",
+        "sha256": "743e532014921934afaae6df5b724ada3a27407a4615f7e77d955e141c81decb",
+        "sizeBytes": 1851
+      },
+      {
+        "path": "Flowers.png",
+        "sourceUrl": "https://raw.githubusercontent.com/DarkonLikesCoffee/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Ultimate%20Stylized%20Nature%20-%20May%202022/glTF/Flowers.png",
+        "sha256": "23673fc87e55d8f7cbc699581a164cffec505376bd8b0b90b593dc387aa569fd",
+        "sizeBytes": 318021
+      }
+    ]
+  },
+  "ultimate-stylized-nature-may-2022/grass-large": {
+    "id": "ultimate-stylized-nature-may-2022/grass-large",
+    "name": "Grass Large",
+    "category": "nature",
+    "style": "stylized",
+    "tags": [
+      "grass",
+      "ground-cover",
+      "foliage"
+    ],
+    "pack": "ultimate-stylized-nature-may-2022",
+    "licenseRef": "ultimate-stylized-nature-may-2022",
+    "sourceUrl": "https://raw.githubusercontent.com/DarkonLikesCoffee/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Ultimate%20Stylized%20Nature%20-%20May%202022/glTF/Grass_Large.gltf",
+    "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
+    "format": "gltf",
+    "modelFile": "grass-large.gltf",
+    "sha256": "3a3e6eda2199ce1a478f140be6e23c48e2902144ff2a4f8c1470dbaf1f766c2c",
+    "fileSizeBytes": 742200,
+    "triangleCount": 108,
+    "boundsMeters": {
+      "min": [
+        -0.3364,
+        -0.0028,
+        -0.3266
+      ],
+      "max": [
+        0.3721,
+        0.4823,
+        0.1714
+      ]
+    },
+    "sizeMeters": [
+      0.7085,
+      0.4851,
+      0.498
+    ],
+    "facing": [
+      0,
+      1
+    ],
+    "facingSource": "gltf-convention",
+    "pivotOffsetMeters": [
+      -0.0179,
+      0.0028,
+      0.0776
+    ],
+    "animationNames": [],
+    "files": [
+      {
+        "path": "Grass_Large.bin",
+        "sourceUrl": "https://raw.githubusercontent.com/DarkonLikesCoffee/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Ultimate%20Stylized%20Nature%20-%20May%202022/glTF/Grass_Large.bin",
+        "sha256": "ee07cde133dc9163279170c72d1713708e6433eeb60dd1cc23b18f4ebb690eb7",
+        "sizeBytes": 5448
+      },
+      {
+        "path": "grass-large.gltf",
+        "sourceUrl": "https://raw.githubusercontent.com/DarkonLikesCoffee/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Ultimate%20Stylized%20Nature%20-%20May%202022/glTF/Grass_Large.gltf",
+        "sha256": "f70ab8409bd155b485009ad9444c73bc440a6187e1637ca35b28888cbadae785",
+        "sizeBytes": 1825
+      },
+      {
+        "path": "Grass.png",
+        "sourceUrl": "https://raw.githubusercontent.com/DarkonLikesCoffee/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Ultimate%20Stylized%20Nature%20-%20May%202022/glTF/Grass.png",
+        "sha256": "facde747020acfefdc84d176dd4037282895d200a66fc20b0d9baca470f310f1",
+        "sizeBytes": 734927
+      }
+    ]
+  },
+  "ultimate-stylized-nature-may-2022/grass-small": {
+    "id": "ultimate-stylized-nature-may-2022/grass-small",
+    "name": "Grass Small",
+    "category": "nature",
+    "style": "stylized",
+    "tags": [
+      "grass",
+      "ground-cover",
+      "foliage"
+    ],
+    "pack": "ultimate-stylized-nature-may-2022",
+    "licenseRef": "ultimate-stylized-nature-may-2022",
+    "sourceUrl": "https://raw.githubusercontent.com/DarkonLikesCoffee/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Ultimate%20Stylized%20Nature%20-%20May%202022/glTF/Grass_Small.gltf",
+    "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
+    "format": "gltf",
+    "modelFile": "grass-small.gltf",
+    "sha256": "64a38d7b9d7668e327278e7eed422b476b490fba4d35831fb5769c114e329434",
+    "fileSizeBytes": 739654,
+    "triangleCount": 58,
+    "boundsMeters": {
+      "min": [
+        -0.2501,
+        -0.0055,
+        -0.1561
+      ],
+      "max": [
+        0.22,
+        0.3886,
+        0.1214
+      ]
+    },
+    "sizeMeters": [
+      0.4701,
+      0.3941,
+      0.2775
+    ],
+    "facing": [
+      0,
+      1
+    ],
+    "facingSource": "gltf-convention",
+    "pivotOffsetMeters": [
+      0.015,
+      0.0055,
+      0.0173
+    ],
+    "animationNames": [],
+    "files": [
+      {
+        "path": "Grass_Small.bin",
+        "sourceUrl": "https://raw.githubusercontent.com/DarkonLikesCoffee/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Ultimate%20Stylized%20Nature%20-%20May%202022/glTF/Grass_Small.bin",
+        "sha256": "b55b62b2913234c50bb506b1aaa7bee183c0d478c5da3631824413712282c7f8",
+        "sizeBytes": 2908
+      },
+      {
+        "path": "grass-small.gltf",
+        "sourceUrl": "https://raw.githubusercontent.com/DarkonLikesCoffee/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Ultimate%20Stylized%20Nature%20-%20May%202022/glTF/Grass_Small.gltf",
+        "sha256": "0a28c832a5447c443bf83eaa33ca7ee504315b30801abdb8588f16d98498b3ca",
+        "sizeBytes": 1819
+      },
+      {
+        "path": "Grass.png",
+        "sourceUrl": "https://raw.githubusercontent.com/DarkonLikesCoffee/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Ultimate%20Stylized%20Nature%20-%20May%202022/glTF/Grass.png",
+        "sha256": "facde747020acfefdc84d176dd4037282895d200a66fc20b0d9baca470f310f1",
+        "sizeBytes": 734927
+      }
+    ]
   }
 }
