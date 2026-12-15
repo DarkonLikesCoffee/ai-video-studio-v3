@@ -5,44 +5,43 @@ import {useThree} from "@react-three/fiber";
 import * as THREE from "three";
 import catalogueJson from "../../shared/assets/catalogue.json";
 import assetManifest from "./assets.json";
-import {assertForestConfigValid} from "../forest-environment-v1/forest-config-validation";
-import {generateForestWorld,type ForestWorld} from "../forest-environment-v1/forest-world";
-import {buildForestAssetPlacements,type ForestAssetBatchData} from "../forest-environment-v1/forest-asset-placement";
-import {ForestAssetBatch} from "../forest-environment-v1/ForestAssetBatch";
+import type {EnvironmentAssetBatchData} from "../../shared/world/environment-asset-types";
+import {EnvironmentAssetBatch} from "../forest-environment-v1/ForestAssetBatch";
 import {DESERT_CONFIG} from "./desert-config";
+import {generateDesertWorld,type DesertWorld} from "./desert-world";
+import {buildDesertAssetPlacements} from "./desert-asset-placement";
 
-type PreparedDesert={world:ForestWorld;batches:ForestAssetBatchData[];rocks:number};
+type PreparedDesert={world:DesertWorld;batches:EnvironmentAssetBatchData[];rocks:number};
 const catalogueIds=new Set(Object.keys(catalogueJson));
 const manifestIds=new Set(assetManifest.assets);
 
 const prepareDesert=():PreparedDesert=>{
-  assertForestConfigValid(DESERT_CONFIG,{catalogueIds,compositionAssetIds:manifestIds});
-  const world=generateForestWorld(DESERT_CONFIG);
-  const batches=buildForestAssetPlacements(world,DESERT_CONFIG);
-  return {
-    world,
-    batches,
-    rocks:batches.reduce((total,batch)=>total+batch.instances.length,0),
-  };
+  for(const choice of DESERT_CONFIG.assets.choices){
+    if(!catalogueIds.has(choice.id))throw new Error("Desert asset missing from catalogue: "+choice.id);
+    if(!manifestIds.has(choice.id))throw new Error("Desert asset missing from assets.json: "+choice.id);
+  }
+  const world=generateDesertWorld(DESERT_CONFIG);
+  const batches=buildDesertAssetPlacements(world,DESERT_CONFIG);
+  return {world,batches,rocks:batches.reduce((total,batch)=>total+batch.instances.length,0)};
 };
 
-const DuneGround:React.FC<{world:ForestWorld}> = ({world})=>{
+const DuneGround:React.FC<{world:DesertWorld}> = ({world})=>{
   const settings=DESERT_CONFIG.presentation.ground;
   const geometry=useMemo(()=>{
     const mesh=new THREE.PlaneGeometry(settings.size[0],settings.size[1],settings.segments[0],settings.segments[1]);
     mesh.rotateX(-Math.PI/2);
     const positions=mesh.attributes.position as THREE.BufferAttribute;
     const colors:number[]=[];
-    const sand=new THREE.Color(settings.clearingColor);
-    const rocky=new THREE.Color(settings.woodlandColor);
-    const darkRock=new THREE.Color(settings.deepWoodlandColor);
+    const sand=new THREE.Color(settings.sandColor);
+    const rocky=new THREE.Color(settings.rockyColor);
+    const darkRock=new THREE.Color(settings.darkRockColor);
     const soil=new THREE.Color(settings.soilColor);
     for(let i=0;i<positions.count;i++){
       const x=positions.getX(i),z=positions.getZ(i);
       positions.setY(i,world.heightAt(x,z));
       const density=world.densityAt(x,z);
-      const color=sand.clone().lerp(rocky,THREE.MathUtils.smoothstep(density,settings.woodlandBlendRange[0],settings.woodlandBlendRange[1]));
-      color.lerp(darkRock,THREE.MathUtils.smoothstep(density,settings.deepBlendRange[0],settings.deepBlendRange[1])*settings.deepBlendStrength);
+      const color=sand.clone().lerp(rocky,THREE.MathUtils.smoothstep(density,settings.rockyBlendRange[0],settings.rockyBlendRange[1]));
+      color.lerp(darkRock,THREE.MathUtils.smoothstep(density,settings.darkBlendRange[0],settings.darkBlendRange[1])*settings.darkBlendStrength);
       const variation=settings.soilWaves.reduce((sum,wave)=>{
         const angle=x*(wave.xFrequency??0)+z*wave.zFrequency+(wave.phase??0);
         return sum+wave.amplitude*(wave.shape==="sin"?Math.sin(angle):Math.cos(angle));
@@ -59,14 +58,14 @@ const DuneGround:React.FC<{world:ForestWorld}> = ({world})=>{
   return <mesh geometry={geometry} receiveShadow><meshStandardMaterial vertexColors roughness={1}/></mesh>;
 };
 
-const DryWash:React.FC<{world:ForestWorld}> = ({world})=>{
-  const settings=DESERT_CONFIG.world.path;
+const DryWash:React.FC<{world:DesertWorld}> = ({world})=>{
+  const settings=DESERT_CONFIG.world.corridor;
   const geometry=useMemo(()=>{
     const vertices:number[]=[],indices:number[]=[];
     for(let i=0;i<=settings.segments;i++){
       const z=settings.startZ+i*(settings.endZ-settings.startZ)/settings.segments;
-      const center=world.pathCenterAt(z)+world.pathEdgeOffsetAt(z);
-      const half=world.pathHalfWidthAt(z);
+      const center=world.corridorCenterAt(z)+world.corridorEdgeOffsetAt(z);
+      const half=world.corridorHalfWidthAt(z);
       const left=center-half,right=center+half;
       vertices.push(left,world.heightAt(left,z)+settings.surfaceOffset,z);
       vertices.push(right,world.heightAt(right,z)+settings.surfaceOffset,z);
@@ -82,12 +81,12 @@ const DryWash:React.FC<{world:ForestWorld}> = ({world})=>{
     mesh.computeBoundingSphere();
     return mesh;
   },[settings,world]);
-  return <mesh geometry={geometry}><meshStandardMaterial color={DESERT_CONFIG.presentation.path.color} roughness={1} side={THREE.DoubleSide}/></mesh>;
+  return <mesh geometry={geometry}><meshStandardMaterial color={DESERT_CONFIG.presentation.corridor.color} roughness={1} side={THREE.DoubleSide}/></mesh>;
 };
 
 const DesertCamera:React.FC=()=>{
   const {camera}=useThree();
-  const view=DESERT_CONFIG.presentation.camera.views[0]!;
+  const view=DESERT_CONFIG.presentation.camera;
   camera.position.set(...view.position);
   camera.up.set(0,1,0);
   camera.lookAt(...view.target);
@@ -99,8 +98,8 @@ const DesertCamera:React.FC=()=>{
   return null;
 };
 
-const DesertAssets:React.FC<{batches:ForestAssetBatchData[]}> = ({batches})=>
-  <>{batches.map(batch=><ForestAssetBatch key={batch.id} id={batch.id} instances={batch.instances}/>)}</>;
+const DesertAssets:React.FC<{batches:EnvironmentAssetBatchData[]}> = ({batches})=>
+  <>{batches.map(batch=><EnvironmentAssetBatch key={batch.id} id={batch.id} instances={batch.instances}/>)}</>;
 
 export const DesertEnvironmentV1:React.FC=()=>{
   const prepared=useMemo(prepareDesert,[]);
