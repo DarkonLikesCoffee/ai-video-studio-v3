@@ -60,7 +60,6 @@ export type ForestConfig = {
       spacingRadiusBase: number;
       spacingDensityFactor: number;
       densityAcceptance: number;
-      pathClearance: number;
       youngProbability: number;
       youngScale: [number, number];
       matureScale: [number, number];
@@ -79,7 +78,6 @@ export type ForestConfig = {
       cellSize: number;
       neighbourCells: number;
       minimumSpacing: number;
-      pathClearance: number;
       heightOffset: number;
       placementRadius: number;
     };
@@ -216,7 +214,6 @@ export const DEFAULT_FOREST_CONFIG: ForestConfig = {
       spacingRadiusBase: 3.15,
       spacingDensityFactor: 1.15,
       densityAcceptance: 0.98,
-      pathClearance: 1.8,
       youngProbability: 0.09,
       youngScale: [0.48, 0.68],
       matureScale: [0.78, 1.12],
@@ -235,7 +232,6 @@ export const DEFAULT_FOREST_CONFIG: ForestConfig = {
       cellSize: 1.8,
       neighbourCells: 1,
       minimumSpacing: 0.88,
-      pathClearance: 1.25,
       heightOffset: 0.025,
       placementRadius: 0.35,
     },
