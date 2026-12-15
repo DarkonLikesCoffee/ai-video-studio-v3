@@ -79,3 +79,5 @@ export const ForestAssetBatch:React.FC<Props>=({id,instances})=>{
   useEffect(()=>()=>{for(const mesh of meshes){const materials=Array.isArray(mesh.material)?mesh.material:[mesh.material];for(const material of materials){if(material.userData.forestAutumnMaterial)material.dispose();}}},[meshes]);
   return <group>{meshes.map((mesh,index)=><primitive key={id+"-"+index} object={mesh}/>)}</group>;
 };
+
+export const EnvironmentAssetBatch=ForestAssetBatch;
