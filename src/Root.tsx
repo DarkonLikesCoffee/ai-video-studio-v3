@@ -18,7 +18,7 @@ import {CaptionTest, CAPTION_TEST_DURATION, CAPTION_TEST_FPS} from "./compositio
 import {TinyTown, TINY_TOWN_DURATION} from "./compositions/tiny-town/TinyTown";
 import {AssetOrientationTest, ASSET_ORIENTATION_TEST_DURATION} from "./compositions/asset-orientation-test/AssetOrientationTest";
 import {ThreeGeneratorEvaluation} from "./compositions/three-generator-evaluation/ThreeGeneratorEvaluation";
-import {ThreeGeneratorForestShowcase} from "./compositions/three-generator-evaluation/ThreeGeneratorForestShowcase";
+import {ThreeGeneratorForestShowcase} from "./compositions/three-generator-forest-showcase/ThreeGeneratorForestShowcase";
 
 export const RemotionRoot = () => (
  <>
