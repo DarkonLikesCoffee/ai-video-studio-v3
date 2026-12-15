@@ -27,3 +27,13 @@ Edit `forest-config.ts` to customise the forest. The generator, asset selector a
 - The model IDs must exist in the shared asset catalogue and in this composition's `assets.json`.
 
 The defaults reproduce the current autumn forest configuration. A separate preset can be created by copying `DEFAULT_FOREST_CONFIG` and passing the new config to both `generateForestWorld(config)` and `buildForestAssetPlacements(world, config)`.
+
+## Included presets and comparison
+
+`forest-presets.ts` currently defines three starting configurations:
+
+- `AUTUMN_FOREST_CONFIG`: the original 700-tree autumn forest.
+- `DENSE_PINE_FOREST_CONFIG`: denser tree spacing and a pine-dominant canopy.
+- `SPARSE_WOODLAND_CONFIG`: fewer trees, larger clearings and a grassier floor.
+
+`ForestConfigurationShowcase` renders one frame per preset from the same wide camera angle, making visual comparisons easier. It is registered in Remotion as `ForestConfigurationShowcase`.
