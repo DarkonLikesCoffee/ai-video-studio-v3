@@ -1,4 +1,4 @@
-import {DEFAULT_FOREST_CONFIG,type ForestConfig} from "../forest-environment-v1/forest-config";
+import {DEFAULT_FOREST_CONFIG,type ForestConfig} from "../forest-environment-v1/forest-config.ts";
 
 /**
  * Temporary second-environment proof using the existing world-generation contract.
