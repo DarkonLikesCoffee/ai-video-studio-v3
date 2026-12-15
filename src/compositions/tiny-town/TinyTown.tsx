@@ -145,7 +145,7 @@ export const TinyTown:React.FC<{cameraAngle?:CameraAngle}> =({cameraAngle="anima
    <House position={[-5.2,0,-2.7]}/>
    <House position={[3.2,0,-4.1]}/>
    <VillageFoliage/>
-   <AssetModel id="medieval-village/prop-wagon" position={[3.7,0,3.6]} rotation={[0,-0.25,0]} scale={0.75}/>
+   <AssetModel id="medieval-village/prop-wagon" position={[3.7,0,3.6]} heading={[-0.2474,0,0.9689]} scale={0.75}/>
    <AssetModel id="animated-animals/fox" position={fox} heading={[1,0,0]} scale={0.36} animation="Walk"/>
    <TinyTownCamera angle={cameraAngle}/>
   </ThreeScene>
