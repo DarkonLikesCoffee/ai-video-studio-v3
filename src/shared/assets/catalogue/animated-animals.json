@@ -84,7 +84,12 @@
         0,
         0.0019,
         0.0971
-      ]
+      ],
+      "facing": [
+        0,
+        1
+      ],
+      "facingSource": "skeleton"
     },
     {
       "id": "animated-animals/horse",
@@ -149,7 +154,12 @@
         0,
         0.0112,
         -0.6147
-      ]
+      ],
+      "facing": [
+        0,
+        1
+      ],
+      "facingSource": "skeleton"
     }
   ]
 }

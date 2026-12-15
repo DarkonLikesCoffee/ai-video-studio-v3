@@ -117,7 +117,12 @@
         0,
         0.0021,
         0.1108
-      ]
+      ],
+      "facing": [
+        0,
+        1
+      ],
+      "facingSource": "gltf-convention"
     },
     {
       "id": "medieval-village/wall-plaster-door-round",
@@ -229,7 +234,12 @@
         0,
         0,
         0.1108
-      ]
+      ],
+      "facing": [
+        0,
+        1
+      ],
+      "facingSource": "gltf-convention"
     },
     {
       "id": "medieval-village/wall-plaster-window-wide-flat",
@@ -340,7 +350,12 @@
         0,
         0,
         0.1108
-      ]
+      ],
+      "facing": [
+        0,
+        1
+      ],
+      "facingSource": "gltf-convention"
     },
     {
       "id": "medieval-village/wall-uneven-brick-straight",
@@ -451,7 +466,12 @@
         0,
         0,
         0.1108
-      ]
+      ],
+      "facing": [
+        0,
+        1
+      ],
+      "facingSource": "gltf-convention"
     },
     {
       "id": "medieval-village/door-2-round",
@@ -538,7 +558,12 @@
         -0.515,
         -0.0283,
         0.0033
-      ]
+      ],
+      "facing": [
+        0,
+        1
+      ],
+      "facingSource": "gltf-convention"
     },
     {
       "id": "medieval-village/door-1-round",
@@ -613,7 +638,12 @@
         -0.5137,
         -0.0331,
         -0.0028
-      ]
+      ],
+      "facing": [
+        0,
+        1
+      ],
+      "facingSource": "gltf-convention"
     },
     {
       "id": "medieval-village/roof-round-tiles-4x4",
@@ -706,7 +736,12 @@
         0,
         0.5157,
         -0.0409
-      ]
+      ],
+      "facing": [
+        0,
+        1
+      ],
+      "facingSource": "gltf-convention"
     },
     {
       "id": "medieval-village/roof-dormer-round-tile",
@@ -817,7 +852,12 @@
         -0.9169,
         -0.0297,
         0
-      ]
+      ],
+      "facing": [
+        0,
+        1
+      ],
+      "facingSource": "gltf-convention"
     },
     {
       "id": "medieval-village/roof-front-brick4",
@@ -910,7 +950,12 @@
         -0.0161,
         0.1318,
         -0.2295
-      ]
+      ],
+      "facing": [
+        0,
+        1
+      ],
+      "facingSource": "gltf-convention"
     },
     {
       "id": "medieval-village/stairs-exterior-straight",
@@ -1002,7 +1047,12 @@
         0,
         0.2037,
         0.0383
-      ]
+      ],
+      "facing": [
+        0,
+        1
+      ],
+      "facingSource": "gltf-convention"
     },
     {
       "id": "medieval-village/stairs-exterior-platform",
@@ -1094,7 +1144,12 @@
         0,
         0,
         0
-      ]
+      ],
+      "facing": [
+        0,
+        1
+      ],
+      "facingSource": "gltf-convention"
     },
     {
       "id": "medieval-village/prop-wagon",
@@ -1169,7 +1224,12 @@
         0.0037,
         -0.0031,
         1.1384
-      ]
+      ],
+      "facing": [
+        0,
+        1
+      ],
+      "facingSource": "gltf-convention"
     },
     {
       "id": "medieval-village/prop-crate",
@@ -1244,7 +1304,12 @@
         0,
         -0.0034,
         0
-      ]
+      ],
+      "facing": [
+        0,
+        1
+      ],
+      "facingSource": "gltf-convention"
     },
     {
       "id": "medieval-village/prop-wooden-fence-single",
@@ -1319,7 +1384,12 @@
         -0.0005,
         0.0283,
         0
-      ]
+      ],
+      "facing": [
+        0,
+        1
+      ],
+      "facingSource": "gltf-convention"
     },
     {
       "id": "medieval-village/prop-chimney",
@@ -1412,7 +1482,12 @@
         0.0271,
         0,
         0
-      ]
+      ],
+      "facing": [
+        0,
+        1
+      ],
+      "facingSource": "gltf-convention"
     }
   ]
 }
