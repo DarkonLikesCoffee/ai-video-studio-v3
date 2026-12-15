@@ -20,7 +20,7 @@ No environment-specific placement concepts were found leaking into the shared wo
 
 - Forest canopy and understory use separate seeded random generators. Tests verify seed independence, reproducible world placements, reproducible asset assignment, bounds, corridor clearance, spacing, and asset-manifest membership.
 - Desert placement and asset mapping are reproducible. Tests verify bounds, dry-wash clearance, minimum spacing, terrain-following height offsets, and manifest membership.
-- Village lot placement and modular building assembly are reproducible. Tests verify bounds, spacing, curved-street-facing orientation, seed independence, and catalogue-manifest membership.
+- Village lot placement and modular building assembly are reproducible. Tests verify bounds, spacing, curved-street-facing orientation, seed independence, and catalogue-manifest membership. Modular wall substitutions are checked against catalogue bounds and pivot transforms; the brick wall variant uses a derived vertical offset to align with the plaster wall top.
 - Forest, desert, and village validators check their own runtime-critical configuration and manifest constraints. Each environment owns its sampling and asset mapping.
 
 ### Presentation duplication
@@ -39,13 +39,14 @@ The desert validator follow-up is now implemented in `src/compositions/desert-en
 
 ## Verification
 
-Latest review workflow: [run #531](https://github.com/DarkonLikesCoffee/ai-video-studio-v3/actions/runs/49645049461)
+Latest review workflow: [run #538](https://github.com/DarkonLikesCoffee/ai-video-studio-v3/actions/runs/49655803609)
 
 - TypeScript check: passed.
-- `npm run test:forest`: 35 passed, 0 failed. Includes shared world fields and forest, desert, and village validation/generation tests.
+- `npm run test:forest`: 39 passed, 0 failed. Includes shared world fields and forest, desert, village placement, fence alignment, and interchangeable wall-module tests.
 - `npm run test:assets`: 7 passed, 0 failed.
-- Village assets: 6 models, 40.81 MiB unique verified cache data.
-- Village still-frame render and contact sheet: passed; actual rendered frame inspected from artifact `review-VillageEnvironmentV1-round-4`.
+- Village assets: 9 models, 48.52 MiB unique verified cache data.
+- Village still-frame render and contact sheet: passed; actual rendered frame inspected from artifact `review-VillageEnvironmentV1-round-11`.
+- The 2.1 mm brick/plaster wall height difference is corrected using catalogue bounds and pivot offsets; the regression test verifies ground-edge and top-edge alignment.
 - Forest and desert render checks remain green in their earlier review runs.
 
-The third environment confirms that the shared field, spatial-hash, and asset-batch contracts are reusable without another abstraction. Branch is `review/procedural-world-village-v1`; nothing was merged.
+The third environment confirms that the shared field, spatial-hash, and asset-batch contracts are reusable without another abstraction. Interchangeable modules also remain composition-local and can be aligned from catalogue geometry metadata. Branch is `review/procedural-world-village-v1`; nothing was merged.
