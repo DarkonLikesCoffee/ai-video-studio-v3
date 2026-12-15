@@ -39,15 +39,16 @@ export const buildVillageAssetPlacements=(world:VillageWorld,config:VillageConfi
     place(ids.door,-moduleWidth/2,halfExtent,theta);
     place(ids.window,moduleWidth/2,halfExtent,theta);
     // Rear wall, opposite the street-facing facade.
-    place(ids.wall,-1,-2,theta+Math.PI);
-    place(ids.wall,1,-2,theta+Math.PI);
+    place(ids.wall,-moduleWidth/2,-halfExtent,theta+Math.PI);
+    place(ids.wall,moduleWidth/2,-halfExtent,theta+Math.PI);
     // Side walls are perpendicular to the facade and consist of two 2m modules each.
-    place(ids.wall,2,-1,theta+Math.PI/2);
-    place(ids.wall,2,1,theta+Math.PI/2);
-    place(ids.wall,-2,-1,theta-Math.PI/2);
-    place(ids.wall,-2,1,theta-Math.PI/2);
+    place(ids.wall,halfExtent,-moduleWidth/2,theta+Math.PI/2);
+    place(ids.wall,halfExtent,moduleWidth/2,theta+Math.PI/2);
+    place(ids.wall,-halfExtent,-moduleWidth/2,theta-Math.PI/2);
+    place(ids.wall,-halfExtent,moduleWidth/2,theta-Math.PI/2);
     const roofScale=config.placement.assets.roofScale[0]+random()*(config.placement.assets.roofScale[1]-config.placement.assets.roofScale[0]);
-    add(ids.roof,[lot.x,lot.y+building.wallHeight-building.roofSeatOverlap,lot.z],0,roofScale);
+    const roofY=lot.y+building.wallHeight-building.roofBaseOffset*roofScale-building.roofSeatOverlap;
+    add(ids.roof,[lot.x,roofY,lot.z],0,roofScale);
     if(random()<config.placement.assets.crateProbability){
       place(ids.crate,halfExtent+0.8,-(halfExtent+1.1),random()*Math.PI*2,0.72+random()*0.22);
     }
