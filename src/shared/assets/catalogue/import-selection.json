@@ -463,6 +463,311 @@
         "animated"
       ],
       "style": "stylized"
+    },
+    {
+      "pack": "ultimate-stylized-nature-may-2022",
+      "id": "ultimate-stylized-nature-may-2022/maple-tree-1",
+      "file": "MapleTree_1.gltf",
+      "category": "nature",
+      "tags": [
+        "tree",
+        "deciduous",
+        "maple",
+        "autumn",
+        "forest"
+      ],
+      "style": "stylized"
+    },
+    {
+      "pack": "ultimate-stylized-nature-may-2022",
+      "id": "ultimate-stylized-nature-may-2022/maple-tree-2",
+      "file": "MapleTree_2.gltf",
+      "category": "nature",
+      "tags": [
+        "tree",
+        "deciduous",
+        "maple",
+        "autumn",
+        "forest"
+      ],
+      "style": "stylized"
+    },
+    {
+      "pack": "ultimate-stylized-nature-may-2022",
+      "id": "ultimate-stylized-nature-may-2022/maple-tree-3",
+      "file": "MapleTree_3.gltf",
+      "category": "nature",
+      "tags": [
+        "tree",
+        "deciduous",
+        "maple",
+        "autumn",
+        "forest"
+      ],
+      "style": "stylized"
+    },
+    {
+      "pack": "ultimate-stylized-nature-may-2022",
+      "id": "ultimate-stylized-nature-may-2022/maple-tree-4",
+      "file": "MapleTree_4.gltf",
+      "category": "nature",
+      "tags": [
+        "tree",
+        "deciduous",
+        "maple",
+        "autumn",
+        "forest"
+      ],
+      "style": "stylized"
+    },
+    {
+      "pack": "ultimate-stylized-nature-may-2022",
+      "id": "ultimate-stylized-nature-may-2022/maple-tree-5",
+      "file": "MapleTree_5.gltf",
+      "category": "nature",
+      "tags": [
+        "tree",
+        "deciduous",
+        "maple",
+        "autumn",
+        "forest"
+      ],
+      "style": "stylized"
+    },
+    {
+      "pack": "ultimate-stylized-nature-may-2022",
+      "id": "ultimate-stylized-nature-may-2022/birch-tree-1",
+      "file": "BirchTree_1.gltf",
+      "category": "nature",
+      "tags": [
+        "tree",
+        "deciduous",
+        "birch",
+        "forest"
+      ],
+      "style": "stylized"
+    },
+    {
+      "pack": "ultimate-stylized-nature-may-2022",
+      "id": "ultimate-stylized-nature-may-2022/birch-tree-2",
+      "file": "BirchTree_2.gltf",
+      "category": "nature",
+      "tags": [
+        "tree",
+        "deciduous",
+        "birch",
+        "forest"
+      ],
+      "style": "stylized"
+    },
+    {
+      "pack": "ultimate-stylized-nature-may-2022",
+      "id": "ultimate-stylized-nature-may-2022/birch-tree-3",
+      "file": "BirchTree_3.gltf",
+      "category": "nature",
+      "tags": [
+        "tree",
+        "deciduous",
+        "birch",
+        "forest"
+      ],
+      "style": "stylized"
+    },
+    {
+      "pack": "ultimate-stylized-nature-may-2022",
+      "id": "ultimate-stylized-nature-may-2022/birch-tree-4",
+      "file": "BirchTree_4.gltf",
+      "category": "nature",
+      "tags": [
+        "tree",
+        "deciduous",
+        "birch",
+        "forest"
+      ],
+      "style": "stylized"
+    },
+    {
+      "pack": "ultimate-stylized-nature-may-2022",
+      "id": "ultimate-stylized-nature-may-2022/birch-tree-5",
+      "file": "BirchTree_5.gltf",
+      "category": "nature",
+      "tags": [
+        "tree",
+        "deciduous",
+        "birch",
+        "forest"
+      ],
+      "style": "stylized"
+    },
+    {
+      "pack": "ultimate-stylized-nature-may-2022",
+      "id": "ultimate-stylized-nature-may-2022/bush",
+      "file": "Bush.gltf",
+      "category": "nature",
+      "tags": [
+        "bush",
+        "shrub",
+        "foliage",
+        "forest"
+      ],
+      "style": "stylized"
+    },
+    {
+      "pack": "ultimate-stylized-nature-may-2022",
+      "id": "ultimate-stylized-nature-may-2022/bush-flowers",
+      "file": "Bush_Flowers.gltf",
+      "category": "nature",
+      "tags": [
+        "bush",
+        "shrub",
+        "foliage",
+        "forest",
+        "flowers"
+      ],
+      "style": "stylized"
+    },
+    {
+      "pack": "ultimate-stylized-nature-may-2022",
+      "id": "ultimate-stylized-nature-may-2022/bush-large",
+      "file": "Bush_Large.gltf",
+      "category": "nature",
+      "tags": [
+        "bush",
+        "shrub",
+        "foliage",
+        "forest"
+      ],
+      "style": "stylized"
+    },
+    {
+      "pack": "ultimate-stylized-nature-may-2022",
+      "id": "ultimate-stylized-nature-may-2022/bush-large-flowers",
+      "file": "Bush_Large_Flowers.gltf",
+      "category": "nature",
+      "tags": [
+        "bush",
+        "shrub",
+        "foliage",
+        "forest",
+        "flowers"
+      ],
+      "style": "stylized"
+    },
+    {
+      "pack": "ultimate-stylized-nature-may-2022",
+      "id": "ultimate-stylized-nature-may-2022/bush-small",
+      "file": "Bush_Small.gltf",
+      "category": "nature",
+      "tags": [
+        "bush",
+        "shrub",
+        "foliage",
+        "forest"
+      ],
+      "style": "stylized"
+    },
+    {
+      "pack": "ultimate-stylized-nature-may-2022",
+      "id": "ultimate-stylized-nature-may-2022/bush-small-flowers",
+      "file": "Bush_Small_Flowers.gltf",
+      "category": "nature",
+      "tags": [
+        "bush",
+        "shrub",
+        "foliage",
+        "forest",
+        "flowers"
+      ],
+      "style": "stylized"
+    },
+    {
+      "pack": "ultimate-stylized-nature-may-2022",
+      "id": "ultimate-stylized-nature-may-2022/flower-1-clump",
+      "file": "Flower_1_Clump.gltf",
+      "category": "nature",
+      "tags": [
+        "flower",
+        "flower-clump",
+        "ground-cover",
+        "forest"
+      ],
+      "style": "stylized"
+    },
+    {
+      "pack": "ultimate-stylized-nature-may-2022",
+      "id": "ultimate-stylized-nature-may-2022/flower-2-clump",
+      "file": "Flower_2_Clump.gltf",
+      "category": "nature",
+      "tags": [
+        "flower",
+        "flower-clump",
+        "ground-cover",
+        "forest"
+      ],
+      "style": "stylized"
+    },
+    {
+      "pack": "ultimate-stylized-nature-may-2022",
+      "id": "ultimate-stylized-nature-may-2022/flower-3-clump",
+      "file": "Flower_3_Clump.gltf",
+      "category": "nature",
+      "tags": [
+        "flower",
+        "flower-clump",
+        "ground-cover",
+        "forest"
+      ],
+      "style": "stylized"
+    },
+    {
+      "pack": "ultimate-stylized-nature-may-2022",
+      "id": "ultimate-stylized-nature-may-2022/flower-4-clump",
+      "file": "Flower_4_Clump.gltf",
+      "category": "nature",
+      "tags": [
+        "flower",
+        "flower-clump",
+        "ground-cover",
+        "forest"
+      ],
+      "style": "stylized"
+    },
+    {
+      "pack": "ultimate-stylized-nature-may-2022",
+      "id": "ultimate-stylized-nature-may-2022/flower-5-clump",
+      "file": "Flower_5_Clump.gltf",
+      "category": "nature",
+      "tags": [
+        "flower",
+        "flower-clump",
+        "ground-cover",
+        "forest"
+      ],
+      "style": "stylized"
+    },
+    {
+      "pack": "ultimate-stylized-nature-may-2022",
+      "id": "ultimate-stylized-nature-may-2022/grass-large",
+      "file": "Grass_Large.gltf",
+      "category": "nature",
+      "tags": [
+        "grass",
+        "ground-cover",
+        "foliage"
+      ],
+      "style": "stylized"
+    },
+    {
+      "pack": "ultimate-stylized-nature-may-2022",
+      "id": "ultimate-stylized-nature-may-2022/grass-small",
+      "file": "Grass_Small.gltf",
+      "category": "nature",
+      "tags": [
+        "grass",
+        "ground-cover",
+        "foliage"
+      ],
+      "style": "stylized"
     }
   ]
 }
