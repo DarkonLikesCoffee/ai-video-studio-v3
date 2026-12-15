@@ -6,6 +6,7 @@ export type ForestWorld={
   heightAt:(x:number,z:number)=>number;
   pathCenterAt:(z:number)=>number;
   pathHalfWidthAt:(z:number)=>number;
+  pathEdgeOffsetAt:(z:number)=>number;
   densityAt:(x:number,z:number)=>number;
   placements:WorldPlacement[];
 };
