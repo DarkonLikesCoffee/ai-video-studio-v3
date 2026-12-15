@@ -4,7 +4,10 @@ export type Point2D={x:number;z:number};
 export class SpatialHash2D<T extends Point2D>{
   private readonly cells=new Map<string,T[]>();
 
-  constructor(readonly cellSize:number){
+  readonly cellSize:number;
+
+  constructor(cellSize:number){
+    this.cellSize=cellSize;
     if(!Number.isFinite(cellSize)||cellSize<=0)throw new Error("SpatialHash2D cellSize must be a positive finite number.");
   }
 
