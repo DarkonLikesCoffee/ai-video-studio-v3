@@ -19,7 +19,7 @@ type GroundAsset={id:string;x:number;y:number;z:number;scale:number;rotation:num
 
 const clamp=(value:number,min:number,max:number)=>Math.max(min,Math.min(max,value));
 const pathCenter=(z:number)=>Math.sin((z+12)*.065)*2.8+Math.sin(z*.17)*.65;
-const pathHalfWidth=(z:number)=>2.8+.35*Math.sin(z*.13+.8);
+const pathHalfWidth=(z:number)=>2.4+.3*Math.sin(z*.13+.8);
 const isPathClear=(x:number,z:number,margin=0)=>Math.abs(x-pathCenter(z))<pathHalfWidth(z)+margin;
 
 const groundHeight=(x:number,z:number)=>{
@@ -39,16 +39,16 @@ const makeTrees=():Tree[]=>{
  const cellSize=2.4;
  const cells=new Map<string,Tree[]>();
  const result:Tree[]=[];
- const targetCount=340;
- for(let attempt=0;attempt<26000&&result.length<targetCount;attempt++){
+ const targetCount=425;
+ for(let attempt=0;attempt<32000&&result.length<targetCount;attempt++){
   const x=-53+random()*106;
   const z=-55+random()*110;
   if(isPathClear(x,z,1.55))continue;
   const density=clamp(
-   .66+.16*Math.sin(x*.105+z*.073)+.13*Math.cos(z*.137-x*.091)+.08*Math.sin((x+z)*.205),
-   .28,1
+   .62+.19*Math.sin(x*.105+z*.073)+.16*Math.cos(z*.137-x*.091)+.11*Math.sin((x+z)*.205),
+   .2,1
   );
-  const spacing=3.55+(1-density)*1.05;
+  const spacing=3.2+(1-density)*.9;
   const gx=Math.floor(x/cellSize),gz=Math.floor(z/cellSize);
   let available=true;
   for(let dx=-2;dx<=2&&available;dx++){
@@ -68,7 +68,7 @@ const makeTrees=():Tree[]=>{
   const id=species[Math.floor(random()*species.length)]!;
   const tree:Tree={
    id,x,y:groundHeight(x,z)-.06,z,
-   scale:.82+random()*.52,
+   scale:random()<.12?.54+random()*.2:.86+random()*.46,
    rotation:random()*Math.PI*2,
    spacing
   };
@@ -83,12 +83,12 @@ const makeTrees=():Tree[]=>{
 
 const chooseGroundAsset=(random:()=>number):{id:string;scale:number}=>{
  const value=random();
- if(value<.16)return {id:"stylized-nature/fern-1",scale:.19+random()*.08};
- if(value<.49)return {id:"stylized-nature/grass-common-short",scale:.48+random()*.28};
- if(value<.68)return {id:"stylized-nature/grass-common-tall",scale:.34+random()*.2};
- if(value<.81)return {id:"stylized-nature/plant-1",scale:.42+random()*.25};
- if(value<.91)return {id:"stylized-nature/mushroom-common",scale:.55+random()*.35};
- if(value<.97)return {id:"stylized-nature/rock-medium-1",scale:.23+random()*.2};
+ if(value<.2)return {id:"stylized-nature/fern-1",scale:.27+random()*.1};
+ if(value<.52)return {id:"stylized-nature/grass-common-short",scale:.58+random()*.3};
+ if(value<.72)return {id:"stylized-nature/grass-common-tall",scale:.42+random()*.23};
+ if(value<.84)return {id:"stylized-nature/plant-1",scale:.52+random()*.24};
+ if(value<.92)return {id:"stylized-nature/mushroom-common",scale:.65+random()*.3};
+ if(value<.98)return {id:"stylized-nature/rock-medium-1",scale:.28+random()*.2};
  return {id:"stylized-nature/pebble-round-1",scale:.75+random()*.45};
 };
 
@@ -114,16 +114,16 @@ const makeUnderstory=(trees:Tree[]):GroundAsset[]=>{
  };
  for(const tree of trees){
   const roll=random();
-  const count=roll<.42?1:roll<.49?2:0;
+  const count=roll<.5?1:roll<.56?2:0;
   for(let i=0;i<count;i++){
    const angle=random()*Math.PI*2;
    const distance=2.1+random()*2.9;
    add(tree.x+Math.cos(angle)*distance,tree.z+Math.sin(angle)*distance);
   }
-  if(result.length>=185)break;
+  if(result.length>=220)break;
  }
  // A few low ground-cover patches keep openings from reading as bare green terrain.
- for(let attempt=0;attempt<900&&result.length<205;attempt++){
+ for(let attempt=0;attempt<1100&&result.length<245;attempt++){
   if(random()>.24)continue;
   add(-52+random()*104,-53+random()*106);
  }
