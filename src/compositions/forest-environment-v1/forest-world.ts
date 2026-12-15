@@ -45,7 +45,7 @@ export const generateForestWorld=():ForestWorld=>{
   const canopy:WorldPlacement[]=[];
   const cells=new Map<string,WorldPlacement[]>();
   const cellSize=2.5;
-  for(let attempt=0;attempt<52000&&canopy.length<425;attempt++){
+  for(let attempt=0;attempt<82000&&canopy.length<700;attempt++){
     const x=-75+random()*150,z=-75+random()*150;
     if(pathClear(x,z,1.8))continue;
     const density=densityAt(x,z);

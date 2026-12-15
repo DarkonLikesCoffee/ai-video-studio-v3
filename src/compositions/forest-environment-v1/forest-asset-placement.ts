@@ -1,0 +1,96 @@
+import {createSeededRandom} from "../../shared/three/core/seeded-random";
+import type {ForestWorld,WorldPlacement} from "./forest-world";
+
+export type ForestAssetInstance={
+  position:[number,number,number];
+  rotation:number;
+  scale:number;
+};
+export type ForestAssetBatchData={
+  id:string;
+  instances:ForestAssetInstance[];
+};
+
+const DECIDUOUS=[
+  "stylized-nature/common-tree-1",
+  "stylized-nature/common-tree-2",
+  "stylized-nature/common-tree-3",
+  "stylized-nature/common-tree-4",
+  "stylized-nature/common-tree-5",
+] as const;
+const CONIFERS=[
+  "stylized-nature/pine-1",
+  "stylized-nature/pine-2",
+  "stylized-nature/pine-3",
+  "stylized-nature/pine-4",
+  "stylized-nature/pine-5",
+] as const;
+
+type GroundChoice={id:string;minScale:number;maxScale:number;weight:number};
+const chooseGroundAsset=(random:()=>number,density:number):GroundChoice=>{
+  const dense=density>.56;
+  const choices:GroundChoice[]=dense?[
+    {id:"stylized-nature/bush-common",minScale:.58,maxScale:.86,weight:.17},
+    {id:"stylized-nature/bush-common-flowers",minScale:.54,maxScale:.78,weight:.05},
+    {id:"stylized-nature/fern-1",minScale:.15,maxScale:.23,weight:.16},
+    {id:"stylized-nature/grass-common-short",minScale:.7,maxScale:1.15,weight:.1},
+    {id:"stylized-nature/grass-common-tall",minScale:.52,maxScale:.82,weight:.16},
+    {id:"stylized-nature/flower-3-group",minScale:.38,maxScale:.57,weight:.03},
+    {id:"stylized-nature/mushroom-common",minScale:.7,maxScale:1.05,weight:.1},
+    {id:"stylized-nature/pebble-round-1",minScale:.85,maxScale:1.35,weight:.06},
+    {id:"stylized-nature/rock-medium-1",minScale:.2,maxScale:.34,weight:.07},
+    {id:"stylized-nature/plant-1",minScale:.58,maxScale:.88,weight:.1},
+  ]:[
+    {id:"stylized-nature/bush-common",minScale:.5,maxScale:.76,weight:.04},
+    {id:"stylized-nature/bush-common-flowers",minScale:.54,maxScale:.8,weight:.13},
+    {id:"stylized-nature/fern-1",minScale:.15,maxScale:.22,weight:.04},
+    {id:"stylized-nature/grass-common-short",minScale:.75,maxScale:1.2,weight:.2},
+    {id:"stylized-nature/grass-common-tall",minScale:.55,maxScale:.82,weight:.12},
+    {id:"stylized-nature/flower-3-group",minScale:.4,maxScale:.62,weight:.18},
+    {id:"stylized-nature/mushroom-common",minScale:.68,maxScale:1,weight:.04},
+    {id:"stylized-nature/pebble-round-1",minScale:.9,maxScale:1.45,weight:.1},
+    {id:"stylized-nature/rock-medium-1",minScale:.2,maxScale:.36,weight:.1},
+    {id:"stylized-nature/plant-1",minScale:.58,maxScale:.86,weight:.05},
+  ];
+  let roll=random();
+  for(const choice of choices){roll-=choice.weight;if(roll<=0)return choice;}
+  return choices[choices.length-1]!;
+};
+
+/** Maps abstract world coordinates to catalogue models without changing the world generator. */
+export const buildForestAssetPlacements=(world:ForestWorld):ForestAssetBatchData[]=>{
+  const random=createSeededRandom(60391);
+  const batches=new Map<string,ForestAssetInstance[]>();
+  const add=(id:string,placement:ForestAssetInstance)=>{
+    const entries=batches.get(id)??[];
+    entries.push(placement);
+    batches.set(id,entries);
+  };
+  const canopy=world.placements.filter((point:WorldPlacement)=>point.layer==="canopy");
+  const understory=world.placements.filter((point:WorldPlacement)=>point.layer==="understory");
+
+  for(const point of canopy){
+    const density=world.densityAt(point.x,point.z);
+    const pineChance=.24+density*.22;
+    const species=random()<pineChance?CONIFERS:DECIDUOUS;
+    const id=species[Math.floor(random()*species.length)]!;
+    const youngTree=random()<.09;
+    const scale=youngTree?.48+random()*.2:.78+random()*.34;
+    add(id,{
+      position:[point.x,point.y-.045,point.z],
+      rotation:random()*Math.PI*2,
+      scale,
+    });
+  }
+
+  for(const point of understory){
+    const choice=chooseGroundAsset(random,world.densityAt(point.x,point.z));
+    add(choice.id,{
+      position:[point.x,point.y,point.z],
+      rotation:random()*Math.PI*2,
+      scale:choice.minScale+random()*(choice.maxScale-choice.minScale),
+    });
+  }
+
+  return [...batches.entries()].sort(([a],[b])=>a.localeCompare(b)).map(([id,instances])=>({id,instances}));
+};
