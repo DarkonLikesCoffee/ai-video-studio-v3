@@ -1,5 +1,5 @@
-import {createSeededRandom} from "../../shared/three/core/seeded-random";
-import {DEFAULT_FOREST_CONFIG,type ForestConfig, type ForestWave} from "./forest-config";
+import {createSeededRandom} from "../../shared/three/core/seeded-random.ts";
+import {DEFAULT_FOREST_CONFIG,type ForestConfig, type ForestWave} from "./forest-config.ts";
 
 export type WorldPlacement={x:number;y:number;z:number;radius:number;layer:"canopy"|"understory"};
 export type ForestWorld={
