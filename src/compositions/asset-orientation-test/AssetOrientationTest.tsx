@@ -32,7 +32,7 @@ export const AssetOrientationTest:React.FC=()=>{
    <div style={{position:"absolute",left:42,top:26,color:"#17231e",fontSize:24,fontWeight:800,letterSpacing:2}}>HORSE + FOX · TRAVEL −Z</div>
   </div>
   <div style={{position:"absolute",top:"50%",left:0,width:"100%",height:"50%"}}>
-   <ThreeCanvas width={1920} height={540} camera={{position:[-12,5.2,0],fov:42,near:.1,far:100}} style={{width:"100%",height:"100%"}}>
+   <ThreeCanvas width={1920} height={540} camera={{position:[12,5.2,0],fov:42,near:.1,far:100}} style={{width:"100%",height:"100%"}}>
     <TestStage direction="positive-x"/>
    </ThreeCanvas>
    <div style={{position:"absolute",left:42,top:26,color:"#17231e",fontSize:24,fontWeight:800,letterSpacing:2}}>HORSE + FOX · TRAVEL +X</div>
