@@ -21,7 +21,7 @@ Edit `forest-config.ts` to customise the forest. The generator, asset selector a
 
 - Seeds make placement deterministic. Keep a seed to reproduce a layout; change it to get a new arrangement with the same rules.
 - Tree and understory counts are targets. Increase their `attempts` if a denser configuration cannot reach its target.
-- Ground-asset weights are relative probabilities. For each of the dense and open sets, make the weights add up to approximately 1.
+- Ground-asset weights are relative probabilities. The selector normalizes them automatically; use non-negative values and ensure each set has at least one positive weight.
 - Keep the path's `startZ` and `endZ` within the terrain and placement bounds.
 - Increase ground `segments` for smoother terrain at additional render cost.
 - The model IDs must exist in the shared asset catalogue and in this composition's `assets.json`.
