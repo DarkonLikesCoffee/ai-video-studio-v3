@@ -57,8 +57,12 @@ export const buildVillageAssetPlacements=(world:VillageWorld,config:VillageConfi
     // Alternate small architectural additions so the street is not a row of identical silhouettes.
     if(lotIndex%2===0)place(ids.stairs,-moduleWidth/2,halfExtent+1.05,theta,0.9);
     if(lotIndex%3===0){
-      place(ids.fence,-(halfExtent+2.15),halfExtent+1.45,theta,1);
-      place(ids.fence,halfExtent+2.15,halfExtent+1.45,theta,1);
+      // Two frontage panels leave a doorway-width opening aligned with the off-centre door.
+      const gateCenter=-moduleWidth/2;
+      const panelOffset=(building.fenceWidth+building.yardFenceGateWidth)/2;
+      const fenceFront=halfExtent+building.yardFenceFrontOffset;
+      place(ids.fence,gateCenter-panelOffset,fenceFront,theta,1);
+      place(ids.fence,gateCenter+panelOffset,fenceFront,theta,1);
     }
   }
   // One wagon on the street; orient it along the local street tangent.
