@@ -10,12 +10,12 @@ const Ground:React.FC=()=>{
  const geometry=useMemo(()=>{
   const g=new THREE.PlaneGeometry(160,160,220,220);g.rotateX(-Math.PI/2);
   const p=g.attributes.position as THREE.BufferAttribute,colors:number[]=[];
-  const clearing=new THREE.Color("#a0a080"),woodland=new THREE.Color("#294633"),deep=new THREE.Color("#1d3528"),soil=new THREE.Color("#62513b");
+  const clearing=new THREE.Color("#71806a"),woodland=new THREE.Color("#3b5940"),deep=new THREE.Color("#2e4935"),soil=new THREE.Color("#62513b");
   for(let i=0;i<p.count;i++){
    const x=p.getX(i),z=p.getZ(i),y=world.heightAt(x,z);p.setY(i,y);
    const density=world.densityAt(x,z);
-   const c=clearing.clone().lerp(woodland,THREE.MathUtils.smoothstep(density,.12,.78));
-   c.lerp(deep,THREE.MathUtils.smoothstep(density,.72,.98)*.48);
+   const c=clearing.clone().lerp(woodland,THREE.MathUtils.smoothstep(density,.08,.82));
+   c.lerp(deep,THREE.MathUtils.smoothstep(density,.78,.99)*.28);
    const soilAmount=THREE.MathUtils.clamp((Math.sin(x*.14-z*.19)+Math.cos(z*.11+x*.16))*.055+.055,0,.14);
    c.lerp(soil,soilAmount);colors.push(c.r,c.g,c.b);
   }
@@ -43,7 +43,7 @@ const PlacementDebug:React.FC=()=>{
   const positions:number[]=[],colors:number[]=[];
   for(const point of world.placements){
    positions.push(point.x,point.y+(point.layer==="canopy"?.2:.1),point.z);
-   const c=new THREE.Color(point.layer==="canopy"?"#d5e5a1":"#e7c77b");
+   const c=new THREE.Color(point.layer==="canopy"?"#b5c59b":"#c3b99a");
    colors.push(c.r,c.g,c.b);
   }
   const g=new THREE.BufferGeometry();g.setAttribute("position",new THREE.Float32BufferAttribute(positions,3));
