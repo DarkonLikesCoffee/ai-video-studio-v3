@@ -26,7 +26,7 @@ const makeTrees=():Tree[]=>{
   [-12,-34,14],[14,-24,14],
   [-35,48,17],[35,49,17],[-19,25,15],[20,25,15],
   [-13,9,13],[14,12,13],[-9,39,14],[10,42,14],
- ];
+ ] as const;
  const result:Tree[]=[];
  centers.forEach(([cx,cz,radius],cluster)=>{
   const count=cluster<5?15:cluster<13?12:10;
