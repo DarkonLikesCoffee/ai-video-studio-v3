@@ -197,7 +197,7 @@ const Camera:React.FC=()=>{
 };
 const Scene:React.FC=()=> <ThreeCanvas width={1920} height={1080} camera={{position:[0,4.1,13],fov:36,near:.1,far:150}}>
  <color attach="background" args={["#9db8b4"]}/><fog attach="fog" args={["#9db8b4",48,112]}/>
- <hemisphereLight args={["#dce9e4","#263a2c",1.25}/><ambientLight intensity={.32}/>
+ <hemisphereLight args={["#dce9e4","#263a2c",1.25]}/><ambientLight intensity={.32}/>
  <directionalLight position={[-28,42,18]} intensity={2.15} color="#ffe4bd" castShadow shadow-mapSize-width={2048} shadow-mapSize-height={2048}/>
  <directionalLight position={[24,18,-34]} intensity={.55} color="#b9d1db"/>
  <Ground/><ForestPath/><Forest/><Camera/>
