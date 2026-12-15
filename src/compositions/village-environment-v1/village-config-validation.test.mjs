@@ -105,6 +105,24 @@ test("modular building batches use only manifest assets and deterministic valid 
 });
 
 
+
+test("brick wall variant is catalogue-compatible and used deterministically on selected cottages",()=>{
+  const plaster=catalogue["medieval-village/wall-plaster-straight"];
+  const brick=catalogue["medieval-village/wall-uneven-brick-straight"];
+  assert.deepEqual(brick.sizeMeters,plaster.sizeMeters);
+  assert.deepEqual(brick.boundsMeters,plaster.boundsMeters);
+  assert.deepEqual(brick.pivotOffsetMeters,plaster.pivotOffsetMeters);
+  const world=generateVillageWorld(VILLAGE_CONFIG);
+  const batches=buildVillageAssetPlacements(world,VILLAGE_CONFIG);
+  const brickBatch=batches.find(batch=>batch.id==="medieval-village/wall-uneven-brick-straight");
+  const plasterBatch=batches.find(batch=>batch.id==="medieval-village/wall-plaster-straight");
+  const selectedLots=world.lots.filter((_,index)=>index%4===1);
+  assert.equal(brickBatch?.instances.length,selectedLots.length*6);
+  assert.equal(plasterBatch?.instances.length,(world.lots.length-selectedLots.length)*6);
+  const first=buildVillageAssetPlacements(world,VILLAGE_CONFIG);
+  assert.deepEqual(buildVillageAssetPlacements(world,VILLAGE_CONFIG),first);
+});
+
 test("yard fence panels form a gate opening aligned with the cottage doorway",()=>{
   const world=generateVillageWorld(VILLAGE_CONFIG);
   const fences=buildVillageAssetPlacements(world,VILLAGE_CONFIG)
