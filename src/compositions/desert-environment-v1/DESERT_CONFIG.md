@@ -1,9 +1,12 @@
 # Desert environment v1
 
-This is a technical second-environment prototype, not a finished desert scene.
+The desert owns its configuration, rock-placement algorithm, and asset mapping. It does not import forest configuration or placement code.
 
-It reuses the forest prototype's deterministic world generator and asset-placement mapping. Its configuration reshapes the terrain into long dune ridges, uses the generated path as a dry wash, and places stones outside the wash.
+Shared code lives in `src/shared/world/`:
+- `environment-world.ts` evaluates terrain height, density, and curved corridor fields.
+- `spatial-hash-2d.ts` provides reusable 2D neighbour lookup for placement-spacing checks.
+- `environment-asset-types.ts` defines the generic per-instance transform and model-batch contract.
 
-The current catalogue contains suitable rock and pebble models but no desert vegetation or cactus models, so the prototype intentionally uses only those two asset types.
+The desert uses the shared fields for dune terrain and the dry wash, then applies its own rock placement and weighted rock-model selection. Its current assets are the catalogue's rock and pebble models; no cactus or desert vegetation models are available in this pack.
 
-The configuration and generator still use forest-specific type and function names. That coupling is deliberate for this test: the next architecture step should extract only the parts that both environments have now demonstrated they need. Do not treat the current forest schema as the final shared API.
+Run `npm run test:forest` to test the shared engine, forest generation, and desert generation together.
