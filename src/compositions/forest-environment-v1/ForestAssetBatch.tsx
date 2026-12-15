@@ -4,11 +4,11 @@ import {staticFile} from "remotion";
 import * as THREE from "three";
 import {GLTFLoader,type GLTF} from "three/addons/loaders/GLTFLoader.js";
 import catalogueJson from "../../shared/assets/catalogue.json";
-import type {ForestAssetInstance} from "./forest-asset-placement";
+import type {EnvironmentAssetInstance} from "../../shared/world/environment-asset-types";
 
 type CatalogueAsset={id:string;pack:string;modelFile:string;pivotOffsetMeters:[number,number,number]};
 const catalogue=catalogueJson as unknown as Record<string,CatalogueAsset>;
-type Props={id:string;instances:ForestAssetInstance[]};
+type Props={id:string;instances:EnvironmentAssetInstance[]};
 
 const makeAutumnMaterial=(source:THREE.Material):THREE.Material=>{
   const material=source.clone();
