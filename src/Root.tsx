@@ -17,6 +17,7 @@ import {BicepsRoutine, BICEPS_ROUTINE_DURATION, BICEPS_ROUTINE_FPS} from "./comp
 import {CaptionTest, CAPTION_TEST_DURATION, CAPTION_TEST_FPS} from "./compositions/caption-test";
 import {TinyTown, TINY_TOWN_DURATION} from "./compositions/tiny-town/TinyTown";
 import {AssetOrientationTest, ASSET_ORIENTATION_TEST_DURATION} from "./compositions/asset-orientation-test/AssetOrientationTest";
+import {AutumnForestExplainer,AUTUMN_FOREST_DURATION} from "./compositions/autumn-forest-explainer";
 
 export const RemotionRoot = () => (
  <>
@@ -41,5 +42,8 @@ export const RemotionRoot = () => (
   <Composition id="TinyTownSideView" component={TinyTown} defaultProps={{cameraAngle:"side"}} durationInFrames={TINY_TOWN_DURATION} fps={30} width={1920} height={1080}/>
   <Composition id="TinyTownElevatedView" component={TinyTown} defaultProps={{cameraAngle:"elevated"}} durationInFrames={TINY_TOWN_DURATION} fps={30} width={1920} height={1080}/>
   <Composition id="AssetOrientationTest" component={AssetOrientationTest} durationInFrames={ASSET_ORIENTATION_TEST_DURATION} fps={30} width={1920} height={1080}/>
+  <Composition id="AutumnForestExplainer" component={AutumnForestExplainer} defaultProps={{view:"wide"}} durationInFrames={AUTUMN_FOREST_DURATION} fps={30} width={1080} height={1920}/>
+  <Composition id="AutumnForestMidView" component={AutumnForestExplainer} defaultProps={{view:"mid"}} durationInFrames={AUTUMN_FOREST_DURATION} fps={30} width={1080} height={1920}/>
+  <Composition id="AutumnForestLowView" component={AutumnForestExplainer} defaultProps={{view:"low"}} durationInFrames={AUTUMN_FOREST_DURATION} fps={30} width={1080} height={1920}/>
  </>
 );
