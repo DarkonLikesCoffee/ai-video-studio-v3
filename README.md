@@ -202,4 +202,12 @@ and inspected. Silent compositions are allowed and skip audio mastering.
 
 The project-specific Three.js implementation rules and version notes are in [`docs/THREEJS_GUIDE.md`](docs/THREEJS_GUIDE.md). The guide adapts the MIT-licensed [CloudAI-X/threejs-skills](https://github.com/CloudAI-X/threejs-skills) reference set to the current pinned stack (Three.js r180, React Three Fiber 9.8, Remotion 4). The upstream skills target Three.js r186, so examples must be checked for compatibility before use. Current compositions render with WebGL through Remotion; do not copy WebGPU/TSL-only examples into this runtime.
 
-The approved procedural environment currently in `main` is `ProceduralForestValley`. It is a composition, not a general-purpose environment-generation framework; reusable abstractions should be extracted only after they prove useful across materially different scenes.
+The repository now has a small shared procedural-world foundation, demonstrated by two materially different environments: `ForestEnvironmentV1` and `DesertEnvironmentV1`. The shared modules are intentionally limited to model-independent terrain/density/corridor fields, 2D spatial hashing, asset-instance data contracts, and an instanced GLTF batch renderer. Environment-specific placement, model selection, palettes, and presentation remain inside each composition.
+
+See [`src/shared/world/README.md`](src/shared/world/README.md) for the module boundaries and extension rules. Forest and desert generation tests run with:
+
+```bash
+npm run test:forest
+```
+
+This is a reusable foundation, not a prompt-to-world generator. A new environment still needs its own config, deterministic placement rules, asset manifest, validation, and review render.
