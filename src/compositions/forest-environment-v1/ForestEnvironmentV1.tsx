@@ -79,10 +79,7 @@ const Path:React.FC<{config:ForestConfig;world:ForestWorld}> = ({config,world})=
   for(let i=0;i<=settings.segments;i++){
    const z=settings.startZ+i*(settings.endZ-settings.startZ)/settings.segments;
    const center=world.pathCenterAt(z),half=world.pathHalfWidthAt(z);
-   const wobble=settings.edgeWaves.reduce((sum,wave)=>{
-    const angle=z*wave.frequency+wave.phase;
-    return sum+wave.amplitude*(wave.shape==="sin"?Math.sin(angle):Math.cos(angle));
-   },0);
+   const wobble=world.pathEdgeOffsetAt(z);
    const left=center-half+wobble,right=center+half+wobble;
    vertices.push(left,world.heightAt(left,z)+settings.surfaceOffset,z,right,world.heightAt(right,z)+settings.surfaceOffset,z);
    if(i<settings.segments){const a=i*2,b=a+1,c=a+2,d=a+3;indices.push(a,c,b,b,c,d);}
