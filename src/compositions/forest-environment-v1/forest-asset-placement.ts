@@ -1,5 +1,5 @@
-import {createSeededRandom} from "../../shared/three/core/seeded-random";
-import {DEFAULT_FOREST_CONFIG,type ForestConfig} from "./forest-config";
+import {createSeededRandom} from "../../shared/three/core/seeded-random.ts";
+import {DEFAULT_FOREST_CONFIG,type ForestConfig} from "./forest-config.ts";
 import type {ForestWorld,WorldPlacement} from "./forest-world";
 
 export type ForestAssetInstance={
