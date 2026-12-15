@@ -71,19 +71,29 @@ export const generateForestWorld=():ForestWorld=>{
   const underRandom=createSeededRandom(81723);
   const underCells=new Map<string,WorldPlacement[]>();
   let understoryCount=0;
-  for(let attempt=0;attempt<65000&&understoryCount<2500;attempt++){
-    const host=canopy[Math.floor(underRandom()*canopy.length)];
-    if(!host)break;
-    const angle=underRandom()*Math.PI*2;
-    const distance=host.radius*.45+underRandom()*3.3;
-    const x=host.x+Math.cos(angle)*distance,z=host.z+Math.sin(angle)*distance;
+  for(let attempt=0;attempt<180000&&understoryCount<6000;attempt++){
+    const clustered=underRandom()<.72;
+    let x:number,z:number;
+    if(clustered){
+      const host=canopy[Math.floor(underRandom()*canopy.length)];
+      if(!host)break;
+      const angle=underRandom()*Math.PI*2;
+      const distance=host.radius*.45+underRandom()*3.3;
+      x=host.x+Math.cos(angle)*distance;
+      z=host.z+Math.sin(angle)*distance;
+    }else{
+      // Open-ground patches add grasses and stones to clearings instead of only tree edges.
+      x=-75+underRandom()*150;
+      z=-75+underRandom()*150;
+      if(densityAt(x,z)>.6||underRandom()>.78)continue;
+    }
     if(x< -75||x>75||z< -75||z>75||pathClear(x,z,1.25))continue;
-    if(densityAt(x,z)<.2||underRandom()>.9)continue;
+    if(densityAt(x,z)<.18||(clustered&&underRandom()>.92))continue;
     const gx=Math.floor(x/1.8),gz=Math.floor(z/1.8);
     let valid=true;
     for(let dx=-1;dx<=1&&valid;dx++)for(let dz=-1;dz<=1&&valid;dz++){
       for(const other of underCells.get((gx+dx)+":"+ (gz+dz))??[]){
-        if((x-other.x)**2+(z-other.z)**2<.96**2){valid=false;break;}
+        if((x-other.x)**2+(z-other.z)**2<.88**2){valid=false;break;}
       }
     }
     if(!valid)continue;
