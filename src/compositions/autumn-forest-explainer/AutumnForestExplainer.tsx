@@ -62,9 +62,9 @@ const ForestCamera:React.FC<{view:ForestView}> =({view})=>{
  const {camera}=useThree();
  useFrame(()=>{
   const poses={
-   wide:{position:[18,12,24] as [number,number,number],target:[0,4,-15] as [number,number,number],fov:48},
-   mid:{position:[9.5,7.2,13] as [number,number,number],target:[0,4.2,-9] as [number,number,number],fov:42},
-   low:{position:[3.8,2.1,10.5] as [number,number,number],target:[0,3.1,-13] as [number,number,number],fov:43}
+   wide:{position:[0,9,20] as [number,number,number],target:[0,2,-18] as [number,number,number],fov:52},
+   mid:{position:[0,7,10] as [number,number,number],target:[0,2,-12] as [number,number,number],fov:50},
+   low:{position:[0,3.3,8] as [number,number,number],target:[0,0.6,-9] as [number,number,number],fov:50}
   }[view];
   camera.position.set(...poses.position);
   camera.lookAt(...poses.target);
