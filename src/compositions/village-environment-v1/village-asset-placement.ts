@@ -21,7 +21,7 @@ export const buildVillageAssetPlacements=(world:VillageWorld,config:VillageConfi
     entries.push({position,rotation,scale});
     batches.set(id,entries);
   };
-  const wall=(lot:VillageLot,dx:number,dz:number,rotation:number,id=ids.wall)=>{
+  const wall=(lot:VillageLot,dx:number,dz:number,rotation:number,id:string=ids.wall)=>{
     add(id,[lot.x+dx,lot.y,lot.z+dz],rotation);
   };
   for(const lot of world.lots){
