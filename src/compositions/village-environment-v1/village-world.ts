@@ -2,6 +2,7 @@ import {createSeededRandom} from "../../shared/three/core/seeded-random.ts";
 import {createEnvironmentWorldFields,type EnvironmentWorldFields} from "../../shared/world/environment-world.ts";
 import {SpatialHash2D} from "../../shared/world/spatial-hash-2d.ts";
 import type {VillageConfig} from "./village-config.ts";
+import {VILLAGE_BUILDING_HALF_EXTENT} from "./village-building-geometry.ts";
 
 export type VillageLot={x:number;y:number;z:number;radius:number;side:-1|1;rotation:number};
 export type VillageWorld=EnvironmentWorldFields&{lots:VillageLot[]};
@@ -32,5 +33,24 @@ export const generateVillageWorld=(config:VillageConfig):VillageWorld=>{
     cells.insert(lot);
   }
   if(lots.length!==settings.count)throw new Error("Village lot placement could not satisfy the requested count: "+lots.length+"/"+settings.count);
-  return {...fields,lots};
+  // Give each modular house a level footprint while smoothly blending back into the
+  // shared terrain outside the walls. This prevents wall modules from floating or
+  // being buried by the underlying rolling terrain.
+  const rawHeightAt=fields.heightAt;
+  const heightAt=(x:number,z:number)=>{
+    let result=rawHeightAt(x,z);
+    for(const lot of lots){
+      const dx=x-lot.x,dz=z-lot.z;
+      const localX=Math.cos(lot.rotation)*dx-Math.sin(lot.rotation)*dz;
+      const localZ=Math.sin(lot.rotation)*dx+Math.cos(lot.rotation)*dz;
+      const distance=Math.max(Math.abs(localX),Math.abs(localZ));
+      if(distance>=VILLAGE_BUILDING_HALF_EXTENT+1)continue;
+      if(distance<=VILLAGE_BUILDING_HALF_EXTENT)return lot.y;
+      const t=distance-VILLAGE_BUILDING_HALF_EXTENT;
+      const blend=t*t*(3-2*t);
+      result=lot.y+(result-lot.y)*blend;
+    }
+    return result;
+  };
+  return {...fields,heightAt,lots};
 };
