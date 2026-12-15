@@ -1,4 +1,4 @@
-import {DEFAULT_FOREST_CONFIG,type ForestConfig} from "./forest-config";
+import {DEFAULT_FOREST_CONFIG,type ForestConfig} from "./forest-config.ts";
 
 const cloneDefault = ():ForestConfig =>
   JSON.parse(JSON.stringify(DEFAULT_FOREST_CONFIG)) as ForestConfig;
