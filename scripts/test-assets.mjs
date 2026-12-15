@@ -15,6 +15,7 @@ const assetModelSource=await readFile(path.join(root,"src/shared/assets/AssetMod
 const importerSource=await readFile(path.join(root,"scripts/import-assets.mjs"),"utf8");
 const horseForestSource=await readFile(path.join(root,"src/compositions/horse-forest-asset-test/HorseForestAssetTest.tsx"),"utf8");
 const orientationTestSource=await readFile(path.join(root,"src/compositions/asset-orientation-test/AssetOrientationTest.tsx"),"utf8");
+const orientationTestManifest=JSON.parse(await readFile(path.join(root,"src/compositions/asset-orientation-test/assets.json"),"utf8"));
 
 test("v1 catalogue contains 40 generated entries across at least two packs",()=>{
  assert.equal(Object.keys(catalogue).length,40);
