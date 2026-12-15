@@ -1,4 +1,4 @@
-composition=AssetOrientationTest
-frames=0,30,60,90,119
-round=3
+composition=ThreeGeneratorEvaluation
+frames=0,45,89
+round=1
 final=false
