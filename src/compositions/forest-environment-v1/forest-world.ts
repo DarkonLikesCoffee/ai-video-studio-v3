@@ -46,7 +46,7 @@ export const generateForestWorld=():ForestWorld=>{
   const cells=new Map<string,WorldPlacement[]>();
   const cellSize=2.5;
   for(let attempt=0;attempt<52000&&canopy.length<425;attempt++){
-    const x=-55+random()*110,z=-55+random()*110;
+    const x=-75+random()*150,z=-75+random()*150;
     if(pathClear(x,z,1.8))continue;
     const density=densityAt(x,z);
     // Rejection sampling makes the point cloud follow the same visible density field as the ground.
@@ -77,7 +77,7 @@ export const generateForestWorld=():ForestWorld=>{
     const angle=underRandom()*Math.PI*2;
     const distance=host.radius*.58+underRandom()*2.2;
     const x=host.x+Math.cos(angle)*distance,z=host.z+Math.sin(angle)*distance;
-    if(x< -55||x>55||z< -55||z>55||pathClear(x,z,1.5))continue;
+    if(x< -75||x>75||z< -75||z>75||pathClear(x,z,1.5))continue;
     if(densityAt(x,z)<.28||underRandom()>.82)continue;
     const gx=Math.floor(x/1.8),gz=Math.floor(z/1.8);
     let valid=true;

@@ -8,7 +8,7 @@ import {generateForestWorld} from "./forest-world";
 const world=generateForestWorld();
 const Ground:React.FC=()=>{
  const geometry=useMemo(()=>{
-  const g=new THREE.PlaneGeometry(112,112,180,180);g.rotateX(-Math.PI/2);
+  const g=new THREE.PlaneGeometry(160,160,220,220);g.rotateX(-Math.PI/2);
   const p=g.attributes.position as THREE.BufferAttribute,colors:number[]=[];
   const clearing=new THREE.Color("#a0a080"),woodland=new THREE.Color("#294633"),deep=new THREE.Color("#1d3528"),soil=new THREE.Color("#62513b");
   for(let i=0;i<p.count;i++){
@@ -25,9 +25,9 @@ const Ground:React.FC=()=>{
 };
 const Path:React.FC=()=>{
  const geometry=useMemo(()=>{
-  const vertices:number[]=[],indices:number[]=[],segments=220;
+  const vertices:number[]=[],indices:number[]=[],segments=280;
   for(let i=0;i<=segments;i++){
-   const z=-55+i*110/segments,center=world.pathCenterAt(z),half=world.pathHalfWidthAt(z);
+   const z=-78+i*156/segments,center=world.pathCenterAt(z),half=world.pathHalfWidthAt(z);
    const wobble=Math.sin(z*.31)*.22+Math.cos(z*.17)*.14;
    const left=center-half+wobble,right=center+half+wobble;
    vertices.push(left,world.heightAt(left,z)+.075,z,right,world.heightAt(right,z)+.075,z);
@@ -52,10 +52,10 @@ const PlacementDebug:React.FC=()=>{
  return <points geometry={geometry}><pointsMaterial size={.4} vertexColors sizeAttenuation/></points>;
 };
 const VIEWS=[
- {position:[0,5,21] as [number,number,number],target:[0,2,-20] as [number,number,number],fov:43},
- {position:[0,35,64] as [number,number,number],target:[0,1,-10] as [number,number,number],fov:58},
- {position:[0,82,4] as [number,number,number],target:[0,0,-12] as [number,number,number],fov:54,top:true},
- {position:[45,43,48] as [number,number,number],target:[0,1,-18] as [number,number,number],fov:55}
+ {position:[0,13,35] as [number,number,number],target:[0,-5,-22] as [number,number,number],fov:45},
+ {position:[0,48,82] as [number,number,number],target:[0,0,-10] as [number,number,number],fov:58},
+ {position:[0,112,4] as [number,number,number],target:[0,0,-12] as [number,number,number],fov:54,top:true},
+ {position:[55,58,66] as [number,number,number],target:[0,1,-18] as [number,number,number],fov:55}
 ] as const;
 const Camera:React.FC=()=>{
  const {camera}=useThree(),frame=useCurrentFrame(),view=VIEWS[Math.min(frame,VIEWS.length-1)]!;
@@ -63,8 +63,8 @@ const Camera:React.FC=()=>{
  camera.lookAt(...view.target);if(camera instanceof THREE.PerspectiveCamera){camera.fov=view.fov;camera.updateProjectionMatrix();}
  camera.updateMatrixWorld();return null;
 };
-const Scene:React.FC=()=> <ThreeCanvas width={1920} height={1080} camera={{position:[0,5,21],fov:43,near:.1,far:220}}>
- <color attach="background" args={["#a7bbb4"]}/><fog attach="fog" args={["#a7bbb4",62,145]}/>
+const Scene:React.FC=()=> <ThreeCanvas width={1920} height={1080} camera={{position:[0,13,35],fov:45,near:.1,far:260}}>
+ <color attach="background" args={["#a7bbb4"]}/><fog attach="fog" args={["#a7bbb4",75,185]}/>
  <hemisphereLight args={["#e0e9e3","#283a2c",1.3]}/><ambientLight intensity={.35}/>
  <directionalLight position={[-28,42,18]} intensity={2} color="#ffe4bd" castShadow/>
  <directionalLight position={[24,18,-34]} intensity={.5} color="#b9d1db"/>
