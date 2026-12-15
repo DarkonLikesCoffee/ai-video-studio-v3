@@ -1,5 +1,5 @@
 /**
- * Environment-independent world fields shared by forest, desert, and future scenes.
+ * Environment-independent world fields shared by forest, desert, village, and future scenes.
  * This module knows nothing about tree species, vegetation, or environment assets.
  */
 export type EnvironmentWave={
