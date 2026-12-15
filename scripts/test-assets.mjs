@@ -16,10 +16,29 @@ const importerSource=await readFile(path.join(root,"scripts/import-assets.mjs"),
 const orientationTestSource=await readFile(path.join(root,"src/compositions/asset-orientation-test/AssetOrientationTest.tsx"),"utf8");
 const orientationTestManifest=JSON.parse(await readFile(path.join(root,"src/compositions/asset-orientation-test/assets.json"),"utf8"));
 
-test("v1 catalogue contains 40 generated entries across at least two packs",()=>{
- assert.equal(Object.keys(catalogue).length,40);
+test("curated selection includes the staged import set and all generated catalogue entries",()=>{
+ const selectedIds=new Set(selection.assets.map(item=>item.id));
+ assert.equal(selection.assets.length,63);
+ assert.ok(Object.keys(catalogue).length>=40);
  assert.ok(index.packs.length>=2);
- assert.equal(selection.assets.length,40);
+ for(const id of Object.keys(catalogue)) assert.ok(selectedIds.has(id),"Generated catalogue asset is not selected: "+id);
+});
+test("Ultimate Stylized Nature import selection is exactly the requested 23 models",()=>{
+ const packId="ultimate-stylized-nature-may-2022";
+ const pack=index.packs.find(item=>item.id===packId);
+ assert.ok(pack);
+ assert.equal(pack.assetCount,23);
+ assert.equal(pack.sourceRevision??index.sourceRevision,index.sourceRevision);
+ assert.equal(pack.license.name,"CC0 1.0 Universal");
+ assert.equal(pack.license.url,"https://creativecommons.org/publicdomain/zero/1.0/");
+ const assets=selection.assets.filter(item=>item.pack===packId);
+ assert.equal(assets.length,23);
+ assert.ok(assets.every(item=>!/^DeadTree/i.test(item.file)));
+ assert.equal(assets.filter(item=>/^MapleTree_[1-5]\.gltf$/.test(item.file)).length,5);
+ assert.equal(assets.filter(item=>/^BirchTree_[1-5]\.gltf$/.test(item.file)).length,5);
+ assert.equal(assets.filter(item=>/^Bush(?:_Flowers|_Large|_Large_Flowers|_Small|_Small_Flowers)?\.gltf$/.test(item.file)).length,6);
+ assert.equal(assets.filter(item=>/^Flower_[1-5]_Clump\.gltf$/.test(item.file)).length,5);
+ assert.deepEqual(assets.filter(item=>/^Grass_(?:Large|Small)\.gltf$/.test(item.file)).map(item=>item.file).sort(),["Grass_Large.gltf","Grass_Small.gltf"]);
 });
 test("catalogue entries contain pinned files, measured bounds, and derived pivots",()=>{
  for(const [id,asset] of Object.entries(catalogue)){
@@ -81,7 +100,8 @@ test("every pack has an explicitly verified CC0 license and matching entry count
   assert.equal(pack.license.name,"CC0 1.0 Universal");
   assert.equal(pack.license.url,"https://creativecommons.org/publicdomain/zero/1.0/");
   assert.ok(pack.license.verifiedAt);
-  assert.equal(Object.values(catalogue).filter(asset=>asset.pack===pack.id).length,pack.assetCount);
+  const generatedCount=Object.values(catalogue).filter(asset=>asset.pack===pack.id).length;
+  assert.ok(generatedCount===pack.assetCount||(generatedCount===0&&selection.assets.some(item=>item.pack===pack.id)),"Pack count mismatch: "+pack.id);
  }
 });
 test("TinyTown only references known catalogue assets and its explicit manifest",()=>{
