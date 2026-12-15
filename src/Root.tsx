@@ -42,9 +42,6 @@ export const RemotionRoot = () => (
   <Composition id="TinyTownSideView" component={TinyTown} defaultProps={{cameraAngle:"side"}} durationInFrames={TINY_TOWN_DURATION} fps={30} width={1920} height={1080}/>
   <Composition id="TinyTownElevatedView" component={TinyTown} defaultProps={{cameraAngle:"elevated"}} durationInFrames={TINY_TOWN_DURATION} fps={30} width={1920} height={1080}/>
   <Composition id="HorseForestAssetTest" component={HorseForestAssetTest} durationInFrames={HORSE_FOREST_DURATION} fps={30} width={1920} height={1080}/>
-  <Composition id="HorseNegativeZ" component={AssetOrientationTest} defaultProps={{animal:"horse",direction:"negative-z"}} durationInFrames={ASSET_ORIENTATION_TEST_DURATION} fps={30} width={1920} height={1080}/>
-  <Composition id="HorsePositiveX" component={AssetOrientationTest} defaultProps={{animal:"horse",direction:"positive-x"}} durationInFrames={ASSET_ORIENTATION_TEST_DURATION} fps={30} width={1920} height={1080}/>
-  <Composition id="FoxNegativeZ" component={AssetOrientationTest} defaultProps={{animal:"fox",direction:"negative-z"}} durationInFrames={ASSET_ORIENTATION_TEST_DURATION} fps={30} width={1920} height={1080}/>
-  <Composition id="FoxPositiveX" component={AssetOrientationTest} defaultProps={{animal:"fox",direction:"positive-x"}} durationInFrames={ASSET_ORIENTATION_TEST_DURATION} fps={30} width={1920} height={1080}/>
+  <Composition id="AssetOrientationTest" component={AssetOrientationTest} durationInFrames={ASSET_ORIENTATION_TEST_DURATION} fps={30} width={1920} height={1080}/>
  </>
 );
