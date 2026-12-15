@@ -111,6 +111,20 @@ jobs:
             test -n "$frame"
             cp "$frame" "out/review-artifacts/angles/tiny-town-$label.png"
           done
+      - name: Render Autumn Forest Gate 1 hero stills
+        if: steps.inputs.outputs.composition == 'AutumnForestExplainer'
+        env:
+          REVIEW_ROUND: ${{ steps.inputs.outputs.round }}
+        run: |
+          mkdir -p out/review-artifacts/hero-stills
+          for spec in "AutumnForestExplainer:wide" "AutumnForestMidView:mid" "AutumnForestLowView:low"; do
+            composition="${spec%%:*}"
+            label="${spec##*:}"
+            npm run still -- "$composition" 0
+            frame="$(find "out/review/$composition/$REVIEW_ROUND" -type f -name '*.png' -print -quit)"
+            test -n "$frame"
+            cp "$frame" "out/review-artifacts/hero-stills/autumn-forest-$label.png"
+          done
       - name: Render selected still frames (swangle)
         env:
           REVIEW_ROUND: ${{ steps.inputs.outputs.round }}
