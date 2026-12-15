@@ -34,6 +34,8 @@ No environment-specific placement concepts were found leaking into the shared wo
 2. Reconsider shared ground/corridor presentation helpers only after a third environment demonstrates the same geometry contract.
 3. Keep visual tuning (forest canopy palette, density, and ground dressing) separate from this architecture work.
 
+The desert validator follow-up is now implemented in `src/compositions/desert-environment-v1/desert-config-validation.ts`, invoked before desert scene generation, and covered by six tests in `desert-config-validation.test.mjs`.
+
 ## Verification
 
 Latest review workflow: [run #526](https://github.com/DarkonLikesCoffee/ai-video-studio-v3/actions/runs/49636888393)
@@ -42,5 +44,6 @@ Latest review workflow: [run #526](https://github.com/DarkonLikesCoffee/ai-video
 - `npm run test:forest`: 22 passed, 0 failed. Includes shared world fields, forest config validation/generation, and desert generation.
 - `npm run test:assets`: 7 passed, 0 failed.
 - Forest still-frame render and contact sheet: passed.
+- Desert configuration validation, still-frame render, and contact sheet: passed in [review render #528](https://github.com/DarkonLikesCoffee/ai-video-studio-v3/actions/runs/49642026336).
 
 No implementation changes were required by this audit. Branch remains `review/forest-environment-v1`; nothing was merged.
