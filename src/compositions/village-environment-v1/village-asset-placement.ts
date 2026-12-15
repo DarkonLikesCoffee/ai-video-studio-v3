@@ -28,17 +28,17 @@ export const buildVillageAssetPlacements=(world:VillageWorld,config:VillageConfi
     const frontRotation=lot.rotation;
     const backRotation=frontRotation+Math.PI;
     // Street-facing facade: one doorway module and one window module.
-    wall(lot,lot.side*2, -1,frontRotation,ids.door);
-    wall(lot,lot.side*2, 1,frontRotation,ids.window);
+    wall(lot,-lot.side*2, -1,frontRotation,ids.door);
+    wall(lot,-lot.side*2, 1,frontRotation,ids.window);
     // Rear wall and two side walls, each made from two 2m modules.
-    wall(lot,-lot.side*2,-1,backRotation);
-    wall(lot,-lot.side*2,1,backRotation);
+    wall(lot,lot.side*2,-1,backRotation);
+    wall(lot,lot.side*2,1,backRotation);
     wall(lot,-1,-2,Math.PI);
     wall(lot,1,-2,Math.PI);
     wall(lot,-1,2,0);
     wall(lot,1,2,0);
     const roofScale=config.placement.assets.roofScale[0]+random()*(config.placement.assets.roofScale[1]-config.placement.assets.roofScale[0]);
-    add(ids.roof,[lot.x,lot.y+2.75,lot.z],random()*Math.PI*2,roofScale);
+    add(ids.roof,[lot.x,lot.y+2.75,lot.z],0,roofScale);
     if(random()<config.placement.assets.crateProbability){
       const offset=lot.side*3.1;
       add(ids.crate,[lot.x+offset,lot.y,lot.z+2.8],random()*Math.PI*2,0.72+random()*0.22);
