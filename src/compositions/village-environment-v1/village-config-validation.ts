@@ -167,6 +167,7 @@ export const validateVillageConfig=(value:unknown,options:VillageConfigValidatio
     "medieval-village/wall-plaster-straight","medieval-village/wall-plaster-door-round",
     "medieval-village/wall-plaster-window-wide-flat","medieval-village/roof-round-tiles-4x4",
     "medieval-village/prop-wagon","medieval-village/prop-crate",
+    "medieval-village/stairs-exterior-straight","medieval-village/prop-wooden-fence-single",
   ];
   for(const id of requiredIds){
     if(options.catalogueIds&&!options.catalogueIds.has(id))errors.push("asset missing from shared catalogue: "+id);
