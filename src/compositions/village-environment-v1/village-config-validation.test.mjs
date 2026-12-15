@@ -104,6 +104,34 @@ test("modular building batches use only manifest assets and deterministic valid 
   assert.equal(first.find(batch=>batch.id==="medieval-village/prop-wooden-fence-single")?.instances.length,Math.ceil(world.lots.length/3)*2);
 });
 
+
+test("yard fence panels form a gate opening aligned with the cottage doorway",()=>{
+  const world=generateVillageWorld(VILLAGE_CONFIG);
+  const fences=buildVillageAssetPlacements(world,VILLAGE_CONFIG)
+    .find(batch=>batch.id==="medieval-village/prop-wooden-fence-single");
+  const fencedLots=world.lots.filter((_,index)=>index%3===0);
+  assert.equal(building.fenceWidth,catalogue["medieval-village/prop-wooden-fence-single"].sizeMeters[0]);
+  assert.equal(fences.instances.length,fencedLots.length*2);
+  for(let lotIndex=0;lotIndex<fencedLots.length;lotIndex++){
+    const lot=fencedLots[lotIndex],cos=Math.cos(lot.rotation),sin=Math.sin(lot.rotation);
+    const panels=fences.instances.slice(lotIndex*2,lotIndex*2+2);
+    const gateCenter=-building.wallModuleWidth/2;
+    const panelOffset=(building.fenceWidth+building.yardFenceGateWidth)/2;
+    const expectedX=[gateCenter-panelOffset,gateCenter+panelOffset];
+    for(let panelIndex=0;panelIndex<2;panelIndex++){
+      const panel=panels[panelIndex];
+      const dx=panel.position[0]-lot.x,dz=panel.position[2]-lot.z;
+      const localX=dx*cos-dz*sin,localZ=dx*sin+dz*cos;
+      assert.ok(Math.abs(localX-expectedX[panelIndex])<1e-8,"fence panel must sit beside the doorway-aligned gate");
+      assert.ok(Math.abs(localZ-(building.wallModuleWidth+building.yardFenceFrontOffset))<1e-8,"fence panel must form the front yard boundary");
+      assert.ok(Math.abs(panel.position[1]-lot.y)<1e-8);
+      assert.ok(Math.abs(panel.rotation-lot.rotation)<1e-8,"fence face must run parallel to the cottage facade");
+    }
+    const opening=(expectedX[1]-building.fenceWidth/2)-(expectedX[0]+building.fenceWidth/2);
+    assert.ok(Math.abs(opening-building.yardFenceGateWidth)<1e-8,"front fence must leave the configured gate opening");
+  }
+});
+
 test("catalogue dimensions drive wall layout and roof seating",()=>{
   assert.equal(building.wallModuleWidth,catalogue["medieval-village/wall-plaster-straight"].sizeMeters[0]);
   assert.equal(building.wallHeight,catalogue["medieval-village/wall-plaster-straight"].sizeMeters[1]);
