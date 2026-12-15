@@ -71,23 +71,23 @@ export const generateForestWorld=():ForestWorld=>{
   const underRandom=createSeededRandom(81723);
   const underCells=new Map<string,WorldPlacement[]>();
   let understoryCount=0;
-  for(let attempt=0;attempt<4800&&understoryCount<360;attempt++){
+  for(let attempt=0;attempt<30000&&understoryCount<1500;attempt++){
     const host=canopy[Math.floor(underRandom()*canopy.length)];
     if(!host)break;
     const angle=underRandom()*Math.PI*2;
-    const distance=host.radius*.58+underRandom()*2.2;
+    const distance=host.radius*.45+underRandom()*3.3;
     const x=host.x+Math.cos(angle)*distance,z=host.z+Math.sin(angle)*distance;
-    if(x< -75||x>75||z< -75||z>75||pathClear(x,z,1.5))continue;
-    if(densityAt(x,z)<.28||underRandom()>.82)continue;
+    if(x< -75||x>75||z< -75||z>75||pathClear(x,z,1.25))continue;
+    if(densityAt(x,z)<.2||underRandom()>.9)continue;
     const gx=Math.floor(x/1.8),gz=Math.floor(z/1.8);
     let valid=true;
     for(let dx=-1;dx<=1&&valid;dx++)for(let dz=-1;dz<=1&&valid;dz++){
       for(const other of underCells.get((gx+dx)+":"+ (gz+dz))??[]){
-        if((x-other.x)**2+(z-other.z)**2<1.55**2){valid=false;break;}
+        if((x-other.x)**2+(z-other.z)**2<1.02**2){valid=false;break;}
       }
     }
     if(!valid)continue;
-    const point:WorldPlacement={x,y:heightAt(x,z)+.035,z,radius:.35,layer:"understory"};
+    const point:WorldPlacement={x,y:heightAt(x,z)+.025,z,radius:.35,layer:"understory"};
     placements.push(point);understoryCount++;
     const key=gx+":"+gz,bucket=underCells.get(key)??[];
     bucket.push(point);underCells.set(key,bucket);

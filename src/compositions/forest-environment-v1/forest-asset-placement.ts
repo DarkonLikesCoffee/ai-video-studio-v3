@@ -5,11 +5,10 @@ export type ForestAssetInstance={
   position:[number,number,number];
   rotation:number;
   scale:number;
+  /** Used only by deciduous leaf sub-meshes. */
+  foliageColor?:string;
 };
-export type ForestAssetBatchData={
-  id:string;
-  instances:ForestAssetInstance[];
-};
+export type ForestAssetBatchData={id:string;instances:ForestAssetInstance[]};
 
 const DECIDUOUS=[
   "stylized-nature/common-tree-1",
@@ -26,31 +25,37 @@ const CONIFERS=[
   "stylized-nature/pine-5",
 ] as const;
 
+// Muted copper, russet, ember and orange tones: variation between trees, not a single flat colour.
+const AUTUMN_FOLIAGE=[
+  "#c65332","#d36a2e","#b64632","#dc8737",
+  "#a94632","#d45c2f","#c77b36","#e08a3d",
+] as const;
+
 type GroundChoice={id:string;minScale:number;maxScale:number;weight:number};
 const chooseGroundAsset=(random:()=>number,density:number):GroundChoice=>{
   const dense=density>.56;
   const choices:GroundChoice[]=dense?[
-    {id:"stylized-nature/bush-common",minScale:.58,maxScale:.86,weight:.17},
-    {id:"stylized-nature/bush-common-flowers",minScale:.54,maxScale:.78,weight:.05},
-    {id:"stylized-nature/fern-1",minScale:.15,maxScale:.23,weight:.16},
-    {id:"stylized-nature/grass-common-short",minScale:.7,maxScale:1.15,weight:.1},
-    {id:"stylized-nature/grass-common-tall",minScale:.52,maxScale:.82,weight:.16},
-    {id:"stylized-nature/flower-3-group",minScale:.38,maxScale:.57,weight:.03},
-    {id:"stylized-nature/mushroom-common",minScale:.7,maxScale:1.05,weight:.1},
-    {id:"stylized-nature/pebble-round-1",minScale:.85,maxScale:1.35,weight:.06},
-    {id:"stylized-nature/rock-medium-1",minScale:.2,maxScale:.34,weight:.07},
-    {id:"stylized-nature/plant-1",minScale:.58,maxScale:.88,weight:.1},
+    {id:"stylized-nature/bush-common",minScale:.58,maxScale:.86,weight:.10},
+    {id:"stylized-nature/bush-common-flowers",minScale:.54,maxScale:.78,weight:.03},
+    {id:"stylized-nature/fern-1",minScale:.15,maxScale:.23,weight:.14},
+    {id:"stylized-nature/grass-common-short",minScale:.7,maxScale:1.15,weight:.25},
+    {id:"stylized-nature/grass-common-tall",minScale:.52,maxScale:.82,weight:.20},
+    {id:"stylized-nature/flower-3-group",minScale:.38,maxScale:.57,weight:.04},
+    {id:"stylized-nature/mushroom-common",minScale:.7,maxScale:1.05,weight:.04},
+    {id:"stylized-nature/pebble-round-1",minScale:.85,maxScale:1.35,weight:.08},
+    {id:"stylized-nature/rock-medium-1",minScale:.22,maxScale:.40,weight:.09},
+    {id:"stylized-nature/plant-1",minScale:.58,maxScale:.88,weight:.03},
   ]:[
-    {id:"stylized-nature/bush-common",minScale:.5,maxScale:.76,weight:.04},
-    {id:"stylized-nature/bush-common-flowers",minScale:.54,maxScale:.8,weight:.13},
-    {id:"stylized-nature/fern-1",minScale:.15,maxScale:.22,weight:.04},
-    {id:"stylized-nature/grass-common-short",minScale:.75,maxScale:1.2,weight:.2},
-    {id:"stylized-nature/grass-common-tall",minScale:.55,maxScale:.82,weight:.12},
-    {id:"stylized-nature/flower-3-group",minScale:.4,maxScale:.62,weight:.18},
-    {id:"stylized-nature/mushroom-common",minScale:.68,maxScale:1,weight:.04},
-    {id:"stylized-nature/pebble-round-1",minScale:.9,maxScale:1.45,weight:.1},
-    {id:"stylized-nature/rock-medium-1",minScale:.2,maxScale:.36,weight:.1},
-    {id:"stylized-nature/plant-1",minScale:.58,maxScale:.86,weight:.05},
+    {id:"stylized-nature/bush-common",minScale:.5,maxScale:.76,weight:.03},
+    {id:"stylized-nature/bush-common-flowers",minScale:.54,maxScale:.8,weight:.07},
+    {id:"stylized-nature/fern-1",minScale:.15,maxScale:.22,weight:.02},
+    {id:"stylized-nature/grass-common-short",minScale:.75,maxScale:1.2,weight:.32},
+    {id:"stylized-nature/grass-common-tall",minScale:.55,maxScale:.82,weight:.20},
+    {id:"stylized-nature/flower-3-group",minScale:.4,maxScale:.62,weight:.12},
+    {id:"stylized-nature/mushroom-common",minScale:.68,maxScale:1,weight:.02},
+    {id:"stylized-nature/pebble-round-1",minScale:.9,maxScale:1.45,weight:.10},
+    {id:"stylized-nature/rock-medium-1",minScale:.22,maxScale:.42,weight:.09},
+    {id:"stylized-nature/plant-1",minScale:.58,maxScale:.86,weight:.03},
   ];
   let roll=random();
   for(const choice of choices){roll-=choice.weight;if(roll<=0)return choice;}
@@ -71,8 +76,10 @@ export const buildForestAssetPlacements=(world:ForestWorld):ForestAssetBatchData
 
   for(const point of canopy){
     const density=world.densityAt(point.x,point.z);
-    const pineChance=.24+density*.22;
-    const species=random()<pineChance?CONIFERS:DECIDUOUS;
+    // Autumn is mostly deciduous; a smaller evergreen share preserves species contrast.
+    const pineChance=.08+density*.16;
+    const isPine=random()<pineChance;
+    const species=isPine?CONIFERS:DECIDUOUS;
     const id=species[Math.floor(random()*species.length)]!;
     const youngTree=random()<.09;
     const scale=youngTree?.48+random()*.2:.78+random()*.34;
@@ -80,6 +87,7 @@ export const buildForestAssetPlacements=(world:ForestWorld):ForestAssetBatchData
       position:[point.x,point.y-.045,point.z],
       rotation:random()*Math.PI*2,
       scale,
+      ...(isPine?{}:{foliageColor:AUTUMN_FOLIAGE[Math.floor(random()*AUTUMN_FOLIAGE.length)]!}),
     });
   }
 

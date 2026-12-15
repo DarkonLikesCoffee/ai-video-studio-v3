@@ -9,9 +9,13 @@ import {ForestAssetBatch} from "./ForestAssetBatch";
 
 const world=generateForestWorld();
 const assetBatches=buildForestAssetPlacements(world);
+const canopyHost=world.placements.filter(point=>point.layer==="canopy").reduce((best,point)=>world.densityAt(point.x,point.z)>world.densityAt(best.x,best.z)?point:best);
+const groundFocus:[number,number,number]=[canopyHost.x+2.3,world.heightAt(canopyHost.x+2.3,canopyHost.z+1.4)+.05,canopyHost.z+1.4];
 const counts={
   trees:world.placements.filter(point=>point.layer==="canopy").length,
   understory:world.placements.filter(point=>point.layer==="understory").length,
+  grass:assetBatches.filter(batch=>batch.id.includes("grass-")).reduce((sum,batch)=>sum+batch.instances.length,0),
+  rocks:assetBatches.filter(batch=>batch.id.includes("rock-")||batch.id.includes("pebble-")).reduce((sum,batch)=>sum+batch.instances.length,0),
 };
 
 const Ground:React.FC=()=>{
@@ -51,7 +55,8 @@ const VIEWS=[
  {name:"GROUND-LEVEL VIEW",position:[0,13,35] as [number,number,number],target:[0,-5,-22] as [number,number,number],fov:45},
  {name:"WIDE FOREST VIEW",position:[0,36,68] as [number,number,number],target:[0,0,-10] as [number,number,number],fov:46},
  {name:"AERIAL DISTRIBUTION",position:[0,90,4] as [number,number,number],target:[0,0,-12] as [number,number,number],fov:38,top:true},
- {name:"ELEVATED DIAGONAL VIEW",position:[46,43,54] as [number,number,number],target:[0,1,-18] as [number,number,number],fov:38}
+ {name:"ELEVATED DIAGONAL VIEW",position:[46,43,54] as [number,number,number],target:[0,1,-18] as [number,number,number],fov:38},
+ {name:"GROUND-COVER CLOSE-UP",position:[groundFocus[0]-1.4,groundFocus[1]+4.3,groundFocus[2]+7] as [number,number,number],target:groundFocus,fov:54}
 ] as const;
 const Camera:React.FC=()=>{
  const {camera}=useThree(),frame=useCurrentFrame(),view=VIEWS[Math.min(frame,VIEWS.length-1)]!;
