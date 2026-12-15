@@ -65,7 +65,7 @@ const Camera:React.FC=()=>{
 };
 const Scene:React.FC=()=> <ThreeCanvas width={1920} height={1080} camera={{position:[0,5,21],fov:43,near:.1,far:220}}>
  <color attach="background" args={["#a7bbb4"]}/><fog attach="fog" args={["#a7bbb4",62,145]}/>
- <hemisphereLight args={["#e0e9e3","#283a2c",1.3}/><ambientLight intensity={.35}/>
+ <hemisphereLight args={["#e0e9e3","#283a2c",1.3]}/><ambientLight intensity={.35}/>
  <directionalLight position={[-28,42,18]} intensity={2} color="#ffe4bd" castShadow/>
  <directionalLight position={[24,18,-34]} intensity={.5} color="#b9d1db"/>
  <Ground/><Path/><PlacementDebug/><Camera/>
