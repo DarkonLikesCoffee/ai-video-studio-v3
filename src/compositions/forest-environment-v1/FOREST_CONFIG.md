@@ -1,0 +1,29 @@
+# Forest configuration
+
+Edit `forest-config.ts` to customise the forest. The generator, asset selector and renderer read from `DEFAULT_FOREST_CONFIG`; you should not need to edit their algorithms for normal changes.
+
+## Settings groups
+
+- `world.bounds`: the rectangular area where trees and ground assets may spawn.
+- `world.terrain`: ridge lines, hills, depressions and broad/fine terrain waves.
+- `world.density`: base vegetation density, density waves, woodland clusters and clearings.
+- `world.path`: path start/end, curve waves, width waves, edge wobble, clearance margins and height offset.
+- `placement.trees`: target count, attempts, seed, spacing, density acceptance and tree size distribution.
+- `placement.understory`: target count, attempts, seed, tree clustering, open-area placement, spacing and path clearance.
+- `placement.assets`: tree model IDs, pine ratio, foliage palette, ground model IDs, per-biome weights and model scale ranges.
+- `presentation.ground`: terrain mesh resolution and ground/soil colours.
+- `presentation.path`: path material colour.
+- `presentation.atmosphere`: background and fog.
+- `presentation.lighting`: hemisphere, ambient, key and fill lighting.
+- `presentation.camera`: camera clipping, initial camera and review views.
+
+## Practical notes
+
+- Seeds make placement deterministic. Keep a seed to reproduce a layout; change it to get a new arrangement with the same rules.
+- Tree and understory counts are targets. Increase their `attempts` if a denser configuration cannot reach its target.
+- Ground-asset weights are relative probabilities. For each of the dense and open sets, make the weights add up to approximately 1.
+- Keep the path's `startZ` and `endZ` within the terrain and placement bounds.
+- Increase ground `segments` for smoother terrain at additional render cost.
+- The model IDs must exist in the shared asset catalogue and in this composition's `assets.json`.
+
+The defaults reproduce the current autumn forest configuration. A separate preset can be created by copying `DEFAULT_FOREST_CONFIG` and passing the new config to both `generateForestWorld(config)` and `buildForestAssetPlacements(world, config)`.
