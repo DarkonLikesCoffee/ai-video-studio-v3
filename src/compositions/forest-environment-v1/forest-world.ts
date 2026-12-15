@@ -21,14 +21,15 @@ export const generateForestWorld=(config:ForestConfig=DEFAULT_FOREST_CONFIG):For
   const placements:WorldPlacement[]=[];
   const canopy:WorldPlacement[]=[];
   const treeSettings=config.placement.trees;
+  const treeRandom=createSeededRandom(treeSettings.seed);
   const treeCells=new SpatialHash2D<WorldPlacement>(treeSettings.cellSize);
 
   for(let attempt=0;attempt<treeSettings.attempts&&canopy.length<treeSettings.count;attempt++){
-    const x=bounds.minX+Math.random()*(bounds.maxX-bounds.minX);
-    const z=bounds.minZ+Math.random()*(bounds.maxZ-bounds.minZ);
+    const x=bounds.minX+treeRandom()*(bounds.maxX-bounds.minX);
+    const z=bounds.minZ+treeRandom()*(bounds.maxZ-bounds.minZ);
     if(fields.isInsideCorridor(x,z,path.treeClearance))continue;
     const localDensity=fields.densityAt(x,z);
-    if(Math.random()>localDensity*treeSettings.densityAcceptance)continue;
+    if(treeRandom()>localDensity*treeSettings.densityAcceptance)continue;
     const radius=treeSettings.spacingRadiusBase+(1-localDensity)*treeSettings.spacingDensityFactor;
     let valid=true;
     for(const other of treeCells.nearby(x,z,treeSettings.neighbourCells)){
