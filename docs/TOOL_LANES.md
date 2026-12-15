@@ -105,6 +105,16 @@ Adding a composition that uses a lane must require a composition-local manifest/
 - **Non-deterministic generation:** image generation, stochastic video generation, hosted model outputs, and other non-repeatable results must be materialized once, saved as generated output, and accompanied by a SHA-256 manifest. Re-renders must verify and reuse those exact bytes rather than silently asking the model/tool to generate again. If regeneration is requested, treat it as a new artifact with a new checksum and provenance record.
 - **No GPU in CI:** GitHub Actions currently runs on `ubuntu-latest` with software WebGL (`--gl=swangle`). Assume CPU-only execution. A lane must either work within CPU/time limits or generate its output elsewhere and provide a pinned, checksummed artifact for CI to consume. Do not design a lane that silently depends on CUDA, a local GPU, or an interactive desktop.
 
+## Current violations of rule 5 (inventory only; not fixed)
+
+The current `.github/workflows/review.yml` contains these composition-specific references:
+
+- **DawnBalloon**: lines 42, 47, 53, and 56 gate Kokoro setup/cache/dependency installation/narration generation on this composition name; line 60 has a shell branch selecting its special config and output paths.
+- **BicepsRoutine**: line 77 gates music-bed generation on this composition name.
+- **TinyTown**: lines 100–101 gate a special camera-angle render step on this composition name; line 106 hard-codes `TinyTownFrontView`, `TinyTownSideView`, and `TinyTownElevatedView`.
+
+These are the only explicit composition-name references found in the current `review.yml` during this documentation pass. This section is an inventory only; no workflow changes were made.
+
 ## Worked example — proposed composition, not implemented
 
 This is an illustration of how several lanes could coexist in one vertical 9:16 video. **None of this Manim lane or example composition is implemented by this document.**
