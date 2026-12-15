@@ -6,6 +6,7 @@ import {VILLAGE_BUILDING_GEOMETRY as building} from "./village-building-geometry
 
 const ids={
   wall:"medieval-village/wall-plaster-straight",
+  brickWall:"medieval-village/wall-uneven-brick-straight",
   door:"medieval-village/wall-plaster-door-round",
   window:"medieval-village/wall-plaster-window-wide-flat",
   roof:"medieval-village/roof-round-tiles-4x4",
@@ -40,14 +41,16 @@ export const buildVillageAssetPlacements=(world:VillageWorld,config:VillageConfi
     const halfExtent=building.wallModuleWidth;
     place(ids.door,-moduleWidth/2,halfExtent,theta);
     place(ids.window,moduleWidth/2,halfExtent,theta);
+    // A small subset uses the catalogue-compatible brick module on rear and side walls.
+    const structuralWallId=lotIndex%4===1?ids.brickWall:ids.wall;
     // Rear wall, opposite the street-facing facade.
-    place(ids.wall,-moduleWidth/2,-halfExtent,theta+Math.PI);
-    place(ids.wall,moduleWidth/2,-halfExtent,theta+Math.PI);
+    place(structuralWallId,-moduleWidth/2,-halfExtent,theta+Math.PI);
+    place(structuralWallId,moduleWidth/2,-halfExtent,theta+Math.PI);
     // Side walls are perpendicular to the facade and consist of two 2m modules each.
-    place(ids.wall,halfExtent,-moduleWidth/2,theta+Math.PI/2);
-    place(ids.wall,halfExtent,moduleWidth/2,theta+Math.PI/2);
-    place(ids.wall,-halfExtent,-moduleWidth/2,theta-Math.PI/2);
-    place(ids.wall,-halfExtent,moduleWidth/2,theta-Math.PI/2);
+    place(structuralWallId,halfExtent,-moduleWidth/2,theta+Math.PI/2);
+    place(structuralWallId,halfExtent,moduleWidth/2,theta+Math.PI/2);
+    place(structuralWallId,-halfExtent,-moduleWidth/2,theta-Math.PI/2);
+    place(structuralWallId,-halfExtent,moduleWidth/2,theta-Math.PI/2);
     const roofScale=config.placement.assets.roofScale[0]+random()*(config.placement.assets.roofScale[1]-config.placement.assets.roofScale[0]);
     const roofY=lot.y+building.wallHeight-building.roofBaseOffset*roofScale-building.roofSeatOverlap;
     add(ids.roof,[lot.x,roofY,lot.z],0,roofScale);
