@@ -13,7 +13,6 @@ const reviewWorkflow=await readFile(path.join(root,".github/workflows/review.yml
 const importWorkflow=await readFile(path.join(root,".github/workflows/asset-import.yml"),"utf8");
 const assetModelSource=await readFile(path.join(root,"src/shared/assets/AssetModel.tsx"),"utf8");
 const importerSource=await readFile(path.join(root,"scripts/import-assets.mjs"),"utf8");
-const horseForestSource=await readFile(path.join(root,"src/compositions/horse-forest-asset-test/HorseForestAssetTest.tsx"),"utf8");
 const orientationTestSource=await readFile(path.join(root,"src/compositions/asset-orientation-test/AssetOrientationTest.tsx"),"utf8");
 const orientationTestManifest=JSON.parse(await readFile(path.join(root,"src/compositions/asset-orientation-test/assets.json"),"utf8"));
 
@@ -67,8 +66,9 @@ test("directional AssetModel instances use heading and orientation regression sc
  assert.match(assetModelSource,/heading\?:\[number,0,number\]/);
  assert.match(assetModelSource,/Math\.atan2\(heading\[0\],heading\[2\]\)/);
  assert.match(assetModelSource,/requires heading/);
- assert.match(horseForestSource,/heading=\{\[0,0,-1\]\}/);
- assert.doesNotMatch(horseForestSource,/animated-animals\/horse"[^>]*rotation=/);
+ assert.match(orientationTestSource,/const heading:\[number,0,number\]=direction==="negative-z"\?\[0,0,-1\]:\[1,0,0\]/);
+ assert.match(orientationTestSource,/<AssetModel id="animated-animals\/horse" position=\{horsePosition\} heading=\{heading\}/);
+ assert.doesNotMatch(orientationTestSource,/animated-animals\/horse"[^>]*rotation=/);
  assert.match(tinyTownSource,/animated-animals\/fox" position=\{fox\} heading=\{\[1,0,0\]\}/);
  assert.match(orientationTestSource,/negative-z/);
  assert.match(orientationTestSource,/positive-x/);
