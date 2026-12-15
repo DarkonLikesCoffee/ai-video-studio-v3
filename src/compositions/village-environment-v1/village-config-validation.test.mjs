@@ -49,7 +49,7 @@ test("lot generation is deterministic and keeps every lot inside bounds and outs
     assert.ok(lot.z>=VILLAGE_CONFIG.world.bounds.minZ&&lot.z<=VILLAGE_CONFIG.world.bounds.maxZ);
     assert.ok(Number.isFinite(lot.y));
     assert.ok(Math.abs(lot.x-(first.corridorCenterAt(lot.z)+first.corridorEdgeOffsetAt(lot.z)))
-      >=first.corridorHalfWidthAt(lot.z)+VILLAGE_CONFIG.placement.lots.roadClearance+VILLAGE_CONFIG.placement.lots.setback)-1e-8);
+      >=first.corridorHalfWidthAt(lot.z)+VILLAGE_CONFIG.placement.lots.roadClearance+VILLAGE_CONFIG.placement.lots.setback-1e-8);
   }
 });
 
