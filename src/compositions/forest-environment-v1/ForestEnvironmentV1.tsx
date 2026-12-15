@@ -58,13 +58,17 @@ const Path:React.FC=()=>{
  },[]);
  return <mesh geometry={geometry}><meshStandardMaterial color="#66513d" roughness={1} side={THREE.DoubleSide}/></mesh>;
 };
-const Forest:React.FC=()=> <>{assetBatches.map(batch=><ForestAssetBatch key={batch.id} id={batch.id} instances={batch.instances}/>)}</>;
+const Forest:React.FC=()=>{
+ const frame=useCurrentFrame();
+ const batches=frame===4?assetBatches.filter(batch=>!batch.id.includes("common-tree-")&&!batch.id.includes("pine-")):assetBatches;
+ return <>{batches.map(batch=><ForestAssetBatch key={batch.id} id={batch.id} instances={batch.instances}/>)}</>;
+};
 const VIEWS=[
  {name:"GROUND-LEVEL VIEW",position:[0,13,35] as [number,number,number],target:[0,-5,-22] as [number,number,number],fov:45},
  {name:"WIDE FOREST VIEW",position:[0,36,68] as [number,number,number],target:[0,0,-10] as [number,number,number],fov:46},
  {name:"AERIAL DISTRIBUTION",position:[0,90,4] as [number,number,number],target:[0,0,-12] as [number,number,number],fov:38,top:true},
  {name:"ELEVATED DIAGONAL VIEW",position:[46,43,54] as [number,number,number],target:[0,1,-18] as [number,number,number],fov:38},
- {name:"GROUND-COVER CLOSE-UP",position:[groundFocus[0]-3.2,groundFocus[1]+8.5,groundFocus[2]+9] as [number,number,number],target:groundFocus,fov:46}
+ {name:"GROUND ASSET DISTRIBUTION · TREES HIDDEN",position:[groundFocus[0]-6,groundFocus[1]+14,groundFocus[2]+9] as [number,number,number],target:groundFocus,fov:44}
 ] as const;
 const Camera:React.FC=()=>{
  const {camera}=useThree(),frame=useCurrentFrame(),view=VIEWS[Math.min(frame,VIEWS.length-1)]!;
