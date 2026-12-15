@@ -83,7 +83,12 @@
         -0.0339,
         0.2347,
         -0.0082
-      ]
+      ],
+      "facing": [
+        0,
+        1
+      ],
+      "facingSource": "gltf-convention"
     },
     {
       "id": "stylized-nature/bush-common-flowers",
@@ -152,7 +157,12 @@
         -0.0339,
         0.2347,
         -0.0082
-      ]
+      ],
+      "facing": [
+        0,
+        1
+      ],
+      "facingSource": "gltf-convention"
     },
     {
       "id": "stylized-nature/common-tree-1",
@@ -226,7 +236,12 @@
         0.0388,
         0.2428,
         -0.0644
-      ]
+      ],
+      "facing": [
+        0,
+        1
+      ],
+      "facingSource": "gltf-convention"
     },
     {
       "id": "stylized-nature/common-tree-2",
@@ -300,7 +315,12 @@
         -0.0091,
         0.2428,
         -0.2864
-      ]
+      ],
+      "facing": [
+        0,
+        1
+      ],
+      "facingSource": "gltf-convention"
     },
     {
       "id": "stylized-nature/common-tree-3",
@@ -374,7 +394,12 @@
         -0.045,
         0.2428,
         -0.0595
-      ]
+      ],
+      "facing": [
+        0,
+        1
+      ],
+      "facingSource": "gltf-convention"
     },
     {
       "id": "stylized-nature/common-tree-4",
@@ -448,7 +473,12 @@
         -0.1157,
         0.2428,
         0.2019
-      ]
+      ],
+      "facing": [
+        0,
+        1
+      ],
+      "facingSource": "gltf-convention"
     },
     {
       "id": "stylized-nature/common-tree-5",
@@ -522,7 +552,12 @@
         0.0768,
         0.2428,
         0.0526
-      ]
+      ],
+      "facing": [
+        0,
+        1
+      ],
+      "facingSource": "gltf-convention"
     },
     {
       "id": "stylized-nature/fern-1",
@@ -584,7 +619,12 @@
         -0.1031,
         0.2475,
         -0.1524
-      ]
+      ],
+      "facing": [
+        0,
+        1
+      ],
+      "facingSource": "gltf-convention"
     },
     {
       "id": "stylized-nature/flower-3-group",
@@ -652,7 +692,12 @@
         -0.1306,
         0.0346,
         0.0062
-      ]
+      ],
+      "facing": [
+        0,
+        1
+      ],
+      "facingSource": "gltf-convention"
     },
     {
       "id": "stylized-nature/flower-4-group",
@@ -720,7 +765,12 @@
         0.0412,
         0.057,
         -0.0476
-      ]
+      ],
+      "facing": [
+        0,
+        1
+      ],
+      "facingSource": "gltf-convention"
     },
     {
       "id": "stylized-nature/grass-common-short",
@@ -782,7 +832,12 @@
         0.0362,
         0.0224,
         0.1107
-      ]
+      ],
+      "facing": [
+        0,
+        1
+      ],
+      "facingSource": "gltf-convention"
     },
     {
       "id": "stylized-nature/grass-common-tall",
@@ -844,7 +899,12 @@
         -0.0439,
         0.0314,
         -0.0176
-      ]
+      ],
+      "facing": [
+        0,
+        1
+      ],
+      "facingSource": "gltf-convention"
     },
     {
       "id": "stylized-nature/mushroom-common",
@@ -906,7 +966,12 @@
         0.0515,
         0.0175,
         0.0557
-      ]
+      ],
+      "facing": [
+        0,
+        1
+      ],
+      "facingSource": "gltf-convention"
     },
     {
       "id": "stylized-nature/mushroom-laetiporus",
@@ -968,7 +1033,12 @@
         -0.0332,
         0.1602,
         -0.2233
-      ]
+      ],
+      "facing": [
+        0,
+        1
+      ],
+      "facingSource": "gltf-convention"
     },
     {
       "id": "stylized-nature/pebble-round-1",
@@ -1030,7 +1100,12 @@
         -0.0302,
         0.0078,
         -0.0239
-      ]
+      ],
+      "facing": [
+        0,
+        1
+      ],
+      "facingSource": "gltf-convention"
     },
     {
       "id": "stylized-nature/pebble-round-2",
@@ -1092,7 +1167,12 @@
         -0.0096,
         0.003,
         0.0168
-      ]
+      ],
+      "facing": [
+        0,
+        1
+      ],
+      "facingSource": "gltf-convention"
     },
     {
       "id": "stylized-nature/pine-1",
@@ -1167,7 +1247,12 @@
         -0.0235,
         0.2351,
         0.2077
-      ]
+      ],
+      "facing": [
+        0,
+        1
+      ],
+      "facingSource": "gltf-convention"
     },
     {
       "id": "stylized-nature/pine-2",
@@ -1242,7 +1327,12 @@
         0.0279,
         0.2351,
         0.0831
-      ]
+      ],
+      "facing": [
+        0,
+        1
+      ],
+      "facingSource": "gltf-convention"
     },
     {
       "id": "stylized-nature/pine-3",
@@ -1317,7 +1407,12 @@
         0.308,
         0.2351,
         0.2944
-      ]
+      ],
+      "facing": [
+        0,
+        1
+      ],
+      "facingSource": "gltf-convention"
     },
     {
       "id": "stylized-nature/pine-4",
@@ -1392,7 +1487,12 @@
         -0.0292,
         0.2351,
         0.2605
-      ]
+      ],
+      "facing": [
+        0,
+        1
+      ],
+      "facingSource": "gltf-convention"
     },
     {
       "id": "stylized-nature/pine-5",
@@ -1467,7 +1567,12 @@
         -0.2224,
         0.2351,
         0.6674
-      ]
+      ],
+      "facing": [
+        0,
+        1
+      ],
+      "facingSource": "gltf-convention"
     },
     {
       "id": "stylized-nature/plant-1",
@@ -1529,7 +1634,12 @@
         0.074,
         0.035,
         0.0706
-      ]
+      ],
+      "facing": [
+        0,
+        1
+      ],
+      "facingSource": "gltf-convention"
     },
     {
       "id": "stylized-nature/rock-medium-1",
@@ -1591,7 +1701,12 @@
         0.1147,
         0.2711,
         -0.3447
-      ]
+      ],
+      "facing": [
+        0,
+        1
+      ],
+      "facingSource": "gltf-convention"
     }
   ]
 }
