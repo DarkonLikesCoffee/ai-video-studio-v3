@@ -1,0 +1,30 @@
+import {createSeededRandom} from "../../shared/three/core/seeded-random.ts";
+import {createEnvironmentWorldFields,type EnvironmentWorldFields} from "../../shared/world/environment-world.ts";
+import {SpatialHash2D} from "../../shared/world/spatial-hash-2d.ts";
+import type {VillageConfig} from "./village-config.ts";
+
+export type VillageLot={x:number;y:number;z:number;radius:number;side:-1|1;rotation:number};
+export type VillageWorld=EnvironmentWorldFields&{lots:VillageLot[]};
+
+/** Places house lots on both sides of the shared curved street field. */
+export const generateVillageWorld=(config:VillageConfig):VillageWorld=>{
+  const fields=createEnvironmentWorldFields(config.world);
+  const settings=config.placement.lots;
+  const random=createSeededRandom(settings.seed);
+  const lots:VillageLot[]=[];
+  const cells=new SpatialHash2D<VillageLot>(settings.cellSize);
+  for(let attempt=0;attempt<settings.attempts&&lots.length<settings.count;attempt++){
+    const z=config.world.bounds.minZ+random()*(config.world.bounds.maxZ-config.world.bounds.minZ);
+    const side: -1|1=random()<0.5?-1:1;
+    const center=fields.corridorCenterAt(z)+fields.corridorEdgeOffsetAt(z);
+    const x=center+side*(fields.corridorHalfWidthAt(z)+settings.roadClearance+settings.setback);
+    if(x<config.world.bounds.minX+settings.placementRadius||x>config.world.bounds.maxX-settings.placementRadius)continue;
+    if(z<config.world.bounds.minZ+settings.placementRadius||z>config.world.bounds.maxZ-settings.placementRadius)continue;
+    if(cells.hasWithinDistance(x,z,settings.minimumSpacing,settings.neighbourCells))continue;
+    const lot:VillageLot={x,y:fields.heightAt(x,z),z,radius:settings.placementRadius,side,rotation:side===1?-Math.PI/2:Math.PI/2};
+    lots.push(lot);
+    cells.insert(lot);
+  }
+  if(lots.length!==settings.count)throw new Error("Village lot placement could not satisfy the requested count: "+lots.length+"/"+settings.count);
+  return {...fields,lots};
+};
