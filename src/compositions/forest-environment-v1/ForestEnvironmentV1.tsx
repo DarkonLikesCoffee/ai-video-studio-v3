@@ -7,7 +7,7 @@ import {DEFAULT_FOREST_CONFIG,type ForestConfig} from "./forest-config";
 import {FOREST_CONFIG_PRESETS} from "./forest-presets";
 import {generateForestWorld,type ForestWorld} from "./forest-world";
 import {buildForestAssetPlacements,type ForestAssetBatchData} from "./forest-asset-placement";
-import {ForestAssetBatch} from "./ForestAssetBatch";
+import {EnvironmentAssetBatch} from "../../shared/three/environment/EnvironmentAssetBatch";
 import catalogueJson from "../../shared/assets/catalogue.json";
 import assetManifest from "./assets.json";
 import {assertForestConfigValid} from "./forest-config-validation";
@@ -93,7 +93,7 @@ const Path:React.FC<{config:ForestConfig;world:ForestWorld}> = ({config,world})=
 const Forest:React.FC<{config:ForestConfig;prepared:PreparedForest;hideTrees:boolean}> = ({config,prepared,hideTrees})=>{
  const treeModelIds=new Set([...config.placement.assets.deciduousModels,...config.placement.assets.coniferModels]);
  const batches=hideTrees?prepared.assetBatches.filter(batch=>!treeModelIds.has(batch.id)):prepared.assetBatches;
- return <>{batches.map(batch=><ForestAssetBatch key={batch.id} id={batch.id} instances={batch.instances}/>)}</>;
+ return <>{batches.map(batch=><EnvironmentAssetBatch key={batch.id} id={batch.id} instances={batch.instances}/>)}</>;
 };
 
 const Camera:React.FC<{config:ForestConfig;prepared:PreparedForest;viewIndex:number}> = ({config,prepared,viewIndex})=>{
