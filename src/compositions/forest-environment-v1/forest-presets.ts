@@ -68,6 +68,7 @@ sparseWoodland.placement.trees.count = 300;
 sparseWoodland.placement.trees.attempts = 120000;
 sparseWoodland.placement.trees.spacingRadiusBase = 4.1;
 sparseWoodland.placement.trees.spacingDensityFactor = 1.25;
+sparseWoodland.placement.trees.neighbourCells = 3;
 sparseWoodland.placement.trees.densityAcceptance = 0.85;
 sparseWoodland.placement.trees.youngProbability = 0.14;
 sparseWoodland.placement.trees.youngScale = [0.52,0.72];
