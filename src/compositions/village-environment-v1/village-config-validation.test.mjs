@@ -100,6 +100,8 @@ test("modular building batches use only manifest assets and deterministic valid 
   }
   assert.equal(first.find(batch=>batch.id==="medieval-village/prop-wagon")?.instances.length,1);
   assert.ok(total>=world.lots.length*9);
+  assert.equal(first.find(batch=>batch.id==="medieval-village/stairs-exterior-straight")?.instances.length,Math.ceil(world.lots.length/2));
+  assert.equal(first.find(batch=>batch.id==="medieval-village/prop-wooden-fence-single")?.instances.length,Math.ceil(world.lots.length/3)*2);
 });
 
 test("catalogue dimensions drive wall layout and roof seating",()=>{
