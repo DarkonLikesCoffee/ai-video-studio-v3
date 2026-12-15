@@ -7,7 +7,7 @@ export type DesertConfigValidationOptions={
 
 const isRecord=(value:unknown):value is Record<string,unknown> =>
   typeof value==="object"&&value!==null&&!Array.isArray(value);
-const finite=(value:unknown)=>typeof value==="number"&&Number.isFinite(value);
+const finite=(value:unknown):value is number=>typeof value==="number"&&Number.isFinite(value);
 const number=(value:unknown,path:string,errors:string[],minimum?:number)=>{
   if(!finite(value)){errors.push(path+" must be a finite number");return Number.NaN;}
   if(minimum!==undefined&&value<minimum)errors.push(path+" must be at least "+minimum);
