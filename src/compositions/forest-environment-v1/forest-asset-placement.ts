@@ -21,7 +21,11 @@ const chooseGroundAsset=(random:()=>number,density:number,config:ForestConfig):G
     weight:dense?asset.denseWeight:asset.openWeight,
   }));
   if(choices.length===0)throw new Error("ForestConfig must define at least one ground asset.");
-  let roll=random();
+  if(choices.some(choice=>!Number.isFinite(choice.weight)||choice.weight<0))
+    throw new Error("Forest ground-asset weights must be finite and non-negative.");
+  const totalWeight=choices.reduce((sum,choice)=>sum+choice.weight,0);
+  if(totalWeight<=0)throw new Error("Forest ground-asset weights must include at least one positive value.");
+  let roll=random()*totalWeight;
   for(const choice of choices){roll-=choice.weight;if(roll<=0)return choice;}
   return choices[choices.length-1]!;
 };
