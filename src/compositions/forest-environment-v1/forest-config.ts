@@ -1,137 +1,58 @@
-/**
- * Single place to customise the forest. Keep the existing defaults here;
- * change this object to make a different forest without editing the algorithms.
- */
-export type ForestWave = {
-  amplitude: number;
-  xFrequency?: number;
-  zFrequency: number;
-  phase?: number;
-  shape: "sin" | "cos";
+import type {
+  EnvironmentCorridorConfig,
+  EnvironmentGaussian,
+  EnvironmentWave,
+  EnvironmentWorldFieldConfig,
+} from "../../shared/world/environment-world";
+
+export type ForestWave=EnvironmentWave;
+export type ForestGaussian=EnvironmentGaussian;
+export type ForestPathConfig=EnvironmentCorridorConfig&{
+  treeClearance:number;
+  understoryClearance:number;
 };
 
-export type ForestGaussian = {
-  strength: number;
-  centerX: number;
-  centerZ: number;
-  spreadX: number;
-  spreadZ: number;
-};
-
-export type ForestConfig = {
-  world: {
-    bounds: { minX: number; maxX: number; minZ: number; maxZ: number };
-    terrain: {
-      ridges: Array<{ amplitude: number; centerX: number; zSlope: number; widthSquared: number }>;
-      hills: ForestGaussian[];
-      depressions: ForestGaussian[];
-      rollingWaves: ForestWave[];
-      detailWaves: ForestWave[];
+export type ForestConfig={
+  world:Omit<EnvironmentWorldFieldConfig,"corridor">&{path:ForestPathConfig};
+  placement:{
+    trees:{
+      count:number;attempts:number;seed:number;cellSize:number;neighbourCells:number;
+      spacingRadiusBase:number;spacingDensityFactor:number;densityAcceptance:number;
+      youngProbability:number;youngScale:[number,number];matureScale:[number,number];
     };
-    density: {
-      base: number;
-      waves: ForestWave[];
-      clusters: ForestGaussian[];
-      clearings: ForestGaussian[];
-      min: number;
-      max: number;
+    understory:{
+      count:number;attempts:number;seed:number;clusteredProbability:number;
+      adjacentDistanceRadiusFactor:number;adjacentDistanceJitter:number;openMaxDensity:number;
+      openAcceptance:number;minimumDensity:number;clusteredRejectionProbability:number;
+      cellSize:number;neighbourCells:number;minimumSpacing:number;heightOffset:number;placementRadius:number;
     };
-    path: {
-      startZ: number;
-      endZ: number;
-      segments: number;
-      centerOffset: number;
-      centerWaves: Array<{ amplitude: number; frequency: number; phase: number }>;
-      halfWidthBase: number;
-      widthWaves: Array<{ amplitude: number; frequency: number; phase: number }>;
-      edgeWaves: Array<{ amplitude: number; frequency: number; phase: number; shape: "sin" | "cos" }>;
-      treeClearance: number;
-      understoryClearance: number;
-      surfaceOffset: number;
-    };
-  };
-  placement: {
-    trees: {
-      count: number;
-      attempts: number;
-      seed: number;
-      cellSize: number;
-      neighbourCells: number;
-      spacingRadiusBase: number;
-      spacingDensityFactor: number;
-      densityAcceptance: number;
-      youngProbability: number;
-      youngScale: [number, number];
-      matureScale: [number, number];
-    };
-    understory: {
-      count: number;
-      attempts: number;
-      seed: number;
-      clusteredProbability: number;
-      adjacentDistanceRadiusFactor: number;
-      adjacentDistanceJitter: number;
-      openMaxDensity: number;
-      openAcceptance: number;
-      minimumDensity: number;
-      clusteredRejectionProbability: number;
-      cellSize: number;
-      neighbourCells: number;
-      minimumSpacing: number;
-      heightOffset: number;
-      placementRadius: number;
-    };
-    assets: {
-      seed: number;
-      deciduousModels: string[];
-      coniferModels: string[];
-      pineChanceBase: number;
-      pineChanceDensityFactor: number;
-      foliageColors: string[];
-      denseDensityThreshold: number;
-      groundAssets: Array<{
-        id: string;
-        denseWeight: number;
-        denseScale: [number, number];
-        openWeight: number;
-        openScale: [number, number];
+    assets:{
+      seed:number;deciduousModels:string[];coniferModels:string[];pineChanceBase:number;
+      pineChanceDensityFactor:number;foliageColors:string[];denseDensityThreshold:number;
+      groundAssets:Array<{
+        id:string;denseWeight:number;denseScale:[number,number];openWeight:number;openScale:[number,number];
       }>;
     };
   };
-  presentation: {
-    ground: {
-      size: [number, number];
-      segments: [number, number];
-      clearingColor: string;
-      woodlandColor: string;
-      deepWoodlandColor: string;
-      soilColor: string;
-      woodlandBlendRange: [number, number];
-      deepBlendRange: [number, number];
-      deepBlendStrength: number;
-      soilWaves: ForestWave[];
-      soilVariationScale: number;
-      soilVariationOffset: number;
-      soilVariationMax: number;
+  presentation:{
+    ground:{
+      size:[number,number];segments:[number,number];clearingColor:string;woodlandColor:string;
+      deepWoodlandColor:string;soilColor:string;woodlandBlendRange:[number,number];
+      deepBlendRange:[number,number];deepBlendStrength:number;soilWaves:ForestWave[];
+      soilVariationScale:number;soilVariationOffset:number;soilVariationMax:number;
     };
-    path: { color: string };
-    atmosphere: { background: string; fogColor: string; fogNear: number; fogFar: number };
-    lighting: {
-      hemisphereSky: string; hemisphereGround: string; hemisphereIntensity: number;
-      ambientIntensity: number;
-      keyPosition: [number, number, number]; keyIntensity: number; keyColor: string;
-      fillPosition: [number, number, number]; fillIntensity: number; fillColor: string;
+    path:{color:string};
+    atmosphere:{background:string;fogColor:string;fogNear:number;fogFar:number};
+    lighting:{
+      hemisphereSky:string;hemisphereGround:string;hemisphereIntensity:number;ambientIntensity:number;
+      keyPosition:[number,number,number];keyIntensity:number;keyColor:string;
+      fillPosition:[number,number,number];fillIntensity:number;fillColor:string;
     };
-    camera: {
-      near: number; far: number; initialFov: number; initialPosition: [number, number, number];
-      views: Array<{
-        name: string;
-        position: [number, number, number];
-        target: [number, number, number];
-        fov: number;
-        top?: boolean;
-        groundFocus?: boolean;
-        groundViewOffset?: [number, number, number];
+    camera:{
+      near:number;far:number;initialFov:number;initialPosition:[number,number,number];
+      views:Array<{
+        name:string;position:[number,number,number];target:[number,number,number];fov:number;
+        top?:boolean;groundFocus?:boolean;groundViewOffset?:[number,number,number];
       }>;
     };
   };
