@@ -113,5 +113,5 @@ export const generateForestWorld=(config:ForestConfig=DEFAULT_FOREST_CONFIG):For
     const key=gx+":"+gz,bucket=underCells.get(key)??[];
     bucket.push(point);underCells.set(key,bucket);
   }
-  return {heightAt,pathCenterAt,pathHalfWidthAt,densityAt,placements};
+  return {heightAt,pathCenterAt,pathHalfWidthAt,pathEdgeOffsetAt,densityAt,placements};
 };
