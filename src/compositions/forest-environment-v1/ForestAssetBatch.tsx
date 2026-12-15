@@ -1,4 +1,4 @@
-import React,{useMemo} from "react";
+import React,{useEffect,useMemo} from "react";
 import {useLoader} from "@react-three/fiber";
 import {staticFile} from "remotion";
 import * as THREE from "three";
@@ -9,6 +9,26 @@ import type {ForestAssetInstance} from "./forest-asset-placement";
 type CatalogueAsset={id:string;pack:string;modelFile:string;pivotOffsetMeters:[number,number,number]};
 const catalogue=catalogueJson as unknown as Record<string,CatalogueAsset>;
 type Props={id:string;instances:ForestAssetInstance[]};
+
+const makeAutumnMaterial=(source:THREE.Material):THREE.Material=>{
+  const material=source.clone();
+  if(!(material instanceof THREE.MeshStandardMaterial))return material;
+  material.userData.forestAutumnMaterial=true;
+  material.onBeforeCompile=(shader)=>{
+    const varying="\nvarying vec3 vForestAutumnTint;\n";
+    shader.vertexShader=shader.vertexShader
+      .replace("#include <common>","#include <common>"+varying)
+      .replace("#include <begin_vertex>","#include <begin_vertex>\n#ifdef USE_INSTANCING_COLOR\n  vForestAutumnTint = instanceColor.rgb;\n#else\n  vForestAutumnTint = vec3(1.0);\n#endif");
+    shader.fragmentShader=shader.fragmentShader
+      .replace("#include <common>","#include <common>"+varying)
+      .replace("#include <color_fragment>","#include <color_fragment>\n#ifdef USE_INSTANCING_COLOR\n  diffuseColor.rgb /= max(vForestAutumnTint, vec3(0.001));\n#endif")
+      .replace("#include <map_fragment>","#include <map_fragment>\n  float forestLeafLuminance = dot(diffuseColor.rgb, vec3(0.2126, 0.7152, 0.0722));\n  float forestLeafBrightness = clamp(forestLeafLuminance * 2.65, 0.28, 1.12);\n  diffuseColor.rgb = vForestAutumnTint * forestLeafBrightness;");
+  };
+  const previousKey=material.customProgramCacheKey.bind(material);
+  material.customProgramCacheKey=()=>previousKey()+"-forest-autumn-leaves-v1";
+  material.needsUpdate=true;
+  return material;
+};
 
 /** One InstancedMesh per GLTF sub-mesh; repeated models share geometry and material. */
 export const ForestAssetBatch:React.FC<Props>=({id,instances})=>{
@@ -28,10 +48,13 @@ export const ForestAssetBatch:React.FC<Props>=({id,instances})=>{
     const quaternion=new THREE.Quaternion(),euler=new THREE.Euler(0,0,0);
     return sourceMeshes.map((source,index)=>{
       const materials=Array.isArray(source.material)?source.material:[source.material];
-      // The GLTF catalogue keeps bark and leaves as separate mesh primitives. Tint only
-      // meshes whose material names identify foliage; trunk materials and pine needles stay unchanged.
+      // The supplied tree GLTFs separate Bark_NormalTree and Leaves_NormalTree into
+      // distinct primitives. Preserve bark; recolour only the deciduous leaf primitive.
       const isDeciduousFoliage=materials.length>0&&materials.every(material=>/leaves|foliage/i.test(material.name));
-      const batch=new THREE.InstancedMesh(source.geometry,source.material,instances.length);
+      const batchMaterial=isDeciduousFoliage
+        ?(Array.isArray(source.material)?source.material.map(makeAutumnMaterial):makeAutumnMaterial(source.material))
+        :source.material;
+      const batch=new THREE.InstancedMesh(source.geometry,batchMaterial,instances.length);
       batch.name=id+"-instances-"+index;
       batch.castShadow=true;
       batch.receiveShadow=true;
@@ -45,9 +68,7 @@ export const ForestAssetBatch:React.FC<Props>=({id,instances})=>{
         rootMatrix.compose(position,quaternion,scale);
         instanceMatrix.copy(rootMatrix).multiply(pivot).multiply(source.matrixWorld);
         batch.setMatrixAt(i,instanceMatrix);
-        if(isDeciduousFoliage&&item.foliageColor){
-          batch.setColorAt(i,new THREE.Color(item.foliageColor));
-        }
+        if(isDeciduousFoliage&&item.foliageColor)batch.setColorAt(i,new THREE.Color(item.foliageColor));
       }
       batch.instanceMatrix.needsUpdate=true;
       if(batch.instanceColor)batch.instanceColor.needsUpdate=true;
@@ -55,5 +76,6 @@ export const ForestAssetBatch:React.FC<Props>=({id,instances})=>{
       return batch;
     });
   },[asset,gltf.scene,id,instances]);
+  useEffect(()=>()=>{for(const mesh of meshes){const materials=Array.isArray(mesh.material)?mesh.material:[mesh.material];for(const material of materials){if(material.userData.forestAutumnMaterial)material.dispose();}}},[meshes]);
   return <group>{meshes.map((mesh,index)=><primitive key={id+"-"+index} object={mesh}/>)}</group>;
 };

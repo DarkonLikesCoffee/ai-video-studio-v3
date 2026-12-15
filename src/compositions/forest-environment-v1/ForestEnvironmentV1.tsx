@@ -9,8 +9,14 @@ import {ForestAssetBatch} from "./ForestAssetBatch";
 
 const world=generateForestWorld();
 const assetBatches=buildForestAssetPlacements(world);
-const canopyHost=world.placements.filter(point=>point.layer==="canopy").reduce((best,point)=>world.densityAt(point.x,point.z)>world.densityAt(best.x,best.z)?point:best);
-const groundFocus:[number,number,number]=[canopyHost.x+2.3,world.heightAt(canopyHost.x+2.3,canopyHost.z+1.4)+.05,canopyHost.z+1.4];
+const groundPoints=world.placements.filter(point=>point.layer==="understory");
+const localGroundDensity=(candidate:{x:number;z:number})=>{
+  let nearby=0;
+  for(const point of groundPoints){const dx=point.x-candidate.x,dz=point.z-candidate.z;if(dx*dx+dz*dz<25)nearby++;}
+  return nearby;
+};
+const groundFocusPoint=groundPoints.reduce((best,point)=>localGroundDensity(point)>localGroundDensity(best)?point:best);
+const groundFocus:[number,number,number]=[groundFocusPoint.x,world.heightAt(groundFocusPoint.x,groundFocusPoint.z)+.04,groundFocusPoint.z];
 const counts={
   trees:world.placements.filter(point=>point.layer==="canopy").length,
   understory:world.placements.filter(point=>point.layer==="understory").length,
@@ -76,10 +82,10 @@ export const ForestEnvironmentV1:React.FC=()=>{
  return <AbsoluteFill style={{background:"#a7bbb4"}}>
   <Scene/>
   <div style={{position:"absolute",top:22,left:28,color:"#fff",font:"700 20px Arial",letterSpacing:1.5,textShadow:"0 2px 6px #15251c"}}>
-   FOREST ENVIRONMENT · {VIEWS[Math.min(frame,3)]!.name}
+   FOREST ENVIRONMENT · {VIEWS[Math.min(frame,VIEWS.length-1)]!.name}
   </div>
   <div style={{position:"absolute",bottom:22,left:28,color:"#fff",font:"600 15px Arial",textShadow:"0 2px 6px #15251c"}}>
-   {counts.trees} TREE INSTANCES · {counts.understory} UNDERSTORY INSTANCES · LIBRARY GLTF ASSETS
+   {counts.trees} TREES · {counts.understory} GROUND ASSETS · {counts.grass} GRASS · {counts.rocks} ROCKS / PEBBLES
   </div>
  </AbsoluteFill>;
 };
