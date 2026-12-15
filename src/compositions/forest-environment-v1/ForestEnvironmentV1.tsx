@@ -12,7 +12,6 @@ const TREE_IDS=[
 ] as const;
 const BUSH_ID="stylized-nature/bush-common";
 type Tree={id:string;x:number;y:number;z:number;scale:number;rotation:number};
-type Bush={x:number;y:number;z:number;scale:number;rotation:number};
 
 const groundHeight=(x:number,z:number)=>{
  const broad=Math.sin(x*.075+z*.035)*.42+Math.sin(z*.09-x*.045)*.28;
@@ -20,30 +19,28 @@ const groundHeight=(x:number,z:number)=>{
  return broad+mound;
 };
 const makeTrees=():Tree[]=>{
- const random=createSeededRandom(45129);
+ const random=createSeededRandom(45130);
+ // Dense overlapping woodland clusters, including trees close to the camera.
  const centers=[
-  [-34,-34,18],[-18,-52,17],[2,-58,16],[24,-48,19],[39,-25,17],
-  [-39,-3,15],[-22,10,13],[25,8,15],[41,12,13],[-35,27,13],[34,29,14],[-9,-34,12],[12,-22,11],
- ] as const;
+  [-38,-43,18],[-18,-55,18],[4,-61,17],[27,-51,19],[43,-32,18],
+  [-43,-10,17],[-27,8,16],[28,5,17],[45,13,16],[-40,30,17],[38,31,17],
+  [-12,-34,14],[14,-24,14],
+  [-35,48,17],[35,49,17],[-19,25,15],[20,25,15],
+  [-13,9,13],[14,12,13],[-9,39,14],[10,42,14],
+ ];
  const result:Tree[]=[];
  centers.forEach(([cx,cz,radius],cluster)=>{
-  const count=cluster<5?17:cluster<9?12:9;
+  const count=cluster<5?15:cluster<13?12:10;
   for(let i=0;i<count;i++){
    const angle=random()*Math.PI*2,distance=Math.sqrt(random())*radius;
    const x=cx+Math.cos(angle)*distance,z=cz+Math.sin(angle)*distance;
-   if(((x-1)**2/75)+((z+13)**2/95)<1) continue;
-   result.push({id:TREE_IDS[Math.floor(random()*TREE_IDS.length)]!,x,y:groundHeight(x,z)-.06,z,scale:.82+random()*.48,rotation:random()*Math.PI*2});
+   // Preserve a narrow, gently winding sightline through the woodland.
+   const pathX=Math.sin((z+12)*.075)*2.1;
+   const pathWidth=z> -49 && z<24 ? 3.8 : 0;
+   if(pathWidth && Math.abs(x-pathX)<pathWidth) continue;
+   result.push({id:TREE_IDS[Math.floor(random()*TREE_IDS.length)]!,x,y:groundHeight(x,z)-.06,z,scale:.88+random()*.62,rotation:random()*Math.PI*2});
   }
  });
- return result;
-};
-const makeBushes=():Bush[]=>{
- const random=createSeededRandom(9811),result:Bush[]=[];
- for(let i=0;i<38;i++){
-  const side=random()>.5?1:-1,x=side*(8+random()*30),z=-25+random()*45;
-  if((x*x/90)+((z+13)**2/115)<1) continue;
-  result.push({x,y:groundHeight(x,z),z,scale:.48+random()*.5,rotation:random()*Math.PI*2});
- }
  return result;
 };
 const Ground:React.FC=()=>{
@@ -59,19 +56,18 @@ const Ground:React.FC=()=>{
   }
   g.setAttribute("color",new THREE.Float32BufferAttribute(colors,3));g.computeVertexNormals();g.computeBoundingSphere();return g;
  },[]);
- return <mesh geometry={geometry} position={[0,0,-12]} receiveShadow><meshStandardMaterial vertexColors roughness={1}/></mesh>;
+ return <mesh geometry={geometry} position={[0,0,0]} receiveShadow><meshStandardMaterial vertexColors roughness={1}/></mesh>;
 };
 const Forest:React.FC=()=>{
- const trees=useMemo(makeTrees,[]),bushes=useMemo(makeBushes,[]);
+ const trees=useMemo(makeTrees,[]);
  return <>
   {trees.map((tree,i)=><AssetModel key={i} id={tree.id} position={[tree.x,tree.y,tree.z]} rotation={[0,tree.rotation,0]} scale={tree.scale}/>)}
-  {bushes.map((bush,i)=><AssetModel key={"b"+i} id={BUSH_ID} position={[bush.x,bush.y,bush.z]} rotation={[0,bush.rotation,0]} scale={bush.scale}/>)}
  </>;
 };
 const Camera:React.FC=()=>{
- const {camera}=useThree();camera.position.set(0,4.2,23);camera.lookAt(0,5,-24);camera.updateMatrixWorld();return null;
+ const {camera}=useThree();camera.position.set(0,4.4,14);camera.lookAt(0,5,-22);camera.updateMatrixWorld();return null;
 };
-const Scene:React.FC=()=> <ThreeCanvas width={1920} height={1080} camera={{position:[0,4.2,23],fov:43,near:.1,far:150}}>
+const Scene:React.FC=()=> <ThreeCanvas width={1920} height={1080} camera={{position:[0,4.4,14],fov:39,near:.1,far:150}}>
  <color attach="background" args={["#9db8b4"]}/><fog attach="fog" args={["#9db8b4",48,112]}/>
  <hemisphereLight args={["#dce9e4","#263a2c",1.25]}/><ambientLight intensity={.32}/>
  <directionalLight position={[-28,42,18]} intensity={2.15} color="#ffe4bd" castShadow shadow-mapSize-width={2048} shadow-mapSize-height={2048}/>
