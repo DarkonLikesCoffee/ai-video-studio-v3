@@ -76,7 +76,8 @@ const assertWorldInvariants=(world,config,label)=>{
     const expectedY=world.heightAt(point.x,point.z)+(point.layer==="understory"?config.placement.understory.heightOffset:0);
     assert.ok(Math.abs(point.y-expectedY)<1e-9,label+" placement follows terrain height");
     const margin=point.layer==="canopy"?path.treeClearance:path.understoryClearance;
-    const distanceToPathCenter=Math.abs(point.x-world.pathCenterAt(point.z));
+    const renderedPathCenter=world.pathCenterAt(point.z)+world.pathEdgeOffsetAt(point.z);
+    const distanceToPathCenter=Math.abs(point.x-renderedPathCenter);
     assert.ok(
       distanceToPathCenter+1e-9>=world.pathHalfWidthAt(point.z)+margin,
       label+" "+point.layer+" placement intrudes into path clearance"
@@ -97,6 +98,7 @@ const assertWorldInvariants=(world,config,label)=>{
     const localDensity=world.densityAt(x,z);
     assert.ok(localDensity>=density.min&&localDensity<=density.max,label+" density stays within clamp");
     assert.ok(world.pathHalfWidthAt(z)>0,label+" positive path width");
+    assert.ok(Number.isFinite(world.pathEdgeOffsetAt(z)),label+" finite rendered path offset");
   }
 };
 
