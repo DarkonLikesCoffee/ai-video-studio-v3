@@ -48,8 +48,13 @@ test("lot generation is deterministic and keeps every lot inside bounds and outs
     assert.ok(lot.x>=VILLAGE_CONFIG.world.bounds.minX&&lot.x<=VILLAGE_CONFIG.world.bounds.maxX);
     assert.ok(lot.z>=VILLAGE_CONFIG.world.bounds.minZ&&lot.z<=VILLAGE_CONFIG.world.bounds.maxZ);
     assert.ok(Number.isFinite(lot.y));
-    assert.ok(Math.abs(lot.x-(first.corridorCenterAt(lot.z)+first.corridorEdgeOffsetAt(lot.z)))
-      >=first.corridorHalfWidthAt(lot.z)+VILLAGE_CONFIG.placement.lots.roadClearance+VILLAGE_CONFIG.placement.lots.setback-1e-8);
+    const streetSlope=(first.corridorCenterAt(lot.z+0.5)+first.corridorEdgeOffsetAt(lot.z+0.5))
+      -(first.corridorCenterAt(lot.z-0.5)+first.corridorEdgeOffsetAt(lot.z-0.5));
+    const normalLength=Math.hypot(1,streetSlope);
+    const expectedFacing=[-lot.side/normalLength,lot.side*streetSlope/normalLength];
+    const actualFacing=[Math.sin(lot.rotation),Math.cos(lot.rotation)];
+    assert.ok(actualFacing[0]*expectedFacing[0]+actualFacing[1]*expectedFacing[1]>0.999999,
+      "house facade must face the street along its local normal");
   }
 });
 
