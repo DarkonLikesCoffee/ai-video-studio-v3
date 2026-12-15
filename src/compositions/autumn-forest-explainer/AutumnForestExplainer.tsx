@@ -24,21 +24,21 @@ const treeRows=[
 ] as const;
 
 const understory=[
- {id:"ultimate-stylized-nature-may-2022/bush-large-flowers",position:[-4.3,0,1.8] as [number,number,number],scale:1.05},
- {id:"ultimate-stylized-nature-may-2022/bush-large",position:[4.4,0,0.8] as [number,number,number],scale:0.95},
- {id:"ultimate-stylized-nature-may-2022/bush-flowers",position:[-5.3,0,-3.2] as [number,number,number],scale:0.88},
- {id:"ultimate-stylized-nature-may-2022/bush-small-flowers",position:[5.3,0,-4.2] as [number,number,number],scale:0.9},
- {id:"ultimate-stylized-nature-may-2022/bush",position:[-3.7,0,-6.5] as [number,number,number],scale:0.85},
- {id:"ultimate-stylized-nature-may-2022/bush-small",position:[3.8,0,-8] as [number,number,number],scale:0.9},
- {id:"ultimate-stylized-nature-may-2022/flower-1-clump",position:[-2.8,0,3.8] as [number,number,number],scale:1.15},
- {id:"ultimate-stylized-nature-may-2022/flower-2-clump",position:[2.8,0,3.2] as [number,number,number],scale:1.35},
- {id:"ultimate-stylized-nature-may-2022/flower-3-clump",position:[-4.4,0,-0.5] as [number,number,number],scale:1.1},
- {id:"ultimate-stylized-nature-may-2022/flower-4-clump",position:[4.4,0,-1.7] as [number,number,number],scale:0.95},
- {id:"ultimate-stylized-nature-may-2022/flower-5-clump",position:[-2.5,0,-7.8] as [number,number,number],scale:1.2},
- {id:"ultimate-stylized-nature-may-2022/grass-large",position:[-3.8,0,5.1] as [number,number,number],scale:1.8},
- {id:"ultimate-stylized-nature-may-2022/grass-large",position:[3.8,0,4.7] as [number,number,number],scale:1.7},
- {id:"ultimate-stylized-nature-may-2022/grass-small",position:[-2.2,0,5.4] as [number,number,number],scale:2.1},
- {id:"ultimate-stylized-nature-may-2022/grass-small",position:[2.2,0,5.8] as [number,number,number],scale:1.9}
+ {id:"ultimate-stylized-nature-may-2022/bush-large-flowers",position:[-2.55,0,1.8] as [number,number,number],scale:1.05},
+ {id:"ultimate-stylized-nature-may-2022/bush-large",position:[2.55,0,0.8] as [number,number,number],scale:0.95},
+ {id:"ultimate-stylized-nature-may-2022/bush-flowers",position:[-3.1,0,-3.2] as [number,number,number],scale:0.88},
+ {id:"ultimate-stylized-nature-may-2022/bush-small-flowers",position:[3.1,0,-4.2] as [number,number,number],scale:0.9},
+ {id:"ultimate-stylized-nature-may-2022/bush",position:[-3.2,0,-6.5] as [number,number,number],scale:0.85},
+ {id:"ultimate-stylized-nature-may-2022/bush-small",position:[3.2,0,-8] as [number,number,number],scale:0.9},
+ {id:"ultimate-stylized-nature-may-2022/flower-1-clump",position:[-1.85,0,2.8] as [number,number,number],scale:1.15},
+ {id:"ultimate-stylized-nature-may-2022/flower-2-clump",position:[1.85,0,2.6] as [number,number,number],scale:1.35},
+ {id:"ultimate-stylized-nature-may-2022/flower-3-clump",position:[-2.8,0,-0.5] as [number,number,number],scale:1.1},
+ {id:"ultimate-stylized-nature-may-2022/flower-4-clump",position:[2.8,0,-1.7] as [number,number,number],scale:0.95},
+ {id:"ultimate-stylized-nature-may-2022/flower-5-clump",position:[-2.2,0,-7.8] as [number,number,number],scale:1.2},
+ {id:"ultimate-stylized-nature-may-2022/grass-large",position:[-1.9,0,3.5] as [number,number,number],scale:1.8},
+ {id:"ultimate-stylized-nature-may-2022/grass-large",position:[1.9,0,3.5] as [number,number,number],scale:1.7},
+ {id:"ultimate-stylized-nature-may-2022/grass-small",position:[-1.55,0,4.8] as [number,number,number],scale:2.1},
+ {id:"ultimate-stylized-nature-may-2022/grass-small",position:[1.55,0,4.8] as [number,number,number],scale:1.9}
 ] as const;
 
 const ForestGround:React.FC=()=>(
@@ -64,7 +64,7 @@ const ForestCamera:React.FC<{view:ForestView}> =({view})=>{
   const poses={
    wide:{position:[0,9,20] as [number,number,number],target:[0,2,-18] as [number,number,number],fov:52},
    mid:{position:[0,7,10] as [number,number,number],target:[0,2,-12] as [number,number,number],fov:50},
-   low:{position:[0,3.3,8] as [number,number,number],target:[0,0.6,-9] as [number,number,number],fov:50}
+   low:{position:[0,2.4,8] as [number,number,number],target:[0,-1.6,-4] as [number,number,number],fov:50}
   }[view];
   camera.position.set(...poses.position);
   camera.lookAt(...poses.target);
@@ -84,8 +84,6 @@ const ForestEnvironment:React.FC<{view:ForestView}> =({view})=>(
   <ForestGround/>
   {treeRows.map((tree,index)=><AssetModel key={index} id={tree.id} position={tree.position} scale={tree.scale}/>)}
   {understory.map((plant,index)=><AssetModel key={index} id={plant.id} position={plant.position} scale={plant.scale}/>)}
-  <AssetModel id="stylized-nature/rock-medium-1" position={[-2.9,0,1.7]} scale={0.8}/>
-  <AssetModel id="stylized-nature/rock-medium-1" position={[2.8,0,-4.8]} scale={0.62}/>
   <ForestCamera view={view}/>
  </ThreeScene>
 );
