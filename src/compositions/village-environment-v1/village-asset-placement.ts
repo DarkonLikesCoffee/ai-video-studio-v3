@@ -11,6 +11,8 @@ const ids={
   roof:"medieval-village/roof-round-tiles-4x4",
   wagon:"medieval-village/prop-wagon",
   crate:"medieval-village/prop-crate",
+  stairs:"medieval-village/stairs-exterior-straight",
+  fence:"medieval-village/prop-wooden-fence-single",
 } as const;
 
 /** Builds houses from catalogue modules; placement remains independent of model choice. */
@@ -22,7 +24,7 @@ export const buildVillageAssetPlacements=(world:VillageWorld,config:VillageConfi
     entries.push({position,rotation,scale});
     batches.set(id,entries);
   };
-  for(const lot of world.lots){
+  for(const [lotIndex,lot] of world.lots.entries()){
     const theta=lot.rotation;
     const forwardX=Math.sin(theta),forwardZ=Math.cos(theta);
     const rightX=Math.cos(theta),rightZ=-Math.sin(theta);
@@ -51,6 +53,12 @@ export const buildVillageAssetPlacements=(world:VillageWorld,config:VillageConfi
     add(ids.roof,[lot.x,roofY,lot.z],0,roofScale);
     if(random()<config.placement.assets.crateProbability){
       place(ids.crate,halfExtent+0.8,-(halfExtent+1.1),random()*Math.PI*2,0.72+random()*0.22);
+    }
+    // Alternate small architectural additions so the street is not a row of identical silhouettes.
+    if(lotIndex%2===0)place(ids.stairs,-moduleWidth/2,halfExtent+1.05,theta,0.9);
+    if(lotIndex%3===0){
+      place(ids.fence,-(halfExtent+2.15),halfExtent+1.45,theta,1);
+      place(ids.fence,halfExtent+2.15,halfExtent+1.45,theta,1);
     }
   }
   // One wagon on the street; orient it along the local street tangent.
