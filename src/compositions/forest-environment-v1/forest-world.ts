@@ -39,6 +39,10 @@ export const generateForestWorld=(config:ForestConfig=DEFAULT_FOREST_CONFIG):For
   const pathHalfWidthAt=(z:number)=>path.halfWidthBase+path.widthWaves.reduce(
     (sum,wave)=>sum+wave.amplitude*Math.sin(z*wave.frequency+wave.phase),0
   );
+  const pathEdgeOffsetAt=(z:number)=>path.edgeWaves.reduce((sum,wave)=>{
+    const angle=z*wave.frequency+wave.phase;
+    return sum+wave.amplitude*(wave.shape==="sin"?Math.sin(angle):Math.cos(angle));
+  },0);
   const densityAt=(x:number,z:number)=>{
     const woodland=density.base+density.waves.reduce((sum,wave)=>sum+wave2D(wave,x,z),0);
     const clusters=density.clusters.reduce((sum,feature)=>sum+feature.strength*gaussian(x,z,feature),0);
