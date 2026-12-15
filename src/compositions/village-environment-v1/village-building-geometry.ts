@@ -1,4 +1,4 @@
-import catalogueJson from "../../shared/assets/catalogue.json";
+import catalogueJson from "../../shared/assets/catalogue.json" with {type:"json"};
 
 type CatalogueGeometryAsset={sizeMeters:[number,number,number]};
 const catalogue=catalogueJson as unknown as Record<string,CatalogueGeometryAsset>;
