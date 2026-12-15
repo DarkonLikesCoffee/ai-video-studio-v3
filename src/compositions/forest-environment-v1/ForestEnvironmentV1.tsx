@@ -8,6 +8,9 @@ import {FOREST_CONFIG_PRESETS} from "./forest-presets";
 import {generateForestWorld,type ForestWorld} from "./forest-world";
 import {buildForestAssetPlacements,type ForestAssetBatchData} from "./forest-asset-placement";
 import {ForestAssetBatch} from "./ForestAssetBatch";
+import catalogueJson from "../../shared/assets/catalogue.json";
+import assetManifest from "./assets.json";
+import {assertForestConfigValid} from "./forest-config-validation";
 
 type PreparedForest={
   world:ForestWorld;
@@ -15,7 +18,10 @@ type PreparedForest={
   groundFocus:[number,number,number];
   counts:{trees:number;understory:number;grass:number;rocks:number};
 };
+const catalogueIds=new Set(Object.keys(catalogueJson));
+const compositionAssetIds=new Set(assetManifest.assets);
 const prepareForest=(config:ForestConfig):PreparedForest=>{
+  assertForestConfigValid(config,{catalogueIds,compositionAssetIds});
   const world=generateForestWorld(config);
   const assetBatches=buildForestAssetPlacements(world,config);
   const canopyPoints=world.placements.filter(point=>point.layer==="canopy");
