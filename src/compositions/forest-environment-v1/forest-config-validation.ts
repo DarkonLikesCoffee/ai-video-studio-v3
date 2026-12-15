@@ -163,7 +163,11 @@ export const validateForestConfig=(config:unknown,options:ForestConfigValidation
   const treeNeighbours=integerAt(trees.neighbourCells,"placement.trees.neighbourCells",errors,0,100);
   const treeRadius=numberAt(trees.spacingRadiusBase,"placement.trees.spacingRadiusBase",errors,{min:Number.EPSILON});
   const treeDensityFactor=numberAt(trees.spacingDensityFactor,"placement.trees.spacingDensityFactor",errors,{min:0});
-  probabilityAt(trees.densityAcceptance,"placement.trees.densityAcceptance",errors);
+  const densityAcceptance=probabilityAt(trees.densityAcceptance,"placement.trees.densityAcceptance",errors);
+  if(Number.isFinite(treeCount)&&treeCount>0&&Number.isFinite(densityAcceptance)&&densityAcceptance===0)
+    errors.push("placement.trees.densityAcceptance must be greater than zero when trees are requested");
+  if(Number.isFinite(treeCount)&&treeCount>0&&Number.isFinite(densityMax)&&densityMax<=0)
+    errors.push("world.density.max must be greater than zero when trees are requested");
   probabilityAt(trees.youngProbability,"placement.trees.youngProbability",errors);
   validateScaleRange(trees.youngScale,"placement.trees.youngScale",errors);
   validateScaleRange(trees.matureScale,"placement.trees.matureScale",errors);
@@ -190,7 +194,10 @@ export const validateForestConfig=(config:unknown,options:ForestConfigValidation
   numberAt(understory.adjacentDistanceJitter,"placement.understory.adjacentDistanceJitter",errors,{min:0});
   probabilityAt(understory.openMaxDensity,"placement.understory.openMaxDensity",errors);
   probabilityAt(understory.openAcceptance,"placement.understory.openAcceptance",errors);
-  probabilityAt(understory.minimumDensity,"placement.understory.minimumDensity",errors);
+  const minimumUnderstoryDensity=probabilityAt(understory.minimumDensity,"placement.understory.minimumDensity",errors);
+  if(Number.isFinite(groundCount)&&groundCount>0&&Number.isFinite(minimumUnderstoryDensity)&&Number.isFinite(densityMax)
+    &&minimumUnderstoryDensity>densityMax)
+    errors.push("placement.understory.minimumDensity cannot exceed world.density.max");
   probabilityAt(understory.clusteredRejectionProbability,"placement.understory.clusteredRejectionProbability",errors);
   const underCellSize=numberAt(understory.cellSize,"placement.understory.cellSize",errors,{min:Number.EPSILON});
   const underNeighbours=integerAt(understory.neighbourCells,"placement.understory.neighbourCells",errors,0,100);
@@ -203,6 +210,9 @@ export const validateForestConfig=(config:unknown,options:ForestConfigValidation
   if(Number.isFinite(groundCount)&&groundCount>0&&Number.isFinite(treeCount)&&treeCount===0
     &&Number.isFinite(clusteredProbability)&&clusteredProbability>0)
     errors.push("placement.understory requires trees when clusteredProbability is greater than zero");
+  if(Number.isFinite(groundCount)&&groundCount>0&&Number.isFinite(clusteredProbability)&&clusteredProbability===0
+    &&Number.isFinite(understory.openMaxDensity)&&Number.isFinite(densityMin)&&understory.openMaxDensity<densityMin)
+    errors.push("placement.understory.openMaxDensity is below the minimum world density, so open-ground placement cannot succeed");
 
   const assets=objectAt(placement.assets,"placement.assets",errors);
   integerAt(assets.seed,"placement.assets.seed",errors,0,0xffffffff);
