@@ -29,10 +29,10 @@ export const buildVillageAssetPlacements=(world:VillageWorld,config:VillageConfi
     const theta=lot.rotation;
     const forwardX=Math.sin(theta),forwardZ=Math.cos(theta);
     const rightX=Math.cos(theta),rightZ=-Math.sin(theta);
-    const place=(id:string,localX:number,localZ:number,rotation:number,scale=1)=>{
+    const place=(id:string,localX:number,localZ:number,rotation:number,scale=1,yOffset=0)=>{
       add(id,[
         lot.x+rightX*localX+forwardX*localZ,
-        lot.y,
+        lot.y+yOffset,
         lot.z+rightZ*localX+forwardZ*localZ,
       ],rotation,scale);
     };
@@ -42,15 +42,17 @@ export const buildVillageAssetPlacements=(world:VillageWorld,config:VillageConfi
     place(ids.door,-moduleWidth/2,halfExtent,theta);
     place(ids.window,moduleWidth/2,halfExtent,theta);
     // A small subset uses the catalogue-compatible brick module on rear and side walls.
-    const structuralWallId=lotIndex%4===1?ids.brickWall:ids.wall;
+    const useBrickWall=lotIndex%4===1;
+    const structuralWallId=useBrickWall?ids.brickWall:ids.wall;
+    const structuralWallYOffset=useBrickWall?building.brickWallYOffset:0;
     // Rear wall, opposite the street-facing facade.
-    place(structuralWallId,-moduleWidth/2,-halfExtent,theta+Math.PI);
-    place(structuralWallId,moduleWidth/2,-halfExtent,theta+Math.PI);
+    place(structuralWallId,-moduleWidth/2,-halfExtent,theta+Math.PI,1,structuralWallYOffset);
+    place(structuralWallId,moduleWidth/2,-halfExtent,theta+Math.PI,1,structuralWallYOffset);
     // Side walls are perpendicular to the facade and consist of two 2m modules each.
-    place(structuralWallId,halfExtent,-moduleWidth/2,theta+Math.PI/2);
-    place(structuralWallId,halfExtent,moduleWidth/2,theta+Math.PI/2);
-    place(structuralWallId,-halfExtent,-moduleWidth/2,theta-Math.PI/2);
-    place(structuralWallId,-halfExtent,moduleWidth/2,theta-Math.PI/2);
+    place(structuralWallId,halfExtent,-moduleWidth/2,theta+Math.PI/2,1,structuralWallYOffset);
+    place(structuralWallId,halfExtent,moduleWidth/2,theta+Math.PI/2,1,structuralWallYOffset);
+    place(structuralWallId,-halfExtent,-moduleWidth/2,theta-Math.PI/2,1,structuralWallYOffset);
+    place(structuralWallId,-halfExtent,moduleWidth/2,theta-Math.PI/2,1,structuralWallYOffset);
     const roofScale=config.placement.assets.roofScale[0]+random()*(config.placement.assets.roofScale[1]-config.placement.assets.roofScale[0]);
     const roofY=lot.y+building.wallHeight-building.roofBaseOffset*roofScale-building.roofSeatOverlap;
     add(ids.roof,[lot.x,roofY,lot.z],0,roofScale);
