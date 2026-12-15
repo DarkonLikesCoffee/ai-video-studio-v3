@@ -29,10 +29,14 @@ test("Ultimate Stylized Nature import selection is exactly the requested 23 mode
  assert.ok(pack);
  assert.equal(pack.assetCount,23);
  assert.equal(pack.sourceRevision??index.sourceRevision,index.sourceRevision);
+ assert.ok(pack.sourceUrl.includes(index.sourceRevision));
+ assert.equal(pack.sourceDirectory,"Ultimate Stylized Nature - May 2022/glTF");
  assert.equal(pack.license.name,"CC0 1.0 Universal");
  assert.equal(pack.license.url,"https://creativecommons.org/publicdomain/zero/1.0/");
  const assets=selection.assets.filter(item=>item.pack===packId);
  assert.equal(assets.length,23);
+ const generatedPackIds=Object.keys(catalogue).filter(id=>id.startsWith(packId+"/"));
+ assert.ok(generatedPackIds.length===0||generatedPackIds.length===23,"Imported pack must be either pending or complete");
  assert.ok(assets.every(item=>!/^DeadTree/i.test(item.file)));
  assert.equal(assets.filter(item=>/^MapleTree_[1-5]\.gltf$/.test(item.file)).length,5);
  assert.equal(assets.filter(item=>/^BirchTree_[1-5]\.gltf$/.test(item.file)).length,5);
