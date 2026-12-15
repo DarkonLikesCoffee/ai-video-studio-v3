@@ -49,9 +49,9 @@ const Path:React.FC=()=>{
 const Forest:React.FC=()=> <>{assetBatches.map(batch=><ForestAssetBatch key={batch.id} id={batch.id} instances={batch.instances}/>)}</>;
 const VIEWS=[
  {name:"GROUND-LEVEL VIEW",position:[0,13,35] as [number,number,number],target:[0,-5,-22] as [number,number,number],fov:45},
- {name:"WIDE FOREST VIEW",position:[0,48,82] as [number,number,number],target:[0,0,-10] as [number,number,number],fov:58},
- {name:"AERIAL DISTRIBUTION",position:[0,112,4] as [number,number,number],target:[0,0,-12] as [number,number,number],fov:54,top:true},
- {name:"ELEVATED DIAGONAL VIEW",position:[55,58,66] as [number,number,number],target:[0,1,-18] as [number,number,number],fov:55}
+ {name:"WIDE FOREST VIEW",position:[0,36,68] as [number,number,number],target:[0,0,-10] as [number,number,number],fov:46},
+ {name:"AERIAL DISTRIBUTION",position:[0,90,4] as [number,number,number],target:[0,0,-12] as [number,number,number],fov:38,top:true},
+ {name:"ELEVATED DIAGONAL VIEW",position:[50,48,58] as [number,number,number],target:[0,1,-18] as [number,number,number],fov:46}
 ] as const;
 const Camera:React.FC=()=>{
  const {camera}=useThree(),frame=useCurrentFrame(),view=VIEWS[Math.min(frame,VIEWS.length-1)]!;

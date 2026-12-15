@@ -71,7 +71,7 @@ export const generateForestWorld=():ForestWorld=>{
   const underRandom=createSeededRandom(81723);
   const underCells=new Map<string,WorldPlacement[]>();
   let understoryCount=0;
-  for(let attempt=0;attempt<2400&&understoryCount<240;attempt++){
+  for(let attempt=0;attempt<4800&&understoryCount<360;attempt++){
     const host=canopy[Math.floor(underRandom()*canopy.length)];
     if(!host)break;
     const angle=underRandom()*Math.PI*2;
