@@ -28,7 +28,7 @@ export const RemotionRoot = () => (
   <Composition id="NightTrainThree" component={NightTrainThree} durationInFrames={600} fps={30} width={1920} height={1080}/>
   <Composition id="DawnBalloon" component={DawnBalloon} durationInFrames={600} fps={30} width={1920} height={1080}/>
   <Composition id="ProceduralForestValley" component={ProceduralForestValley} durationInFrames={450} fps={30} width={1920} height={1080}/>
-  <Composition id="ForestEnvironmentV1" component={ForestEnvironmentV1} durationInFrames={1} fps={30} width={1920} height={1080}/>
+  <Composition id="ForestEnvironmentV1" component={ForestEnvironmentV1} durationInFrames={4} fps={30} width={1920} height={1080}/>
   <Composition id="MedievalCity" component={MedievalCity} durationInFrames={450} fps={30} width={1920} height={1080}/>
   <Composition id="OrbitalHangar" component={OrbitalHangar} durationInFrames={450} fps={30} width={1920} height={1080}/>
   <Composition id="SceneRecipe" component={SceneRecipeComposition} durationInFrames={450} fps={30} width={1920} height={1080}/>

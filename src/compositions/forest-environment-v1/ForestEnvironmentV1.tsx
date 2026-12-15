@@ -1,5 +1,5 @@
 import React,{useMemo} from "react";
-import {AbsoluteFill} from "remotion";
+import {AbsoluteFill,useCurrentFrame} from "remotion";
 import {ThreeCanvas} from "@remotion/three";
 import {useThree} from "@react-three/fiber";
 import * as THREE from "three";
@@ -66,8 +66,19 @@ const Forest:React.FC=()=>{
   {trees.map((tree,i)=><AssetModel key={i} id={tree.id} position={[tree.x,tree.y,tree.z]} rotation={[0,tree.rotation,0]} scale={tree.scale}/>)}
  </>;
 };
+const CAMERA_VIEWS=[
+ {name:"Original eye-level view",position:[0,4.1,13] as [number,number,number],target:[0,3.1,-22] as [number,number,number],fov:36},
+ {name:"Wide view from a distance",position:[0,19,48] as [number,number,number],target:[0,5,-18] as [number,number,number],fov:58},
+ {name:"Aerial view from above",position:[0,72,5] as [number,number,number],target:[0,0,-12] as [number,number,number],fov:54,topDown:true},
+ {name:"Elevated diagonal view",position:[39,34,37] as [number,number,number],target:[0,2,-18] as [number,number,number],fov:52},
+] as const;
 const Camera:React.FC=()=>{
- const {camera}=useThree();camera.position.set(0,4.1,13);camera.lookAt(0,3.1,-22);camera.updateMatrixWorld();return null;
+ const {camera}=useThree();const frame=useCurrentFrame();const view=CAMERA_VIEWS[Math.min(frame,CAMERA_VIEWS.length-1)]!;
+ camera.position.set(...view.position);camera.up.set(0,1,0);
+ if("topDown" in view && view.topDown) camera.up.set(0,0,-1);
+ camera.lookAt(...view.target);
+ if(camera instanceof THREE.PerspectiveCamera){camera.fov=view.fov;camera.updateProjectionMatrix();}
+ camera.updateMatrixWorld();return null;
 };
 const Scene:React.FC=()=> <ThreeCanvas width={1920} height={1080} camera={{position:[0,4.1,13],fov:36,near:.1,far:150}}>
  <color attach="background" args={["#9db8b4"]}/><fog attach="fog" args={["#9db8b4",48,112]}/>
@@ -78,5 +89,5 @@ const Scene:React.FC=()=> <ThreeCanvas width={1920} height={1080} camera={{posit
 </ThreeCanvas>;
 export const ForestEnvironmentV1:React.FC=()=> <AbsoluteFill style={{background:"#9db8b4"}}>
  <Scene/>
- <div style={{position:"absolute",top:22,left:28,color:"#fff",font:"700 20px Arial",letterSpacing:1.5,textShadow:"0 2px 6px #15251c"}}>FOREST ENVIRONMENT · STATIC COMPOSITION TEST</div>
+ <div style={{position:"absolute",top:22,left:28,color:"#fff",font:"700 20px Arial",letterSpacing:1.5,textShadow:"0 2px 6px #15251c"}}>FOREST ENVIRONMENT · {["ORIGINAL EYE-LEVEL VIEW","WIDE DISTANT VIEW","AERIAL TOP-DOWN VIEW","ELEVATED DIAGONAL VIEW"][Math.min(useCurrentFrame(),3)]}</div>
 </AbsoluteFill>;
