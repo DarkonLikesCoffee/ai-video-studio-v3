@@ -143,6 +143,34 @@ function nodeWorldMatrices(gltf) {
   for (const root of roots) visit(root, new THREE.Matrix4());
   return worlds;
 }
+function inferFacing(gltf, worlds, assetId) {
+  const nodes = gltf.nodes ?? [];
+  const findBone = (kind) => nodes.findIndex((node) => {
+    const name = (node.name ?? "").toLowerCase().replace(/[^a-z0-9]/g, "");
+    return name === kind || name.endsWith(kind) || name.includes(kind);
+  });
+  const headIndex = findBone("head");
+  const tailIndex = findBone("tail");
+  if ((gltf.animations ?? []).length > 0 && headIndex >= 0 && tailIndex >= 0) {
+    const headMatrix = worlds.get(headIndex);
+    const tailMatrix = worlds.get(tailIndex);
+    if (headMatrix && tailMatrix) {
+      const head = new THREE.Vector3().setFromMatrixPosition(headMatrix);
+      const tail = new THREE.Vector3().setFromMatrixPosition(tailMatrix);
+      const direction = head.sub(tail);
+      direction.y = 0;
+      if (direction.lengthSq() > 1e-8) {
+        direction.normalize();
+        const facing = [round(direction.x), round(direction.z)];
+        if (Math.abs(direction.x) > 0.1 || direction.z < 0.9) {
+          console.warn("Facing disagreement with +Z glTF convention for " + assetId + ": skeleton says [" + facing.join(", ") + "].");
+        }
+        return {facing, facingSource: "skeleton"};
+      }
+    }
+  }
+  return {facing: [0, 1], facingSource: "gltf-convention"};
+}
 function updateBounds(bounds, vector) {
   bounds.min.x = Math.min(bounds.min.x, vector.x);
   bounds.min.y = Math.min(bounds.min.y, vector.y);
@@ -267,6 +295,7 @@ for (const pack of index.packs) {
     const parsed = readModel(modelBytes, modelFile);
     const gltf = parsed.json;
     const stats = await geometryStats(gltf, directory, parsed.binary);
+    const facingMetadata = inferFacing(gltf, nodeWorldMatrices(gltf), item.id);
     const files = [];
     const aggregate = createHash("sha256");
     let fileSizeBytes = 0;
@@ -303,6 +332,7 @@ for (const pack of index.packs) {
       triangleCount: stats.triangleCount,
       boundsMeters: stats.boundsMeters,
       sizeMeters: stats.sizeMeters,
+      ...facingMetadata,
       pivotOffsetMeters: [
         round(-((stats.boundsMeters.min[0] + stats.boundsMeters.max[0]) / 2)),
         round(-stats.boundsMeters.min[1]),
