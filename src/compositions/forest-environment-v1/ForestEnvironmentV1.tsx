@@ -10,7 +10,6 @@ const TREE_IDS=[
  "stylized-nature/common-tree-1","stylized-nature/common-tree-2","stylized-nature/common-tree-3",
  "stylized-nature/common-tree-4","stylized-nature/common-tree-5","stylized-nature/pine-1","stylized-nature/pine-2",
 ] as const;
-const BUSH_ID="stylized-nature/bush-common";
 type Tree={id:string;x:number;y:number;z:number;scale:number;rotation:number};
 
 const groundHeight=(x:number,z:number)=>{
