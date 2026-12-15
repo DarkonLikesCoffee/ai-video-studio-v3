@@ -53,7 +53,7 @@ export const generateForestWorld=(config:ForestConfig=DEFAULT_FOREST_CONFIG):For
   for(let attempt=0;attempt<treeSettings.attempts&&canopy.length<treeSettings.count;attempt++){
     const x=bounds.minX+random()*(bounds.maxX-bounds.minX);
     const z=bounds.minZ+random()*(bounds.maxZ-bounds.minZ);
-    if(pathClear(x,z,treeSettings.pathClearance))continue;
+    if(pathClear(x,z,path.treeClearance))continue;
     const localDensity=densityAt(x,z);
     if(random()>localDensity*treeSettings.densityAcceptance)continue;
     const radius=treeSettings.spacingRadiusBase+(1-localDensity)*treeSettings.spacingDensityFactor;
@@ -91,7 +91,7 @@ export const generateForestWorld=(config:ForestConfig=DEFAULT_FOREST_CONFIG):For
       z=bounds.minZ+underRandom()*(bounds.maxZ-bounds.minZ);
       if(densityAt(x,z)>underSettings.openMaxDensity||underRandom()>underSettings.openAcceptance)continue;
     }
-    if(x<bounds.minX||x>bounds.maxX||z<bounds.minZ||z>bounds.maxZ||pathClear(x,z,underSettings.pathClearance))continue;
+    if(x<bounds.minX||x>bounds.maxX||z<bounds.minZ||z>bounds.maxZ||pathClear(x,z,path.understoryClearance))continue;
     if(densityAt(x,z)<underSettings.minimumDensity||(clustered&&underRandom()>underSettings.clusteredRejectionProbability))continue;
     const gx=Math.floor(x/underSettings.cellSize),gz=Math.floor(z/underSettings.cellSize);
     let valid=true;
