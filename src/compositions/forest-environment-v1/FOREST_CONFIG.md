@@ -37,3 +37,15 @@ The defaults reproduce the current autumn forest configuration. A separate prese
 - `SPARSE_WOODLAND_CONFIG`: fewer trees, larger clearings and a grassier floor.
 
 `ForestConfigurationShowcase` renders one frame per preset from the same wide camera angle, making visual comparisons easier. It is registered in Remotion as `ForestConfigurationShowcase`.
+
+## Validation
+
+Every preset is validated before its world is generated. Validation checks numeric ranges, path width and ground-plane fit, target counts and placement attempts, spacing-grid coverage, model scales, vegetation weights, hexadecimal colours, and asset IDs against both the shared catalogue and this composition's `assets.json` manifest.
+
+Run the validation tests with:
+
+```bash
+npm run test:forest
+```
+
+The test suite verifies that all presets are valid and that deliberately broken configurations are rejected with actionable errors. The review workflow runs this test command after the TypeScript check.
