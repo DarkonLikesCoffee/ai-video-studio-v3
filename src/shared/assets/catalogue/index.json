@@ -71,6 +71,33 @@
         "url": "https://creativecommons.org/publicdomain/zero/1.0/",
         "verifiedAt": "2026-12-14"
       }
+    },
+    {
+      "id": "ultimate-stylized-nature-may-2022",
+      "category": [
+        "nature"
+      ],
+      "style": "stylized",
+      "tags": [
+        "nature",
+        "forest",
+        "autumn",
+        "trees",
+        "maple",
+        "birch",
+        "bushes",
+        "flowers",
+        "grass",
+        "foliage"
+      ],
+      "assetCount": 23,
+      "sourceDirectory": "Ultimate Stylized Nature - May 2022/glTF",
+      "sourceUrl": "https://github.com/DarkonLikesCoffee/FreeModels/tree/db3df04d1e4714298a09510b26fb6de6645138a2/Ultimate%20Stylized%20Nature%20-%20May%202022/glTF",
+      "license": {
+        "name": "CC0 1.0 Universal",
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "verifiedAt": "2026-12-15"
+      }
     }
   ]
 }
