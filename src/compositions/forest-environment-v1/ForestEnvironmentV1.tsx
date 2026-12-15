@@ -74,7 +74,8 @@ const Path:React.FC=()=>{
 const Forest:React.FC=()=>{
  const frame=useCurrentFrame();
  const diagnosticFrame=config.presentation.camera.views.findIndex(view=>view.groundFocus);
- const batches=frame===diagnosticFrame?assetBatches.filter(batch=>!batch.id.includes("common-tree-")&&!batch.id.includes("pine-")):assetBatches;
+ const treeModelIds=new Set([...config.placement.assets.deciduousModels,...config.placement.assets.coniferModels]);
+ const batches=frame===diagnosticFrame?assetBatches.filter(batch=>!treeModelIds.has(batch.id)):assetBatches;
  return <>{batches.map(batch=><ForestAssetBatch key={batch.id} id={batch.id} instances={batch.instances}/>)}</>;
 };
 const VIEWS=config.presentation.camera.views;
