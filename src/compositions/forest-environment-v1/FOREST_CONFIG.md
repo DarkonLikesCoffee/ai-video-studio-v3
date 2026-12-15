@@ -49,3 +49,8 @@ npm run test:forest
 ```
 
 The test suite verifies that all presets are valid and that deliberately broken configurations are rejected with actionable errors. The review workflow runs this test command after the TypeScript check.
+
+
+## Shared engine boundary
+
+Terrain height, local density, curved corridor geometry, 2D spatial hashing, generic asset-instance types, and instanced GLTF rendering are shared under `src/shared/world/` and `src/shared/three/environment/`. Forest-specific canopy and understory rules remain in `forest-world.ts`, while species selection and foliage/ground-asset rules remain in `forest-asset-placement.ts`. The desert composition deliberately has a separate config, rock sampler and rock-model selector.
