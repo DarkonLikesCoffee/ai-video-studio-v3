@@ -20,6 +20,7 @@ jobs:
       - run: npm run check
       - run: npm run test:recipes
       - run: npm run test:captions
+      - run: npm run test:assets
       - name: Render one 1080p ThreeSmoke still (swangle)
         run: |
           /usr/bin/time -f "THREESMOKE_STILL_SECONDS=%e" npm run still -- ThreeSmoke 30
