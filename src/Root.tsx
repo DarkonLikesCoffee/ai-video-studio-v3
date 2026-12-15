@@ -16,7 +16,6 @@ import {QuaterniusCharacterShowcase, QUATERNIUS_SHOWCASE_DURATION} from "./compo
 import {BicepsRoutine, BICEPS_ROUTINE_DURATION, BICEPS_ROUTINE_FPS} from "./compositions/biceps-routine";
 import {CaptionTest, CAPTION_TEST_DURATION, CAPTION_TEST_FPS} from "./compositions/caption-test";
 import {TinyTown, TINY_TOWN_DURATION} from "./compositions/tiny-town/TinyTown";
-import {HorseForestAssetTest, HORSE_FOREST_DURATION} from "./compositions/horse-forest-asset-test/HorseForestAssetTest";
 import {AssetOrientationTest, ASSET_ORIENTATION_TEST_DURATION} from "./compositions/asset-orientation-test/AssetOrientationTest";
 
 export const RemotionRoot = () => (
@@ -41,7 +40,6 @@ export const RemotionRoot = () => (
   <Composition id="TinyTownFrontView" component={TinyTown} defaultProps={{cameraAngle:"front"}} durationInFrames={TINY_TOWN_DURATION} fps={30} width={1920} height={1080}/>
   <Composition id="TinyTownSideView" component={TinyTown} defaultProps={{cameraAngle:"side"}} durationInFrames={TINY_TOWN_DURATION} fps={30} width={1920} height={1080}/>
   <Composition id="TinyTownElevatedView" component={TinyTown} defaultProps={{cameraAngle:"elevated"}} durationInFrames={TINY_TOWN_DURATION} fps={30} width={1920} height={1080}/>
-  <Composition id="HorseForestAssetTest" component={HorseForestAssetTest} durationInFrames={HORSE_FOREST_DURATION} fps={30} width={1920} height={1080}/>
   <Composition id="AssetOrientationTest" component={AssetOrientationTest} durationInFrames={ASSET_ORIENTATION_TEST_DURATION} fps={30} width={1920} height={1080}/>
  </>
 );
