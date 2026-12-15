@@ -21,7 +21,13 @@ export const generateVillageWorld=(config:VillageConfig):VillageWorld=>{
     if(x<config.world.bounds.minX+settings.placementRadius||x>config.world.bounds.maxX-settings.placementRadius)continue;
     if(z<config.world.bounds.minZ+settings.placementRadius||z>config.world.bounds.maxZ-settings.placementRadius)continue;
     if(cells.hasWithinDistance(x,z,settings.minimumSpacing,settings.neighbourCells))continue;
-    const lot:VillageLot={x,y:fields.heightAt(x,z),z,radius:settings.placementRadius,side,rotation:side===1?-Math.PI/2:Math.PI/2};
+    const roadCenterAt=(sampleZ:number)=>fields.corridorCenterAt(sampleZ)+fields.corridorEdgeOffsetAt(sampleZ);
+    const streetSlope=roadCenterAt(z+0.5)-roadCenterAt(z-0.5);
+    const normalLength=Math.hypot(1,streetSlope);
+    const facingX=-side/normalLength;
+    const facingZ=side*streetSlope/normalLength;
+    const rotation=Math.atan2(facingX,facingZ);
+    const lot:VillageLot={x,y:fields.heightAt(x,z),z,radius:settings.placementRadius,side,rotation};
     lots.push(lot);
     cells.insert(lot);
   }
