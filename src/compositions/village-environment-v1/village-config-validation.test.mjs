@@ -105,7 +105,10 @@ test("modular building batches use only manifest assets and deterministic valid 
 test("catalogue dimensions drive wall layout and roof seating",()=>{
   assert.equal(building.wallModuleWidth,catalogue["medieval-village/wall-plaster-straight"].sizeMeters[0]);
   assert.equal(building.wallHeight,catalogue["medieval-village/wall-plaster-straight"].sizeMeters[1]);
-  assert.equal(building.roofWidth,catalogue["medieval-village/roof-round-tiles-4x4"].sizeMeters[0]);
+  const roofAsset=catalogue["medieval-village/roof-round-tiles-4x4"];
+  assert.equal(building.roofWidth,roofAsset.sizeMeters[0]);
+  assert.equal(building.roofBaseOffset,roofAsset.boundsMeters.min[1]+roofAsset.pivotOffsetMeters[1]);
+  assert.ok(building.roofSeatOverlap>0&&building.roofSeatOverlap<=0.08,"roof overlap must be small enough to avoid burying the roof");
   assert.equal(VILLAGE_BUILDING_HALF_EXTENT,building.wallModuleWidth);
   const world=generateVillageWorld(VILLAGE_CONFIG);
   const batches=buildVillageAssetPlacements(world,VILLAGE_CONFIG);
@@ -114,7 +117,9 @@ test("catalogue dimensions drive wall layout and roof seating",()=>{
   for(let i=0;i<world.lots.length;i++){
     const lot=world.lots[i];
     const roofInstance=roof.instances[i];
-    assert.ok(Math.abs(roofInstance.position[1]-(lot.y+building.wallHeight-building.roofSeatOverlap))<1e-9);
+    const roofBottom=roofInstance.position[1]+building.roofBaseOffset*roofInstance.scale;
+    assert.ok(Math.abs(roofBottom-(lot.y+building.wallHeight-building.roofSeatOverlap))<1e-9,
+      "transformed roof bottom must sit just below the top of the wall modules");
   }
 });
 
