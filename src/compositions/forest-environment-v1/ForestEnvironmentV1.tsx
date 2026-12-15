@@ -21,15 +21,18 @@ const makeTrees=():Tree[]=>{
  const random=createSeededRandom(45130);
  // Dense overlapping woodland clusters, including trees close to the camera.
  const centers=[
-  [-38,-43,18],[-18,-55,18],[4,-61,17],[27,-51,19],[43,-32,18],
-  [-43,-10,17],[-27,8,16],[28,5,17],[45,13,16],[-40,30,17],[38,31,17],
-  [-12,-34,14],[14,-24,14],
-  [-35,48,17],[35,49,17],[-19,25,15],[20,25,15],
-  [-13,9,13],[14,12,13],[-9,39,14],[10,42,14],
+  // Near-camera framing clusters: deliberately outside the central walking line.
+  [-17,5,10],[17,4,10],[-21,-9,9],[21,-8,9],
+  // Midground groups overlap to read as continuous woodland.
+  [-38,-28,18],[-18,-45,18],[4,-51,17],[27,-41,19],[43,-22,18],
+  [-43,-2,17],[-27,14,16],[28,13,17],[45,21,16],
+  // Far woodland closes the horizon while preserving a visible glade.
+  [-40,37,17],[38,38,17],[-19,28,15],[20,28,15],
+  [-13,0,13],[14,3,13],[-9,47,14],[10,49,14],
  ] as const;
  const result:Tree[]=[];
  centers.forEach(([cx,cz,radius],cluster)=>{
-  const count=cluster<5?15:cluster<13?12:10;
+  const count=cluster<4?18:cluster<13?14:11;
   for(let i=0;i<count;i++){
    const angle=random()*Math.PI*2,distance=Math.sqrt(random())*radius;
    const x=cx+Math.cos(angle)*distance,z=cz+Math.sin(angle)*distance;
@@ -64,9 +67,9 @@ const Forest:React.FC=()=>{
  </>;
 };
 const Camera:React.FC=()=>{
- const {camera}=useThree();camera.position.set(0,4.4,14);camera.lookAt(0,5,-22);camera.updateMatrixWorld();return null;
+ const {camera}=useThree();camera.position.set(0,4.1,13);camera.lookAt(0,3.1,-22);camera.updateMatrixWorld();return null;
 };
-const Scene:React.FC=()=> <ThreeCanvas width={1920} height={1080} camera={{position:[0,4.4,14],fov:39,near:.1,far:150}}>
+const Scene:React.FC=()=> <ThreeCanvas width={1920} height={1080} camera={{position:[0,4.1,13],fov:36,near:.1,far:150}}>
  <color attach="background" args={["#9db8b4"]}/><fog attach="fog" args={["#9db8b4",48,112]}/>
  <hemisphereLight args={["#dce9e4","#263a2c",1.25]}/><ambientLight intensity={.32}/>
  <directionalLight position={[-28,42,18]} intensity={2.15} color="#ffe4bd" castShadow shadow-mapSize-width={2048} shadow-mapSize-height={2048}/>
