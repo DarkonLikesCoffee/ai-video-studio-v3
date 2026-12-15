@@ -192,7 +192,7 @@ export const validateForestConfig=(config:unknown,options:ForestConfigValidation
   const clusteredProbability=probabilityAt(understory.clusteredProbability,"placement.understory.clusteredProbability",errors);
   numberAt(understory.adjacentDistanceRadiusFactor,"placement.understory.adjacentDistanceRadiusFactor",errors,{min:0});
   numberAt(understory.adjacentDistanceJitter,"placement.understory.adjacentDistanceJitter",errors,{min:0});
-  probabilityAt(understory.openMaxDensity,"placement.understory.openMaxDensity",errors);
+  const openMaxDensity=probabilityAt(understory.openMaxDensity,"placement.understory.openMaxDensity",errors);
   probabilityAt(understory.openAcceptance,"placement.understory.openAcceptance",errors);
   const minimumUnderstoryDensity=probabilityAt(understory.minimumDensity,"placement.understory.minimumDensity",errors);
   if(Number.isFinite(groundCount)&&groundCount>0&&Number.isFinite(minimumUnderstoryDensity)&&Number.isFinite(densityMax)
@@ -211,7 +211,7 @@ export const validateForestConfig=(config:unknown,options:ForestConfigValidation
     &&Number.isFinite(clusteredProbability)&&clusteredProbability>0)
     errors.push("placement.understory requires trees when clusteredProbability is greater than zero");
   if(Number.isFinite(groundCount)&&groundCount>0&&Number.isFinite(clusteredProbability)&&clusteredProbability===0
-    &&Number.isFinite(understory.openMaxDensity)&&Number.isFinite(densityMin)&&understory.openMaxDensity<densityMin)
+    &&Number.isFinite(openMaxDensity)&&Number.isFinite(densityMin)&&openMaxDensity<densityMin)
     errors.push("placement.understory.openMaxDensity is below the minimum world density, so open-ground placement cannot succeed");
 
   const assets=objectAt(placement.assets,"placement.assets",errors);
@@ -336,21 +336,21 @@ export const validateForestConfig=(config:unknown,options:ForestConfigValidation
     const steps=Math.min(pathSegments,4096);
     for(let i=0;i<=steps;i++){
       const z=pathStart+(pathEnd-pathStart)*i/steps;
-      const center=centerOffset+centerWaves.reduce((sum,entry)=>{
+      const center=centerOffset+centerWaves.reduce<number>((sum,entry)=>{
         const wave=entry as Dictionary;
         const amplitude=typeof wave.amplitude==="number"?wave.amplitude:0;
         const frequency=typeof wave.frequency==="number"?wave.frequency:0;
         const phase=typeof wave.phase==="number"?wave.phase:0;
         return sum+amplitude*Math.sin(z*frequency+phase);
       },0);
-      const half=halfWidthBase+widthWaves.reduce((sum,entry)=>{
+      const half=halfWidthBase+widthWaves.reduce<number>((sum,entry)=>{
         const wave=entry as Dictionary;
         const amplitude=typeof wave.amplitude==="number"?wave.amplitude:0;
         const frequency=typeof wave.frequency==="number"?wave.frequency:0;
         const phase=typeof wave.phase==="number"?wave.phase:0;
         return sum+amplitude*Math.sin(z*frequency+phase);
       },0);
-      const edge=edgeWaves.reduce((sum,entry)=>{
+      const edge=edgeWaves.reduce<number>((sum,entry)=>{
         const wave=entry as Dictionary;
         const amplitude=typeof wave.amplitude==="number"?wave.amplitude:0;
         const frequency=typeof wave.frequency==="number"?wave.frequency:0;
