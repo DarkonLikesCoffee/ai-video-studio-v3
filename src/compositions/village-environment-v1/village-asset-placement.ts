@@ -21,27 +21,32 @@ export const buildVillageAssetPlacements=(world:VillageWorld,config:VillageConfi
     entries.push({position,rotation,scale});
     batches.set(id,entries);
   };
-  const wall=(lot:VillageLot,dx:number,dz:number,rotation:number,id:string=ids.wall)=>{
-    add(id,[lot.x+dx,lot.y,lot.z+dz],rotation);
-  };
   for(const lot of world.lots){
-    const frontRotation=lot.rotation;
-    const backRotation=frontRotation+Math.PI;
-    // Street-facing facade: one doorway module and one window module.
-    wall(lot,-lot.side*2, -1,frontRotation,ids.door);
-    wall(lot,-lot.side*2, 1,frontRotation,ids.window);
-    // Rear wall and two side walls, each made from two 2m modules.
-    wall(lot,lot.side*2,-1,backRotation);
-    wall(lot,lot.side*2,1,backRotation);
-    wall(lot,-1,-2,Math.PI);
-    wall(lot,1,-2,Math.PI);
-    wall(lot,-1,2,0);
-    wall(lot,1,2,0);
+    const theta=lot.rotation;
+    const forwardX=Math.sin(theta),forwardZ=Math.cos(theta);
+    const rightX=Math.cos(theta),rightZ=-Math.sin(theta);
+    const place=(id:string,localX:number,localZ:number,rotation:number,scale=1)=>{
+      add(id,[
+        lot.x+rightX*localX+forwardX*localZ,
+        lot.y,
+        lot.z+rightZ*localX+forwardZ*localZ,
+      ],rotation,scale);
+    };
+    // Street-facing facade: doorway and window modules share the same local house basis.
+    place(ids.door,-1,2,theta);
+    place(ids.window,1,2,theta);
+    // Rear wall, opposite the street-facing facade.
+    place(ids.wall,-1,-2,theta+Math.PI);
+    place(ids.wall,1,-2,theta+Math.PI);
+    // Side walls are perpendicular to the facade and consist of two 2m modules each.
+    place(ids.wall,2,-1,theta+Math.PI/2);
+    place(ids.wall,2,1,theta+Math.PI/2);
+    place(ids.wall,-2,-1,theta-Math.PI/2);
+    place(ids.wall,-2,1,theta-Math.PI/2);
     const roofScale=config.placement.assets.roofScale[0]+random()*(config.placement.assets.roofScale[1]-config.placement.assets.roofScale[0]);
     add(ids.roof,[lot.x,lot.y+2.75,lot.z],0,roofScale);
     if(random()<config.placement.assets.crateProbability){
-      const offset=lot.side*3.1;
-      add(ids.crate,[lot.x+offset,lot.y,lot.z+2.8],random()*Math.PI*2,0.72+random()*0.22);
+      place(ids.crate,2.8,-3.1,random()*Math.PI*2,0.72+random()*0.22);
     }
   }
   // One wagon on the street; orient it along the local street tangent.
