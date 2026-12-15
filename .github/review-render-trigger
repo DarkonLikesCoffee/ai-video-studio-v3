@@ -1,5 +1,5 @@
-# Gate 1 initial hero review; rerun after the ThreeScene type-check correction.
+# Gate 1 second visual review after fog and framing correction.
 composition=AutumnForestExplainer
 frames=0
-round=1
+round=2
 final=false
