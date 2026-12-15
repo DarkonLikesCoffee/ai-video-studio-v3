@@ -109,9 +109,15 @@ test("modular building batches use only manifest assets and deterministic valid 
 test("brick wall variant is catalogue-compatible and used deterministically on selected cottages",()=>{
   const plaster=catalogue["medieval-village/wall-plaster-straight"];
   const brick=catalogue["medieval-village/wall-uneven-brick-straight"];
-  assert.deepEqual(brick.sizeMeters,plaster.sizeMeters);
-  assert.deepEqual(brick.boundsMeters,plaster.boundsMeters);
-  assert.deepEqual(brick.pivotOffsetMeters,plaster.pivotOffsetMeters);
+  const topOf=asset=>asset.boundsMeters.max[1]+asset.pivotOffsetMeters[1];
+  const bottomOf=asset=>asset.boundsMeters.min[1]+asset.pivotOffsetMeters[1];
+  assert.equal(brick.sizeMeters[0],plaster.sizeMeters[0]);
+  assert.equal(brick.sizeMeters[2],plaster.sizeMeters[2]);
+  assert.ok(Math.abs(brick.sizeMeters[1]-plaster.sizeMeters[1])<=0.003,"the wall metadata height difference must remain within the measured 2.1 mm");
+  assert.deepEqual(brick.boundsMeters.min.filter((_,index)=>index!==1),plaster.boundsMeters.min.filter((_,index)=>index!==1));
+  assert.deepEqual(brick.boundsMeters.max.filter((_,index)=>index!==1),plaster.boundsMeters.max.filter((_,index)=>index!==1));
+  assert.equal(bottomOf(brick),bottomOf(plaster),"both wall modules must share the same transformed ground edge");
+  assert.equal(building.brickWallYOffset,topOf(plaster)-topOf(brick),"brick modules must be raised to align their transformed top edges");
   const world=generateVillageWorld(VILLAGE_CONFIG);
   const batches=buildVillageAssetPlacements(world,VILLAGE_CONFIG);
   const brickBatch=batches.find(batch=>batch.id==="medieval-village/wall-uneven-brick-straight");
@@ -119,6 +125,11 @@ test("brick wall variant is catalogue-compatible and used deterministically on s
   const selectedLots=world.lots.filter((_,index)=>index%4===1);
   assert.equal(brickBatch?.instances.length,selectedLots.length*6);
   assert.equal(plasterBatch?.instances.length,(world.lots.length-selectedLots.length)*6);
+  for(let lotIndex=0;lotIndex<selectedLots.length;lotIndex++){
+    const lot=selectedLots[lotIndex];
+    for(const instance of brickBatch.instances.slice(lotIndex*6,(lotIndex+1)*6))
+      assert.ok(Math.abs(instance.position[1]-(lot.y+building.brickWallYOffset))<1e-8,"brick wall modules must be raised to the plaster wall top");
+  }
   const first=buildVillageAssetPlacements(world,VILLAGE_CONFIG);
   assert.deepEqual(buildVillageAssetPlacements(world,VILLAGE_CONFIG),first);
 });
