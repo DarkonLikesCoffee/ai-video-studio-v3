@@ -1,4 +1,4 @@
-composition=AssetOrientationTest
-frames=0,30,60,90,119
-round=3
+composition=ForestEnvironmentV1
+frames=0
+round=1
 final=false
