@@ -7,7 +7,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: asset-import-\${{ github.ref }}
+  group: asset-import-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
@@ -17,7 +17,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: \${{ github.ref }}
+          ref: ${{ github.ref }}
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -36,7 +36,7 @@ jobs:
           git add src/shared/assets/catalogue/index.json src/shared/assets/catalogue/*.json src/shared/assets/catalogue.json
           if ! git diff --cached --quiet; then
             git commit -m "Regenerate verified asset catalogue metadata"
-            git push origin "HEAD:\${{ github.ref_name }}"
+            git push origin "HEAD:${{ github.ref_name }}"
           else
             echo "Catalogue metadata is already up to date."
           fi
