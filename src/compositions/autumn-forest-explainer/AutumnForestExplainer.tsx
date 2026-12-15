@@ -24,21 +24,21 @@ const treeRows=[
 ] as const;
 
 const understory=[
- {id:"ultimate-stylized-nature-may-2022/bush-large-flowers",position:[-6.2,0,1.8] as [number,number,number],scale:1.05},
- {id:"ultimate-stylized-nature-may-2022/bush-large",position:[6.1,0,0.8] as [number,number,number],scale:0.95},
- {id:"ultimate-stylized-nature-may-2022/bush-flowers",position:[-8.1,0,-3.2] as [number,number,number],scale:0.88},
- {id:"ultimate-stylized-nature-may-2022/bush-small-flowers",position:[8.4,0,-4.2] as [number,number,number],scale:0.9},
- {id:"ultimate-stylized-nature-may-2022/bush",position:[-4.8,0,-6.5] as [number,number,number],scale:0.85},
- {id:"ultimate-stylized-nature-may-2022/bush-small",position:[5.2,0,-8] as [number,number,number],scale:0.9},
- {id:"ultimate-stylized-nature-may-2022/flower-1-clump",position:[-3.5,0,3.8] as [number,number,number],scale:1.15},
- {id:"ultimate-stylized-nature-may-2022/flower-2-clump",position:[3.8,0,3.2] as [number,number,number],scale:1.35},
- {id:"ultimate-stylized-nature-may-2022/flower-3-clump",position:[-7.2,0,-0.5] as [number,number,number],scale:1.1},
- {id:"ultimate-stylized-nature-may-2022/flower-4-clump",position:[7.4,0,-1.7] as [number,number,number],scale:0.95},
- {id:"ultimate-stylized-nature-may-2022/flower-5-clump",position:[-2.6,0,-7.8] as [number,number,number],scale:1.2},
- {id:"ultimate-stylized-nature-may-2022/grass-large",position:[-5.3,0,5.1] as [number,number,number],scale:1.8},
- {id:"ultimate-stylized-nature-may-2022/grass-large",position:[5.6,0,4.7] as [number,number,number],scale:1.7},
- {id:"ultimate-stylized-nature-may-2022/grass-small",position:[-1.8,0,5.4] as [number,number,number],scale:2.1},
- {id:"ultimate-stylized-nature-may-2022/grass-small",position:[2.1,0,5.8] as [number,number,number],scale:1.9}
+ {id:"ultimate-stylized-nature-may-2022/bush-large-flowers",position:[-4.3,0,1.8] as [number,number,number],scale:1.05},
+ {id:"ultimate-stylized-nature-may-2022/bush-large",position:[4.4,0,0.8] as [number,number,number],scale:0.95},
+ {id:"ultimate-stylized-nature-may-2022/bush-flowers",position:[-5.3,0,-3.2] as [number,number,number],scale:0.88},
+ {id:"ultimate-stylized-nature-may-2022/bush-small-flowers",position:[5.3,0,-4.2] as [number,number,number],scale:0.9},
+ {id:"ultimate-stylized-nature-may-2022/bush",position:[-3.7,0,-6.5] as [number,number,number],scale:0.85},
+ {id:"ultimate-stylized-nature-may-2022/bush-small",position:[3.8,0,-8] as [number,number,number],scale:0.9},
+ {id:"ultimate-stylized-nature-may-2022/flower-1-clump",position:[-2.8,0,3.8] as [number,number,number],scale:1.15},
+ {id:"ultimate-stylized-nature-may-2022/flower-2-clump",position:[2.8,0,3.2] as [number,number,number],scale:1.35},
+ {id:"ultimate-stylized-nature-may-2022/flower-3-clump",position:[-4.4,0,-0.5] as [number,number,number],scale:1.1},
+ {id:"ultimate-stylized-nature-may-2022/flower-4-clump",position:[4.4,0,-1.7] as [number,number,number],scale:0.95},
+ {id:"ultimate-stylized-nature-may-2022/flower-5-clump",position:[-2.5,0,-7.8] as [number,number,number],scale:1.2},
+ {id:"ultimate-stylized-nature-may-2022/grass-large",position:[-3.8,0,5.1] as [number,number,number],scale:1.8},
+ {id:"ultimate-stylized-nature-may-2022/grass-large",position:[3.8,0,4.7] as [number,number,number],scale:1.7},
+ {id:"ultimate-stylized-nature-may-2022/grass-small",position:[-2.2,0,5.4] as [number,number,number],scale:2.1},
+ {id:"ultimate-stylized-nature-may-2022/grass-small",position:[2.2,0,5.8] as [number,number,number],scale:1.9}
 ] as const;
 
 const ForestGround:React.FC=()=>(
@@ -75,7 +75,7 @@ const ForestCamera:React.FC<{view:ForestView}> =({view})=>{
 };
 
 const ForestEnvironment:React.FC<{view:ForestView}> =({view})=>(
- <ThreeScene background="#8fa9b4" fog="#8fa9b4" cameraAnimation={false} defaultLighting={false} cameraFov={46}>
+ <ThreeScene background="#8fa9b4" fog="#8fa9b4" fogNear={18} fogFar={78} cameraAnimation={false} defaultLighting={false} cameraFov={46}>
   <hemisphereLight args={["#d7e5ed","#473a2b",1.25]}/>
   <ambientLight intensity={0.28}/>
   <directionalLight position={[-10,13,7]} intensity={2.25} color="#ffd19a"/>
