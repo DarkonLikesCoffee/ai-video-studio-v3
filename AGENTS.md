@@ -53,3 +53,16 @@ Before adding or combining an external production tool (for example Manim, Blend
 34. Do not silently change the library's `defaultPresetId`. Change it only when the user explicitly asks to change the default.
 35. The browser editor is `tools/caption-preset-editor/index.html`. Run `python3 -m http.server 4173` from the repository root and open `http://localhost:4173/tools/caption-preset-editor/`. It supports live preview, edit, create, duplicate, delete, import and JSON export. Browser changes are local until exported JSON is copied back to `src/shared/captions/caption-presets.json` and committed.
 36. Previously rendered videos are immutable. Updating a global preset affects future renders only; never imply that already-rendered MP4s have changed.
+
+
+## Reusable procedural environments
+
+The shared world engine is in `src/shared/world/`:
+- `environment-world.ts` evaluates model-independent terrain height, density, and curved corridor fields from an `EnvironmentWorldFieldConfig`.
+- `spatial-hash-2d.ts` provides neighbour lookup for deterministic placement and spacing checks.
+- `environment-asset-types.ts` defines common model-instance and batch data contracts.
+- `src/shared/three/environment/EnvironmentAssetBatch.tsx` renders repeated GLTF assets with instancing.
+
+Keep environment-specific concerns inside their composition directory. Forest tree/understory sampling belongs in `forest-world.ts`; desert rock sampling belongs in `desert-world.ts`. Model selection, species rules, vegetation palettes, and environment-specific validation also stay local. Do not expand `ForestConfig` or import forest placement code as the API for a different environment.
+
+For a new procedural environment, configure the shared world fields, call `createEnvironmentWorldFields`, and implement a local seeded placement and asset-mapping module using the shared spatial hash and asset batch contract. Validate catalogue IDs against that composition's `assets.json`. Add deterministic tests for bounds, corridor clearance, spacing, seed independence, and asset-manifest membership. Test a second materially different environment before extracting any additional abstraction.
