@@ -72,7 +72,7 @@ test("directional AssetModel instances use heading and orientation regression sc
  assert.match(tinyTownSource,/animated-animals\/fox" position=\{fox\} heading=\{\[1,0,0\]\}/);
  assert.match(orientationTestSource,/negative-z/);
  assert.match(orientationTestSource,/positive-x/);
- assert.match(tinyTownSource,/medieval-village\\/prop-wagon"[^>]*heading=/);
+ assert.ok(tinyTownSource.includes('id="medieval-village/prop-wagon" position={[3.7,0,3.6]} heading={[-0.2474,0,0.9689]}'));
  assert.deepEqual(orientationTestManifest.assets.sort(),["animated-animals/fox","animated-animals/horse"]);
  for(const id of orientationTestManifest.assets) assert.ok(catalogue[id],"Missing orientation test asset: "+id);
 });
