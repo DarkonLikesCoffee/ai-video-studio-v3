@@ -4,7 +4,13 @@ import {SpatialHash2D} from "../../shared/world/spatial-hash-2d.ts";
 import {DEFAULT_FOREST_CONFIG,type ForestConfig} from "./forest-config.ts";
 
 export type WorldPlacement={x:number;y:number;z:number;radius:number;layer:"canopy"|"understory"};
-export type ForestWorld=EnvironmentWorldFields&{placements:WorldPlacement[]};
+export type ForestWorld=EnvironmentWorldFields&{
+  placements:WorldPlacement[];
+  /** Forest-facing aliases retained for the path renderer and existing compositions. */
+  pathCenterAt:(z:number)=>number;
+  pathHalfWidthAt:(z:number)=>number;
+  pathEdgeOffsetAt:(z:number)=>number;
+};
 
 /**
  * Forest-specific sampling on top of shared terrain, density, and corridor fields.
@@ -79,5 +85,5 @@ export const generateForestWorld=(config:ForestConfig=DEFAULT_FOREST_CONFIG):For
     understoryCount++;
     underCells.insert(point);
   }
-  return {...fields,placements};
+  return {...fields,pathCenterAt:fields.corridorCenterAt,pathHalfWidthAt:fields.corridorHalfWidthAt,pathEdgeOffsetAt:fields.corridorEdgeOffsetAt,placements};
 };
