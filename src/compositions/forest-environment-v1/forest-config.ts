@@ -133,6 +133,8 @@ export type ForestConfig = {
         target: [number, number, number];
         fov: number;
         top?: boolean;
+        groundFocus?: boolean;
+        groundViewOffset?: [number, number, number];
       }>;
     };
   };
@@ -315,7 +317,7 @@ export const DEFAULT_FOREST_CONFIG: ForestConfig = {
         { name: "WIDE FOREST VIEW", position: [0, 36, 68], target: [0, 0, -10], fov: 46 },
         { name: "AERIAL DISTRIBUTION", position: [0, 90, 4], target: [0, 0, -12], fov: 38, top: true },
         { name: "ELEVATED DIAGONAL VIEW", position: [46, 43, 54], target: [0, 1, -18], fov: 38 },
-        { name: "GROUND ASSET DISTRIBUTION · TREES HIDDEN", position: [0, 0, 0], target: [0, 0, 0], fov: 44 },
+        { name: "GROUND ASSET DISTRIBUTION · TREES HIDDEN", position: [0, 0, 0], target: [0, 0, 0], fov: 44, groundFocus: true, groundViewOffset: [-6, 14, 9] },
       ],
     },
   },
