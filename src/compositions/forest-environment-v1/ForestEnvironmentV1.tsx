@@ -19,7 +19,7 @@ const groundInspectionScore=(candidate:{x:number;z:number})=>{
   for(const tree of canopyPoints){const dx=tree.x-candidate.x,dz=tree.z-candidate.z;nearestTree=Math.min(nearestTree,Math.hypot(dx,dz));}
   return nearbyGround+Math.min(nearestTree,6)*1.15;
 };
-const groundFocusPoint=groundPoints.reduce((best,point)=>groundInspectionScore(point)>groundInspectionScore(best)?point:best);
+const groundFocusPoint=groundPoints.length>0?groundPoints.reduce((best,point)=>groundInspectionScore(point)>groundInspectionScore(best)?point:best):{x:0,z:0};
 const groundFocus:[number,number,number]=[groundFocusPoint.x,world.heightAt(groundFocusPoint.x,groundFocusPoint.z)+.04,groundFocusPoint.z];
 const counts={
   trees:canopyPoints.length,
@@ -91,7 +91,7 @@ const Camera:React.FC=()=>{
 };
 const Scene:React.FC=()=>{
  const atmosphere=config.presentation.atmosphere,lighting=config.presentation.lighting,camera=config.presentation.camera;
- return <ThreeCanvas width={1920} height={1080} camera={{position:camera.initialPosition,fov:45,near:camera.near,far:camera.far}}>
+ return <ThreeCanvas width={1920} height={1080} camera={{position:camera.initialPosition,fov:camera.initialFov,near:camera.near,far:camera.far}}>
   <color attach="background" args={[atmosphere.background]}/>
   <fog attach="fog" args={[atmosphere.fogColor,atmosphere.fogNear,atmosphere.fogFar]}/>
   <hemisphereLight args={[lighting.hemisphereSky,lighting.hemisphereGround,lighting.hemisphereIntensity]}/>
