@@ -1,13 +1,20 @@
 import type {EnvironmentCorridorConfig,EnvironmentGaussian,EnvironmentWave} from "../../shared/world/environment-world.ts";
 import type {EnvironmentConfig} from "../../shared/world/environment-config.ts";
-import type {ScatterLayerConfig} from "../../shared/world/scatter.ts";
+import type {ScatterDensityAcceptance,ScatterLayerConfig} from "../../shared/world/scatter.ts";
 
 export type ForestWave=EnvironmentWave;
 export type ForestGaussian=EnvironmentGaussian;
 export type ForestPathConfig=EnvironmentCorridorConfig;
 
-type ForestCanopyLayer=ScatterLayerConfig&{
+type ForestCanopyLayer=Omit<ScatterLayerConfig,"minimumSpacing"|"densityAcceptance"|"clusterAround">&{
+  minimumSpacing:{base:number;densityFactor:number};
+  densityAcceptance:Extract<ScatterDensityAcceptance,{mode:"density-scaled"}>;
   youngProbability:number;youngScale:[number,number];matureScale:[number,number];
+};
+type ForestUnderstoryLayer=Omit<ScatterLayerConfig,"minimumSpacing"|"densityAcceptance"|"clusterAround">&{
+  minimumSpacing:number;
+  densityAcceptance:Extract<ScatterDensityAcceptance,{mode:"open-clustered"}>;
+  clusterAround:NonNullable<ScatterLayerConfig["clusterAround"]>;
 };
 type ForestAssets={
   seed:number;deciduousModels:string[];coniferModels:string[];pineChanceBase:number;
@@ -41,7 +48,7 @@ type ForestPresentation={
 
 export type ForestConfig=EnvironmentConfig<{
   canopy:ForestCanopyLayer;
-  understory:ScatterLayerConfig;
+  understory:ForestUnderstoryLayer;
 },ForestAssets,ForestPresentation>;
 
 export const DEFAULT_FOREST_CONFIG: ForestConfig = {
