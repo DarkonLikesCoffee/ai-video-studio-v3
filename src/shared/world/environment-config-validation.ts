@@ -74,7 +74,7 @@ export const validateEnvironmentConfig=(value:unknown):string[]=>{
   waves(terrain.detailWaves,"world.terrain.detailWaves",errors);
 
   const density=object(world.density,"world.density",errors);
-  number(density.base,"world.density.base",errors,0,1);
+  const densityBase=number(density.base,"world.density.base",errors,0,1);
   waves(density.waves,"world.density.waves",errors);
   gaussians(density.clusters,"world.density.clusters",errors);
   gaussians(density.clearings,"world.density.clearings",errors);
@@ -82,6 +82,9 @@ export const validateEnvironmentConfig=(value:unknown):string[]=>{
   const densityMax=probability(density.max,"world.density.max",errors);
   if(Number.isFinite(densityMin)&&Number.isFinite(densityMax)&&densityMin>densityMax)
     errors.push("world.density.min must not exceed max");
+  if(Number.isFinite(densityBase)&&Number.isFinite(densityMin)&&Number.isFinite(densityMax)
+    &&(densityBase<densityMin||densityBase>densityMax))
+    errors.push("world.density.base should be within the configured density clamp");
 
   const corridor=object(world.corridor,"world.corridor",errors);
   const startZ=number(corridor.startZ,"world.corridor.startZ",errors);
@@ -110,15 +113,29 @@ export const validateEnvironmentConfig=(value:unknown):string[]=>{
     if(wave.shape!=="sin"&&wave.shape!=="cos")errors.push(p+".shape must be sin or cos");
   });
   number(corridor.surfaceOffset,"world.corridor.surfaceOffset",errors);
-  if([startZ,endZ,halfWidth,centerOffset].every(Number.isFinite)&&Number.isFinite(segments)&&Array.isArray(centerWaves)&&Array.isArray(widthWaves)){
+  if([startZ,endZ,halfWidth,centerOffset].every(Number.isFinite)&&Number.isFinite(segments)
+    &&Array.isArray(centerWaves)&&Array.isArray(widthWaves)&&Array.isArray(edgeWaves)){
+    const ground=record(config.presentation)&&record(config.presentation.ground)?config.presentation.ground:undefined;
+    const groundWidth=ground&&Array.isArray(ground.size)&&finite(ground.size[0])?ground.size[0]:undefined;
+    const groundDepth=ground&&Array.isArray(ground.size)&&finite(ground.size[1])?ground.size[1]:undefined;
+    if(groundDepth!==undefined&&(startZ< -groundDepth/2||endZ>groundDepth/2))
+      errors.push("world.corridor startZ/endZ must fit inside the presentation ground depth");
     const steps=Math.min(segments,4096);
     for(let i=0;i<=steps;i++){
       const z=startZ+(endZ-startZ)*i/steps;
-      const width=halfWidth+widthWaves.reduce((sum,entry)=>{
+      const sumWaves=(entries:unknown[],shape:"sin"|"cos"="sin")=>entries.reduce((sum,entry)=>{
         if(!record(entry)||![entry.amplitude,entry.frequency,entry.phase].every(finite))return sum;
-        return sum+(entry.amplitude as number)*Math.sin(z*(entry.frequency as number)+(entry.phase as number));
+        const angle=z*(entry.frequency as number)+(entry.phase as number);
+        const value=shape==="sin"?Math.sin(angle):(entry.shape==="cos"?Math.cos(angle):Math.sin(angle));
+        return sum+(entry.amplitude as number)*value;
       },0);
+      const width=halfWidth+sumWaves(widthWaves);
+      const center=centerOffset+sumWaves(centerWaves);
+      const edge= sumWaves(edgeWaves,"cos");
       if(width<=0){errors.push("world.corridor width becomes zero or negative near z="+z.toFixed(2));break;}
+      if(groundWidth!==undefined&&Math.abs(center+edge)+width>groundWidth/2){
+        errors.push("world.corridor extends beyond the presentation ground width near z="+z.toFixed(2));break;
+      }
     }
   }
 
