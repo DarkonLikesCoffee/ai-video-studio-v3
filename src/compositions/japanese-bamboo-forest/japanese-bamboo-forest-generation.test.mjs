@@ -13,7 +13,8 @@ const catalogueIds=new Set(Object.keys(catalogue)),manifestIds=new Set(manifest.
 test("Japanese bamboo forest is rectangular and uses only declared catalogue assets",()=>{
  const config=JAPANESE_BAMBOO_FOREST_CONFIG;
  assert.deepEqual(validateForestConfig(config,{catalogueIds,compositionAssetIds:manifestIds}),[]);
- assert.equal(manifestIds.size,15);
+ assert.equal(manifestIds.size,16);
+ assert.ok(manifestIds.has("stylized-nature/fern-1"));
  assert.deepEqual([config.world.bounds.maxX-config.world.bounds.minX,config.world.bounds.maxZ-config.world.bounds.minZ],[180,140]);
  assert.deepEqual(config.presentation.ground.size,[180,140]);
  assert.deepEqual([config.world.corridor.startZ,config.world.corridor.endZ],[-70,70]);
