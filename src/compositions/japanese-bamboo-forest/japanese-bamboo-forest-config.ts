@@ -91,7 +91,8 @@ config.assets.pineChanceDensityFactor=0;
 config.assets.foliageColors=["#557d49","#638a50","#72965a","#426e43"];
 config.assets.denseDensityThreshold=0.55;
 config.assets.groundAssets=[
- {id:"cube-world/grass-small",denseWeight:0.28,denseScale:[0.78,1.12],openWeight:0.2,openScale:[0.68,1.02]},
+ {id:"cube-world/grass-small",denseWeight:0.25,denseScale:[0.78,1.12],openWeight:0.18,openScale:[0.68,1.02]},
+ {id:"stylized-nature/fern-1",denseWeight:0.1,denseScale:[0.1,0.14],openWeight:0.12,openScale:[0.1,0.15]},
  {id:"cube-world/grass-big",denseWeight:0.2,denseScale:[0.64,0.96],openWeight:0.14,openScale:[0.58,0.88]},
  {id:"cube-world/plant-2",denseWeight:0.13,denseScale:[0.25,0.4],openWeight:0.13,openScale:[0.24,0.38]},
  {id:"cube-world/plant-3",denseWeight:0.12,denseScale:[0.22,0.36],openWeight:0.12,openScale:[0.2,0.34]},
@@ -122,9 +123,9 @@ config.presentation.lighting={
 config.presentation.camera={
  near:0.1,far:220,initialFov:58,initialPosition:[0,4,28],
  views:[
-  {name:"PATH PERSPECTIVE",position:[-2,4.2,34],target:[1,7,-32],fov:58},
-  {name:"INSIDE THE GROVE",position:[18,4.4,8],target:[24,10,-24],fov:66},
-  {name:"ELEVATED WIDE VIEW",position:[58,66,74],target:[0,0,0],fov:55,top:true},
+  {name:"PATH PERSPECTIVE",position:[-2,3.8,34],target:[1,2.4,-32],fov:58},
+  {name:"INSIDE THE GROVE",position:[4.5,4,12],target:[9,6.2,-18],fov:66},
+  {name:"ELEVATED WIDE VIEW",position:[0,86,96],target:[0,0,0],fov:52},
  ],
 };
 
