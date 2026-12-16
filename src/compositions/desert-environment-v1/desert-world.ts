@@ -2,7 +2,7 @@ import {createEnvironmentWorldFields,type EnvironmentWorldFields} from "../../sh
 import {scatterLayer,type ScatterPlacement} from "../../shared/world/scatter.ts";
 import type {DesertConfig} from "./desert-config.ts";
 
-export type DesertPlacement=ScatterPlacement&{layer:"surface"};
+export type DesertPlacement=ScatterPlacement&{layer:"surface" as const};
 export type DesertWorld=EnvironmentWorldFields&{placements:DesertPlacement[]};
 
 /** Samples desert rocks through the shared fixed-spacing scatter layer. */
