@@ -16,8 +16,8 @@ test("default desert configuration passes structural and asset validation",()=>{
 
 test("validation rejects unsafe rock placement and spatial-hash settings",()=>{
   const config=copy();
-  config.placement.rocks.attempts=10;
-  config.placement.rocks.neighbourCells=0;
+  config.scatterLayers.surface.attempts=10;
+  config.scatterLayers.surface.neighbourCells=0;
   const errors=validateDesertConfig(config,options);
   assert.ok(errors.some(error=>error.includes("attempts must be at least")));
   assert.ok(errors.some(error=>error.includes("neighbourCells is too small")));
@@ -68,7 +68,7 @@ test("validation rejects invalid presentation dimensions and camera settings",()
 
 test("assertion reports all detected errors and validation does not mutate valid input",()=>{
   const config=copy();
-  config.placement.rocks.cellSize=0;
+  config.scatterLayers.surface.cellSize=0;
   assert.throws(()=>assertDesertConfigValid(config,options),/Invalid desert configuration/);
   const before=JSON.stringify(DESERT_CONFIG);
   assert.deepEqual(validateDesertConfig(DESERT_CONFIG,options),[]);
