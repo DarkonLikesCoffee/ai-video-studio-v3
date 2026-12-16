@@ -7,14 +7,15 @@ import {generateForestWorld} from "../forest-environment-v1/forest-world";
 import {buildForestAssetPlacements} from "../forest-environment-v1/forest-asset-placement";
 import {EnvironmentAssetBatch} from "../../shared/three/environment/EnvironmentAssetBatch";
 import {SNOWY_PINE_CONFIG} from "./snowy-pine-config";
-import {assertForestConfigValid} from "../forest-environment-v1/forest-config-validation";
+import {validateForestConfig} from "../forest-environment-v1/forest-config-validation";
 import catalogueJson from "../../shared/assets/catalogue.json";
 import assetManifest from "./assets.json";
 
 const catalogueIds=new Set(Object.keys(catalogueJson));
 const manifestIds=new Set(assetManifest.assets);
 const prepare=()=>{
-  assertForestConfigValid(SNOWY_PINE_CONFIG,{catalogueIds,compositionAssetIds:manifestIds});
+  const errors=validateForestConfig(SNOWY_PINE_CONFIG,{catalogueIds,compositionAssetIds:manifestIds});
+  if(errors.length) throw new Error("SnowyPineForest validation: "+errors.join(" | "));
   const world=generateForestWorld(SNOWY_PINE_CONFIG);
   const batches=buildForestAssetPlacements(world,SNOWY_PINE_CONFIG);
   return {world,batches,treeIds:new Set(SNOWY_PINE_CONFIG.assets.coniferModels)};
