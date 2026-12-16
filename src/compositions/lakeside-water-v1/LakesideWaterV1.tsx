@@ -62,55 +62,42 @@ const Ground:React.FC=()=>{
 };
 
 const Vegetation:React.FC=()=>{
- const trunk=new THREE.CylinderGeometry(.13,.22,2.3,7);
- const crown=new THREE.ConeGeometry(1.05,3.8,8);
- const reedGeometry=new THREE.CylinderGeometry(.025,.055,1.15,5);
- const trunkMaterial=new THREE.MeshStandardMaterial({color:"#594632",roughness:1});
- const crownMaterial=new THREE.MeshStandardMaterial({color:"#344c35",roughness:1});
- const reedMaterial=new THREE.MeshStandardMaterial({color:"#7d8050",roughness:.9});
- return <group>
-  {trees.map((p,i)=>{
-   const h=2.8+(.5+.5*Math.sin(p.x*3.1+p.z))*2.2,r=.75+(.5+.5*Math.cos(p.z*2.7))* .35;
-   return <group key={"tree-"+i} position={[p.x,terrainHeight(p.x,p.z),p.z]} scale={[r,h/4,r]}>
-    <mesh geometry={trunk} material={trunkMaterial} position={[0,1.05,0]} castShadow/>
-    <mesh geometry={crown} material={crownMaterial} position={[0,3.1,0]} castShadow/>
-   </group>;
-  })}
-  {reeds.map((p,i)=>{
-   const height=.65+(.5+.5*Math.sin(p.x*9+p.z*7))*.85;
-   return <mesh key={"reed-"+i} geometry={reedGeometry} material={reedMaterial}
-    position={[p.x,terrainHeight(p.x,p.z)+height*.5,p.z]}
-    scale={[1,height,1]} rotation={[0,Math.sin(p.x*4+p.z)*.25,Math.sin(p.z*3)*.18]}/>;
-  })}
- </group>;
-};
-
-const Camera:React.FC=()=>{
- const {camera}=useThree();camera.position.set(48,39,50);camera.lookAt(0,.1,0);
- if(camera instanceof THREE.PerspectiveCamera){camera.fov=39;camera.updateProjectionMatrix();}
- camera.updateMatrixWorld();return null;
-};
-const Scene:React.FC=()=>(
- <>
-  <color attach="background" args={["#aabbb5"]}/>
-  <fog attach="fog" args={["#aabbb5",72,155]}/>
-  <hemisphereLight args={["#e1e9df","#354536",1.35]}/>
-  <ambientLight intensity={.32}/>
-  <directionalLight position={[-30,45,20]} intensity={2.15} color="#ffe5c4" castShadow/>
-  <directionalLight position={[28,22,-32]} intensity={.55} color="#bad4d6"/>
-  <Ground/>
-  <Vegetation/>
-  <WaterSurface body={body} color="#347c84" roughness={.25} metalness={.1} opacity={1} shorelineSegments={1}/>
-  <Camera/>
- </>
-);
-export const LakesideWaterV1:React.FC=()=>{
- const sample=water.sampleAt(0,0,terrainHeight);
- return <AbsoluteFill style={{background:"#aabbb5"}}>
-  <ThreeCanvas width={1920} height={1080} camera={{position:[48,39,50],fov:39,near:.1,far:240}}><Scene/></ThreeCanvas>
-  <div style={{position:"absolute",top:24,left:30,color:"#f3f0e5",font:"700 23px Arial",letterSpacing:2,textShadow:"0 2px 8px #25342d"}}>WATER SYSTEM · WILLOWMERE</div>
-  <div style={{position:"absolute",bottom:24,left:30,color:"#f3f0e5",font:"600 14px Arial",letterSpacing:1,textShadow:"0 2px 8px #25342d"}}>
-   {body.boundary.points.length} SHORELINE SAMPLES · SURFACE {body.surfaceElevation.toFixed(2)}M · WATER DEPTH {sample?.waterDepth.toFixed(1)}M · {trees.length} LAND TREES · {reeds.length} SHORE REEDS
-  </div>
- </AbsoluteFill>;
+ const instances=useMemo(()=>{
+  const trunkGeometry=new THREE.CylinderGeometry(.13,.22,2.3,7);
+  const lowerCrownGeometry=new THREE.ConeGeometry(1.05,3.0,8);
+  const upperCrownGeometry=new THREE.ConeGeometry(.78,2.55,8);
+  const reedGeometry=new THREE.CylinderGeometry(.025,.055,1,5);
+  const trunkMaterial=new THREE.MeshStandardMaterial({color:"#ffffff",roughness:1});
+  const crownMaterial=new THREE.MeshStandardMaterial({color:"#ffffff",roughness:1});
+  const reedMaterial=new THREE.MeshStandardMaterial({color:"#ffffff",roughness:.9});
+  const trunks=new THREE.InstancedMesh(trunkGeometry,trunkMaterial,trees.length);
+  const lowerCrowns=new THREE.InstancedMesh(lowerCrownGeometry,crownMaterial,trees.length);
+  const upperCrowns=new THREE.InstancedMesh(upperCrownGeometry,crownMaterial,trees.length);
+  const reedStems=new THREE.InstancedMesh(reedGeometry,reedMaterial,reeds.length*3);
+  const dummy=new THREE.Object3D();
+  trees.forEach((p,i)=>{
+   const ground=terrainHeight(p.x,p.z),height=3.9+(.5+.5*Math.sin(p.x*3.1+p.z))*2.2;
+   const radius=.78+(.5+.5*Math.cos(p.z*2.7))* .32;
+   dummy.position.set(p.x,ground+height*.24,p.z);dummy.rotation.set(0,Math.sin(p.x+p.z)*.18,0);dummy.scale.set(radius,height/4,radius);dummy.updateMatrix();trunks.setMatrixAt(i,dummy.matrix);
+   dummy.position.set(p.x,ground+height*.68,p.z);dummy.rotation.set(0,Math.sin(p.x*1.7+p.z)*.4,0);dummy.scale.set(radius*1.08,height/4,radius*1.08);dummy.updateMatrix();lowerCrowns.setMatrixAt(i,dummy.matrix);
+   dummy.position.set(p.x,ground+height*1.02,p.z);dummy.rotation.set(0,Math.cos(p.z*1.3)*.35,0);dummy.scale.set(radius*.82,height/4*.88,radius*.82);dummy.updateMatrix();upperCrowns.setMatrixAt(i,dummy.matrix);
+   const shade=.78+.22*(.5+.5*Math.sin(p.x*2+p.z));
+   trunks.setColorAt(i,new THREE.Color("#73573c").multiplyScalar(shade));
+   lowerCrowns.setColorAt(i,new THREE.Color("#38563b").multiplyScalar(shade));
+   upperCrowns.setColorAt(i,new THREE.Color("#496b45").multiplyScalar(shade));
+  });
+  let reedIndex=0;
+  reeds.forEach(p=>{
+   for(let j=0;j<3;j++){
+    const angle=(p.x*17+p.z*11+j*2.094),offset=.1+.09*((Math.sin(angle*3)+1)*.5);
+    const x=p.x+Math.cos(angle)*offset,z=p.z+Math.sin(angle)*offset;
+    const ground=terrainHeight(x,z),height=.75+(.5+.5*Math.sin(p.x*9+p.z*7+j*3))*.9;
+    dummy.position.set(x,ground+height*.5,z);dummy.rotation.set(.08*Math.sin(angle),0,.17*Math.cos(angle));dummy.scale.set(1,height,1);dummy.updateMatrix();reedStems.setMatrixAt(reedIndex,dummy.matrix);
+    reedStems.setColorAt(reedIndex,new THREE.Color(j===0?"#87905a":j===1?"#6f8050":"#a09a62"));reedIndex++;
+   }
+  });
+  trunks.instanceMatrix.needsUpdate=true;lowerCrowns.instanceMatrix.needsUpdate=true;upperCrowns.instanceMatrix.needsUpdate=true;reedStems.instanceMatrix.needsUpdate=true;
+  return{trunks,lowerCrowns,upperCrowns,reedStems};
+ },[]);
+ return <group><primitive object={instances.trunks}/><primitive object={instances.lowerCrowns}/><primitive object={instances.upperCrowns}/><primitive object={instances.reedStems}/></group>;
 };
