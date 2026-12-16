@@ -33,6 +33,7 @@ const distanceToSegment=(p:WaterPoint,a:WaterPoint,b:WaterPoint)=>{
  const dx=b.x-a.x,dz=b.z-a.z,l=dx*dx+dz*dz,t=l===0?0:Math.max(0,Math.min(1,((p.x-a.x)*dx+(p.z-a.z)*dz)/l));
  return Math.hypot(p.x-(a.x+t*dx),p.z-(a.z+t*dz));
 };
+const distanceToBoundary=(p:WaterPoint,pts:WaterPoint[])=>{let d=Infinity;for(let i=0;i<pts.length;i++)d=Math.min(d,distanceToSegment(p,pts[i]!,pts[(i+1)%pts.length]!));return d;};
 const polygonArea=(pts:WaterPoint[])=>pts.reduce((s,p,i)=>{const n=pts[(i+1)%pts.length]!;return s+p.x*n.z-n.x*p.z;},0)/2;
 const polygonErrors=(pts:WaterPoint[],path:string)=>{
  const errors:string[]=[];
