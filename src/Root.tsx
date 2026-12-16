@@ -51,6 +51,6 @@ export const RemotionRoot = () => (
   <Composition id="TinyTownSideView" component={TinyTown} defaultProps={{cameraAngle:"side"}} durationInFrames={TINY_TOWN_DURATION} fps={30} width={1920} height={1080}/>
   <Composition id="TinyTownElevatedView" component={TinyTown} defaultProps={{cameraAngle:"elevated"}} durationInFrames={TINY_TOWN_DURATION} fps={30} width={1920} height={1080}/>
   <Composition id="AssetOrientationTest" component={AssetOrientationTest} durationInFrames={ASSET_ORIENTATION_TEST_DURATION} fps={30} width={1920} height={1080}/>
-  <Composition id="LakesideWaterV1" component={LakesideWaterV1} durationInFrames={1} fps={30} width={1920} height={1080}/>
+  <Composition id="LakesideWaterV1" component={LakesideWaterV1} durationInFrames={4} fps={30} width={1920} height={1080}/>
  </>
 );
