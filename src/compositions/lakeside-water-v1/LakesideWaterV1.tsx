@@ -27,7 +27,7 @@ const fields=createEnvironmentWorldFields(WORLD_CONFIG);
 const ellipse=(id:string,cx:number,cz:number,rx:number,rz:number,kind:WaterBodyDefinition["kind"],surface:number,bed:number,seed:number):WaterBodyDefinition=>{
  const points=Array.from({length:64},(_,i)=>{
   const a=i/64*Math.PI*2;
-  const r=1+.075*Math.sin(3*a+seed)+.035*Math.cos(5*a-seed*.7)+.018*Math.sin(9*a+seed*.4);
+  const r=1+.13*Math.sin(3*a+seed)+.065*Math.cos(5*a-seed*.7)+.035*Math.sin(9*a+seed*.4)+.018*Math.cos(13*a+seed*.2);
   return{x:cx+Math.cos(a)*rx*r,z:cz+Math.sin(a)*rz*r};
  });
  return{id,kind,surfaceElevation:surface,bedElevation:bed,boundary:{kind:"polygon",points},hydrology:{regime:"still",connections:[]}};
@@ -72,7 +72,7 @@ const oceanCoast=(()=>{
 const VARIATIONS=[
  {id:"crystal",label:"01 · CRYSTAL-CLEAR SPRING",kind:"lake" as const,bodies:[ellipse("spring-pool",-8,0,18,14,"lake",1.55,-2.7,.4)],color:"#79cbd0",roughness:.09,metalness:.03,opacity:.64,shore:"#b8c5a0",trees:70,reeds:120,reedBand:3.8,detail:"none" as const},
  {id:"deep",label:"02 · DEEP GLACIAL LAKE",kind:"lake" as const,bodies:[ellipse("deep-lake",-2,0,34,11,"lake",1.55,-7.8,1.3)],color:"#123b62",roughness:.2,metalness:.12,opacity:1,shore:"#a49b79",trees:66,reeds:90,reedBand:2.8,detail:"none" as const},
- {id:"swamp",label:"03 · SHALLOW SWAMP & MARSH",kind:"swamp" as const,bodies:swampBodies,color:"#4c6a58",roughness:.72,metalness:0,opacity:.86,shore:"#75634a",trees:46,reeds:270,reedBand:6.5,detail:"swamp" as const},
+ {id:"swamp",label:"03 · SHALLOW SWAMP & MARSH",kind:"swamp" as const,bodies:swampBodies,color:"#4c6a58",roughness:.72,metalness:0,opacity:.86,shore:"#75634a",trees:76,reeds:430,reedBand:6.5,detail:"swamp" as const},
  {id:"ocean",label:"04 · OPEN COASTAL OCEAN",kind:"ocean" as const,bodies:[oceanCoast],color:"#087fa7",roughness:.2,metalness:.06,opacity:.98,shore:"#d5c49a",trees:38,reeds:45,reedBand:2.2,detail:"waves" as const},
 ] as const;
 const clamp=(v:number,a:number,b:number)=>Math.max(a,Math.min(b,v));
@@ -80,10 +80,12 @@ const smooth=(a:number,b:number,v:number)=>{const t=clamp((v-a)/(b-a),0,1);retur
 const variationAt=(frame:number)=>VARIATIONS[Math.min(Math.max(0,frame),VARIATIONS.length-1)]!;
 const worldFor=(variation:typeof VARIATIONS[number])=>{
  const water=createWaterWorldFields({bodies:[...variation.bodies],shorelineBand:variation.reedBand});
- const swampBase=(x:number,z:number)=>.14*Math.sin(x*.12+z*.035)+.11*Math.cos(z*.16-x*.055)+.06*Math.sin((x+z)*.27);
+ const swampBase=(x:number,z:number)=>.14*Math.sin(x*.12+z*.035)+.11*Math.cos(z*.16-x*.055)+.06*Math.sin((x+z)*.27)+.22*Math.pow(Math.max(0,Math.sin(x*.19+z*.08)*Math.cos(z*.17-x*.11)),2)+.18*Math.exp(-((x+18)**2/115+(z-12)**2/75))+.16*Math.exp(-((x-17)**2/90+(z+11)**2/65));
  const terrainHeight=createWaterTerrainHeightAt(water,variation.id==="swamp"?swampBase:(x,z)=>fields.heightAt(x,z),variation.id==="swamp"?3.4:4.5);
- const trees=scatterLayer(fields,{count:variation.trees,attempts:20000,seed:7712,cellSize:2.5,neighbourCells:3,minimumSpacing:3.3,densityAcceptance:{mode:"fixed",probability:.94},corridorClearance:0,heightOffset:0,placementRadius:1.1,excludeAt:(x,z)=>variation.id==="swamp"?water.signedShoreDistanceAt(x,z)<-7:water.signedShoreDistanceAt(x,z)>-5.2});
- const reeds=scatterLayer(fields,{count:variation.reeds,attempts:36000,seed:1942,cellSize:.65,neighbourCells:2,minimumSpacing:.72,densityAcceptance:{mode:"fixed",probability:1},corridorClearance:0,heightOffset:0,placementRadius:.18,excludeAt:(x,z)=>{const d=water.signedShoreDistanceAt(x,z);return !(d<-.25&&d>-variation.reedBand);}});
+ const treeCandidates=scatterLayer(fields,{count:variation.trees,attempts:24000,seed:7712,cellSize:2.5,neighbourCells:3,minimumSpacing:3.3,densityAcceptance:{mode:"fixed",probability:.94},corridorClearance:0,heightOffset:0,placementRadius:1.1,excludeAt:(x,z)=>variation.id==="swamp"?water.signedShoreDistanceAt(x,z)<-7:water.signedShoreDistanceAt(x,z)>-5.2});
+ const trees=variation.id==="swamp"?treeCandidates.filter(p=>Math.sin(p.x*.115+p.z*.035)*Math.cos(p.z*.13-p.x*.055)+.32*Math.sin(p.x*.23-p.z*.16)>-.22):treeCandidates;
+ const reedCandidates=scatterLayer(fields,{count:variation.reeds,attempts:52000,seed:1942,cellSize:.65,neighbourCells:2,minimumSpacing:.62,densityAcceptance:{mode:"fixed",probability:1},corridorClearance:0,heightOffset:0,placementRadius:.18,excludeAt:(x,z)=>{const d=water.signedShoreDistanceAt(x,z);return !(d<-.25&&d>-variation.reedBand);}});
+ const reeds=variation.id==="swamp"?reedCandidates.filter(p=>Math.sin(p.x*.31+p.z*.12)*Math.cos(p.z*.27-p.x*.09)>.04):reedCandidates;
  const treeRandom=createSeededRandom(44217),treeGroups=new Map<string,EnvironmentAssetInstance[]>();
  const treeIds=["stylized-nature/common-tree-2","stylized-nature/common-tree-4"];
  for(const point of trees){
@@ -101,8 +103,8 @@ const Ground:React.FC<{index:number;shoreColor:string;isSwamp:boolean}>=({index,
  const geometry=useMemo(()=>{
   const g=new THREE.PlaneGeometry(isSwamp?220:96,isSwamp?200:84,isSwamp?260:220,isSwamp?240:192);g.rotateX(-Math.PI/2);
   const p=g.attributes.position as THREE.BufferAttribute,colors:number[]=[];
-  const low=new THREE.Color(isSwamp?"#4c5030":"#40563f"),high=new THREE.Color(isSwamp?"#6a7039":"#697c53");
-  const moss=new THREE.Color(isSwamp?"#69733c":"#82836a"),soil=new THREE.Color(isSwamp?"#594631":"#685441"),silt=new THREE.Color(isSwamp?"#81704c":shoreColor),clay=new THREE.Color("#8a7957");
+  const low=new THREE.Color(isSwamp?"#424a35":"#40563f"),high=new THREE.Color(isSwamp?"#65704b":"#697c53");
+  const moss=new THREE.Color(isSwamp?"#68734b":"#82836a"),soil=new THREE.Color(isSwamp?"#554536":"#685441"),silt=new THREE.Color(isSwamp?"#79694e":shoreColor),clay=new THREE.Color("#8a7957"),peat=new THREE.Color("#343f32");
   for(let i=0;i<p.count;i++){
    const x=p.getX(i),z=p.getZ(i),h=terrainHeight(x,z);p.setY(i,h);
    const d=water.signedShoreDistanceAt(x,z),density=fields.densityAt(x,z);
@@ -111,10 +113,12 @@ const Ground:React.FC<{index:number;shoreColor:string;isSwamp:boolean}>=({index,
    const c=low.clone().lerp(high,smooth(.2,.8,density));
    c.lerp(moss,smooth(.25,.95,variation)*.2);
    if(isSwamp){
-    c.lerp(soil,smooth(-7,-.15,d)*(.38+.22*mottling));
+    c.lerp(soil,smooth(-7,-.15,d)*(.46+.2*mottling));
+    c.lerp(peat,smooth(.58,.94,mottling)*.24*(1-smooth(-.8,2.4,d)));
     c.lerp(silt,smooth(-.5,2.1,d)*.34);
     if(water.isWaterAt(x,z))c.lerp(clay,.22+.24*mottling);
-    c.lerp(new THREE.Color("#3e4930"),Math.max(0,Math.sin(x*.19+z*.12)*Math.cos(z*.17-x*.09))*.13);
+    c.lerp(new THREE.Color("#3e4930"),Math.max(0,Math.sin(x*.19+z*.12)*Math.cos(z*.17-x*.09))*.18);
+    c.lerp(new THREE.Color("#8a7955"),Math.max(0,Math.sin(x*.075-z*.11)*Math.cos(z*.09+x*.06))*.1);
    }else{c.lerp(soil,smooth(-3,-.2,d)*.4);c.lerp(silt,smooth(-.3,2.4,d)*.42);}
    colors.push(c.r,c.g,c.b);
   }
