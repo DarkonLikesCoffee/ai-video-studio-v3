@@ -43,9 +43,9 @@ test("validation rejects impossible placement targets and unsafe spatial-hash se
   config.scatterLayers.understory.attempts=10;
   config.scatterLayers.understory.neighbourCells=0;
   const errors=validateForestConfig(config,options);
-  assert.ok(errors.some(error=>error.includes("trees.attempts must be at least")));
+  assert.ok(errors.some(error=>error.includes("canopy.attempts must be at least")));
   assert.ok(errors.some(error=>error.includes("canopy.count exceeds the approximate spacing capacity")));
-  assert.ok(errors.some(error=>error.includes("trees.neighbourCells is too small")));
+  assert.ok(errors.some(error=>error.includes("canopy.neighbourCells is too small")));
   assert.ok(errors.some(error=>error.includes("understory.attempts must be at least")));
   assert.ok(errors.some(error=>error.includes("understory.neighbourCells is too small")));
 });
