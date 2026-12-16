@@ -116,8 +116,12 @@ export const validateForestConfig=(value:unknown,options:ForestConfigValidationO
   const minRadius=finite(spacing.base)&&finite(spacing.densityFactor)&&Number.isFinite(densityMax)
     ?spacing.base+(1-densityMax)*spacing.densityFactor:Number.NaN;
   const bounds=record(value.world)&&record(value.world.bounds)?value.world.bounds:{};
-  if([bounds.minX,bounds.maxX,bounds.minZ,bounds.maxZ,minRadius,count].every(finite)&&minRadius>0){
-    const area=(bounds.maxX-bounds.minX)*(bounds.maxZ-bounds.minZ);
+  const minX=finite(bounds.minX)?bounds.minX:Number.NaN;
+  const maxX=finite(bounds.maxX)?bounds.maxX:Number.NaN;
+  const minZ=finite(bounds.minZ)?bounds.minZ:Number.NaN;
+  const maxZ=finite(bounds.maxZ)?bounds.maxZ:Number.NaN;
+  if([minX,maxX,minZ,maxZ,minRadius,count].every(Number.isFinite)&&minRadius>0){
+    const area=(maxX-minX)*(maxZ-minZ);
     const capacity=area*0.9069/(Math.PI*(minRadius/2)**2);
     if(count>capacity)errors.push("scatterLayers.canopy.count exceeds the approximate spacing capacity of the world bounds");
   }
@@ -127,7 +131,7 @@ export const validateForestConfig=(value:unknown,options:ForestConfigValidationO
   tuple(ground.size,"presentation.ground.size",errors,2,Number.EPSILON);
   tuple(ground.segments,"presentation.ground.segments",errors,2,1);
   if(Array.isArray(ground.segments)){
-    if(ground.segments.length===2&&ground.segments.every(finite)&&ground.segments[0]*ground.segments[1]>1000000)
+    if(ground.segments.length===2&&ground.segments.every(finite)&&ground.segments[0]!*ground.segments[1]!>1000000)
       errors.push("presentation.ground.segments may create more than one million cells");
     ground.segments.forEach((entry,index)=>{if(finite(entry)&&!Number.isInteger(entry))errors.push("presentation.ground.segments["+index+"] must be an integer");});
   }
@@ -136,7 +140,7 @@ export const validateForestConfig=(value:unknown,options:ForestConfigValidationO
   for(const key of ["woodlandBlendRange","deepBlendRange"]){
     const values=ground[key];
     range(values,"presentation.ground."+key,errors,0);
-    if(Array.isArray(values)&&values.length===2&&values.every(finite)&&values[1]>1)
+    if(Array.isArray(values)&&values.length===2&&values.every(finite)&&values[1]!>1)
       errors.push("presentation.ground."+key+" values must be between 0 and 1");
   }
   number(ground.deepBlendStrength,"presentation.ground.deepBlendStrength",errors,0,1);
