@@ -1,62 +1,48 @@
-import type {
-  EnvironmentCorridorConfig,
-  EnvironmentGaussian,
-  EnvironmentWave,
-  EnvironmentWorldFieldConfig,
-} from "../../shared/world/environment-world";
+import type {EnvironmentCorridorConfig,EnvironmentGaussian,EnvironmentWave} from "../../shared/world/environment-world.ts";
+import type {EnvironmentConfig} from "../../shared/world/environment-config.ts";
+import type {ScatterLayerConfig} from "../../shared/world/scatter.ts";
 
 export type ForestWave=EnvironmentWave;
 export type ForestGaussian=EnvironmentGaussian;
-export type ForestPathConfig=EnvironmentCorridorConfig&{
-  treeClearance:number;
-  understoryClearance:number;
+export type ForestPathConfig=EnvironmentCorridorConfig;
+
+type ForestCanopyLayer=ScatterLayerConfig&{
+  youngProbability:number;youngScale:[number,number];matureScale:[number,number];
+};
+type ForestAssets={
+  seed:number;deciduousModels:string[];coniferModels:string[];pineChanceBase:number;
+  pineChanceDensityFactor:number;foliageColors:string[];denseDensityThreshold:number;
+  groundAssets:Array<{
+    id:string;denseWeight:number;denseScale:[number,number];openWeight:number;openScale:[number,number];
+  }>;
+};
+type ForestPresentation={
+  ground:{
+    size:[number,number];segments:[number,number];clearingColor:string;woodlandColor:string;
+    deepWoodlandColor:string;soilColor:string;woodlandBlendRange:[number,number];
+    deepBlendRange:[number,number];deepBlendStrength:number;soilWaves:ForestWave[];
+    soilVariationScale:number;soilVariationOffset:number;soilVariationMax:number;
+  };
+  path:{color:string};
+  atmosphere:{background:string;fogColor:string;fogNear:number;fogFar:number};
+  lighting:{
+    hemisphereSky:string;hemisphereGround:string;hemisphereIntensity:number;ambientIntensity:number;
+    keyPosition:[number,number,number];keyIntensity:number;keyColor:string;
+    fillPosition:[number,number,number];fillIntensity:number;fillColor:string;
+  };
+  camera:{
+    near:number;far:number;initialFov:number;initialPosition:[number,number,number];
+    views:Array<{
+      name:string;position:[number,number,number];target:[number,number,number];fov:number;
+      top?:boolean;groundFocus?:boolean;groundViewOffset?:[number,number,number];
+    }>;
+  };
 };
 
-export type ForestConfig={
-  world:Omit<EnvironmentWorldFieldConfig,"corridor">&{path:ForestPathConfig};
-  placement:{
-    trees:{
-      count:number;attempts:number;seed:number;cellSize:number;neighbourCells:number;
-      spacingRadiusBase:number;spacingDensityFactor:number;densityAcceptance:number;
-      youngProbability:number;youngScale:[number,number];matureScale:[number,number];
-    };
-    understory:{
-      count:number;attempts:number;seed:number;clusteredProbability:number;
-      adjacentDistanceRadiusFactor:number;adjacentDistanceJitter:number;openMaxDensity:number;
-      openAcceptance:number;minimumDensity:number;clusteredRejectionProbability:number;
-      cellSize:number;neighbourCells:number;minimumSpacing:number;heightOffset:number;placementRadius:number;
-    };
-    assets:{
-      seed:number;deciduousModels:string[];coniferModels:string[];pineChanceBase:number;
-      pineChanceDensityFactor:number;foliageColors:string[];denseDensityThreshold:number;
-      groundAssets:Array<{
-        id:string;denseWeight:number;denseScale:[number,number];openWeight:number;openScale:[number,number];
-      }>;
-    };
-  };
-  presentation:{
-    ground:{
-      size:[number,number];segments:[number,number];clearingColor:string;woodlandColor:string;
-      deepWoodlandColor:string;soilColor:string;woodlandBlendRange:[number,number];
-      deepBlendRange:[number,number];deepBlendStrength:number;soilWaves:ForestWave[];
-      soilVariationScale:number;soilVariationOffset:number;soilVariationMax:number;
-    };
-    path:{color:string};
-    atmosphere:{background:string;fogColor:string;fogNear:number;fogFar:number};
-    lighting:{
-      hemisphereSky:string;hemisphereGround:string;hemisphereIntensity:number;ambientIntensity:number;
-      keyPosition:[number,number,number];keyIntensity:number;keyColor:string;
-      fillPosition:[number,number,number];fillIntensity:number;fillColor:string;
-    };
-    camera:{
-      near:number;far:number;initialFov:number;initialPosition:[number,number,number];
-      views:Array<{
-        name:string;position:[number,number,number];target:[number,number,number];fov:number;
-        top?:boolean;groundFocus?:boolean;groundViewOffset?:[number,number,number];
-      }>;
-    };
-  };
-};
+export type ForestConfig=EnvironmentConfig<{
+  canopy:ForestCanopyLayer;
+  understory:ScatterLayerConfig;
+},ForestAssets,ForestPresentation>;
 
 export const DEFAULT_FOREST_CONFIG: ForestConfig = {
   world: {
@@ -102,7 +88,7 @@ export const DEFAULT_FOREST_CONFIG: ForestConfig = {
       min: 0.06,
       max: 0.98,
     },
-    path: {
+    corridor: {
       startZ: -78,
       endZ: 78,
       segments: 280,
@@ -120,21 +106,19 @@ export const DEFAULT_FOREST_CONFIG: ForestConfig = {
         { amplitude: 0.22, frequency: 0.31, phase: 0, shape: "sin" },
         { amplitude: 0.14, frequency: 0.17, phase: 0, shape: "cos" },
       ],
-      treeClearance: 1.8,
-      understoryClearance: 1.25,
       surfaceOffset: 0.075,
     },
   },
-  placement: {
-    trees: {
+  scatterLayers: {
+    canopy: {
       count: 700,
       attempts: 82000,
       seed: 45130,
       cellSize: 2.5,
       neighbourCells: 2,
-      spacingRadiusBase: 3.15,
-      spacingDensityFactor: 1.15,
-      densityAcceptance: 0.98,
+      minimumSpacing: {base:3.15, densityFactor:1.15},
+      densityAcceptance: {mode:"density-scaled", multiplier:0.98},
+      corridorClearance:1.8, heightOffset:0,
       youngProbability: 0.09,
       youngScale: [0.48, 0.68],
       matureScale: [0.78, 1.12],
@@ -143,20 +127,16 @@ export const DEFAULT_FOREST_CONFIG: ForestConfig = {
       count: 6000,
       attempts: 180000,
       seed: 81723,
-      clusteredProbability: 0.72,
-      adjacentDistanceRadiusFactor: 0.45,
-      adjacentDistanceJitter: 3.3,
-      openMaxDensity: 0.6,
-      openAcceptance: 0.78,
-      minimumDensity: 0.18,
-      clusteredRejectionProbability: 0.92,
+      densityAcceptance: {mode:"open-clustered", openMaxDensity:0.6, openProbability:0.78, minimumDensity:0.18, clusteredAcceptance:0.92},
+      clusterAround: {layer:"canopy", probability:0.72, distance:{radiusFactor:0.45, jitter:3.3}},
       cellSize: 1.8,
-      neighbourCells: 1,
+      neighbourCells:1, corridorClearance:1.25,
       minimumSpacing: 0.88,
       heightOffset: 0.025,
       placementRadius: 0.35,
-    },
-    assets: {
+    }
+  },
+  assets: {
       seed: 60391,
       deciduousModels: [
         "stylized-nature/common-tree-1",
@@ -189,7 +169,6 @@ export const DEFAULT_FOREST_CONFIG: ForestConfig = {
         { id: "stylized-nature/plant-1", denseWeight: 0.03, denseScale: [0.58, 0.88], openWeight: 0.03, openScale: [0.58, 0.86] },
       ],
     },
-  },
   presentation: {
     ground: {
       size: [160, 160],
