@@ -54,3 +54,8 @@ The sampler's random draws and rejection-check order are part of the determinism
 Forest canopy, understory and desert rocks use `scatterLayer`. Their model choices, species/asset selection and palette rules remain environment-specific. The village's lots are not generic scatter: positions are constructed relative to the curved street normal, alternate between its two sides, derive facade orientation from the street tangent and then flatten terrain around each building footprint. Its dedicated lot algorithm and validator therefore remain local.
 
 Run `npm run test:forest` for the shared primitives and all three environment suites. The review workflow runs that suite together with `npm run check` and the asset validation suite.
+
+- `water-world.ts`: declarative water body boundaries, surface/bed elevation, hydrology metadata, shoreline/depth queries and irregular still-water geometry.
+- `../three/environment/WaterSurface.tsx`: shared still-water mesh renderer with caller-configurable material properties.
+
+Water is an independent world field layered alongside terrain. Call `createWaterWorldFields(config)` and pass the terrain `heightAt` function to `sampleAt`/ `depthAt`. Query `isWaterAt`, `isShorelineAt`, `signedShoreDistanceAt` and `isSubmergedAt` to adapt terrain and vegetation. See [water-world.md](./water-world.md) and the `LakesideWaterV1` demonstration.

@@ -21,6 +21,7 @@ import {BicepsRoutine, BICEPS_ROUTINE_DURATION, BICEPS_ROUTINE_FPS} from "./comp
 import {CaptionTest, CAPTION_TEST_DURATION, CAPTION_TEST_FPS} from "./compositions/caption-test";
 import {TinyTown, TINY_TOWN_DURATION} from "./compositions/tiny-town/TinyTown";
 import {AssetOrientationTest, ASSET_ORIENTATION_TEST_DURATION} from "./compositions/asset-orientation-test/AssetOrientationTest";
+import {LakesideWaterV1} from "./compositions/lakeside-water-v1/LakesideWaterV1";
 
 export const RemotionRoot = () => (
  <>
@@ -50,5 +51,6 @@ export const RemotionRoot = () => (
   <Composition id="TinyTownSideView" component={TinyTown} defaultProps={{cameraAngle:"side"}} durationInFrames={TINY_TOWN_DURATION} fps={30} width={1920} height={1080}/>
   <Composition id="TinyTownElevatedView" component={TinyTown} defaultProps={{cameraAngle:"elevated"}} durationInFrames={TINY_TOWN_DURATION} fps={30} width={1920} height={1080}/>
   <Composition id="AssetOrientationTest" component={AssetOrientationTest} durationInFrames={ASSET_ORIENTATION_TEST_DURATION} fps={30} width={1920} height={1080}/>
+  <Composition id="LakesideWaterV1" component={LakesideWaterV1} durationInFrames={1} fps={30} width={1920} height={1080}/>
  </>
 );
