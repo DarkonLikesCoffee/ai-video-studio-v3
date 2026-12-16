@@ -5,7 +5,7 @@ import {useThree} from "@react-three/fiber";
 import * as THREE from "three";
 import {SWAMP_CONFIG} from "./swamp-config.ts";
 import {generateSwampWorld,type SwampWorld} from "./swamp-world.ts";
-import {buildSwampAssetPlacements,type SwampAssetBatches,type ReedInstance,type LogInstance,type KneeInstance} from "./swamp-asset-placement.ts";
+import {buildSwampAssetPlacements,type SwampAssetBatches,type ReedInstance,type LogInstance,type KneeInstance,type TwistedTreeInstance} from "./swamp-asset-placement.ts";
 import {EnvironmentAssetBatch} from "../../shared/three/environment/EnvironmentAssetBatch.tsx";
 import catalogueJson from "../../shared/assets/catalogue.json";
 import assetManifest from "./assets.json";
@@ -46,7 +46,7 @@ const Water:React.FC<{world:SwampWorld}>=({world})=>{
   for(let i=0;i<p.count;i++){const x=p.getX(i),z=p.getY(i),wx=b.x+x*c-z*s,wz=b.z+x*s+z*c;p.setXYZ(i,wx,world.heightAt(wx,wz)+.12,wz);}
   g.computeVertexNormals();return g;
  }),[world]);
- return <group>{surfaces.map((g,i)=><mesh key={i} geometry={g}><meshStandardMaterial color={i%3===0?"#496e67":"#3f665e"} roughness={.36} metalness={0.02} transparent opacity={0.88} side={THREE.DoubleSide}/></mesh>)}</group>;
+ return <group>{surfaces.map((g,i)=><mesh key={i} geometry={g}><meshStandardMaterial color={i%3===0?"#496e67":"#3f665e"} roughness={0.78} metalness={0} transparent opacity={0.94} side={THREE.DoubleSide}/></mesh>)}</group>;
 };
 const MudEdges:React.FC<{world:SwampWorld}>=({world})=>{
  const meshes=useMemo(()=>BASINS.map(b=>{
@@ -74,7 +74,7 @@ const Channel:React.FC<{world:SwampWorld}>=({world})=>{
   }
   const g=new THREE.BufferGeometry();g.setAttribute("position",new THREE.Float32BufferAttribute(v,3));g.setIndex(idx);g.computeVertexNormals();return g;
  },[world]);
- return <mesh geometry={geo}><meshStandardMaterial color="#45685d" roughness={.38} side={THREE.DoubleSide}/></mesh>;
+ return <mesh geometry={geo}><meshStandardMaterial color="#40675e" roughness={.74} side={THREE.DoubleSide}/></mesh>;
 };
 
 const Reeds:React.FC<{items:ReedInstance[]}>=({items})=>{
@@ -113,21 +113,51 @@ const CypressKnees:React.FC<{items:KneeInstance[]}>=({items})=>{
  },[items]);
  return <primitive object={mesh}/>;
 };
-const TwistedTrees:React.FC<{placements:SwampWorld["placements"]}>=({placements})=>{
+const TwistedTrees:React.FC<{items:TwistedTreeInstance[]}>=({items})=>{
  const group=useMemo(()=>{
-  const g=new THREE.Group(),bark=new THREE.MeshStandardMaterial({color:"#574334",roughness:1}),rootMat=new THREE.MeshStandardMaterial({color:"#4b382c",roughness:1});
-  const leafGeo=new THREE.IcosahedronGeometry(1,1),leafMats=["#394f38","#4a6040","#61744a","#536746"].map(color=>new THREE.MeshStandardMaterial({color,roughness:1}));
-  const leaves=leafMats.map(mat=>new THREE.InstancedMesh(leafGeo,mat,placements.length*4)),o=new THREE.Object3D();
-  placements.forEach((p,i)=>{
-   const h=5.8+(i%6)*.72,lean=Math.sin(i*12.73)*.55;
-   const path=new THREE.CatmullRomCurve3([new THREE.Vector3(0,0,0),new THREE.Vector3(lean*.22,h*.32,0),new THREE.Vector3(lean*.65,h*.7,.18),new THREE.Vector3(lean,h,.28)]);
-   const trunk=new THREE.Mesh(new THREE.TubeGeometry(path,14,.18+(i%3)*.035,6,false),bark);trunk.position.set(p.x,p.y-.1,p.z);trunk.castShadow=true;g.add(trunk);
-   for(let arm=0;arm<3;arm++){const a=arm*Math.PI*2/3+i*.8,curve=new THREE.CatmullRomCurve3([new THREE.Vector3(0,.15,0),new THREE.Vector3(Math.cos(a)*.35,.25,Math.sin(a)*.35),new THREE.Vector3(Math.cos(a),.04,Math.sin(a))]);
-    const root=new THREE.Mesh(new THREE.TubeGeometry(curve,6,.065,5,false),rootMat);root.position.set(p.x,p.y-.05,p.z);g.add(root);}
-   for(let j=0;j<4;j++){const a=j*Math.PI*.5+i*1.17;o.position.set(p.x+lean+Math.cos(a)*.78,p.y+h+(j%2)*.55,p.z+.25+Math.sin(a)*.76);o.rotation.set(a*.17,a,a*.09);o.scale.set(1.05+(j%2)*.35,.82+(j%3)*.2,.9+(j%2)*.28);o.updateMatrix();leaves[(i+j)%leaves.length]!.setMatrixAt(i*4+j,o.matrix);}
-  });
-  leaves.forEach(m=>{m.instanceMatrix.needsUpdate=true;g.add(m);});return g;
- },[placements]);
+  const g=new THREE.Group();
+  const bark=new THREE.MeshStandardMaterial({color:"#594737",roughness:1});
+  const rootMat=new THREE.MeshStandardMaterial({color:"#4c3b2e",roughness:1});
+  const leafGeo=new THREE.DodecahedronGeometry(1,0);
+  const leafMats=["#40583d","#526846","#64774a","#718052"].map(color=>new THREE.MeshStandardMaterial({color,roughness:1}));
+  for(let i=0;i<items.length;i++){
+   const item=items[i]!,tree=new THREE.Group(),height=(7.1+(i%5)*.62)*item.scale;
+   const lean=Math.sin(i*12.73)*.48*item.scale,twist=Math.sin(i*5.17)*.24;
+   const curve=new THREE.CatmullRomCurve3([
+    new THREE.Vector3(0,0,0),
+    new THREE.Vector3(lean*.16,height*.28,twist*.18),
+    new THREE.Vector3(lean*.65,height*.68,twist),
+    new THREE.Vector3(lean,height,twist*1.35)
+   ]);
+   const trunk=new THREE.Mesh(new THREE.TubeGeometry(curve,18,.2*item.scale,6,false),bark);
+   trunk.castShadow=true;tree.add(trunk);
+   for(let j=0;j<3;j++){
+    const angle=j*Math.PI*2/3+i*.72;
+    const rootCurve=new THREE.CatmullRomCurve3([
+     new THREE.Vector3(0,.14*item.scale,0),
+     new THREE.Vector3(Math.cos(angle)*.34*item.scale,.24*item.scale,Math.sin(angle)*.34*item.scale),
+     new THREE.Vector3(Math.cos(angle)*1.05*item.scale,.035*item.scale,Math.sin(angle)*1.05*item.scale)
+    ]);
+    const root=new THREE.Mesh(new THREE.TubeGeometry(rootCurve,7,.055*item.scale,5,false),rootMat);
+    tree.add(root);
+   }
+   const crown=[
+    [lean,height-.58*item.scale,twist],
+    [lean+1.05*item.scale,height-1.18*item.scale,.18*item.scale],
+    [lean-.94*item.scale,height-1.1*item.scale,-.2*item.scale],
+    [lean+.12*item.scale,height+.35*item.scale,-.62*item.scale],
+   ];
+   crown.forEach(([x,y,z],j)=>{
+    const leaf=new THREE.Mesh(leafGeo,leafMats[(i+j)%leafMats.length]!);
+    leaf.position.set(x!,y!,z!);
+    leaf.rotation.set(.16*Math.sin(i+j),j*1.4+i*.31,.18*Math.cos(j+i));
+    leaf.scale.set((1.0+(j%2)*.22)*item.scale,(.55+(j%3)*.1)*item.scale,(.72+(j%2)*.14)*item.scale);
+    tree.add(leaf);
+   });
+   tree.position.set(...item.position);tree.rotation.y=item.rotation;g.add(tree);
+  }
+  return g;
+ },[items]);
  return <primitive object={group}/>;
 };
 const CatalogueAssets:React.FC<{batches:SwampAssetBatches}>=({batches})=><>{batches.catalogue.map(b=><EnvironmentAssetBatch key={b.id} id={b.id} instances={b.instances}/>)}</>;
@@ -145,7 +175,7 @@ const Scene:React.FC<{prepared:PreparedSwamp;viewIndex:number}>=({prepared,viewI
   <directionalLight position={l.fillPosition} intensity={l.fillIntensity} color={l.fillColor}/>
   <Ground world={prepared.world}/><MudEdges world={prepared.world}/><Water world={prepared.world}/><Channel world={prepared.world}/>
   <CatalogueAssets batches={prepared.batches}/><Reeds items={prepared.batches.reeds}/><FallenLogs items={prepared.batches.logs}/>
-  <CypressKnees items={prepared.batches.knees}/><TwistedTrees placements={prepared.world.placements.filter(p=>p.layer==="canopy")}/>
+  <CypressKnees items={prepared.batches.knees}/><TwistedTrees items={prepared.batches.twistedTrees}/>
   <Camera index={viewIndex}/>
  </ThreeCanvas>;
 };
