@@ -72,7 +72,7 @@ const oceanCoast=(()=>{
 const VARIATIONS=[
  {id:"crystal",label:"01 · CRYSTAL-CLEAR SPRING",kind:"lake" as const,bodies:[ellipse("spring-pool",-8,0,18,14,"lake",1.55,-2.7,.4)],color:"#79cbd0",roughness:.09,metalness:.03,opacity:.64,shore:"#b8c5a0",trees:70,reeds:120,reedBand:3.8,detail:"none" as const},
  {id:"deep",label:"02 · DEEP GLACIAL LAKE",kind:"lake" as const,bodies:[ellipse("deep-lake",-2,0,34,11,"lake",1.55,-7.8,1.3)],color:"#123b62",roughness:.2,metalness:.12,opacity:1,shore:"#a49b79",trees:66,reeds:90,reedBand:2.8,detail:"none" as const},
- {id:"swamp",label:"03 · SHALLOW SWAMP & MARSH",kind:"swamp" as const,bodies:swampBodies,color:"#4c6a58",roughness:.72,metalness:0,opacity:.86,shore:"#75634a",trees:32,reeds:225,reedBand:6.5,detail:"swamp" as const},
+ {id:"swamp",label:"03 · SHALLOW SWAMP & MARSH",kind:"swamp" as const,bodies:swampBodies,color:"#4c6a58",roughness:.72,metalness:0,opacity:.86,shore:"#75634a",trees:46,reeds:270,reedBand:6.5,detail:"swamp" as const},
  {id:"ocean",label:"04 · OPEN COASTAL OCEAN",kind:"ocean" as const,bodies:[oceanCoast],color:"#087fa7",roughness:.2,metalness:.06,opacity:.98,shore:"#d5c49a",trees:38,reeds:45,reedBand:2.2,detail:"waves" as const},
 ] as const;
 const clamp=(v:number,a:number,b:number)=>Math.max(a,Math.min(b,v));
@@ -99,7 +99,7 @@ const WORLD_BY_VARIATION=VARIATIONS.map(worldFor);
 const Ground:React.FC<{index:number;shoreColor:string;isSwamp:boolean}>=({index,shoreColor,isSwamp})=>{
  const {terrainHeight,water}=WORLD_BY_VARIATION[index]!;
  const geometry=useMemo(()=>{
-  const g=new THREE.PlaneGeometry(isSwamp?148:96,isSwamp?132:84,isSwamp?270:220,isSwamp?240:192);g.rotateX(-Math.PI/2);
+  const g=new THREE.PlaneGeometry(isSwamp?220:96,isSwamp?200:84,isSwamp?360:220,isSwamp?330:192);g.rotateX(-Math.PI/2);
   const p=g.attributes.position as THREE.BufferAttribute,colors:number[]=[];
   const low=new THREE.Color(isSwamp?"#4c5030":"#40563f"),high=new THREE.Color(isSwamp?"#6a7039":"#697c53");
   const moss=new THREE.Color(isSwamp?"#69733c":"#82836a"),soil=new THREE.Color(isSwamp?"#594631":"#685441"),silt=new THREE.Color(isSwamp?"#81704c":shoreColor),clay=new THREE.Color("#8a7957");
@@ -155,9 +155,9 @@ const SwampVegetation:React.FC=()=>{
  const {water,terrainHeight,reeds,swampTreeBatches}=WORLD_BY_VARIATION[2]!;
  const plants=useMemo(()=>{
   const common={attempts:28000,cellSize:1.2,neighbourCells:2,minimumSpacing:1.05,densityAcceptance:{mode:"fixed" as const,probability:1},corridorClearance:0,heightOffset:0,placementRadius:.42,excludeAt:(x:number,z:number)=>{const d=water.signedShoreDistanceAt(x,z);return !(d<-.45&&d>-7.5);}};
-  const grass=scatterLayer(fields,{...common,count:115,seed:9182,minimumSpacing:.9});
-  const ferns=scatterLayer(fields,{...common,count:34,seed:9183,minimumSpacing:2.1,cellSize:2.1,placementRadius:.8});
-  const mushrooms=scatterLayer(fields,{...common,count:18,seed:9184,minimumSpacing:2.7,cellSize:2.7,placementRadius:.5});
+  const grass=scatterLayer(fields,{...common,count:220,seed:9182,minimumSpacing:.78});
+  const ferns=scatterLayer(fields,{...common,count:52,seed:9183,minimumSpacing:1.75,cellSize:1.8,placementRadius:.8});
+  const mushrooms=scatterLayer(fields,{...common,count:26,seed:9184,minimumSpacing:2.35,cellSize:2.4,placementRadius:.5});
   const batch=(id:string,points:typeof grass,min:number,max:number,seed:number)=>{
    const random=createSeededRandom(seed);
    return{id,instances:points.map(p=>({position:[p.x,terrainHeight(p.x,p.z),p.z] as [number,number,number],rotation:random()*Math.PI*2,scale:min+random()*(max-min)}))};
@@ -168,7 +168,7 @@ const SwampVegetation:React.FC=()=>{
    batch("stylized-nature/mushroom-common",mushrooms,.7,1.25,9187),
   ];
  },[water,terrainHeight]);
- const vines=useMemo(()=>{
+ const seagrass=useMemo(()=>{\n  const geometry=new THREE.ConeGeometry(.055,.78,5);\n  const material=new THREE.MeshStandardMaterial({color:"#71845a",roughness:1,side:THREE.DoubleSide});\n  const candidates:THREE.Object3D[]=[];\n  const random=createSeededRandom(66127);\n  for(let x=-42;x<=42;x+=1.35)for(let z=-36;z<=36;z+=1.45){\n   const px=x+(random()-.5)*.8,pz=z+(random()-.5)*.8;\n   if(water.isWaterAt(px,pz)&&random()<.34){\n    const sample=water.sampleAt(px,pz,terrainHeight);\n    if(!sample||sample.waterDepth<.48)continue;\n    const bed=terrainHeight(px,pz),height=.48+random()*.42;\n    for(let blade=0;blade<3;blade++){\n     const angle=random()*Math.PI*2,offset=.09+random()*.08,o=new THREE.Object3D();\n     o.position.set(px+Math.cos(angle)*offset,bed+height*.5,pz+Math.sin(angle)*offset);\n     o.rotation.set(.12*Math.sin(angle),0,.12*Math.cos(angle));o.scale.set(.7+random()*.5,height/.78,.7+random()*.5);o.updateMatrix();candidates.push(o);\n    }\n   }\n  }\n  const mesh=new THREE.InstancedMesh(geometry,material,candidates.length);\n  candidates.forEach((o,i)=>{mesh.setMatrixAt(i,o.matrix);mesh.setColorAt(i,new THREE.Color(["#667d4d","#7c8e5a","#526d4b"][i%3]!));});\n  mesh.instanceMatrix.needsUpdate=true;if(mesh.instanceColor)mesh.instanceColor.needsUpdate=true;return mesh;\n },[water,terrainHeight]);\n const vines=useMemo(()=>{
   const count=swampTreeBatches.reduce((sum,b)=>sum+b.instances.length,0)*4;
   const geometry=new THREE.CylinderGeometry(.018,.032,1,5);
   const material=new THREE.MeshStandardMaterial({color:"#526c39",roughness:1});
@@ -236,7 +236,7 @@ const SwampVegetation:React.FC=()=>{
  return <group>
   {swampTreeBatches.map(batch=><EnvironmentAssetBatch key={batch.id} id={batch.id} instances={batch.instances} tintFoliage/>)}
   {plants.map(batch=><EnvironmentAssetBatch key={batch.id} id={batch.id} instances={batch.instances}/>)}
-  <primitive object={vines}/>
+  <primitive object={seagrass}/>\n  <primitive object={vines}/>
   <primitive object={lilyPads}/>
   <primitive object={cattails.stems}/><primitive object={cattails.heads}/><primitive object={cattails.leaves}/>
   <primitive object={logs}/>
@@ -261,14 +261,14 @@ const Camera:React.FC=()=>{
  else{camera.position.set(0,100,0);camera.up.set(0,0,-1);camera.lookAt(0,0,0);}
  if(camera instanceof THREE.PerspectiveCamera){camera.fov=index===2?50:48;camera.updateProjectionMatrix();}camera.updateMatrixWorld();return null;
 };
-const Scene:React.FC=()=>{
+const SwampRipples:React.FC=()=>{\n const frame=useCurrentFrame(),{water}=WORLD_BY_VARIATION[2]!;\n const ripples=useMemo(()=>{\n  const result:{x:number;z:number;phase:number}[]=[],random=createSeededRandom(66231);\n  for(let x=-40;x<=40;x+=5.2)for(let z=-34;z<=34;z+=5.6){\n   const px=x+(random()-.5)*2,pz=z+(random()-.5)*2;\n   if(water.isWaterAt(px,pz)&&random()<.36)result.push({x:px,z:pz,phase:Math.floor(random()*96)});\n  }\n  return result;\n },[water]);\n return <group>{ripples.map((r,i)=>{\n  const phase=((frame+r.phase)%96)/96,scale=.24+phase*.9,opacity=.28*(1-phase);\n  return <mesh key={i} position={[r.x,.846,r.z]} rotation={[-Math.PI/2,0,0]} scale={[scale,scale,scale]}>\n   <ringGeometry args={[.68,.78,24]}/><meshBasicMaterial color="#b5c7b2" transparent opacity={opacity} depthWrite={false} side={THREE.DoubleSide}/>\n  </mesh>;\n })}</group>;\n};\nconst Scene:React.FC=()=>{
  const index=Math.min(Math.max(0,useCurrentFrame()),VARIATIONS.length-1),v=VARIATIONS[index]!;
- return <><color attach="background" args={["#aabbb5"]}/><fog attach="fog" args={["#aabbb5",72,155]}/>
+ return <><color attach="background" args={["#aabbb5"]}/><fog attach="fog" args={["#aabbb5",68,116]}/>
   <hemisphereLight args={["#e1e9df","#354536",1.35]}/><ambientLight intensity={.32}/>
   <directionalLight position={[-30,45,20]} intensity={2.15} color="#ffe5c4" castShadow/><directionalLight position={[28,22,-32]} intensity={.55} color="#bad4d6"/>
   <Ground index={index} shoreColor={v.shore} isSwamp={index===2}/>{index===2?<SwampVegetation/>:<Vegetation index={index}/>}
   {v.bodies.map(body=><WaterSurface key={body.id} body={body} color={v.color} roughness={v.roughness} metalness={v.metalness} opacity={v.opacity} shorelineSegments={2}/>)}
-  <SurfaceDetails index={index}/><Camera/>
+  <SurfaceDetails index={index}/>{index===2?<SwampRipples/>:null}<Camera/>
  </>;
 };
 export const LakesideWaterV1:React.FC=()=>{
