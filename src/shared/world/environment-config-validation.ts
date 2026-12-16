@@ -123,7 +123,7 @@ export const validateEnvironmentConfig=(value:unknown):string[]=>{
     const steps=Math.min(segments,4096);
     for(let i=0;i<=steps;i++){
       const z=startZ+(endZ-startZ)*i/steps;
-      const sumWaves=(entries:unknown[],shape:"sin"|"cos"="sin")=>entries.reduce((sum,entry)=>{
+      const sumWaves=(entries:unknown[],shape:"sin"|"cos"="sin")=>entries.reduce<number>((sum,entry)=>{
         if(!record(entry)||![entry.amplitude,entry.frequency,entry.phase].every(finite))return sum;
         const angle=z*(entry.frequency as number)+(entry.phase as number);
         const value=shape==="sin"?Math.sin(angle):(entry.shape==="cos"?Math.cos(angle):Math.sin(angle));
