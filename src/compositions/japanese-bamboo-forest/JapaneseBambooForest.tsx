@@ -73,10 +73,13 @@ const Path:React.FC<{config:ForestConfig;world:ForestWorld}>=({config,world})=>{
  return <mesh geometry={geometry}><meshStandardMaterial color={config.presentation.path.color} roughness={1} side={THREE.DoubleSide}/></mesh>;
 };
 
-const Scene:React.FC<{config:ForestConfig;prepared:PreparedBambooForest}>=({config,prepared})=>{
+const Scene:React.FC<{config:ForestConfig;prepared:PreparedBambooForest;viewIndex:number}>=({config,prepared,viewIndex})=>{
  const {camera}=useThree();
- const view=config.presentation.camera.views[0]!;
- camera.position.set(...view.position);camera.up.set(0,1,0);camera.lookAt(...view.target);
+ const view=config.presentation.camera.views[Math.min(viewIndex,config.presentation.camera.views.length-1)]!;
+ camera.position.set(...view.position);
+ camera.up.set(0,1,0);
+ if(view.top)camera.up.set(0,0,-1);
+ camera.lookAt(...view.target);
  if(camera instanceof THREE.PerspectiveCamera){camera.fov=view.fov;camera.updateProjectionMatrix();}
  camera.updateMatrixWorld();
  const lighting=config.presentation.lighting,atmosphere=config.presentation.atmosphere;
@@ -97,17 +100,18 @@ export const JapaneseBambooForest:React.FC=()=>{
  const config=JAPANESE_BAMBOO_FOREST_CONFIG;
  const prepared=useMemo(()=>prepare(config),[]);
  const frame=useCurrentFrame();
- const view=config.presentation.camera.views[Math.min(frame,config.presentation.camera.views.length-1)]!;
+ const viewIndex=Math.min(frame,config.presentation.camera.views.length-1);
+ const view=config.presentation.camera.views[viewIndex]!;
  const atmosphere=config.presentation.atmosphere;
  return <AbsoluteFill style={{background:atmosphere.background}}>
   <ThreeCanvas width={1920} height={1080} camera={{position:config.presentation.camera.initialPosition,fov:config.presentation.camera.initialFov,near:config.presentation.camera.near,far:config.presentation.camera.far}}>
-   <Scene config={config} prepared={prepared}/>
+   <Scene config={config} prepared={prepared} viewIndex={viewIndex}/>
   </ThreeCanvas>
   <div style={{position:"absolute",top:24,left:30,color:"#f3f5e9",font:"700 21px Arial",letterSpacing:2,textShadow:"0 2px 8px #1a2c20"}}>
-   JAPANESE BAMBOO FOREST
+   JAPANESE BAMBOO FOREST · {view.name}
   </div>
   <div style={{position:"absolute",bottom:22,left:30,color:"#f3f5e9",font:"600 14px Arial",textShadow:"0 2px 7px #1a2c20"}}>
-   {prepared.counts.bamboo} BAMBOO · {prepared.counts.backgroundTrees} BACKGROUND TREES · {prepared.counts.ground} UNDERSTORY
+   {prepared.counts.bamboo} BAMBOO · ${prepared.counts.backgroundTrees} BACKGROUND TREES · ${prepared.counts.ground} UNDERSTORY
   </div>
  </AbsoluteFill>;
 };
