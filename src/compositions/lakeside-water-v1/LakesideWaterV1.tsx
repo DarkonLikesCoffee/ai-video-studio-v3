@@ -168,7 +168,29 @@ const SwampVegetation:React.FC=()=>{
    batch("stylized-nature/mushroom-common",mushrooms,.7,1.25,9187),
   ];
  },[water,terrainHeight]);
- const seagrass=useMemo(()=>{\n  const geometry=new THREE.ConeGeometry(.055,.78,5);\n  const material=new THREE.MeshStandardMaterial({color:"#71845a",roughness:1,side:THREE.DoubleSide});\n  const candidates:THREE.Object3D[]=[];\n  const random=createSeededRandom(66127);\n  for(let x=-42;x<=42;x+=1.35)for(let z=-36;z<=36;z+=1.45){\n   const px=x+(random()-.5)*.8,pz=z+(random()-.5)*.8;\n   if(water.isWaterAt(px,pz)&&random()<.34){\n    const sample=water.sampleAt(px,pz,terrainHeight);\n    if(!sample||sample.waterDepth<.48)continue;\n    const bed=terrainHeight(px,pz),height=.48+random()*.42;\n    for(let blade=0;blade<3;blade++){\n     const angle=random()*Math.PI*2,offset=.09+random()*.08,o=new THREE.Object3D();\n     o.position.set(px+Math.cos(angle)*offset,bed+height*.5,pz+Math.sin(angle)*offset);\n     o.rotation.set(.12*Math.sin(angle),0,.12*Math.cos(angle));o.scale.set(.7+random()*.5,height/.78,.7+random()*.5);o.updateMatrix();candidates.push(o);\n    }\n   }\n  }\n  const mesh=new THREE.InstancedMesh(geometry,material,candidates.length);\n  candidates.forEach((o,i)=>{mesh.setMatrixAt(i,o.matrix);mesh.setColorAt(i,new THREE.Color(["#667d4d","#7c8e5a","#526d4b"][i%3]!));});\n  mesh.instanceMatrix.needsUpdate=true;if(mesh.instanceColor)mesh.instanceColor.needsUpdate=true;return mesh;\n },[water,terrainHeight]);\n const vines=useMemo(()=>{
+ const seagrass=useMemo(()=>{
+  const geometry=new THREE.ConeGeometry(.055,.78,5);
+  const material=new THREE.MeshStandardMaterial({color:"#71845a",roughness:1,side:THREE.DoubleSide});
+  const candidates:THREE.Object3D[]=[];
+  const random=createSeededRandom(66127);
+  for(let x=-42;x<=42;x+=1.35)for(let z=-36;z<=36;z+=1.45){
+   const px=x+(random()-.5)*.8,pz=z+(random()-.5)*.8;
+   if(water.isWaterAt(px,pz)&&random()<.34){
+    const sample=water.sampleAt(px,pz,terrainHeight);
+    if(!sample||sample.waterDepth<.48)continue;
+    const bed=terrainHeight(px,pz),height=.48+random()*.42;
+    for(let blade=0;blade<3;blade++){
+     const angle=random()*Math.PI*2,offset=.09+random()*.08,o=new THREE.Object3D();
+     o.position.set(px+Math.cos(angle)*offset,bed+height*.5,pz+Math.sin(angle)*offset);
+     o.rotation.set(.12*Math.sin(angle),0,.12*Math.cos(angle));o.scale.set(.7+random()*.5,height/.78,.7+random()*.5);o.updateMatrix();candidates.push(o);
+    }
+   }
+  }
+  const mesh=new THREE.InstancedMesh(geometry,material,candidates.length);
+  candidates.forEach((o,i)=>{mesh.setMatrixAt(i,o.matrix);mesh.setColorAt(i,new THREE.Color(["#667d4d","#7c8e5a","#526d4b"][i%3]!));});
+  mesh.instanceMatrix.needsUpdate=true;if(mesh.instanceColor)mesh.instanceColor.needsUpdate=true;return mesh;
+ },[water,terrainHeight]);
+ const vines=useMemo(()=>{
   const count=swampTreeBatches.reduce((sum,b)=>sum+b.instances.length,0)*4;
   const geometry=new THREE.CylinderGeometry(.018,.032,1,5);
   const material=new THREE.MeshStandardMaterial({color:"#526c39",roughness:1});
@@ -236,7 +258,8 @@ const SwampVegetation:React.FC=()=>{
  return <group>
   {swampTreeBatches.map(batch=><EnvironmentAssetBatch key={batch.id} id={batch.id} instances={batch.instances} tintFoliage/>)}
   {plants.map(batch=><EnvironmentAssetBatch key={batch.id} id={batch.id} instances={batch.instances}/>)}
-  <primitive object={seagrass}/>\n  <primitive object={vines}/>
+  <primitive object={seagrass}/>
+  <primitive object={vines}/>
   <primitive object={lilyPads}/>
   <primitive object={cattails.stems}/><primitive object={cattails.heads}/><primitive object={cattails.leaves}/>
   <primitive object={logs}/>
@@ -261,7 +284,24 @@ const Camera:React.FC=()=>{
  else{camera.position.set(0,100,0);camera.up.set(0,0,-1);camera.lookAt(0,0,0);}
  if(camera instanceof THREE.PerspectiveCamera){camera.fov=index===2?50:48;camera.updateProjectionMatrix();}camera.updateMatrixWorld();return null;
 };
-const SwampRipples:React.FC=()=>{\n const frame=useCurrentFrame(),{water}=WORLD_BY_VARIATION[2]!;\n const ripples=useMemo(()=>{\n  const result:{x:number;z:number;phase:number}[]=[],random=createSeededRandom(66231);\n  for(let x=-40;x<=40;x+=5.2)for(let z=-34;z<=34;z+=5.6){\n   const px=x+(random()-.5)*2,pz=z+(random()-.5)*2;\n   if(water.isWaterAt(px,pz)&&random()<.36)result.push({x:px,z:pz,phase:Math.floor(random()*96)});\n  }\n  return result;\n },[water]);\n return <group>{ripples.map((r,i)=>{\n  const phase=((frame+r.phase)%96)/96,scale=.24+phase*.9,opacity=.28*(1-phase);\n  return <mesh key={i} position={[r.x,.846,r.z]} rotation={[-Math.PI/2,0,0]} scale={[scale,scale,scale]}>\n   <ringGeometry args={[.68,.78,24]}/><meshBasicMaterial color="#b5c7b2" transparent opacity={opacity} depthWrite={false} side={THREE.DoubleSide}/>\n  </mesh>;\n })}</group>;\n};\nconst Scene:React.FC=()=>{
+const SwampRipples:React.FC=()=>{
+ const frame=useCurrentFrame(),{water}=WORLD_BY_VARIATION[2]!;
+ const ripples=useMemo(()=>{
+  const result:{x:number;z:number;phase:number}[]=[],random=createSeededRandom(66231);
+  for(let x=-40;x<=40;x+=5.2)for(let z=-34;z<=34;z+=5.6){
+   const px=x+(random()-.5)*2,pz=z+(random()-.5)*2;
+   if(water.isWaterAt(px,pz)&&random()<.36)result.push({x:px,z:pz,phase:Math.floor(random()*96)});
+  }
+  return result;
+ },[water]);
+ return <group>{ripples.map((r,i)=>{
+  const phase=((frame+r.phase)%96)/96,scale=.24+phase*.9,opacity=.28*(1-phase);
+  return <mesh key={i} position={[r.x,.846,r.z]} rotation={[-Math.PI/2,0,0]} scale={[scale,scale,scale]}>
+   <ringGeometry args={[.68,.78,24]}/><meshBasicMaterial color="#b5c7b2" transparent opacity={opacity} depthWrite={false} side={THREE.DoubleSide}/>
+  </mesh>;
+ })}</group>;
+};
+const Scene:React.FC=()=>{
  const index=Math.min(Math.max(0,useCurrentFrame()),VARIATIONS.length-1),v=VARIATIONS[index]!;
  return <><color attach="background" args={["#aabbb5"]}/><fog attach="fog" args={["#aabbb5",68,116]}/>
   <hemisphereLight args={["#e1e9df","#354536",1.35]}/><ambientLight intensity={.32}/>
