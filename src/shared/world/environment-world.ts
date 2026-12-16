@@ -57,6 +57,7 @@ export type EnvironmentWorldFieldConfig={
   corridor:EnvironmentCorridorConfig;
 };
 export type EnvironmentWorldFields={
+  bounds:EnvironmentBounds;
   heightAt:(x:number,z:number)=>number;
   densityAt:(x:number,z:number)=>number;
   corridorCenterAt:(z:number)=>number;
@@ -107,5 +108,5 @@ export const createEnvironmentWorldFields=(config:EnvironmentWorldFieldConfig):E
   const isInsideCorridor=(x:number,z:number,clearance=0)=>
     Math.abs(x-(corridorCenterAt(z)+corridorEdgeOffsetAt(z)))<
       corridorHalfWidthAt(z)+clearance;
-  return {heightAt,densityAt,corridorCenterAt,corridorHalfWidthAt,corridorEdgeOffsetAt,isInsideCorridor};
+  return {bounds:config.bounds,heightAt,densityAt,corridorCenterAt,corridorHalfWidthAt,corridorEdgeOffsetAt,isInsideCorridor};
 };
