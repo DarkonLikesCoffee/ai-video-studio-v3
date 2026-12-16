@@ -1,4 +1,4 @@
 composition=JapaneseBambooForest
-frames=0
-round=2
+frames=0,1,2
+round=3
 final=false
