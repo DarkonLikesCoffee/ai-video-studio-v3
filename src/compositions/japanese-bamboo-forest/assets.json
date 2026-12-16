@@ -1,0 +1,19 @@
+{
+  "assets": [
+    "cube-world/bamboo",
+    "cube-world/bamboo-mid",
+    "cube-world/bamboo-small",
+    "cube-world/bush",
+    "cube-world/grass-big",
+    "cube-world/grass-small",
+    "cube-world/plant-2",
+    "cube-world/plant-3",
+    "cube-world/tree-1",
+    "cube-world/tree-2",
+    "cube-world/tree-3",
+    "cube-world/rock-1",
+    "cube-world/rock-2",
+    "cube-world/flowers-1",
+    "cube-world/flowers-2"
+  ]
+}
