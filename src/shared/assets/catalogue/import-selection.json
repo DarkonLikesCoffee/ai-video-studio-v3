@@ -463,6 +463,189 @@
         "animated"
       ],
       "style": "stylized"
+    },
+    {
+      "pack": "cube-world",
+      "id": "cube-world/bamboo",
+      "file": "Bamboo.gltf",
+      "category": "nature",
+      "tags": [
+        "bamboo",
+        "tree",
+        "vegetation",
+        "forest"
+      ],
+      "style": "stylized"
+    },
+    {
+      "pack": "cube-world",
+      "id": "cube-world/bamboo-mid",
+      "file": "Bamboo_Mid.gltf",
+      "category": "nature",
+      "tags": [
+        "bamboo",
+        "tree",
+        "vegetation",
+        "forest"
+      ],
+      "style": "stylized"
+    },
+    {
+      "pack": "cube-world",
+      "id": "cube-world/bamboo-small",
+      "file": "Bamboo_Small.gltf",
+      "category": "nature",
+      "tags": [
+        "bamboo",
+        "tree",
+        "vegetation",
+        "forest"
+      ],
+      "style": "stylized"
+    },
+    {
+      "pack": "cube-world",
+      "id": "cube-world/bush",
+      "file": "Bush.gltf",
+      "category": "nature",
+      "tags": [
+        "bush",
+        "greenery",
+        "vegetation"
+      ],
+      "style": "stylized"
+    },
+    {
+      "pack": "cube-world",
+      "id": "cube-world/grass-big",
+      "file": "Grass_Big.gltf",
+      "category": "nature",
+      "tags": [
+        "grass",
+        "ground-cover",
+        "vegetation"
+      ],
+      "style": "stylized"
+    },
+    {
+      "pack": "cube-world",
+      "id": "cube-world/grass-small",
+      "file": "Grass_Small.gltf",
+      "category": "nature",
+      "tags": [
+        "grass",
+        "ground-cover",
+        "vegetation"
+      ],
+      "style": "stylized"
+    },
+    {
+      "pack": "cube-world",
+      "id": "cube-world/plant-2",
+      "file": "Plant_2.gltf",
+      "category": "nature",
+      "tags": [
+        "plant",
+        "foliage",
+        "vegetation"
+      ],
+      "style": "stylized"
+    },
+    {
+      "pack": "cube-world",
+      "id": "cube-world/plant-3",
+      "file": "Plant_3.gltf",
+      "category": "nature",
+      "tags": [
+        "plant",
+        "foliage",
+        "vegetation"
+      ],
+      "style": "stylized"
+    },
+    {
+      "pack": "cube-world",
+      "id": "cube-world/tree-1",
+      "file": "Tree_1.gltf",
+      "category": "nature",
+      "tags": [
+        "tree",
+        "forest",
+        "vegetation"
+      ],
+      "style": "stylized"
+    },
+    {
+      "pack": "cube-world",
+      "id": "cube-world/tree-2",
+      "file": "Tree_2.gltf",
+      "category": "nature",
+      "tags": [
+        "tree",
+        "forest",
+        "vegetation"
+      ],
+      "style": "stylized"
+    },
+    {
+      "pack": "cube-world",
+      "id": "cube-world/tree-3",
+      "file": "Tree_3.gltf",
+      "category": "nature",
+      "tags": [
+        "tree",
+        "forest",
+        "vegetation"
+      ],
+      "style": "stylized"
+    },
+    {
+      "pack": "cube-world",
+      "id": "cube-world/rock-1",
+      "file": "Rock1.gltf",
+      "category": "nature",
+      "tags": [
+        "rock",
+        "stone",
+        "ground-detail"
+      ],
+      "style": "stylized"
+    },
+    {
+      "pack": "cube-world",
+      "id": "cube-world/rock-2",
+      "file": "Rock2.gltf",
+      "category": "nature",
+      "tags": [
+        "rock",
+        "stone",
+        "ground-detail"
+      ],
+      "style": "stylized"
+    },
+    {
+      "pack": "cube-world",
+      "id": "cube-world/flowers-1",
+      "file": "Flowers_1.gltf",
+      "category": "nature",
+      "tags": [
+        "flowers",
+        "ground-cover",
+        "vegetation"
+      ],
+      "style": "stylized"
+    },
+    {
+      "pack": "cube-world",
+      "id": "cube-world/flowers-2",
+      "file": "Flowers_2.gltf",
+      "category": "nature",
+      "tags": [
+        "flowers",
+        "ground-cover",
+        "vegetation"
+      ],
+      "style": "stylized"
     }
   ]
 }
