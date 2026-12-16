@@ -1,17 +1,35 @@
 # Shared water world
 
-`WaterSystemConfig` contains declarative `WaterBodyDefinition` values: stable IDs, broad water kind, world-space X/Z polygon boundary, water-surface elevation, optional bed elevation/depth offset and hydrology metadata.
+`WaterSystemConfig` contains declarative `WaterBodyDefinition` values: stable IDs, broad kind, world-space X/Z polygon boundary, absolute water-surface elevation, optional absolute bed elevation, non-negative depth offset and hydrology metadata.
 
-The shared query layer exposes body membership, surface height, terrain-derived depth, signed shoreline distance, shoreline-band membership and submerged state. Terrain, vegetation, future scatter rules and other environment systems can consume the same fields. Water stays separate from the terrain generator; composition adapters decide whether and how to adapt ground mesh or scatter placements.
+## Elevation and depth contract
 
-`createWaterSurfaceGeometry` builds deterministic triangles from the authored irregular polygon using ear clipping, including simple concave outlines. `WaterSurface` is the reusable Three.js still-water renderer; color, roughness, metalness and opacity are presentation inputs.
+These values are deliberately distinct:
 
-The `LakesideWaterV1` composition demonstrates an irregular still lake over the existing shared terrain height field. Ground colouring uses shoreline-distance data; shore treatment, lighting, palette and camera remain composition-local.
+- `surfaceElevation`: absolute world-space height of the water surface.
+- `bedElevation`: optional absolute world-space elevation of the configured water bed. It is not a depth and is not a terrain offset.
+- `terrainElevation`: height returned by the terrain system at the queried X/Z location.
+- `effectiveBedElevation`: `max(configured bed elevation, terrain elevation)`; terrain above the configured bed remains solid and cannot be flooded through.
+- `waterDepth`: `max(0, surface elevation - effective bed elevation + depth offset)`.
 
-## Extension points
+When no bed elevation is configured, terrain elevation supplies the bed. The sample exposes both configured and effective bed elevations so callers can distinguish authoring data from the resulting physical depth. The old `depth` sample field remains as a deprecated alias of `waterDepth`.
 
-Flowing bodies already carry optional flow direction, source/outlet elevations, regime and connection IDs. Later phases can add centerline/cross-section geometry, longitudinal water levels and deterministic flow animation. Wetlands can use the shallow depth and shoreline bands to drive species-specific scatter acceptance. Connected systems can traverse connection IDs. Oceans/seas can use large polygon bodies until open/curved coastline boundaries prove a separate reusable representation is needed.
+## Spatial queries and boundaries
 
-## Limitations in this phase
+`createWaterWorldFields` provides body membership, surface elevation, actual depth, submerged state, aggregate bounds and signed shoreline distance. Shoreline distance is measured to the **boundary of the union** of all configured bodies: internal edges hidden by overlaps or shared by edge-connected bodies are excluded. Positive values are inside the union; negative values are outside. Disjoint bodies still form a multi-component union, so the nearest exposed perimeter is used.
 
-Boundaries are explicitly authored simple polygons; self-intersections and holes are unsupported. Bodies are flat surfaces with no waves, foam, reflection/refraction, underwater rendering, shoreline blending material, flow/rapids or hydrology solver. A single optional bed elevation is planar; terrain sampling is available for point depth queries, but a full bathymetric bed mesh is future work. The sample has no external assets, avoiding catalogue imports.
+Boundaries are simple, non-self-intersecting polygons. Validation rejects non-finite/repeated vertices, zero-length edges, 180-degree reversals, zero-area polygons and non-adjacent segment intersections before triangulation. Holes are not supported.
+
+## Terrain integration
+
+`createWaterTerrainHeightAt(water, terrainHeightAt, shorelineTransitionWidth)` returns a terrain-height adapter. Within a water body it slopes from the water-surface elevation at the shore toward the configured bed elevation. Outside the union it blends back to the original terrain over the same transition width. The adapter is generic: it knows only water surface/bed elevations and the shared shoreline field, not lakes, species or composition-specific terrain.
+
+The `LakesideWaterV1` example uses this adapter for its ground mesh. The same water fields are also passed to the shared `scatterLayer` exclusion predicate so trees avoid the water and its immediate bank, while reeds are sampled only in a narrow exterior shoreline band. This demonstrates a real placement constraint rather than a cosmetic colour response.
+
+## Geometry and rendering
+
+`createWaterSurfaceGeometry` ear-clips validated simple polygons, including concave outlines. `WaterSurface` is the reusable Three.js still-water renderer; colour, roughness, metalness and opacity are presentation inputs. The composition may author a denser irregular outline, but shared modules do not assume lake shape or shoreline style.
+
+## Extension points and current limits
+
+Hydrology metadata already reserves flow regime, flow direction, source/outlet elevations and body connections. Actual flow solvers, river centreline geometry, tides, rapids, wetlands-specific materials, waves, foam, reflections/refraction, underwater rendering and spatially varying bathymetry remain future phases. Overlapping and connected polygons are supported for union queries; overlapping bodies with different surface elevations still use deterministic highest-surface body selection at query points. Polygon holes are unsupported.
