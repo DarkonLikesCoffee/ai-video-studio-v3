@@ -50,7 +50,6 @@ export const scatterLayer=(
   const random=createSeededRandom(config.seed);
   const cells=new SpatialHash2D<ScatterPlacement>(config.cellSize);
   const placements:ScatterPlacement[]=[];
-  const dynamicSpacing=typeof config.minimumSpacing!=="number";
   const cluster=config.clusterAround;
   const densityRule=config.densityAcceptance;
 
@@ -58,7 +57,8 @@ export const scatterLayer=(
     const clustered=cluster?random()<cluster.probability:false;
     let x:number,z:number;
     if(clustered){
-      const candidates=cluster?sourceLayers[cluster.layer]:undefined;
+      if(!cluster)break;
+      const candidates=sourceLayers[cluster.layer];
       if(!candidates||candidates.length===0)break;
       const host=candidates[Math.floor(random()*candidates.length)]!;
       const angle=random()*Math.PI*2;
@@ -87,13 +87,14 @@ export const scatterLayer=(
         ||(clustered&&random()>densityRule.clusteredAcceptance))continue;
     }
 
-    const radius=dynamicSpacing
-      ?config.minimumSpacing.base+(1-localDensity)*config.minimumSpacing.densityFactor
-      :config.placementRadius;
+    const radius=typeof config.minimumSpacing==="number"
+      ?config.placementRadius
+      :config.minimumSpacing.base+(1-localDensity)*config.minimumSpacing.densityFactor;
     if(radius===undefined)throw new Error("ScatterLayer placementRadius is required for fixed minimumSpacing.");
     let valid=true;
     for(const other of cells.nearby(x,z,config.neighbourCells)){
-      const required=dynamicSpacing?(radius+other.radius)*0.5:config.minimumSpacing;
+      const required=typeof config.minimumSpacing==="number"
+        ?config.minimumSpacing:(radius+other.radius)*0.5;
       if((x-other.x)**2+(z-other.z)**2<required*required){valid=false;break;}
     }
     if(!valid)continue;
