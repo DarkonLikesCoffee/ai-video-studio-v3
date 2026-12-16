@@ -38,6 +38,7 @@ test("terrain adapter forms a bed-to-shore elevation transition",()=>{
  assert.equal(height(0,0),-2);
  assert.equal(height(5,0),3);
  assert.ok(height(4,0)>-2&&height(4,0)<3);
+ assert.ok(height(6,0)>0&&height(6,0)<3);
  assert.equal(height(8,0),0);
 });
 test("ear clipping triangulates concave polygons and rejects invalid geometry",()=>{
