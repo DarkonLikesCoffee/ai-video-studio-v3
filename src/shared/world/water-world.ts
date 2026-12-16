@@ -1,55 +1,202 @@
 import type {EnvironmentBounds} from "./environment-world.ts";
+
 export type WaterBodyKind="ocean"|"sea"|"lake"|"pond"|"river"|"stream"|"rapid"|"wetland"|"swamp"|"marsh"|"estuary"|"delta";
 export type WaterFlowRegime="still"|"flowing"|"tidal"|"seasonal";
 export type WaterPoint={x:number;z:number};
 export type WaterBoundary={kind:"polygon";points:WaterPoint[]};
 export type WaterHydrology={regime:WaterFlowRegime;flowDirection?:[number,number];sourceElevation?:number;outletElevation?:number;connections?:string[]};
+/** bedElevation is an absolute world-space elevation, not a depth or terrain offset. */
 export type WaterBodyDefinition={id:string;kind:WaterBodyKind;boundary:WaterBoundary;surfaceElevation:number;bedElevation?:number;depthOffset?:number;hydrology?:WaterHydrology};
 export type WaterSystemConfig={bodies:WaterBodyDefinition[];shorelineBand?:number};
-export type WaterPointSample={bodyId:string;kind:WaterBodyKind;surfaceElevation:number;terrainElevation:number;depth:number;signedShoreDistance:number;isWater:boolean;isShoreline:boolean;isSubmerged:boolean};
-const finite=(n:number)=>Number.isFinite(n);
-const pointSegmentDistance=(p:WaterPoint,a:WaterPoint,b:WaterPoint)=>{const dx=b.x-a.x,dz=b.z-a.z,l=dx*dx+dz*dz;const t=l===0?0:Math.max(0,Math.min(1,((p.x-a.x)*dx+(p.z-a.z)*dz)/l));return Math.hypot(p.x-(a.x+t*dx),p.z-(a.z+t*dz));};
-const pointInPolygon=(p:WaterPoint,pts:WaterPoint[])=>{let inside=false;for(let i=0,j=pts.length-1;i<pts.length;j=i++){const a=pts[i]!,b=pts[j]!;if(((a.z>p.z)!==(b.z>p.z))&&(p.x<(b.x-a.x)*(p.z-a.z)/(b.z-a.z)+a.x))inside=!inside;}return inside;};
-const distanceToBoundary=(p:WaterPoint,pts:WaterPoint[])=>{let d=Infinity;for(let i=0;i<pts.length;i++)d=Math.min(d,pointSegmentDistance(p,pts[i]!,pts[(i+1)%pts.length]!));return d;};
-const signedDistance=(p:WaterPoint,pts:WaterPoint[])=>(pointInPolygon(p,pts)?1:-1)*distanceToBoundary(p,pts);
+export type WaterPointSample={
+ bodyId:string;kind:WaterBodyKind;surfaceElevation:number;terrainElevation:number;
+ configuredBedElevation:number|undefined;effectiveBedElevation:number;waterDepth:number;
+ /** @deprecated Use waterDepth; retained for existing callers. */ depth:number;
+ signedShoreDistance:number;isWater:boolean;isShoreline:boolean;isSubmerged:boolean;
+};
+const EPS=1e-8,finite=(n:number)=>typeof n==="number"&&Number.isFinite(n);
+const orient=(a:WaterPoint,b:WaterPoint,c:WaterPoint)=>(b.x-a.x)*(c.z-a.z)-(b.z-a.z)*(c.x-a.x);
+const onSegment=(p:WaterPoint,a:WaterPoint,b:WaterPoint)=>Math.abs(orient(a,b,p))<EPS&&p.x>=Math.min(a.x,b.x)-EPS&&p.x<=Math.max(a.x,b.x)+EPS&&p.z>=Math.min(a.z,b.z)-EPS&&p.z<=Math.max(a.z,b.z)+EPS;
+const segmentsIntersect=(a:WaterPoint,b:WaterPoint,c:WaterPoint,d:WaterPoint)=>{
+ const o1=orient(a,b,c),o2=orient(a,b,d),o3=orient(c,d,a),o4=orient(c,d,b);
+ if(((o1>EPS&&o2< -EPS)||(o1< -EPS&&o2>EPS))&&((o3>EPS&&o4< -EPS)||(o3< -EPS&&o4>EPS)))return true;
+ return (Math.abs(o1)<EPS&&onSegment(c,a,b))||(Math.abs(o2)<EPS&&onSegment(d,a,b))||(Math.abs(o3)<EPS&&onSegment(a,c,d))||(Math.abs(o4)<EPS&&onSegment(b,c,d));
+};
+const pointOnBoundary=(p:WaterPoint,pts:WaterPoint[])=>pts.some((a,i)=>onSegment(p,a,pts[(i+1)%pts.length]!));
+const pointInPolygon=(p:WaterPoint,pts:WaterPoint[])=>{
+ if(pointOnBoundary(p,pts))return true;
+ let inside=false;
+ for(let i=0,j=pts.length-1;i<pts.length;j=i++){const a=pts[i]!,b=pts[j]!;if(((a.z>p.z)!==(b.z>p.z))&&(p.x<(b.x-a.x)*(p.z-a.z)/(b.z-a.z)+a.x))inside=!inside;}
+ return inside;
+};
+const distanceToSegment=(p:WaterPoint,a:WaterPoint,b:WaterPoint)=>{
+ const dx=b.x-a.x,dz=b.z-a.z,l=dx*dx+dz*dz,t=l===0?0:Math.max(0,Math.min(1,((p.x-a.x)*dx+(p.z-a.z)*dz)/l));
+ return Math.hypot(p.x-(a.x+t*dx),p.z-(a.z+t*dz));
+};
+const polygonArea=(pts:WaterPoint[])=>pts.reduce((s,p,i)=>{const n=pts[(i+1)%pts.length]!;return s+p.x*n.z-n.x*p.z;},0)/2;
+const polygonErrors=(pts:WaterPoint[],path:string)=>{
+ const errors:string[]=[];
+ if(pts.length<3)return [path+" requires at least three vertices"];
+ if(pts.some(p=>!p||!finite(p.x)||!finite(p.z)))return [path+" vertices must contain finite x and z"];
+ if(new Set(pts.map(p=>p.x+","+p.z)).size!==pts.length)errors.push(path+" must not repeat vertices");
+ for(let i=0;i<pts.length;i++){
+  const a=pts[i]!,b=pts[(i+1)%pts.length]!;
+  if(Math.hypot(a.x-b.x,a.z-b.z)<EPS)errors.push(path+" has a zero-length edge at "+i);
+  if(Math.abs(orient(pts[(i-1+pts.length)%pts.length]!,a,b))<EPS&&
+     ((a.x-pts[(i-1+pts.length)%pts.length]!.x)*(b.x-a.x)+(a.z-pts[(i-1+pts.length)%pts.length]!.z)*(b.z-a.z))< -EPS)
+    errors.push(path+" has a 180-degree reversal at "+i);
+  for(let j=i+1;j<pts.length;j++){
+   if(j===i||(j+1)%pts.length===i||(i+1)%pts.length===j)continue;
+   if(segmentsIntersect(a,b,pts[j]!,pts[(j+1)%pts.length]!))errors.push(path+" self-intersects at edges "+i+" and "+j);
+  }
+ }
+ if(Math.abs(polygonArea(pts))<EPS)errors.push(path+" must have non-zero area");
+ return [...new Set(errors)];
+};
 export const validateWaterSystemConfig=(value:unknown):string[]=>{
- const errors:string[]=[];if(!value||typeof value!=="object"||Array.isArray(value))return["water config must be an object"];
- const config=value as Partial<WaterSystemConfig>;if(!Array.isArray(config.bodies))errors.push("water.bodies must be an array");const bodies=Array.isArray(config.bodies)?config.bodies:[],ids=new Set<string>();
+ const errors:string[]=[];
+ if(!value||typeof value!=="object"||Array.isArray(value))return ["water config must be an object"];
+ const config=value as Partial<WaterSystemConfig>;
+ if(!Array.isArray(config.bodies))errors.push("water.bodies must be an array");
+ const bodies=Array.isArray(config.bodies)?config.bodies:[],ids=new Set<string>();
  const kinds:WaterBodyKind[]=["ocean","sea","lake","pond","river","stream","rapid","wetland","swamp","marsh","estuary","delta"];
- bodies.forEach((body,i)=>{const p="water.bodies["+i+"]";if(!body||typeof body!=="object"){errors.push(p+" must be an object");return;}
- if(typeof body.id!=="string"||!body.id.trim())errors.push(p+".id must be a non-empty string");else if(ids.has(body.id))errors.push(p+".id must be unique");else ids.add(body.id);
- if(!kinds.includes(body.kind))errors.push(p+".kind is unsupported");if(!finite(body.surfaceElevation))errors.push(p+".surfaceElevation must be finite");
- if(body.bedElevation!==undefined&&!finite(body.bedElevation))errors.push(p+".bedElevation must be finite");if(body.depthOffset!==undefined&&(!finite(body.depthOffset)||body.depthOffset<0))errors.push(p+".depthOffset must be finite and non-negative");
- if(body.boundary?.kind!=="polygon"||!Array.isArray(body.boundary.points))errors.push(p+".boundary must be a polygon with points");else{const pts=body.boundary.points;if(pts.length<3)errors.push(p+".boundary requires at least three points");pts.forEach((v,j)=>{if(!v||!finite(v.x)||!finite(v.z))errors.push(p+".boundary.points["+j+"] must contain finite x and z");});if(pts.length>=3&&pts.every(v=>v&&finite(v.x)&&finite(v.z))){const area=pts.reduce((s,v,j)=>{const n=pts[(j+1)%pts.length]!;return s+v.x*n.z-n.x*v.z;},0)/2;if(Math.abs(area)<1e-5)errors.push(p+".boundary polygon must have non-zero area");if(new Set(pts.map(v=>v.x+","+v.z)).size!==pts.length)errors.push(p+".boundary polygon must not repeat vertices");}}
- if(body.hydrology){if(!["still","flowing","tidal","seasonal"].includes(body.hydrology.regime))errors.push(p+".hydrology.regime is unsupported");const d=body.hydrology.flowDirection;if(d&&(!Array.isArray(d)||d.length!==2||!d.every(finite)||Math.hypot(...d)<1e-6))errors.push(p+".hydrology.flowDirection must be a non-zero finite [x,z] vector");for(const f of ["sourceElevation","outletElevation"] as const)if(body.hydrology[f]!==undefined&&!finite(body.hydrology[f]!))errors.push(p+".hydrology."+f+" must be finite");if(body.hydrology.connections&&(!Array.isArray(body.hydrology.connections)||body.hydrology.connections.some(id=>typeof id!=="string"||!id.trim())))errors.push(p+".hydrology.connections must contain non-empty body IDs");}
+ bodies.forEach((b,i)=>{
+  const p="water.bodies["+i+"]";
+  if(!b||typeof b!=="object"){errors.push(p+" must be an object");return;}
+  if(typeof b.id!=="string"||!b.id.trim())errors.push(p+".id must be a non-empty string");
+  else if(ids.has(b.id))errors.push(p+".id must be unique");else ids.add(b.id);
+  if(!kinds.includes(b.kind))errors.push(p+".kind is unsupported");
+  if(!finite(b.surfaceElevation))errors.push(p+".surfaceElevation must be finite");
+  if(b.bedElevation!==undefined&&!finite(b.bedElevation))errors.push(p+".bedElevation must be finite");
+  if(b.depthOffset!==undefined&&(!finite(b.depthOffset)||b.depthOffset<0))errors.push(p+".depthOffset must be finite and non-negative");
+  if(b.bedElevation!==undefined&&finite(b.bedElevation)&&finite(b.surfaceElevation)&&b.bedElevation>=b.surfaceElevation)errors.push(p+".bedElevation must be below surfaceElevation");
+  if(b.boundary?.kind!=="polygon"||!Array.isArray(b.boundary.points))errors.push(p+".boundary must be a polygon with points");
+  else errors.push(...polygonErrors(b.boundary.points,p+".boundary"));
+  if(b.hydrology){
+   if(!["still","flowing","tidal","seasonal"].includes(b.hydrology.regime))errors.push(p+".hydrology.regime is unsupported");
+   const d=b.hydrology.flowDirection;
+   if(d&&(!Array.isArray(d)||d.length!==2||!d.every(finite)||Math.hypot(...d)<EPS))errors.push(p+".hydrology.flowDirection must be a non-zero finite [x,z] vector");
+   for(const f of ["sourceElevation","outletElevation"] as const)if(b.hydrology[f]!==undefined&&!finite(b.hydrology[f]!))errors.push(p+".hydrology."+f+" must be finite");
+   if(b.hydrology.connections&&(!Array.isArray(b.hydrology.connections)||b.hydrology.connections.some(id=>typeof id!=="string"||!id.trim())))errors.push(p+".hydrology.connections must contain non-empty body IDs");
+  }
  });
- if(config.shorelineBand!==undefined&&(!finite(config.shorelineBand)||config.shorelineBand<0))errors.push("water.shorelineBand must be finite and non-negative");for(const b of bodies)if(b?.hydrology?.connections)for(const id of b.hydrology.connections)if(!ids.has(id))errors.push("water body "+b.id+" connects to unknown body "+id);return errors;
+ if(config.shorelineBand!==undefined&&(!finite(config.shorelineBand)||config.shorelineBand<0))errors.push("water.shorelineBand must be finite and non-negative");
+ for(const b of bodies)if(b?.hydrology?.connections)for(const id of b.hydrology.connections)if(!ids.has(id))errors.push("water body "+b.id+" connects to unknown body "+id);
+ return errors;
 };
 export const assertWaterSystemConfigValid=(config:WaterSystemConfig):void=>{const e=validateWaterSystemConfig(config);if(e.length)throw new Error("Invalid water configuration:\n- "+e.join("\n- "));};
-export type WaterWorldFields={bodies:readonly WaterBodyDefinition[];bodyAt:(x:number,z:number)=>WaterBodyDefinition|undefined;sampleAt:(x:number,z:number,terrainHeightAt:(x:number,z:number)=>number)=>WaterPointSample|undefined;isWaterAt:(x:number,z:number)=>boolean;surfaceElevationAt:(x:number,z:number)=>number|undefined;depthAt:(x:number,z:number,terrainHeightAt?:(x:number,z:number)=>number)=>number;shorelineDistanceAt:(x:number,z:number)=>number;signedShoreDistanceAt:(x:number,z:number)=>number;isShorelineAt:(x:number,z:number,band?:number)=>boolean;isSubmergedAt:(x:number,z:number,terrainHeightAt:(x:number,z:number)=>number)=>boolean;isInsideWaterBounds:(x:number,z:number)=>boolean;bounds:EnvironmentBounds|undefined};
+
+/** Finds the boundary of the union, excluding overlapped and shared interior edges. */
+const exposedUnionEdges=(bodies:readonly WaterBodyDefinition[])=>{
+ const edges:{a:WaterPoint;b:WaterPoint}[]=[];
+ for(const body of bodies){
+  const pts=body.boundary.points;
+  for(let i=0;i<pts.length;i++){
+   const a=pts[i]!,b=pts[(i+1)%pts.length]!,dx=b.x-a.x,dz=b.z-a.z,len=Math.hypot(dx,dz);
+   const cuts=[0,1];
+   for(const other of bodies)if(other.id!==body.id){
+    const q=other.boundary.points;
+    for(let j=0;j<q.length;j++){
+     const c=q[j]!,d=q[(j+1)%q.length]!;
+     const den=dx*(d.z-c.z)-dz*(d.x-c.x);
+     if(Math.abs(den)<EPS)continue;
+     const t=((c.x-a.x)*(d.z-c.z)-(c.z-a.z)*(d.x-c.x))/den;
+     const u=((c.x-a.x)*dz-(c.z-a.z)*dx)/den;
+     if(t>EPS&&t<1-EPS&&u>=-EPS&&u<=1+EPS)cuts.push(t);
+    }
+   }
+   cuts.sort((x,y)=>x-y);
+   for(let k=0;k<cuts.length-1;k++){
+    const t0=cuts[k]!,t1=cuts[k+1]!;
+    if(t1-t0<EPS)continue;
+    const mid=(t0+t1)/2,mx=a.x+dx*mid,mz=a.z+dz*mid;
+    const nx=-dz/len,nz=dx/len,probe=Math.max(1e-6,len*1e-7);
+    const left=bodies.some(v=>pointInPolygon({x:mx+nx*probe,z:mz+nz*probe},v.boundary.points));
+    const right=bodies.some(v=>pointInPolygon({x:mx-nx*probe,z:mz-nz*probe},v.boundary.points));
+    if(left!==right)edges.push({a:{x:a.x+dx*t0,z:a.z+dz*t0},b:{x:a.x+dx*t1,z:a.z+dz*t1}});
+   }
+  }
+ }
+ return edges;
+};
+export type WaterWorldFields={
+ bodies:readonly WaterBodyDefinition[];bodyAt:(x:number,z:number)=>WaterBodyDefinition|undefined;
+ sampleAt:(x:number,z:number,terrainHeightAt:(x:number,z:number)=>number)=>WaterPointSample|undefined;
+ isWaterAt:(x:number,z:number)=>boolean;surfaceElevationAt:(x:number,z:number)=>number|undefined;
+ depthAt:(x:number,z:number,terrainHeightAt:(x:number,z:number)=>number)=>number;
+ shorelineDistanceAt:(x:number,z:number)=>number;signedShoreDistanceAt:(x:number,z:number)=>number;
+ isShorelineAt:(x:number,z:number,band?:number)=>boolean;
+ isSubmergedAt:(x:number,z:number,terrainHeightAt:(x:number,z:number)=>number)=>boolean;
+ isInsideWaterBounds:(x:number,z:number)=>boolean;bounds:EnvironmentBounds|undefined;
+};
 export const createWaterWorldFields=(config:WaterSystemConfig):WaterWorldFields=>{
- assertWaterSystemConfigValid(config);const bodies=[...config.bodies].sort((a,b)=>a.id.localeCompare(b.id));
+ assertWaterSystemConfigValid(config);
+ const bodies=[...config.bodies].sort((a,b)=>a.id.localeCompare(b.id));
  const bb=bodies.map(body=>{const xs=body.boundary.points.map(p=>p.x),zs=body.boundary.points.map(p=>p.z);return{minX:Math.min(...xs),maxX:Math.max(...xs),minZ:Math.min(...zs),maxZ:Math.max(...zs)};});
  const bounds=bb.length?{minX:Math.min(...bb.map(b=>b.minX)),maxX:Math.max(...bb.map(b=>b.maxX)),minZ:Math.min(...bb.map(b=>b.minZ)),maxZ:Math.max(...bb.map(b=>b.maxZ))}:undefined;
- const candidates=(x:number,z:number)=>bodies.filter((body,i)=>{const b=bb[i]!;return x>=b.minX&&x<=b.maxX&&z>=b.minZ&&z<=b.maxZ&&pointInPolygon({x,z},body.boundary.points);});
- const bodyAt=(x:number,z:number)=>candidates(x,z).sort((a,b)=>{const dep=(v:WaterBodyDefinition)=>v.surfaceElevation-(v.bedElevation??v.surfaceElevation)+(v.depthOffset??0);return dep(b)-dep(a)||a.id.localeCompare(b.id);})[0];
- const signedShoreDistanceAt=(x:number,z:number)=>{const p={x,z},inside=bodies.filter(b=>pointInPolygon(p,b.boundary.points));if(inside.length)return Math.min(...inside.map(b=>distanceToBoundary(p,b.boundary.points)));let nearest=Infinity;for(const b of bodies)nearest=Math.min(nearest,distanceToBoundary(p,b.boundary.points));return nearest===Infinity?-Infinity:-nearest;};
+ const edges=exposedUnionEdges(bodies);
+ const bodyAt=(x:number,z:number)=>bodies.filter((body,i)=>{const b=bb[i]!;return x>=b.minX&&x<=b.maxX&&z>=b.minZ&&z<=b.maxZ&&pointInPolygon({x,z},body.boundary.points);})
+  .sort((a,b)=>b.surfaceElevation-a.surfaceElevation||a.id.localeCompare(b.id))[0];
+ const signedShoreDistanceAt=(x:number,z:number)=>{
+  if(!edges.length)return -Infinity;
+  const p={x,z};let d=Infinity;
+  for(const e of edges)d=Math.min(d,distanceToSegment(p,e.a,e.b));
+  return bodies.some(b=>pointInPolygon(p,b.boundary.points))?d:-d;
+ };
  const shorelineDistanceAt=(x:number,z:number)=>Math.abs(signedShoreDistanceAt(x,z));
- const sampleAt=(x:number,z:number,height:(x:number,z:number)=>number):WaterPointSample|undefined=>{const b=bodyAt(x,z);if(!b)return;const y=height(x,z),d=Math.max(0,b.surfaceElevation-(b.bedElevation??y)+(b.depthOffset??0)),shore=distanceToBoundary({x,z},b.boundary.points);return{bodyId:b.id,kind:b.kind,surfaceElevation:b.surfaceElevation,terrainElevation:y,depth:d,signedShoreDistance:shore,isWater:true,isShoreline:shore<=(config.shorelineBand??0),isSubmerged:y<b.surfaceElevation};};
- return{bodies,bodyAt,sampleAt,isWaterAt:(x,z)=>Boolean(bodyAt(x,z)),surfaceElevationAt:(x,z)=>bodyAt(x,z)?.surfaceElevation,
- depthAt:(x,z,height)=>{const b=bodyAt(x,z);return b?Math.max(0,b.surfaceElevation-(b.bedElevation??(height?height(x,z):b.surfaceElevation))+(b.depthOffset??0)):0;},
- shorelineDistanceAt,signedShoreDistanceAt,isShorelineAt:(x,z,band=config.shorelineBand??0)=>band>0&&shorelineDistanceAt(x,z)<=band,
- isSubmergedAt:(x,z,height)=>{const b=bodyAt(x,z);return Boolean(b&&height(x,z)<b.surfaceElevation);},
- isInsideWaterBounds:(x,z)=>Boolean(bounds&&x>=bounds.minX&&x<=bounds.maxX&&z>=bounds.minZ&&z<=bounds.maxZ),bounds};
+ const sampleAt=(x:number,z:number,terrainHeightAt:(x:number,z:number)=>number):WaterPointSample|undefined=>{
+  const b=bodyAt(x,z);if(!b)return;
+  const terrainElevation=terrainHeightAt(x,z);
+  const configuredBedElevation=b.bedElevation;
+  const effectiveBedElevation=Math.max(configuredBedElevation??terrainElevation,terrainElevation);
+  const waterDepth=Math.max(0,b.surfaceElevation-effectiveBedElevation+(b.depthOffset??0));
+  const shore=signedShoreDistanceAt(x,z);
+  return{bodyId:b.id,kind:b.kind,surfaceElevation:b.surfaceElevation,terrainElevation,configuredBedElevation,effectiveBedElevation,waterDepth,depth:waterDepth,signedShoreDistance:shore,isWater:true,isShoreline:shore<=(config.shorelineBand??0),isSubmerged:waterDepth>0};
+ };
+ return{
+  bodies,bodyAt,sampleAt,isWaterAt:(x,z)=>Boolean(bodyAt(x,z)),surfaceElevationAt:(x,z)=>bodyAt(x,z)?.surfaceElevation,
+  depthAt:(x,z,terrainHeightAt)=>sampleAt(x,z,terrainHeightAt)?.waterDepth??0,
+  shorelineDistanceAt,signedShoreDistanceAt,
+  isShorelineAt:(x,z,band=config.shorelineBand??0)=>band>0&&shorelineDistanceAt(x,z)<=band,
+  isSubmergedAt:(x,z,height)=>{const s=sampleAt(x,z,height);return Boolean(s&&s.waterDepth>0);},
+  isInsideWaterBounds:(x,z)=>Boolean(bounds&&x>=bounds.minX&&x<=bounds.maxX&&z>=bounds.minZ&&z<=bounds.maxZ),bounds
+ };
 };
-/** Ear-clips a simple polygon (including concave coves) into a deterministic still-water surface. */
+
+/** Returns a terrain bed profile that slopes from water level at the boundary to configured bed elevation inward. */
+export const createWaterTerrainHeightAt=(water:WaterWorldFields,terrainHeightAt:(x:number,z:number)=>number,shorelineTransitionWidth:number)=>{
+ if(!finite(shorelineTransitionWidth)||shorelineTransitionWidth<=0)throw new Error("shorelineTransitionWidth must be positive and finite");
+ return (x:number,z:number)=>{
+  const original=terrainHeightAt(x,z),body=water.bodyAt(x,z);if(!body)return original;
+  const distance=water.signedShoreDistanceAt(x,z);
+  const bed=body.bedElevation??original;
+  const t=Math.max(0,Math.min(1,distance/shorelineTransitionWidth));
+  const smooth=t*t*(3-2*t);
+  return body.surfaceElevation+(bed-body.surfaceElevation)*smooth;
+ };
+};
+
+/** Ear-clips a validated simple polygon into a deterministic still-water surface. */
 export const createWaterSurfaceGeometry=(body:WaterBodyDefinition,subdivisionsPerEdge=1)=>{
+ const errors=polygonErrors(body.boundary.points,"water boundary");
+ if(errors.length)throw new Error("Invalid water boundary: "+errors.join("; "));
  if(!Number.isInteger(subdivisionsPerEdge)||subdivisionsPerEdge<1||subdivisionsPerEdge>128)throw new Error("subdivisionsPerEdge must be an integer from 1 to 128");
- const source=body.boundary.points;if(source.length<3)throw new Error("Water surface requires at least three boundary points");const pts:WaterPoint[]=[];
+ const source=body.boundary.points,pts:WaterPoint[]=[];
  for(let i=0;i<source.length;i++){const a=source[i]!,b=source[(i+1)%source.length]!;pts.push(a);for(let s=1;s<subdivisionsPerEdge;s++){const t=s/subdivisionsPerEdge;pts.push({x:a.x+(b.x-a.x)*t,z:a.z+(b.z-a.z)*t});}}
- const area=pts.reduce((sum,p,i)=>{const n=pts[(i+1)%pts.length]!;return sum+p.x*n.z-n.x*p.z;},0)/2,ccw=area>0,remaining=pts.map((_,i)=>i),triangles:number[]=[];
- const orient=(a:WaterPoint,b:WaterPoint,c:WaterPoint)=>(b.x-a.x)*(c.z-a.z)-(b.z-a.z)*(c.x-a.x);
- const inside=(p:WaterPoint,a:WaterPoint,b:WaterPoint,c:WaterPoint)=>{const v=[orient(p,a,b),orient(p,b,c),orient(p,c,a)];return ccw?v.every(x=>x>=-1e-8):v.every(x=>x<=1e-8);};
- let guard=remaining.length*remaining.length;while(remaining.length>3&&guard-->0){let clipped=false;for(let k=0;k<remaining.length;k++){const a=remaining[(k-1+remaining.length)%remaining.length]!,b=remaining[k]!,c=remaining[(k+1)%remaining.length]!,turn=orient(pts[a]!,pts[b]!,pts[c]!);if((ccw&&turn<=1e-8)||(!ccw&&turn>=-1e-8))continue;if(remaining.some(i=>i!==a&&i!==b&&i!==c&&inside(pts[i]!,pts[a]!,pts[b]!,pts[c]!)))continue;triangles.push(a,b,c);remaining.splice(k,1);clipped=true;break;}if(!clipped)throw new Error("Water boundary cannot be triangulated; provide a simple non-self-intersecting polygon");}if(remaining.length===3)triangles.push(...remaining);
- const vertices:number[]=[];pts.forEach(p=>vertices.push(p.x,body.surfaceElevation,p.z));return{vertices,indices:triangles,center:pts.reduce((s,p)=>({x:s.x+p.x/pts.length,z:s.z+p.z/pts.length}),{x:0,z:0})};
+ const ccw=polygonArea(pts)>0,remaining=pts.map((_,i)=>i),triangles:number[]=[];
+ const inside=(p:WaterPoint,a:WaterPoint,b:WaterPoint,c:WaterPoint)=>{const v=[orient(a,b,p),orient(b,c,p),orient(c,a,p)];return ccw?v.every(x=>x>=-EPS):v.every(x=>x<=EPS);};
+ let guard=remaining.length*remaining.length;
+ while(remaining.length>3&&guard-->0){
+  let clipped=false;
+  for(let k=0;k<remaining.length;k++){
+   const a=remaining[(k-1+remaining.length)%remaining.length]!,b=remaining[k]!,c=remaining[(k+1)%remaining.length]!,turn=orient(pts[a]!,pts[b]!,pts[c]!);
+   if((ccw&&turn<=EPS)||(!ccw&&turn>=-EPS))continue;
+   if(remaining.some(i=>i!==a&&i!==b&&i!==c&&inside(pts[i]!,pts[a]!,pts[b]!,pts[c]!)))continue;
+   triangles.push(a,b,c);remaining.splice(k,1);clipped=true;break;
+  }
+  if(!clipped)throw new Error("Water boundary cannot be triangulated");
+ }
+ if(remaining.length===3)triangles.push(...remaining);
+ const vertices:number[]=[];pts.forEach(p=>vertices.push(p.x,body.surfaceElevation,p.z));
+ return{vertices,indices:triangles,center:pts.reduce((s,p)=>({x:s.x+p.x/pts.length,z:s.z+p.z/pts.length}),{x:0,z:0})};
 };
