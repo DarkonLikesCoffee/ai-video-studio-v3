@@ -1,6 +1,7 @@
 import {createHash} from "node:crypto";
 import {copyFile,link,mkdir,readFile,rename,rm,writeFile} from "node:fs/promises";
 import path from "node:path";
+import {ASSET_CATALOGUE_DIGEST_ALGORITHM, sortAssetFiles, createAssetCatalogueDigest} from "./asset-catalogue-digest.mjs";
 import {fileURLToPath} from "node:url";
 
 const ROOT=path.resolve(path.dirname(fileURLToPath(import.meta.url)),"..");
@@ -68,21 +69,20 @@ for(const id of requestedIds){
  if(!pack.license?.name||!pack.license?.url||!pack.license?.verifiedAt||pack.license.name==="Unknown") throw new Error("Asset "+id+" has a missing or unknown license. Refusing download.");
  if(pack.license.name!=="CC0 1.0 Universal"||pack.license.url!=="https://creativecommons.org/publicdomain/zero/1.0/") throw new Error("Asset "+id+" uses an unapproved v1 license: "+pack.license.name);
  if(!Array.isArray(asset.files)||asset.files.length===0||!asset.sha256||!asset.modelFile) throw new Error("Asset "+id+" has no generated integrity metadata.");
- const aggregate=createHash("sha256");
  const seen=new Set();
- for(const file of [...asset.files].sort((a,b)=>a.path.localeCompare(b.path))){
+ for(const file of sortAssetFiles(asset.files)){
   if(seen.has(file.sha256)) throw new Error("Catalogue file list is not SHA-deduplicated for "+id);
   seen.add(file.sha256);
   const relative=safeRelative(file.path);
   if(!file.sourceUrl||!file.sha256||!Number.isInteger(file.sizeBytes)) throw new Error("Asset "+id+" has incomplete file metadata.");
   await materialize(pack.id,relative,file);
   for(const alias of file.aliases??[]) await materialize(pack.id,safeRelative(alias),file);
-  aggregate.update(relative).update("\0").update(file.sha256).update("\n");
   sizesByHash.set(file.sha256,file.sizeBytes);
  }
  // The per-file SHA-256 values are the integrity authority. asset.sha256 remains a
  // catalogue-wide change detector, so verify it only when the importer has refreshed it.
- if(asset.catalogueDigestAlgorithm==="path-sha256-v2"&&aggregate.digest("hex")!==asset.sha256) throw new Error("Aggregate SHA-256 metadata mismatch for "+id+".");
+ if(asset.catalogueDigestAlgorithm&&asset.catalogueDigestAlgorithm!==ASSET_CATALOGUE_DIGEST_ALGORITHM) throw new Error("Unsupported aggregate digest algorithm for "+id+": "+asset.catalogueDigestAlgorithm);
+ if(asset.catalogueDigestAlgorithm===ASSET_CATALOGUE_DIGEST_ALGORITHM&&createAssetCatalogueDigest(asset.files)!==asset.sha256) throw new Error("Aggregate SHA-256 metadata mismatch for "+id+".");
 }
 const uniqueBytes=[...sizesByHash.values()].reduce((sum,size)=>sum+size,0);
 console.log("Assets ready for "+compositionId+": "+requestedIds.length+" models, "+downloaded+" unique files downloaded, "+reused+" reused/linked, "+(uniqueBytes/1048576).toFixed(2)+" MiB unique cache data.");

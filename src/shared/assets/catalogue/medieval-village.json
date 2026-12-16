@@ -42,7 +42,7 @@
       "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
       "format": "gltf",
       "modelFile": "wall-plaster-straight.gltf",
-      "sha256": "fc619d7ebb22235aaf0f143130d0af54449e4f72b604b35ce38112abdfc23a37",
+      "sha256": "9c2544f4e7a4688399dec774d7f0c7eecb2f5a1aa971f7cf3f6b8f6d0c4151c6",
       "fileSizeBytes": 17691562,
       "triangleCount": 86,
       "boundsMeters": {
@@ -61,6 +61,16 @@
         2,
         3.1248,
         0.4064
+      ],
+      "facing": [
+        0,
+        1
+      ],
+      "facingSource": "gltf-convention",
+      "pivotOffsetMeters": [
+        0,
+        0.0021,
+        0.1108
       ],
       "animationNames": [],
       "files": [
@@ -113,16 +123,7 @@
           "sizeBytes": 4169
         }
       ],
-      "pivotOffsetMeters": [
-        0,
-        0.0021,
-        0.1108
-      ],
-      "facing": [
-        0,
-        1
-      ],
-      "facingSource": "gltf-convention"
+      "catalogueDigestAlgorithm": "path-sha256-v3"
     },
     {
       "id": "medieval-village/wall-plaster-door-round",
@@ -141,7 +142,7 @@
       "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
       "format": "gltf",
       "modelFile": "wall-plaster-door-round.gltf",
-      "sha256": "dab288d8142e3a74eb1e07a05a37639a4d6f742ade838c065c643627f9d076e4",
+      "sha256": "a68ecfc82ad6694e07aeda12136822d10a5c4d0a0765768085a19daa278e42ff",
       "fileSizeBytes": 25156907,
       "triangleCount": 137,
       "boundsMeters": {
@@ -160,6 +161,16 @@
         2,
         3.1227,
         0.4064
+      ],
+      "facing": [
+        0,
+        1
+      ],
+      "facingSource": "gltf-convention",
+      "pivotOffsetMeters": [
+        0,
+        0,
+        0.1108
       ],
       "animationNames": [],
       "files": [
@@ -230,16 +241,7 @@
           "sizeBytes": 5946
         }
       ],
-      "pivotOffsetMeters": [
-        0,
-        0,
-        0.1108
-      ],
-      "facing": [
-        0,
-        1
-      ],
-      "facingSource": "gltf-convention"
+      "catalogueDigestAlgorithm": "path-sha256-v3"
     },
     {
       "id": "medieval-village/wall-plaster-window-wide-flat",
@@ -257,7 +259,7 @@
       "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
       "format": "gltf",
       "modelFile": "wall-plaster-window-wide-flat.gltf",
-      "sha256": "88000a4c0d53067c1a77f0c112f8eca1812b6923bab5c49d5bc011faa4120da3",
+      "sha256": "267fc570ed38642c365fbb96b0e47715a71d3491ca6cd06adbfb3a780bd40919",
       "fileSizeBytes": 25303497,
       "triangleCount": 96,
       "boundsMeters": {
@@ -276,6 +278,16 @@
         2,
         3.1227,
         0.4064
+      ],
+      "facing": [
+        0,
+        1
+      ],
+      "facingSource": "gltf-convention",
+      "pivotOffsetMeters": [
+        0,
+        0,
+        0.1108
       ],
       "animationNames": [],
       "files": [
@@ -346,16 +358,7 @@
           "sizeBytes": 5964
         }
       ],
-      "pivotOffsetMeters": [
-        0,
-        0,
-        0.1108
-      ],
-      "facing": [
-        0,
-        1
-      ],
-      "facingSource": "gltf-convention"
+      "catalogueDigestAlgorithm": "path-sha256-v3"
     },
     {
       "id": "medieval-village/wall-uneven-brick-straight",
@@ -373,7 +376,7 @@
       "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
       "format": "gltf",
       "modelFile": "wall-uneven-brick-straight.gltf",
-      "sha256": "5c028a93922292f63583fd71d643364af22493b6c3c4a21d3781357da861f85b",
+      "sha256": "7fd321b04a671b862a8a43704bf326728027d5dd0dab84956b04e9c94c445d2c",
       "fileSizeBytes": 25747807,
       "triangleCount": 56,
       "boundsMeters": {
@@ -392,6 +395,16 @@
         2,
         3.1227,
         0.4064
+      ],
+      "facing": [
+        0,
+        1
+      ],
+      "facingSource": "gltf-convention",
+      "pivotOffsetMeters": [
+        0,
+        0,
+        0.1108
       ],
       "animationNames": [],
       "files": [
@@ -462,16 +475,7 @@
           "sizeBytes": 5392
         }
       ],
-      "pivotOffsetMeters": [
-        0,
-        0,
-        0.1108
-      ],
-      "facing": [
-        0,
-        1
-      ],
-      "facingSource": "gltf-convention"
+      "catalogueDigestAlgorithm": "path-sha256-v3"
     },
     {
       "id": "medieval-village/door-2-round",
@@ -489,7 +493,7 @@
       "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
       "format": "gltf",
       "modelFile": "door-2-round.gltf",
-      "sha256": "1cd71ce33a3895870d2c1cd78222fa851afd9779a30aa5ff5a2fc5e8805f0da2",
+      "sha256": "57af7db77211d4fea71c1bd705f6ed910732bd6a43a07776d61a320f098b120e",
       "fileSizeBytes": 8405302,
       "triangleCount": 6188,
       "boundsMeters": {
@@ -508,6 +512,16 @@
         1.1155,
         2.3275,
         0.2609
+      ],
+      "facing": [
+        0,
+        1
+      ],
+      "facingSource": "gltf-convention",
+      "pivotOffsetMeters": [
+        -0.515,
+        -0.0283,
+        0.0033
       ],
       "animationNames": [],
       "files": [
@@ -554,16 +568,7 @@
           "sizeBytes": 1697111
         }
       ],
-      "pivotOffsetMeters": [
-        -0.515,
-        -0.0283,
-        0.0033
-      ],
-      "facing": [
-        0,
-        1
-      ],
-      "facingSource": "gltf-convention"
+      "catalogueDigestAlgorithm": "path-sha256-v3"
     },
     {
       "id": "medieval-village/door-1-round",
@@ -581,7 +586,7 @@
       "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
       "format": "gltf",
       "modelFile": "door-1-round.gltf",
-      "sha256": "1e97ffbc85d43e8ef10219842502a20fad78c3bea8d8ef554c459393df585679",
+      "sha256": "1de1cfcc762ace34797dc57a918783fc1e2ad30e262f811273e54d62ab14835a",
       "fileSizeBytes": 7413523,
       "triangleCount": 470,
       "boundsMeters": {
@@ -600,6 +605,16 @@
         1.12,
         2.3182,
         0.1207
+      ],
+      "facing": [
+        0,
+        1
+      ],
+      "facingSource": "gltf-convention",
+      "pivotOffsetMeters": [
+        -0.5137,
+        -0.0331,
+        -0.0028
       ],
       "animationNames": [],
       "files": [
@@ -634,16 +649,7 @@
           "sizeBytes": 1697111
         }
       ],
-      "pivotOffsetMeters": [
-        -0.5137,
-        -0.0331,
-        -0.0028
-      ],
-      "facing": [
-        0,
-        1
-      ],
-      "facingSource": "gltf-convention"
+      "catalogueDigestAlgorithm": "path-sha256-v3"
     },
     {
       "id": "medieval-village/roof-round-tiles-4x4",
@@ -661,7 +667,7 @@
       "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
       "format": "gltf",
       "modelFile": "roof-round-tiles-4x4.gltf",
-      "sha256": "a20029aadc39539d95637e26f37f510ef73d7a3e0abc7c1e48a0cc312fb51b70",
+      "sha256": "0972131ff7b9f3b2e5a67df35d540bdd28696ed9179c6dc8bd959855935ddb98",
       "fileSizeBytes": 17256498,
       "triangleCount": 1996,
       "boundsMeters": {
@@ -680,6 +686,16 @@
         5.513,
         4.2494,
         5.5615
+      ],
+      "facing": [
+        0,
+        1
+      ],
+      "facingSource": "gltf-convention",
+      "pivotOffsetMeters": [
+        0,
+        0.5157,
+        -0.0409
       ],
       "animationNames": [],
       "files": [
@@ -732,16 +748,7 @@
           "sizeBytes": 1697111
         }
       ],
-      "pivotOffsetMeters": [
-        0,
-        0.5157,
-        -0.0409
-      ],
-      "facing": [
-        0,
-        1
-      ],
-      "facingSource": "gltf-convention"
+      "catalogueDigestAlgorithm": "path-sha256-v3"
     },
     {
       "id": "medieval-village/roof-dormer-round-tile",
@@ -759,7 +766,7 @@
       "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
       "format": "gltf",
       "modelFile": "roof-dormer-round-tile.gltf",
-      "sha256": "9351432a7fc95fed9a26abbc0102776ba0e82b3f9e0e8d7590bdeb957991b544",
+      "sha256": "913f3cbedb09b232771349a186a40749f444b77a1e3f8f27f9edf61c074c3564",
       "fileSizeBytes": 27519366,
       "triangleCount": 904,
       "boundsMeters": {
@@ -778,6 +785,16 @@
         1.9664,
         2.6731,
         2.4391
+      ],
+      "facing": [
+        0,
+        1
+      ],
+      "facingSource": "gltf-convention",
+      "pivotOffsetMeters": [
+        -0.9169,
+        -0.0297,
+        0
       ],
       "animationNames": [],
       "files": [
@@ -848,16 +865,7 @@
           "sizeBytes": 1697111
         }
       ],
-      "pivotOffsetMeters": [
-        -0.9169,
-        -0.0297,
-        0
-      ],
-      "facing": [
-        0,
-        1
-      ],
-      "facingSource": "gltf-convention"
+      "catalogueDigestAlgorithm": "path-sha256-v3"
     },
     {
       "id": "medieval-village/roof-front-brick4",
@@ -875,7 +883,7 @@
       "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
       "format": "gltf",
       "modelFile": "roof-front-brick4.gltf",
-      "sha256": "81c11af60b7a3a39250e12f67bfdebcd6aee785494d5bd710a8ea00152f901df",
+      "sha256": "d507ac2deea2d6c7be7979c60f05c423fab20abc77bff9a033421424b31ae334",
       "fileSizeBytes": 17698673,
       "triangleCount": 252,
       "boundsMeters": {
@@ -894,6 +902,16 @@
         4.3998,
         3.0685,
         1.1291
+      ],
+      "facing": [
+        0,
+        1
+      ],
+      "facingSource": "gltf-convention",
+      "pivotOffsetMeters": [
+        -0.0161,
+        0.1318,
+        -0.2295
       ],
       "animationNames": [],
       "files": [
@@ -946,16 +964,7 @@
           "sizeBytes": 1697111
         }
       ],
-      "pivotOffsetMeters": [
-        -0.0161,
-        0.1318,
-        -0.2295
-      ],
-      "facing": [
-        0,
-        1
-      ],
-      "facingSource": "gltf-convention"
+      "catalogueDigestAlgorithm": "path-sha256-v3"
     },
     {
       "id": "medieval-village/stairs-exterior-straight",
@@ -972,7 +981,7 @@
       "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
       "format": "gltf",
       "modelFile": "stairs-exterior-straight.gltf",
-      "sha256": "35cb930e5e8490c9189680bf9ea1641e74d9c82506eb9421c970725a31616b8e",
+      "sha256": "8a92821f18b60011f517224a03acbd6b6514076b8c08c1c7008025fd3d86f2a9",
       "fileSizeBytes": 15079188,
       "triangleCount": 62,
       "boundsMeters": {
@@ -991,6 +1000,16 @@
         2,
         1.2037,
         2.0779
+      ],
+      "facing": [
+        0,
+        1
+      ],
+      "facingSource": "gltf-convention",
+      "pivotOffsetMeters": [
+        0,
+        0.2037,
+        0.0383
       ],
       "animationNames": [],
       "files": [
@@ -1043,16 +1062,7 @@
           "sizeBytes": 1625807
         }
       ],
-      "pivotOffsetMeters": [
-        0,
-        0.2037,
-        0.0383
-      ],
-      "facing": [
-        0,
-        1
-      ],
-      "facingSource": "gltf-convention"
+      "catalogueDigestAlgorithm": "path-sha256-v3"
     },
     {
       "id": "medieval-village/stairs-exterior-platform",
@@ -1069,7 +1079,7 @@
       "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
       "format": "gltf",
       "modelFile": "stairs-exterior-platform.gltf",
-      "sha256": "8a1053a49b520ace91aaf72cb7e9b555b0343a537a759bdf2874eb82d6afcbab",
+      "sha256": "4984a7b6d0c6d7d5428bfe83fe6609bc4dd57f2286438f8a5ed3ff22ac64f228",
       "fileSizeBytes": 15077220,
       "triangleCount": 32,
       "boundsMeters": {
@@ -1088,6 +1098,16 @@
         2,
         1,
         2.0014
+      ],
+      "facing": [
+        0,
+        1
+      ],
+      "facingSource": "gltf-convention",
+      "pivotOffsetMeters": [
+        0,
+        0,
+        0
       ],
       "animationNames": [],
       "files": [
@@ -1140,16 +1160,7 @@
           "sizeBytes": 1625807
         }
       ],
-      "pivotOffsetMeters": [
-        0,
-        0,
-        0
-      ],
-      "facing": [
-        0,
-        1
-      ],
-      "facingSource": "gltf-convention"
+      "catalogueDigestAlgorithm": "path-sha256-v3"
     },
     {
       "id": "medieval-village/prop-wagon",
@@ -1167,7 +1178,7 @@
       "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
       "format": "gltf",
       "modelFile": "prop-wagon.gltf",
-      "sha256": "89f019b0bf2e4a0858aa0115c63715eee2789c66e6600dd40c1b8aea0587549e",
+      "sha256": "ca50403c775478f689fbb7ef80e1eded5501076deb29e2e67b35bb52a4884e59",
       "fileSizeBytes": 7481616,
       "triangleCount": 1672,
       "boundsMeters": {
@@ -1186,6 +1197,16 @@
         1.9514,
         1.5292,
         4.024
+      ],
+      "facing": [
+        0,
+        1
+      ],
+      "facingSource": "gltf-convention",
+      "pivotOffsetMeters": [
+        0.0037,
+        -0.0031,
+        1.1384
       ],
       "animationNames": [],
       "files": [
@@ -1220,16 +1241,7 @@
           "sizeBytes": 1697111
         }
       ],
-      "pivotOffsetMeters": [
-        0.0037,
-        -0.0031,
-        1.1384
-      ],
-      "facing": [
-        0,
-        1
-      ],
-      "facingSource": "gltf-convention"
+      "catalogueDigestAlgorithm": "path-sha256-v3"
     },
     {
       "id": "medieval-village/prop-crate",
@@ -1247,7 +1259,7 @@
       "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
       "format": "gltf",
       "modelFile": "prop-crate.gltf",
-      "sha256": "70b4ea57311754a120a3aedcd9cfbae96b306af74e3cbaefbab0852ef4b632a4",
+      "sha256": "538aca439d1310793e19e8bf6cb55ca9872aab399936407a8b94bb1f198b2108",
       "fileSizeBytes": 7394233,
       "triangleCount": 230,
       "boundsMeters": {
@@ -1266,6 +1278,16 @@
         1.0836,
         1.0595,
         1.0836
+      ],
+      "facing": [
+        0,
+        1
+      ],
+      "facingSource": "gltf-convention",
+      "pivotOffsetMeters": [
+        0,
+        -0.0034,
+        0
       ],
       "animationNames": [],
       "files": [
@@ -1300,16 +1322,7 @@
           "sizeBytes": 1697111
         }
       ],
-      "pivotOffsetMeters": [
-        0,
-        -0.0034,
-        0
-      ],
-      "facing": [
-        0,
-        1
-      ],
-      "facingSource": "gltf-convention"
+      "catalogueDigestAlgorithm": "path-sha256-v3"
     },
     {
       "id": "medieval-village/prop-wooden-fence-single",
@@ -1327,7 +1340,7 @@
       "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
       "format": "gltf",
       "modelFile": "prop-wooden-fence-single.gltf",
-      "sha256": "2e2b9a168ab3c7b475b9879907c44cdfccc661d61c1ec0def16f64c05aede71e",
+      "sha256": "ad9e65e62647a1c5e90cdf843fc7ac9f123122a0c4a13b0970b7a86b2eb6d9e3",
       "fileSizeBytes": 7380952,
       "triangleCount": 40,
       "boundsMeters": {
@@ -1346,6 +1359,16 @@
         2.0641,
         0.8382,
         0.1198
+      ],
+      "facing": [
+        0,
+        1
+      ],
+      "facingSource": "gltf-convention",
+      "pivotOffsetMeters": [
+        -0.0005,
+        0.0283,
+        0
       ],
       "animationNames": [],
       "files": [
@@ -1380,16 +1403,7 @@
           "sizeBytes": 1697111
         }
       ],
-      "pivotOffsetMeters": [
-        -0.0005,
-        0.0283,
-        0
-      ],
-      "facing": [
-        0,
-        1
-      ],
-      "facingSource": "gltf-convention"
+      "catalogueDigestAlgorithm": "path-sha256-v3"
     },
     {
       "id": "medieval-village/prop-chimney",
@@ -1407,7 +1421,7 @@
       "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
       "format": "gltf",
       "modelFile": "prop-chimney.gltf",
-      "sha256": "1b7659633b5e809a2950ae959bb4089eb2cf9981985f14171efed9e123d15b85",
+      "sha256": "151f1254708d357cad16edc580a1bfb00f07a46bd28cf6702889a9baa7b000d3",
       "fileSizeBytes": 15095539,
       "triangleCount": 618,
       "boundsMeters": {
@@ -1426,6 +1440,16 @@
         0.9458,
         3.1779,
         1
+      ],
+      "facing": [
+        0,
+        1
+      ],
+      "facingSource": "gltf-convention",
+      "pivotOffsetMeters": [
+        0.0271,
+        0,
+        0
       ],
       "animationNames": [],
       "files": [
@@ -1478,16 +1502,7 @@
           "sizeBytes": 1625807
         }
       ],
-      "pivotOffsetMeters": [
-        0.0271,
-        0,
-        0
-      ],
-      "facing": [
-        0,
-        1
-      ],
-      "facingSource": "gltf-convention"
+      "catalogueDigestAlgorithm": "path-sha256-v3"
     }
   ]
 }
