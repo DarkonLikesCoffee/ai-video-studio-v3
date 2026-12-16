@@ -14,8 +14,11 @@ const number=(value:unknown,path:string,errors:string[],min?:number,max?:number)
   if(max!==undefined&&value>max)errors.push(path+" must be at most "+max);
   return value;
 };
-const integer=(value:unknown,path:string,errors:string[],max=0xffffffff)=>
-  number(value,path,errors,0,max);
+const integer=(value:unknown,path:string,errors:string[],max=0xffffffff)=>{
+  const result=number(value,path,errors,0,max);
+  if(Number.isFinite(result)&&!Number.isInteger(result))errors.push(path+" must be an integer");
+  return result;
+};
 const tuple=(value:unknown,path:string,errors:string[],length:number,min?:number)=>{
   if(!Array.isArray(value)||value.length!==length){errors.push(path+" must contain exactly "+length+" values");return;}
   value.forEach((v,i)=>number(v,path+"["+i+"]",errors,min));
@@ -105,6 +108,7 @@ export const validateForestConfig=(value:unknown,options:ForestConfigValidationO
 
   const layers=record(value.scatterLayers)?value.scatterLayers:{};
   const canopy=record(layers.canopy)?layers.canopy:{};
+  number(canopy.youngProbability,"scatterLayers.canopy.youngProbability",errors,0,1);
   range(canopy.youngScale,"scatterLayers.canopy.youngScale",errors);
   range(canopy.matureScale,"scatterLayers.canopy.matureScale",errors);
   const count=finite(canopy.count)?canopy.count:Number.NaN;
