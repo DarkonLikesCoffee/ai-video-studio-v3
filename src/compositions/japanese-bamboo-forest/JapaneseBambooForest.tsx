@@ -111,7 +111,7 @@ export const JapaneseBambooForest:React.FC=()=>{
    JAPANESE BAMBOO FOREST · {view.name}
   </div>
   <div style={{position:"absolute",bottom:22,left:30,color:"#f3f5e9",font:"600 14px Arial",textShadow:"0 2px 7px #1a2c20"}}>
-   {prepared.counts.bamboo} BAMBOO · ${prepared.counts.backgroundTrees} BACKGROUND TREES · ${prepared.counts.ground} UNDERSTORY
+   {prepared.counts.bamboo} BAMBOO · {prepared.counts.backgroundTrees} BACKGROUND TREES · {prepared.counts.ground} UNDERSTORY
   </div>
  </AbsoluteFill>;
 };
