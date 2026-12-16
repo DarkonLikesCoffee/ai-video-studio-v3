@@ -92,8 +92,14 @@ const Path:React.FC<{config:ForestConfig;world:ForestWorld}> = ({config,world})=
 
 const Forest:React.FC<{config:ForestConfig;prepared:PreparedForest;hideTrees:boolean}> = ({config,prepared,hideTrees})=>{
  const treeModelIds=new Set([...config.assets.deciduousModels,...config.assets.coniferModels]);
+ const paletteTintedTreeIds=new Set(config.assets.deciduousModels);
  const batches=hideTrees?prepared.assetBatches.filter(batch=>!treeModelIds.has(batch.id)):prepared.assetBatches;
- return <>{batches.map(batch=><EnvironmentAssetBatch key={batch.id} id={batch.id} instances={batch.instances}/>)}</>;
+ return <>{batches.map(batch=><EnvironmentAssetBatch
+   key={batch.id}
+   id={batch.id}
+   instances={batch.instances}
+   tintFoliage={paletteTintedTreeIds.has(batch.id)}
+ />)}</>;
 };
 
 const Camera:React.FC<{config:ForestConfig;prepared:PreparedForest;viewIndex:number}> = ({config,prepared,viewIndex})=>{
