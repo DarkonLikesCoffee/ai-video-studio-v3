@@ -167,12 +167,23 @@ export const createWaterWorldFields=(config:WaterSystemConfig):WaterWorldFields=
 export const createWaterTerrainHeightAt=(water:WaterWorldFields,terrainHeightAt:(x:number,z:number)=>number,shorelineTransitionWidth:number)=>{
  if(!finite(shorelineTransitionWidth)||shorelineTransitionWidth<=0)throw new Error("shorelineTransitionWidth must be positive and finite");
  return (x:number,z:number)=>{
-  const original=terrainHeightAt(x,z),body=water.bodyAt(x,z);if(!body)return original;
-  const distance=water.signedShoreDistanceAt(x,z);
-  const bed=body.bedElevation??original;
-  const t=Math.max(0,Math.min(1,distance/shorelineTransitionWidth));
-  const smooth=t*t*(3-2*t);
-  return body.surfaceElevation+(bed-body.surfaceElevation)*smooth;
+  const original=terrainHeightAt(x,z),inside=water.bodyAt(x,z);
+  let body=inside,distance=water.signedShoreDistanceAt(x,z);
+  if(!body&&distance<0&&Math.abs(distance)<shorelineTransitionWidth){
+   let nearest=Infinity;
+   for(const candidate of water.bodies){
+    const d=distanceToBoundary({x,z},candidate.boundary.points);
+    if(d<nearest){nearest=d;body=candidate;}
+   }
+  }
+  if(!body||Math.abs(distance)>=shorelineTransitionWidth)return original;
+  if(distance>=0){
+   const t=Math.max(0,Math.min(1,distance/shorelineTransitionWidth)),s=t*t*(3-2*t);
+   const bed=body.bedElevation??original;
+   return body.surfaceElevation+(bed-body.surfaceElevation)*s;
+  }
+  const t=Math.max(0,Math.min(1,-distance/shorelineTransitionWidth)),s=t*t*(3-2*t);
+  return body.surfaceElevation+(original-body.surfaceElevation)*s;
  };
 };
 
