@@ -128,7 +128,7 @@ const Scene:React.FC=()=>(
  </>
 );
 export const LakesideWaterV1:React.FC=()=>{
- const frame=useCurrentFrame(),view=VIEWS[Math.min(useCurrentFrame(),VIEWS.length-1)]!;
+ const frame=useCurrentFrame(),view=VIEWS[Math.min(frame,VIEWS.length-1)]!;
  const sample=water.sampleAt(0,0,terrainHeight);
  return <AbsoluteFill style={{background:"#aabbb5"}}>
   <ThreeCanvas width={1920} height={1080} camera={{position:[0,7.5,-25],fov:48,near:.1,far:240}}><Scene/></ThreeCanvas>
