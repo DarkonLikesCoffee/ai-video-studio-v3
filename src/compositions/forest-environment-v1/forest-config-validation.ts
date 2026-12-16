@@ -105,6 +105,8 @@ export const validateForestConfig=(value:unknown,options:ForestConfigValidationO
 
   const layers=record(value.scatterLayers)?value.scatterLayers:{};
   const canopy=record(layers.canopy)?layers.canopy:{};
+  range(canopy.youngScale,"scatterLayers.canopy.youngScale",errors);
+  range(canopy.matureScale,"scatterLayers.canopy.matureScale",errors);
   const count=finite(canopy.count)?canopy.count:Number.NaN;
   const spacing=record(canopy.minimumSpacing)?canopy.minimumSpacing:{};
   const minRadius=finite(spacing.base)&&finite(spacing.densityFactor)&&Number.isFinite(densityMax)
