@@ -57,7 +57,7 @@ export const SNOWY_PINE_CONFIG: ForestConfig = {
   assets: {
     ...DEFAULT_FOREST_CONFIG.assets,
     seed:46381,
-    deciduousModels:[],
+    deciduousModels:["stylized-nature/common-tree-1"],
     coniferModels:[
       "stylized-nature/pine-1",
       "stylized-nature/pine-2",
