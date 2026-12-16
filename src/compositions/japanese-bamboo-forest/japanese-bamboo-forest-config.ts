@@ -61,7 +61,7 @@ config.scatterLayers.canopy={
  count:650,attempts:150000,seed:240619,
  cellSize:2.1,neighbourCells:2,
  minimumSpacing:{base:2.05,densityFactor:0.48},
- densityAcceptance:{mode:"density-scaled",multiplier:1.02},
+ densityAcceptance:{mode:"density-scaled",multiplier:0.98},
  corridorClearance:1.25,heightOffset:0,
  youngProbability:0.13,youngScale:[0.66,0.82],matureScale:[0.86,1.04],
 };
