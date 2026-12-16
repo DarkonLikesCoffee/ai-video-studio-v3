@@ -18,7 +18,7 @@ const makeFoliageTintMaterial=(source:THREE.Material):THREE.Material=>{
   material.userData.environmentFoliageMaterial=true;
   material.onBeforeCompile=(shader)=>patchFoliageTintShader(shader);
   const previousKey=material.customProgramCacheKey.bind(material);
-  material.customProgramCacheKey=()=>previousKey()+"-environment-foliage-palette-v2";
+  material.customProgramCacheKey=()=>previousKey()+"-environment-foliage-palette-v3";
   material.needsUpdate=true;
   return material;
 };
