@@ -12,7 +12,7 @@ import {JAPANESE_BAMBOO_FOREST_CONFIG} from "./japanese-bamboo-forest-config";
 import type {ForestConfig} from "../forest-environment-v1/forest-config.ts";
 import assetManifest from "./assets.json";
 
-type PreparedBambooForest={world:ForestWorld;batches:ForestAssetBatchData[];counts:{bamboo:number;backgroundTrees:number;ground:number;canopyLeaves:number}};
+type PreparedBambooForest={world:ForestWorld;batches:ForestAssetBatchData[];canopyClusters:Array<{position:[number,number,number];rotation:number}>;counts:{bamboo:number;backgroundTrees:number;ground:number;canopyLeaves:number}};
 const catalogueIds=new Set(Object.keys(catalogueJson));
 const manifestIds=new Set(assetManifest.assets);
 const prepare=(config:ForestConfig):PreparedBambooForest=>{
@@ -26,27 +26,16 @@ const prepare=(config:ForestConfig):PreparedBambooForest=>{
  const backgroundCount=batches.filter(batch=>backgroundIds.has(batch.id)).reduce((sum,batch)=>sum+batch.instances.length,0);
  const groundCount=batches.filter(batch=>!bambooIds.has(batch.id)&&!backgroundIds.has(batch.id)).reduce((sum,batch)=>sum+batch.instances.length,0);
 
- // Reuse the catalogue fern as small foliage clusters at the tops of existing bamboo placements.
- // This adds canopy volume without a second scatter pass or changing shared placement algorithms.
- const canopyFoliage:ForestAssetBatchData["instances"]=[];
- for(const batch of bambooBatches){
-  const height=batch.id==="cube-world/bamboo"?4.44:batch.id==="cube-world/bamboo-mid"?2.612:1.724;
-  for(let index=0;index<batch.instances.length;index++){
-   if(index%3!==0)continue;
-   const stem=batch.instances[index]!;
-   canopyFoliage.push({
-    position:[stem.position[0],stem.position[1]+height*stem.scale-0.22,stem.position[2]],
-    rotation:stem.rotation,
-    scale:0.19,
-   });
-  }
- }
- const fernBatch=batches.find(batch=>batch.id==="stylized-nature/fern-1");
- if(fernBatch)fernBatch.instances.push(...canopyFoliage);
- else batches.push({id:"stylized-nature/fern-1",instances:canopyFoliage});
+ // Derive overhead leaf clusters from existing tall bamboo placements; no new scatter pass.
+ const canopyClusters=batches.filter(batch=>batch.id==="cube-world/bamboo").flatMap(batch=>
+  batch.instances.map(stem=>({
+   position:[stem.position[0],stem.position[1]+4.44*stem.scale-0.12,stem.position[2]] as [number,number,number],
+   rotation:stem.rotation,
+  }))
+ );
  return {
-  world,batches,
-  counts:{bamboo:bambooCount,backgroundTrees:backgroundCount,ground:groundCount,canopyLeaves:canopyFoliage.length},
+  world,batches,canopyClusters,
+  counts:{bamboo:bambooCount,backgroundTrees:backgroundCount,ground:groundCount,canopyLeaves:canopyClusters.length*4},
  };
 };
 
@@ -92,6 +81,35 @@ const Path:React.FC<{config:ForestConfig;world:ForestWorld}>=({config,world})=>{
  return <mesh geometry={geometry}><meshStandardMaterial color={config.presentation.path.color} roughness={1} side={THREE.DoubleSide}/></mesh>;
 };
 
+const BambooCanopy:React.FC<{clusters:PreparedBambooForest["canopyClusters"]}>=({clusters})=>{
+ const mesh=useMemo(()=>{
+  const geometry=new THREE.SphereGeometry(1,10,6);
+  const material=new THREE.MeshStandardMaterial({color:"#557b43",roughness:1});
+  const leaves=new THREE.InstancedMesh(geometry,material,clusters.length*4);
+  leaves.castShadow=true;leaves.receiveShadow=true;
+  const position=new THREE.Vector3(),scale=new THREE.Vector3(1.3,0.16,0.66);
+  const quaternion=new THREE.Quaternion(),euler=new THREE.Euler(),matrix=new THREE.Matrix4();
+  const palette=["#527c40","#648b4c","#739455","#456f3b"].map(color=>new THREE.Color(color));
+  let index=0;
+  for(const cluster of clusters){
+   for(let leaf=0;leaf<4;leaf++){
+    const angle=cluster.rotation+leaf*Math.PI/2;
+    position.set(cluster.position[0]+Math.cos(angle)*0.48,cluster.position[1]+(leaf%2)*0.1,cluster.position[2]+Math.sin(angle)*0.48);
+    euler.set(0,angle,0);quaternion.setFromEuler(euler);
+    matrix.compose(position,quaternion,scale);
+    leaves.setMatrixAt(index,matrix);
+    leaves.setColorAt(index,palette[(index+leaf)%palette.length]!);
+    index++;
+   }
+  }
+  leaves.instanceMatrix.needsUpdate=true;
+  if(leaves.instanceColor)leaves.instanceColor.needsUpdate=true;
+  leaves.computeBoundingSphere();
+  return leaves;
+ },[clusters]);
+ return <primitive object={mesh}/>;
+};
+
 const Scene:React.FC<{config:ForestConfig;prepared:PreparedBambooForest;viewIndex:number}>=({config,prepared,viewIndex})=>{
  const {camera}=useThree();
  const view=config.presentation.camera.views[Math.min(viewIndex,config.presentation.camera.views.length-1)]!;
@@ -112,6 +130,7 @@ const Scene:React.FC<{config:ForestConfig;prepared:PreparedBambooForest;viewInde
   <Ground config={config} world={prepared.world}/>
   <Path config={config} world={prepared.world}/>
   {prepared.batches.map(batch=><EnvironmentAssetBatch key={batch.id} id={batch.id} instances={batch.instances}/>)}
+  <BambooCanopy clusters={prepared.canopyClusters}/>
  </group>;
 };
 
