@@ -3286,5 +3286,413 @@
       1
     ],
     "facingSource": "skeleton"
+  },
+  "cube-world/bamboo": {
+    "id": "cube-world/bamboo",
+    "name": "Bamboo",
+    "category": "nature",
+    "style": "stylized",
+    "tags": [
+      "bamboo",
+      "tree",
+      "vegetation",
+      "forest"
+    ],
+    "pack": "cube-world",
+    "licenseRef": "cube-world",
+    "sourceUrl": "https://raw.githubusercontent.com/DarkonLikesCoffee/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Cube%20World%20-%20Aug%202023/Environment/glTF/Bamboo.gltf",
+    "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
+    "format": "gltf",
+    "modelFile": "bamboo.gltf",
+    "sha256": "c740c1d45c4c09756038fc7ae8c36d91e25dcf279c66642a77627dbbf16c1abd",
+    "fileSizeBytes": 91150,
+    "files": [
+      {
+        "path": "Bamboo.gltf",
+        "sourceUrl": "https://raw.githubusercontent.com/DarkonLikesCoffee/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Cube%20World%20-%20Aug%202023/Environment/glTF/Bamboo.gltf",
+        "sha256": "c740c1d45c4c09756038fc7ae8c36d91e25dcf279c66642a77627dbbf16c1abd",
+        "sizeBytes": 91150
+      }
+    ]
+  },
+  "cube-world/bamboo-mid": {
+    "id": "cube-world/bamboo-mid",
+    "name": "Bamboo Mid",
+    "category": "nature",
+    "style": "stylized",
+    "tags": [
+      "bamboo",
+      "tree",
+      "vegetation",
+      "forest"
+    ],
+    "pack": "cube-world",
+    "licenseRef": "cube-world",
+    "sourceUrl": "https://raw.githubusercontent.com/DarkonLikesCoffee/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Cube%20World%20-%20Aug%202023/Environment/glTF/Bamboo_Mid.gltf",
+    "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
+    "format": "gltf",
+    "modelFile": "bamboo-mid.gltf",
+    "sha256": "e620a32bab4be8cf226926290facd444c5e661847b1712e8d1536c9162d1bed2",
+    "fileSizeBytes": 54031,
+    "files": [
+      {
+        "path": "Bamboo_Mid.gltf",
+        "sourceUrl": "https://raw.githubusercontent.com/DarkonLikesCoffee/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Cube%20World%20-%20Aug%202023/Environment/glTF/Bamboo_Mid.gltf",
+        "sha256": "e620a32bab4be8cf226926290facd444c5e661847b1712e8d1536c9162d1bed2",
+        "sizeBytes": 54031
+      }
+    ]
+  },
+  "cube-world/bamboo-small": {
+    "id": "cube-world/bamboo-small",
+    "name": "Bamboo Small",
+    "category": "nature",
+    "style": "stylized",
+    "tags": [
+      "bamboo",
+      "tree",
+      "vegetation",
+      "forest"
+    ],
+    "pack": "cube-world",
+    "licenseRef": "cube-world",
+    "sourceUrl": "https://raw.githubusercontent.com/DarkonLikesCoffee/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Cube%20World%20-%20Aug%202023/Environment/glTF/Bamboo_Small.gltf",
+    "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
+    "format": "gltf",
+    "modelFile": "bamboo-small.gltf",
+    "sha256": "f2d85ab43be36de3abcca52304a7f5fc79a5be1f432d79fed2d2847c77de0e69",
+    "fileSizeBytes": 35598,
+    "files": [
+      {
+        "path": "Bamboo_Small.gltf",
+        "sourceUrl": "https://raw.githubusercontent.com/DarkonLikesCoffee/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Cube%20World%20-%20Aug%202023/Environment/glTF/Bamboo_Small.gltf",
+        "sha256": "f2d85ab43be36de3abcca52304a7f5fc79a5be1f432d79fed2d2847c77de0e69",
+        "sizeBytes": 35598
+      }
+    ]
+  },
+  "cube-world/bush": {
+    "id": "cube-world/bush",
+    "name": "Bush",
+    "category": "nature",
+    "style": "stylized",
+    "tags": [
+      "bush",
+      "greenery",
+      "vegetation"
+    ],
+    "pack": "cube-world",
+    "licenseRef": "cube-world",
+    "sourceUrl": "https://raw.githubusercontent.com/DarkonLikesCoffee/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Cube%20World%20-%20Aug%202023/Environment/glTF/Bush.gltf",
+    "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
+    "format": "gltf",
+    "modelFile": "bush.gltf",
+    "sha256": "2e1e490f8018c9956ec001936d529d5883a21ef0778a7f8a22cd67027d3b08ee",
+    "fileSizeBytes": 107148,
+    "files": [
+      {
+        "path": "Bush.gltf",
+        "sourceUrl": "https://raw.githubusercontent.com/DarkonLikesCoffee/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Cube%20World%20-%20Aug%202023/Environment/glTF/Bush.gltf",
+        "sha256": "2e1e490f8018c9956ec001936d529d5883a21ef0778a7f8a22cd67027d3b08ee",
+        "sizeBytes": 107148
+      }
+    ]
+  },
+  "cube-world/grass-big": {
+    "id": "cube-world/grass-big",
+    "name": "Grass Big",
+    "category": "nature",
+    "style": "stylized",
+    "tags": [
+      "grass",
+      "ground-cover",
+      "vegetation"
+    ],
+    "pack": "cube-world",
+    "licenseRef": "cube-world",
+    "sourceUrl": "https://raw.githubusercontent.com/DarkonLikesCoffee/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Cube%20World%20-%20Aug%202023/Environment/glTF/Grass_Big.gltf",
+    "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
+    "format": "gltf",
+    "modelFile": "grass-big.gltf",
+    "sha256": "8249d23c9497792c1b783dc7666f92e0a7dac9726bae809c24b744c39fc7a00d",
+    "fileSizeBytes": 22196,
+    "files": [
+      {
+        "path": "Grass_Big.gltf",
+        "sourceUrl": "https://raw.githubusercontent.com/DarkonLikesCoffee/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Cube%20World%20-%20Aug%202023/Environment/glTF/Grass_Big.gltf",
+        "sha256": "8249d23c9497792c1b783dc7666f92e0a7dac9726bae809c24b744c39fc7a00d",
+        "sizeBytes": 22196
+      }
+    ]
+  },
+  "cube-world/grass-small": {
+    "id": "cube-world/grass-small",
+    "name": "Grass Small",
+    "category": "nature",
+    "style": "stylized",
+    "tags": [
+      "grass",
+      "ground-cover",
+      "vegetation"
+    ],
+    "pack": "cube-world",
+    "licenseRef": "cube-world",
+    "sourceUrl": "https://raw.githubusercontent.com/DarkonLikesCoffee/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Cube%20World%20-%20Aug%202023/Environment/glTF/Grass_Small.gltf",
+    "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
+    "format": "gltf",
+    "modelFile": "grass-small.gltf",
+    "sha256": "5be1187acea72259e55bf223a743b23e91f4167543dbe53a24da20c650932066",
+    "fileSizeBytes": 14997,
+    "files": [
+      {
+        "path": "Grass_Small.gltf",
+        "sourceUrl": "https://raw.githubusercontent.com/DarkonLikesCoffee/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Cube%20World%20-%20Aug%202023/Environment/glTF/Grass_Small.gltf",
+        "sha256": "5be1187acea72259e55bf223a743b23e91f4167543dbe53a24da20c650932066",
+        "sizeBytes": 14997
+      }
+    ]
+  },
+  "cube-world/plant-2": {
+    "id": "cube-world/plant-2",
+    "name": "Plant 2",
+    "category": "nature",
+    "style": "stylized",
+    "tags": [
+      "plant",
+      "foliage",
+      "vegetation"
+    ],
+    "pack": "cube-world",
+    "licenseRef": "cube-world",
+    "sourceUrl": "https://raw.githubusercontent.com/DarkonLikesCoffee/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Cube%20World%20-%20Aug%202023/Environment/glTF/Plant_2.gltf",
+    "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
+    "format": "gltf",
+    "modelFile": "plant-2.gltf",
+    "sha256": "a39874a6a17050d46735468c7a43272732aa9950ab412aef98e305ca2c007a02",
+    "fileSizeBytes": 29356,
+    "files": [
+      {
+        "path": "Plant_2.gltf",
+        "sourceUrl": "https://raw.githubusercontent.com/DarkonLikesCoffee/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Cube%20World%20-%20Aug%202023/Environment/glTF/Plant_2.gltf",
+        "sha256": "a39874a6a17050d46735468c7a43272732aa9950ab412aef98e305ca2c007a02",
+        "sizeBytes": 29356
+      }
+    ]
+  },
+  "cube-world/plant-3": {
+    "id": "cube-world/plant-3",
+    "name": "Plant 3",
+    "category": "nature",
+    "style": "stylized",
+    "tags": [
+      "plant",
+      "foliage",
+      "vegetation"
+    ],
+    "pack": "cube-world",
+    "licenseRef": "cube-world",
+    "sourceUrl": "https://raw.githubusercontent.com/DarkonLikesCoffee/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Cube%20World%20-%20Aug%202023/Environment/glTF/Plant_3.gltf",
+    "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
+    "format": "gltf",
+    "modelFile": "plant-3.gltf",
+    "sha256": "b9f4e12c603b92b77e025d6c32c2e57aa4ae3e156c0cea84fd7df8690c75504c",
+    "fileSizeBytes": 56543,
+    "files": [
+      {
+        "path": "Plant_3.gltf",
+        "sourceUrl": "https://raw.githubusercontent.com/DarkonLikesCoffee/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Cube%20World%20-%20Aug%202023/Environment/glTF/Plant_3.gltf",
+        "sha256": "b9f4e12c603b92b77e025d6c32c2e57aa4ae3e156c0cea84fd7df8690c75504c",
+        "sizeBytes": 56543
+      }
+    ]
+  },
+  "cube-world/tree-1": {
+    "id": "cube-world/tree-1",
+    "name": "Tree 1",
+    "category": "nature",
+    "style": "stylized",
+    "tags": [
+      "tree",
+      "forest",
+      "vegetation"
+    ],
+    "pack": "cube-world",
+    "licenseRef": "cube-world",
+    "sourceUrl": "https://raw.githubusercontent.com/DarkonLikesCoffee/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Cube%20World%20-%20Aug%202023/Environment/glTF/Tree_1.gltf",
+    "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
+    "format": "gltf",
+    "modelFile": "tree-1.gltf",
+    "sha256": "f4f4bd56416e432721cdc1f42c2ca2a17793660455ca494fe3bb44a738cd02f4",
+    "fileSizeBytes": 69360,
+    "files": [
+      {
+        "path": "Tree_1.gltf",
+        "sourceUrl": "https://raw.githubusercontent.com/DarkonLikesCoffee/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Cube%20World%20-%20Aug%202023/Environment/glTF/Tree_1.gltf",
+        "sha256": "f4f4bd56416e432721cdc1f42c2ca2a17793660455ca494fe3bb44a738cd02f4",
+        "sizeBytes": 69360
+      }
+    ]
+  },
+  "cube-world/tree-2": {
+    "id": "cube-world/tree-2",
+    "name": "Tree 2",
+    "category": "nature",
+    "style": "stylized",
+    "tags": [
+      "tree",
+      "forest",
+      "vegetation"
+    ],
+    "pack": "cube-world",
+    "licenseRef": "cube-world",
+    "sourceUrl": "https://raw.githubusercontent.com/DarkonLikesCoffee/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Cube%20World%20-%20Aug%202023/Environment/glTF/Tree_2.gltf",
+    "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
+    "format": "gltf",
+    "modelFile": "tree-2.gltf",
+    "sha256": "a3dcf4fc33b70e6844afdb9f8f6a2543b373f6973f438b0377e3309b08acabee",
+    "fileSizeBytes": 51504,
+    "files": [
+      {
+        "path": "Tree_2.gltf",
+        "sourceUrl": "https://raw.githubusercontent.com/DarkonLikesCoffee/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Cube%20World%20-%20Aug%202023/Environment/glTF/Tree_2.gltf",
+        "sha256": "a3dcf4fc33b70e6844afdb9f8f6a2543b373f6973f438b0377e3309b08acabee",
+        "sizeBytes": 51504
+      }
+    ]
+  },
+  "cube-world/tree-3": {
+    "id": "cube-world/tree-3",
+    "name": "Tree 3",
+    "category": "nature",
+    "style": "stylized",
+    "tags": [
+      "tree",
+      "forest",
+      "vegetation"
+    ],
+    "pack": "cube-world",
+    "licenseRef": "cube-world",
+    "sourceUrl": "https://raw.githubusercontent.com/DarkonLikesCoffee/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Cube%20World%20-%20Aug%202023/Environment/glTF/Tree_3.gltf",
+    "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
+    "format": "gltf",
+    "modelFile": "tree-3.gltf",
+    "sha256": "acbbf1ed786a58ce2f31843a59127e38c7cde70e7ba2e34af01df37aabca9004",
+    "fileSizeBytes": 72502,
+    "files": [
+      {
+        "path": "Tree_3.gltf",
+        "sourceUrl": "https://raw.githubusercontent.com/DarkonLikesCoffee/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Cube%20World%20-%20Aug%202023/Environment/glTF/Tree_3.gltf",
+        "sha256": "acbbf1ed786a58ce2f31843a59127e38c7cde70e7ba2e34af01df37aabca9004",
+        "sizeBytes": 72502
+      }
+    ]
+  },
+  "cube-world/rock-1": {
+    "id": "cube-world/rock-1",
+    "name": "Rock1",
+    "category": "nature",
+    "style": "stylized",
+    "tags": [
+      "rock",
+      "stone",
+      "ground-detail"
+    ],
+    "pack": "cube-world",
+    "licenseRef": "cube-world",
+    "sourceUrl": "https://raw.githubusercontent.com/DarkonLikesCoffee/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Cube%20World%20-%20Aug%202023/Environment/glTF/Rock1.gltf",
+    "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
+    "format": "gltf",
+    "modelFile": "rock-1.gltf",
+    "sha256": "8aafa87d57cdf4649480ed09c78e292d2573f2a53855f9dabeb5deb9d33d3b77",
+    "fileSizeBytes": 12911,
+    "files": [
+      {
+        "path": "Rock1.gltf",
+        "sourceUrl": "https://raw.githubusercontent.com/DarkonLikesCoffee/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Cube%20World%20-%20Aug%202023/Environment/glTF/Rock1.gltf",
+        "sha256": "8aafa87d57cdf4649480ed09c78e292d2573f2a53855f9dabeb5deb9d33d3b77",
+        "sizeBytes": 12911
+      }
+    ]
+  },
+  "cube-world/rock-2": {
+    "id": "cube-world/rock-2",
+    "name": "Rock2",
+    "category": "nature",
+    "style": "stylized",
+    "tags": [
+      "rock",
+      "stone",
+      "ground-detail"
+    ],
+    "pack": "cube-world",
+    "licenseRef": "cube-world",
+    "sourceUrl": "https://raw.githubusercontent.com/DarkonLikesCoffee/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Cube%20World%20-%20Aug%202023/Environment/glTF/Rock2.gltf",
+    "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
+    "format": "gltf",
+    "modelFile": "rock-2.gltf",
+    "sha256": "b1450d24b1f18730502d3e4eb18273c8cc151b086ae2bea280181fd7f26f3a6f",
+    "fileSizeBytes": 22839,
+    "files": [
+      {
+        "path": "Rock2.gltf",
+        "sourceUrl": "https://raw.githubusercontent.com/DarkonLikesCoffee/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Cube%20World%20-%20Aug%202023/Environment/glTF/Rock2.gltf",
+        "sha256": "b1450d24b1f18730502d3e4eb18273c8cc151b086ae2bea280181fd7f26f3a6f",
+        "sizeBytes": 22839
+      }
+    ]
+  },
+  "cube-world/flowers-1": {
+    "id": "cube-world/flowers-1",
+    "name": "Flowers 1",
+    "category": "nature",
+    "style": "stylized",
+    "tags": [
+      "flowers",
+      "ground-cover",
+      "vegetation"
+    ],
+    "pack": "cube-world",
+    "licenseRef": "cube-world",
+    "sourceUrl": "https://raw.githubusercontent.com/DarkonLikesCoffee/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Cube%20World%20-%20Aug%202023/Environment/glTF/Flowers_1.gltf",
+    "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
+    "format": "gltf",
+    "modelFile": "flowers-1.gltf",
+    "sha256": "a79267e588fb84207655b42ebefaffd1f248c2ecc8f852ba30fd8a65fb4d7cfb",
+    "fileSizeBytes": 162928,
+    "files": [
+      {
+        "path": "Flowers_1.gltf",
+        "sourceUrl": "https://raw.githubusercontent.com/DarkonLikesCoffee/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Cube%20World%20-%20Aug%202023/Environment/glTF/Flowers_1.gltf",
+        "sha256": "a79267e588fb84207655b42ebefaffd1f248c2ecc8f852ba30fd8a65fb4d7cfb",
+        "sizeBytes": 162928
+      }
+    ]
+  },
+  "cube-world/flowers-2": {
+    "id": "cube-world/flowers-2",
+    "name": "Flowers 2",
+    "category": "nature",
+    "style": "stylized",
+    "tags": [
+      "flowers",
+      "ground-cover",
+      "vegetation"
+    ],
+    "pack": "cube-world",
+    "licenseRef": "cube-world",
+    "sourceUrl": "https://raw.githubusercontent.com/DarkonLikesCoffee/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Cube%20World%20-%20Aug%202023/Environment/glTF/Flowers_2.gltf",
+    "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
+    "format": "gltf",
+    "modelFile": "flowers-2.gltf",
+    "sha256": "04068581f19bb875eb29cf118a67d9320f2ea410409353231a97e0f8f9c64899",
+    "fileSizeBytes": 200640,
+    "files": [
+      {
+        "path": "Flowers_2.gltf",
+        "sourceUrl": "https://raw.githubusercontent.com/DarkonLikesCoffee/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Cube%20World%20-%20Aug%202023/Environment/glTF/Flowers_2.gltf",
+        "sha256": "04068581f19bb875eb29cf118a67d9320f2ea410409353231a97e0f8f9c64899",
+        "sizeBytes": 200640
+      }
+    ]
   }
 }
