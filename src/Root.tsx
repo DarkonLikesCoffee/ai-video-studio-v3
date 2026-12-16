@@ -33,7 +33,7 @@ export const RemotionRoot = () => (
   <Composition id="DawnBalloon" component={DawnBalloon} durationInFrames={600} fps={30} width={1920} height={1080}/>
   <Composition id="ProceduralForestValley" component={ProceduralForestValley} durationInFrames={450} fps={30} width={1920} height={1080}/>
   <Composition id="ForestEnvironmentV1" component={ForestEnvironmentV1} durationInFrames={5} fps={30} width={1920} height={1080}/>
-  <Composition id="JapaneseBambooForest" component={JapaneseBambooForest} durationInFrames={1} fps={30} width={1920} height={1080}/>
+  <Composition id="JapaneseBambooForest" component={JapaneseBambooForest} durationInFrames={3} fps={30} width={1920} height={1080}/>
   <Composition id="ForestConfigurationShowcase" component={ForestConfigurationShowcase} durationInFrames={3} fps={30} width={1920} height={1080}/>
   <Composition id="ForestEnvironmentModelFree" component={ForestEnvironmentModelFree} durationInFrames={4} fps={30} width={1920} height={1080}/>
   <Composition id="DesertEnvironmentV1" component={DesertEnvironmentV1} durationInFrames={1} fps={30} width={1920} height={1080}/>
