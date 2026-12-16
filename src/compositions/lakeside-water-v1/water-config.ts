@@ -1,2 +1,0 @@
-import type {WaterSystemConfig} from "../../shared/world/water-world.ts";
-export const LAKESIDE_WATER_CONFIG:WaterSystemConfig={shorelineBand:2.5,bodies:[{id:"willowmere",kind:"lake",surfaceElevation:1.55,bedElevation:-2.7,boundary:{kind:"polygon",points:[{x:-23,z:-10},{x:-17,z:-18},{x:-7,z:-21},{x:4,z:-20},{x:15,z:-16},{x:23,z:-8},{x:21,z:2},{x:16,z:10},{x:8,z:15},{x:-3,z:16},{x:-13,z:12},{x:-21,z:5},{x:-25,z:-2}]},hydrology:{regime:"still",connections:[]}}]};
