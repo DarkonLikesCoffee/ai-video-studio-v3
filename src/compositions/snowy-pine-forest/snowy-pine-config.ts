@@ -38,7 +38,7 @@ export const SNOWY_PINE_CONFIG: ForestConfig = {
       attempts:56000,
       seed:91357,
       minimumSpacing:{base:3.5,densityFactor:1.15},
-      densityAcceptance:{mode:"density-scaled",multiplier:1.05},
+      densityAcceptance:{mode:"density-scaled",multiplier:1.0},
       corridorClearance:2.4,
       youngProbability:0.12,
       youngScale:[0.50,0.70],
