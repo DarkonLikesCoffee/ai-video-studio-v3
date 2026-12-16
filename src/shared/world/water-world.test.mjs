@@ -56,7 +56,7 @@ test("ear clipping triangulates concave polygons and rejects invalid geometry",(
  assert.ok(validateWaterSystemConfig({bodies:[collinear]}).some(x=>x.includes("non-zero area")));
 });
 test("validation rejects duplicate IDs, invalid bed levels and dangling connections",()=>{
- const duplicate={bodies:[rect("same",0,2),rect("same",3,5,{hydrology:{regime:"still",connections:["missing"]}})]};
+ const duplicate={bodies:[rect("same",0,2),rect("same",3,5,-2,2,{hydrology:{regime:"still",connections:["missing"]}})]};
  const messages=validateWaterSystemConfig(duplicate);
  assert.ok(messages.some(x=>x.includes("id must be unique")));
  assert.ok(messages.some(x=>x.includes("unknown body")));
