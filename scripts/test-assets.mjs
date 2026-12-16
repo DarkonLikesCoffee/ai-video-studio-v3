@@ -13,6 +13,7 @@ const reviewWorkflow=await readFile(path.join(root,".github/workflows/review.yml
 const importWorkflow=await readFile(path.join(root,".github/workflows/asset-import.yml"),"utf8");
 const assetModelSource=await readFile(path.join(root,"src/shared/assets/AssetModel.tsx"),"utf8");
 const importerSource=await readFile(path.join(root,"scripts/import-assets.mjs"),"utf8");
+const compositionAssetSetup=await readFile(path.join(root,"scripts/ensure-character-assets-for-composition.mjs"),"utf8");
 const orientationTestSource=await readFile(path.join(root,"src/compositions/asset-orientation-test/AssetOrientationTest.tsx"),"utf8");
 const orientationTestManifest=JSON.parse(await readFile(path.join(root,"src/compositions/asset-orientation-test/assets.json"),"utf8"));
 
@@ -94,6 +95,12 @@ test("TinyTown only references known catalogue assets and its explicit manifest"
  assert.match(tinyTownSource,/sizeMeters\[1\]/);
  assert.match(tinyTownSource,/cameraAngle/);
 });
+test("forest preset showcase resolves its host folder before ensuring its declared assets",()=>{
+ assert.match(compositionAssetSetup,/ForestConfigurationShowcase:\s*"forest-environment-v1"/);
+ assert.match(compositionAssetSetup,/path\.basename\(compositionDirectory\)/);
+ assert.match(compositionAssetSetup,/ensure-assets\.mjs/);
+});
+
 test("review rendering is read-only and catalogue import is manual-dispatch only",()=>{
  assert.match(reviewWorkflow,/permissions:\s+contents:\s+read/);
  assert.doesNotMatch(reviewWorkflow,/git push|prepare-asset-import\.mjs|import-assets\.mjs/);
