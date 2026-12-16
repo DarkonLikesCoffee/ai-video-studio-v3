@@ -52,8 +52,8 @@ const Ground:React.FC=()=>{
    const variation=.5+.5*Math.sin(x*.13+Math.sin(z*.09)*1.8)*Math.cos(z*.12-x*.03);
    const c=low.clone().lerp(high,smooth(.2,.8,density));
    c.lerp(moss,smooth(.25,.95,variation)*.22);
-   c.lerp(soil,1-smooth(-2.2,.7,d)*.58);
-   c.lerp(silt,1-smooth(-.6,2.4,d)*.5);
+   c.lerp(soil,smooth(-3,-.2,d)*.48);
+   c.lerp(silt,smooth(-.3,1.8,d)*.28);
    colors.push(c.r,c.g,c.b);
   }
   g.setAttribute("color",new THREE.Float32BufferAttribute(colors,3));g.computeVertexNormals();g.computeBoundingSphere();return g;
