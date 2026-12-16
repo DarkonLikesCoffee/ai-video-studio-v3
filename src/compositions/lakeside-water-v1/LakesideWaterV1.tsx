@@ -105,7 +105,7 @@ const Scene:React.FC=()=>(
  </>
 );
 export const LakesideWaterV1:React.FC=()=>{
- const sample=water.sampleAt(0,0,(x,z)=>fields.heightAt(x,z));
+ const sample=water.sampleAt(0,0,terrainHeight);
  return <AbsoluteFill style={{background:"#aabbb5"}}>
   <ThreeCanvas width={1920} height={1080} camera={{position:[48,39,50],fov:39,near:.1,far:240}}><Scene/></ThreeCanvas>
   <div style={{position:"absolute",top:24,left:30,color:"#f3f0e5",font:"700 23px Arial",letterSpacing:2,textShadow:"0 2px 8px #25342d"}}>WATER SYSTEM · WILLOWMERE</div>
