@@ -38,7 +38,7 @@
       "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
       "format": "gltf",
       "modelFile": "bush-common.gltf",
-      "sha256": "4907012c4c2213e605affeba37eb97119f155ca35d95e94b01c224a006e5894d",
+      "sha256": "20e6011ef9dbabce7bc81a63f85eae0d43877c259db0332bd4435e70b53334a5",
       "fileSizeBytes": 164254,
       "triangleCount": 900,
       "boundsMeters": {
@@ -88,7 +88,8 @@
           "sha256": "0e459b56b14c0e81b1b7cf3d1e8c6f0bb71790eb6c46bb02a76a922d8df646ea",
           "sizeBytes": 70353
         }
-      ]
+      ],
+      "catalogueDigestAlgorithm": "path-sha256-v3"
     },
     {
       "id": "stylized-nature/bush-common-flowers",
@@ -106,7 +107,7 @@
       "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
       "format": "gltf",
       "modelFile": "bush-common-flowers.gltf",
-      "sha256": "61d6c8c4b3f0782f095808e3fdacc89841bacb67991811dc5ff1612c3d2b5296",
+      "sha256": "7c1d1b4ab8edf597d323b11f1153d4a62302bab6ee6b5370f615dce6e06b7644",
       "fileSizeBytes": 735987,
       "triangleCount": 1368,
       "boundsMeters": {
@@ -162,7 +163,8 @@
           "sha256": "998612bdf0b76a22f5f54d65cd7a457815d2842d89653fa4348a4ebb42933ad3",
           "sizeBytes": 158796
         }
-      ]
+      ],
+      "catalogueDigestAlgorithm": "path-sha256-v3"
     },
     {
       "id": "stylized-nature/common-tree-1",
@@ -179,7 +181,7 @@
       "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
       "format": "gltf",
       "modelFile": "common-tree-1.gltf",
-      "sha256": "7e72ce856614c75b18195204124731a718e4036f65830d53be87539a9e14cc66",
+      "sha256": "f41785197a11cb3998a9fcf2784992f31266b6f2b669488069686f9f7de9d766",
       "fileSizeBytes": 8933525,
       "triangleCount": 6265,
       "boundsMeters": {
@@ -241,7 +243,8 @@
           "sha256": "998612bdf0b76a22f5f54d65cd7a457815d2842d89653fa4348a4ebb42933ad3",
           "sizeBytes": 158796
         }
-      ]
+      ],
+      "catalogueDigestAlgorithm": "path-sha256-v3"
     },
     {
       "id": "stylized-nature/common-tree-2",
@@ -258,7 +261,7 @@
       "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
       "format": "gltf",
       "modelFile": "common-tree-2.gltf",
-      "sha256": "dac3c942b76b17fb5ef7ce20ffbfba0636db8d999e34499a6968efab52185105",
+      "sha256": "68a246b3f01a3aa7ba84f9f656c4cbf16ceee04afdcc19c594e285daeba353d8",
       "fileSizeBytes": 8864970,
       "triangleCount": 5648,
       "boundsMeters": {
@@ -320,7 +323,8 @@
           "sha256": "998612bdf0b76a22f5f54d65cd7a457815d2842d89653fa4348a4ebb42933ad3",
           "sizeBytes": 158796
         }
-      ]
+      ],
+      "catalogueDigestAlgorithm": "path-sha256-v3"
     },
     {
       "id": "stylized-nature/common-tree-3",
@@ -337,7 +341,7 @@
       "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
       "format": "gltf",
       "modelFile": "common-tree-3.gltf",
-      "sha256": "2d80369c69b90a3337f3b2634612d0816005ca0bc47a20de202e3b9925e34096",
+      "sha256": "6e47f29dc721e6724d50e729a31931417c6b2138c61fdf607374fbeed57c84c0",
       "fileSizeBytes": 8738928,
       "triangleCount": 3505,
       "boundsMeters": {
@@ -399,7 +403,8 @@
           "sha256": "998612bdf0b76a22f5f54d65cd7a457815d2842d89653fa4348a4ebb42933ad3",
           "sizeBytes": 158796
         }
-      ]
+      ],
+      "catalogueDigestAlgorithm": "path-sha256-v3"
     },
     {
       "id": "stylized-nature/common-tree-4",
@@ -416,7 +421,7 @@
       "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
       "format": "gltf",
       "modelFile": "common-tree-4.gltf",
-      "sha256": "5b2f3a1c015acdf44339c1a6faf4551b7bbd971e8b6d6dd33c9942a4ce1ccc49",
+      "sha256": "1963dcdc03728308870fc493b05d97ef9deeb0b6ccaba06c87cc4c0bc47d8895",
       "fileSizeBytes": 8749541,
       "triangleCount": 4066,
       "boundsMeters": {
@@ -478,7 +483,8 @@
           "sha256": "998612bdf0b76a22f5f54d65cd7a457815d2842d89653fa4348a4ebb42933ad3",
           "sizeBytes": 158796
         }
-      ]
+      ],
+      "catalogueDigestAlgorithm": "path-sha256-v3"
     },
     {
       "id": "stylized-nature/common-tree-5",
@@ -495,7 +501,7 @@
       "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
       "format": "gltf",
       "modelFile": "common-tree-5.gltf",
-      "sha256": "54db662a81829c478ead7cb9c55fd888436d564bdb0816798736eaea17475c13",
+      "sha256": "a1335721319fb7dfcb8d101850f5869bf10a5bcf5f0d7056bb5771d945f653a7",
       "fileSizeBytes": 8694936,
       "triangleCount": 3182,
       "boundsMeters": {
@@ -557,7 +563,8 @@
           "sha256": "998612bdf0b76a22f5f54d65cd7a457815d2842d89653fa4348a4ebb42933ad3",
           "sizeBytes": 158796
         }
-      ]
+      ],
+      "catalogueDigestAlgorithm": "path-sha256-v3"
     },
     {
       "id": "stylized-nature/fern-1",
@@ -574,7 +581,7 @@
       "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
       "format": "gltf",
       "modelFile": "fern-1.gltf",
-      "sha256": "5d0889b00a6d324decc90faccd403c43437ccb5e7c81adb465865a30487179d2",
+      "sha256": "cfba9866b5747ec471b7f9097a724c58cf4ec4473659725438ea60dd1d1e175f",
       "fileSizeBytes": 2599938,
       "triangleCount": 288,
       "boundsMeters": {
@@ -624,7 +631,8 @@
           "sha256": "23248cebe28a24e78add32db3c2ee2f4d7b9219e9d2467279722f0197a7b6bd5",
           "sizeBytes": 2586432
         }
-      ]
+      ],
+      "catalogueDigestAlgorithm": "path-sha256-v3"
     },
     {
       "id": "stylized-nature/flower-3-group",
@@ -641,7 +649,7 @@
       "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
       "format": "gltf",
       "modelFile": "flower-3-group.gltf",
-      "sha256": "272a60bc8375b084733f2c742f9e28fd41390b7bdc957e38253549b19141b6f0",
+      "sha256": "ea0820996528afd1dc90e95cc44f6661acde91f4fefb3304a64ad7adc2440d30",
       "fileSizeBytes": 3062442,
       "triangleCount": 755,
       "boundsMeters": {
@@ -697,7 +705,8 @@
           "sha256": "23248cebe28a24e78add32db3c2ee2f4d7b9219e9d2467279722f0197a7b6bd5",
           "sizeBytes": 2586432
         }
-      ]
+      ],
+      "catalogueDigestAlgorithm": "path-sha256-v3"
     },
     {
       "id": "stylized-nature/flower-4-group",
@@ -714,7 +723,7 @@
       "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
       "format": "gltf",
       "modelFile": "flower-4-group.gltf",
-      "sha256": "48ef13c278a5cb425bba1da7144294aa7edb0098f373bd95bc53880e213c9bc7",
+      "sha256": "1d0290cb9ca6e15345827251f7485f21d45fcd8a14da53178d3a744850bab50b",
       "fileSizeBytes": 3096906,
       "triangleCount": 1690,
       "boundsMeters": {
@@ -770,7 +779,8 @@
           "sha256": "23248cebe28a24e78add32db3c2ee2f4d7b9219e9d2467279722f0197a7b6bd5",
           "sizeBytes": 2586432
         }
-      ]
+      ],
+      "catalogueDigestAlgorithm": "path-sha256-v3"
     },
     {
       "id": "stylized-nature/grass-common-short",
@@ -787,7 +797,7 @@
       "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
       "format": "gltf",
       "modelFile": "grass-common-short.gltf",
-      "sha256": "73f27007983ad36fff30737a8b71d76980de8dcec78f0d5b2e8ffccc1848a1c8",
+      "sha256": "1a53abfaa7e01f1524b003e37920704e8b70d244799c60efc625a8dbe8b941db",
       "fileSizeBytes": 42680,
       "triangleCount": 155,
       "boundsMeters": {
@@ -837,7 +847,8 @@
           "sha256": "5d69048193b246a73c996b892607fb36c75d0c60afcb2dab8aa12de3c0b2d9bd",
           "sizeBytes": 33605
         }
-      ]
+      ],
+      "catalogueDigestAlgorithm": "path-sha256-v3"
     },
     {
       "id": "stylized-nature/grass-common-tall",
@@ -854,7 +865,7 @@
       "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
       "format": "gltf",
       "modelFile": "grass-common-tall.gltf",
-      "sha256": "b356c41a725f49585502bc3b5e1ffeea8b9c14fd4a88d55a16ecc94ebee9f84b",
+      "sha256": "32b0abf843dd271ad2a09d3c58a48ea7c8886eeee0d031b54e7cdaf933a3193f",
       "fileSizeBytes": 49706,
       "triangleCount": 326,
       "boundsMeters": {
@@ -904,7 +915,8 @@
           "sha256": "5d69048193b246a73c996b892607fb36c75d0c60afcb2dab8aa12de3c0b2d9bd",
           "sizeBytes": 33605
         }
-      ]
+      ],
+      "catalogueDigestAlgorithm": "path-sha256-v3"
     },
     {
       "id": "stylized-nature/mushroom-common",
@@ -921,7 +933,7 @@
       "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
       "format": "gltf",
       "modelFile": "mushroom-common.gltf",
-      "sha256": "fede2353ca0a52cdf053b169c9fa2fbf54b5efbb5588a49d395e6de2116fe8f8",
+      "sha256": "215f4d8c8ea905a611564321adc03d3be8cc097ca738f0343390e75d6d74721a",
       "fileSizeBytes": 1233522,
       "triangleCount": 880,
       "boundsMeters": {
@@ -971,7 +983,8 @@
           "sha256": "e29eed2db831e44a29634fe25c62e9e31edf201e978a52912b9e5221ffd4a1f3",
           "sizeBytes": 1208660
         }
-      ]
+      ],
+      "catalogueDigestAlgorithm": "path-sha256-v3"
     },
     {
       "id": "stylized-nature/mushroom-laetiporus",
@@ -988,7 +1001,7 @@
       "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
       "format": "gltf",
       "modelFile": "mushroom-laetiporus.gltf",
-      "sha256": "c5f26eadc0989b03ee20c7fac9fb4389d1b1017f73a247b0d136c58aa5a7e748",
+      "sha256": "7b094402ab4021fc2ce0ac85eca9a21c613cba663c83769c76e80eb0a3b7632d",
       "fileSizeBytes": 1287581,
       "triangleCount": 3216,
       "boundsMeters": {
@@ -1038,7 +1051,8 @@
           "sha256": "e29eed2db831e44a29634fe25c62e9e31edf201e978a52912b9e5221ffd4a1f3",
           "sizeBytes": 1208660
         }
-      ]
+      ],
+      "catalogueDigestAlgorithm": "path-sha256-v3"
     },
     {
       "id": "stylized-nature/pebble-round-1",
@@ -1105,7 +1119,8 @@
           "sha256": "9f6261c81134915e73cf35eb4e37076238fd1e79434515ac686d15cbd1f779ab",
           "sizeBytes": 1850
         }
-      ]
+      ],
+      "catalogueDigestAlgorithm": "path-sha256-v3"
     },
     {
       "id": "stylized-nature/pebble-round-2",
@@ -1172,7 +1187,8 @@
           "sha256": "d840c072326701dd5b6c884871948b67cb38e7d10d28773c89ee2ae89da810eb",
           "sizeBytes": 1848
         }
-      ]
+      ],
+      "catalogueDigestAlgorithm": "path-sha256-v3"
     },
     {
       "id": "stylized-nature/pine-1",
@@ -1190,7 +1206,7 @@
       "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
       "format": "gltf",
       "modelFile": "pine-1.gltf",
-      "sha256": "99434f3cb482fd75ecc965f5d0326a18f3e097d0c1becc13d94608ca5d0e67c2",
+      "sha256": "297a169299239745097ceeb4b918ff0ab02586a454079759035ae82f2e5e0719",
       "fileSizeBytes": 8628663,
       "triangleCount": 3947,
       "boundsMeters": {
@@ -1252,7 +1268,8 @@
           "sha256": "adc85a72e6f46f71317ca5f7630876bfb207f687427bc9e37cd97ec4af5f2cbc",
           "sizeBytes": 3832
         }
-      ]
+      ],
+      "catalogueDigestAlgorithm": "path-sha256-v3"
     },
     {
       "id": "stylized-nature/pine-2",
@@ -1270,7 +1287,7 @@
       "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
       "format": "gltf",
       "modelFile": "pine-2.gltf",
-      "sha256": "8bd436896c754abe11dff715e0000b3c2b7f10fff356d839f84726d50fbb025c",
+      "sha256": "54a66ebe5bcfcdb8622c750123234c54ca98eccf0ef0ce55a79c67a0aa10e920",
       "fileSizeBytes": 8611508,
       "triangleCount": 3648,
       "boundsMeters": {
@@ -1332,7 +1349,8 @@
           "sha256": "57bd4732170b6c7e51bcf78fe5adaabf142f95a50378d8d3051d1f20a04d3c2f",
           "sizeBytes": 3833
         }
-      ]
+      ],
+      "catalogueDigestAlgorithm": "path-sha256-v3"
     },
     {
       "id": "stylized-nature/pine-3",
@@ -1350,7 +1368,7 @@
       "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
       "format": "gltf",
       "modelFile": "pine-3.gltf",
-      "sha256": "03b6c6ae0c9f81f7c74b2c2c95a6d20b839eda97518d8feb0ba4b8944dc55263",
+      "sha256": "908211f36746c457d5b270e0a8ef1070ab9731ef3db00595829503ac8475865b",
       "fileSizeBytes": 8698454,
       "triangleCount": 4964,
       "boundsMeters": {
@@ -1412,7 +1430,8 @@
           "sha256": "54c72a4d614f053dd4b3d4404076a361de6085ec6a34560e42a76d7e79d89830",
           "sizeBytes": 3827
         }
-      ]
+      ],
+      "catalogueDigestAlgorithm": "path-sha256-v3"
     },
     {
       "id": "stylized-nature/pine-4",
@@ -1430,7 +1449,7 @@
       "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
       "format": "gltf",
       "modelFile": "pine-4.gltf",
-      "sha256": "4c3312778d5762b5e7d8f36c0370a580a714619f98b0da6e585b91d44b8eac87",
+      "sha256": "6e35f082120e52c86c04301fcb2407501ceda55ce92e82465832615b6b75676a",
       "fileSizeBytes": 8608014,
       "triangleCount": 3370,
       "boundsMeters": {
@@ -1492,7 +1511,8 @@
           "sha256": "d8978cfd5a29a22446b9277f1789f44c3f953fb6e29adb625a8f61c3dd032952",
           "sizeBytes": 3831
         }
-      ]
+      ],
+      "catalogueDigestAlgorithm": "path-sha256-v3"
     },
     {
       "id": "stylized-nature/pine-5",
@@ -1510,7 +1530,7 @@
       "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
       "format": "gltf",
       "modelFile": "pine-5.gltf",
-      "sha256": "971f135018ee9e181d23209cb75558c24631f191e0110c7df9bf224dc1170f97",
+      "sha256": "5a4a0e6c37a8cccd68344dd6d111870f4235141b010023fee0fe66e05582353d",
       "fileSizeBytes": 8474150,
       "triangleCount": 1646,
       "boundsMeters": {
@@ -1572,7 +1592,8 @@
           "sha256": "bb060ce1420af32dc996241078d36e4c991577397474aa64f4c691362c482cfa",
           "sizeBytes": 3815
         }
-      ]
+      ],
+      "catalogueDigestAlgorithm": "path-sha256-v3"
     },
     {
       "id": "stylized-nature/plant-1",
@@ -1639,7 +1660,8 @@
           "sha256": "11749feb4c196bc69eaba0c0ad938fab09e3fe33c02e0d0f86b329eacf633b55",
           "sizeBytes": 2057
         }
-      ]
+      ],
+      "catalogueDigestAlgorithm": "path-sha256-v3"
     },
     {
       "id": "stylized-nature/rock-medium-1",
@@ -1656,7 +1678,7 @@
       "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
       "format": "gltf",
       "modelFile": "rock-medium-1.gltf",
-      "sha256": "0b4c91caa81f13541b0176d19041fc0cf6cd5a55bb9224832c5c1339c993f15a",
+      "sha256": "5ea05e1fdf05080b3264cc75856d83bfdf91181689eaf4a39d5d1142c1ad0737",
       "fileSizeBytes": 2532513,
       "triangleCount": 342,
       "boundsMeters": {
@@ -1706,7 +1728,8 @@
           "sha256": "b813696df6081f469a127092eb0ce45cc39d56f3ccc0699152bfcd3804810b48",
           "sizeBytes": 2517398
         }
-      ]
+      ],
+      "catalogueDigestAlgorithm": "path-sha256-v3"
     }
   ]
 }
