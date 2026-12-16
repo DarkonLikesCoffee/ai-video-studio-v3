@@ -3,6 +3,7 @@ import {createHash} from "node:crypto";
 import assert from "node:assert/strict";
 import {readFile} from "node:fs/promises";
 import path from "node:path";
+import {ASSET_CATALOGUE_DIGEST_ALGORITHM, compareAssetPaths, createAssetCatalogueDigest, sortAssetFiles} from "./asset-catalogue-digest.mjs";
 
 const root=process.cwd();
 const index=JSON.parse(await readFile(path.join(root,"src/shared/assets/catalogue/index.json"),"utf8"));
@@ -33,6 +34,31 @@ test("generated catalogue entries, import selections, and pack counts stay in sy
  assert.equal(Object.keys(catalogue).length,index.packs.reduce((sum,pack)=>sum+pack.assetCount,0));
  assert.ok(index.packs.length>=2);
 });
+test("aggregate digest v3 is deterministic across record order and locale environments",()=>{
+ const records=[
+  {path:"zeta/model.gltf",sha256:"a".repeat(64)},
+  {path:"alpha/model.gltf",sha256:"b".repeat(64)},
+  {path:"Ä-tree/model.gltf",sha256:"c".repeat(64)},
+  {path:"a-tree/model.gltf",sha256:"d".repeat(64)}
+ ];
+ const expected=createAssetCatalogueDigest(records);
+ assert.equal(ASSET_CATALOGUE_DIGEST_ALGORITHM,"path-sha256-v3");
+ assert.deepEqual(sortAssetFiles(records).map(file=>file.path),["a-tree/model.gltf","alpha/model.gltf","zeta/model.gltf","Ä-tree/model.gltf"]);
+ for(const locale of ["C","C.UTF-8","tr_TR.UTF-8","sv_SE.UTF-8","en_US.UTF-8"]){
+  const previous=process.env.LANG;
+  try{
+   process.env.LANG=locale;
+   for(const shuffled of [records,[...records].reverse(),[records[2],records[0],records[3],records[1]]]){
+    assert.equal(createAssetCatalogueDigest(shuffled),expected,"digest changed with LANG="+locale);
+   }
+  }finally{
+   if(previous===undefined) delete process.env.LANG;
+   else process.env.LANG=previous;
+  }
+ }
+ assert.equal(compareAssetPaths("a","A"),1,"ordering must use deterministic UTF-16 code-unit comparison");
+ assert.doesNotMatch(importerSource,/localeCompare/);
+});
 test("catalogue entries contain pinned files, measured bounds, and derived pivots",()=>{
  for(const [id,asset] of Object.entries(catalogue)){
   assert.equal(asset.id,id);
@@ -48,13 +74,12 @@ test("catalogue entries contain pinned files, measured bounds, and derived pivot
   assert.ok(asset.files.length>0);
   assert.ok(asset.licenseRef);
   assert.equal(new Set(asset.files.map(file=>file.sha256)).size,asset.files.length,"duplicate file SHA in "+id);
-  const aggregate=createHash("sha256");
-  for(const file of [...asset.files].sort((a,b)=>a.path.localeCompare(b.path))){
+  assert.equal(asset.catalogueDigestAlgorithm,ASSET_CATALOGUE_DIGEST_ALGORITHM,"aggregate digest algorithm missing or unsupported: "+id);
+  for(const file of sortAssetFiles(asset.files)){
    assert.match(file.sha256,/^[a-f0-9]{64}$/,"invalid file SHA-256: "+id+"/"+file.path);
    assert.ok(file.sizeBytes>0,"invalid file size: "+id+"/"+file.path);
-   aggregate.update(file.path).update("\0").update(file.sha256).update("\n");
   }
-  assert.equal(asset.sha256,aggregate.digest("hex"),"aggregate SHA-256 mismatch: "+id);
+  assert.equal(asset.sha256,createAssetCatalogueDigest(asset.files),"aggregate SHA-256 mismatch: "+id);
   assert.equal(asset.fileSizeBytes,asset.files.reduce((sum,file)=>sum+file.sizeBytes,0),"file size total mismatch: "+id);
   assert.equal(asset.licenseRef,asset.pack,"license reference must match asset pack: "+id);
   assert.ok(asset.files.some(file=>file.path===asset.modelFile&&file.sourceUrl===asset.sourceUrl),"model source metadata mismatch: "+id);
