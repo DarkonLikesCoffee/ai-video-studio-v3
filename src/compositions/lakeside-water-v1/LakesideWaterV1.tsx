@@ -1,5 +1,5 @@
 import React,{useMemo} from "react";
-import {AbsoluteFill} from "remotion";
+import {AbsoluteFill,useCurrentFrame} from "remotion";
 import {ThreeCanvas} from "@remotion/three";
 import {useThree} from "@react-three/fiber";
 import * as THREE from "three";
@@ -102,9 +102,16 @@ const Vegetation:React.FC=()=>{
  return <group><primitive object={instances.trunks}/><primitive object={instances.lowerCrowns}/><primitive object={instances.upperCrowns}/><primitive object={instances.reedStems}/></group>;
 };
 
+const VIEWS=[
+ {label:"NORTH SHORE",position:[0,7.5,-25] as [number,number,number],target:[0,1,-7] as [number,number,number]},
+ {label:"EAST SHORE",position:[32,7.5,0] as [number,number,number],target:[10,1,0] as [number,number,number]},
+ {label:"SOUTH SHORE",position:[0,7.5,25] as [number,number,number],target:[0,1,7] as [number,number,number]},
+ {label:"WEST SHORE",position:[-32,7.5,0] as [number,number,number],target:[-10,1,0] as [number,number,number]},
+] as const;
 const Camera:React.FC=()=>{
- const {camera}=useThree();camera.position.set(48,39,50);camera.lookAt(0,.1,0);
- if(camera instanceof THREE.PerspectiveCamera){camera.fov=39;camera.updateProjectionMatrix();}
+ const {camera}=useThree(),frame=useCurrentFrame(),view=VIEWS[Math.min(frame,VIEWS.length-1)]!;
+ camera.position.set(...view.position);camera.up.set(0,1,0);camera.lookAt(...view.target);
+ if(camera instanceof THREE.PerspectiveCamera){camera.fov=48;camera.updateProjectionMatrix();}
  camera.updateMatrixWorld();return null;
 };
 const Scene:React.FC=()=>(
@@ -121,12 +128,13 @@ const Scene:React.FC=()=>(
  </>
 );
 export const LakesideWaterV1:React.FC=()=>{
+ const frame=useCurrentFrame(),view=VIEWS[Math.min(useCurrentFrame(),VIEWS.length-1)]!;
  const sample=water.sampleAt(0,0,terrainHeight);
  return <AbsoluteFill style={{background:"#aabbb5"}}>
-  <ThreeCanvas width={1920} height={1080} camera={{position:[48,39,50],fov:39,near:.1,far:240}}><Scene/></ThreeCanvas>
-  <div style={{position:"absolute",top:24,left:30,color:"#f3f0e5",font:"700 23px Arial",letterSpacing:2,textShadow:"0 2px 8px #25342d"}}>WATER SYSTEM · WILLOWMERE</div>
+  <ThreeCanvas width={1920} height={1080} camera={{position:[0,7.5,-25],fov:48,near:.1,far:240}}><Scene/></ThreeCanvas>
+  <div style={{position:"absolute",top:24,left:30,color:"#f3f0e5",font:"700 23px Arial",letterSpacing:2,textShadow:"0 2px 8px #25342d"}}>WATER SYSTEM · WILLOWMERE · {view.label}</div>
   <div style={{position:"absolute",bottom:24,left:30,color:"#f3f0e5",font:"600 14px Arial",letterSpacing:1,textShadow:"0 2px 8px #25342d"}}>
-   {body.boundary.points.length} SHORELINE SAMPLES · SURFACE {body.surfaceElevation.toFixed(2)}M · WATER DEPTH {sample?.waterDepth.toFixed(1)}M · {trees.length} LAND TREES · {reeds.length} SHORE REEDS
+   SHORELINE DETAIL · SURFACE {body.surfaceElevation.toFixed(2)}M · WATER DEPTH {sample?.waterDepth.toFixed(1)}M · {trees.length} LAND TREES · {reeds.length} SHORE REEDS · VIEW {frame+1}/4
   </div>
  </AbsoluteFill>;
 };
