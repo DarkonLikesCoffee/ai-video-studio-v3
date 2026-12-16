@@ -40,7 +40,6 @@ export const SWAMP_CONFIG:ForestConfig={
    {id:"stylized-nature/fern-1",denseWeight:.14,denseScale:[.11,.17],openWeight:.04,openScale:[.1,.15]},
    {id:"stylized-nature/grass-common-short",denseWeight:.07,denseScale:[.65,.95],openWeight:.14,openScale:[.65,1.05]},
    {id:"stylized-nature/grass-common-tall",denseWeight:.22,denseScale:[.52,.83],openWeight:.2,openScale:[.55,.88]},
-   {id:"stylized-nature/mushroom-common",denseWeight:.09,denseScale:[.65,1.05],openWeight:.08,openScale:[.62,1]},
    {id:"stylized-nature/pebble-round-1",denseWeight:.08,denseScale:[.75,1.2],openWeight:.12,openScale:[.8,1.3]},
    {id:"stylized-nature/rock-medium-1",denseWeight:.09,denseScale:[.16,.3],openWeight:.12,openScale:[.18,.34]},
    {id:"stylized-nature/plant-1",denseWeight:.19,denseScale:[.52,.84],openWeight:.1,openScale:[.48,.8]},
@@ -48,12 +47,12 @@ export const SWAMP_CONFIG:ForestConfig={
  },
  presentation:{
   ground:{size:[140,140],segments:[230,230],clearingColor:"#596c4b",woodlandColor:"#344d37",deepWoodlandColor:"#253c30",soilColor:"#49392c",woodlandBlendRange:[.04,.7],deepBlendRange:[.62,.98],deepBlendStrength:.35,soilWaves:[{amplitude:1,xFrequency:.14,zFrequency:-.17,shape:"sin"},{amplitude:.8,xFrequency:.16,zFrequency:.12,shape:"cos"}],soilVariationScale:.06,soilVariationOffset:.07,soilVariationMax:.18},
-  path:{color:"#514032"},atmosphere:{background:"#667e76",fogColor:"#7d958a",fogNear:24,fogFar:116},
+  path:{color:"#514032"},atmosphere:{background:"#667e76",fogColor:"#7d958a",fogNear:48,fogFar:255},
   lighting:{hemisphereSky:"#d8e6d9",hemisphereGround:"#17271f",hemisphereIntensity:1.05,ambientIntensity:.32,keyPosition:[-32,38,18],keyIntensity:1.45,keyColor:"#f6dfb4",fillPosition:[27,19,-34],fillIntensity:.65,fillColor:"#a8c9bc"},
-  camera:{near:.1,far:220,initialFov:48,initialPosition:[0,3.8,25],views:[
+  camera:{near:.1,far:340,initialFov:48,initialPosition:[0,3.8,25],views:[
    {name:"GROUND-LEVEL · THROUGH THE WATER",position:[-1.5,3.8,30],target:[2,1.8,-23],fov:48},
    {name:"INSIDE THE REEDS",position:[-18,2.9,-4],target:[5,3.2,-28],fov:57},
-   {name:"ELEVATED SWAMP OVERVIEW",position:[72,65,84],target:[0,0,-3],fov:47}
+   {name:"ELEVATED SWAMP OVERVIEW",position:[64,48,72],target:[0,0,-3],fov:45}
   ]},
  },
 };
