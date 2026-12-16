@@ -12,7 +12,7 @@ import {JAPANESE_BAMBOO_FOREST_CONFIG} from "./japanese-bamboo-forest-config";
 import type {ForestConfig} from "../forest-environment-v1/forest-config.ts";
 import assetManifest from "./assets.json";
 
-type PreparedBambooForest={world:ForestWorld;batches:ForestAssetBatchData[];canopyClusters:Array<{position:[number,number,number];rotation:number}>;counts:{bamboo:number;backgroundTrees:number;ground:number;canopyLeaves:number}};
+type PreparedBambooForest={world:ForestWorld;batches:ForestAssetBatchData[];canopyClusters:Array<{position:[number,number,number];rotation:number}>;insideCamera:{position:[number,number,number];target:[number,number,number]};counts:{bamboo:number;backgroundTrees:number;ground:number;canopyLeaves:number}};
 const catalogueIds=new Set(Object.keys(catalogueJson));
 const manifestIds=new Set(assetManifest.assets);
 const prepare=(config:ForestConfig):PreparedBambooForest=>{
@@ -33,8 +33,28 @@ const prepare=(config:ForestConfig):PreparedBambooForest=>{
    rotation:stem.rotation,
   }))
  );
+ // Pick a deterministic camera position inside the grove, close to bamboo but outside stem collisions.
+ const canopyPoints=world.placements.filter(point=>point.layer==="canopy");
+ let best:{x:number;z:number;score:number}|undefined;
+ for(let z=-62;z<=62;z+=4)for(let x=-82;x<=82;x+=4){
+  if(world.isInsideCorridor(x,z,1.1))continue;
+  let nearest=Infinity,nearby=0;
+  for(const point of canopyPoints){
+   const distance=Math.hypot(point.x-x,point.z-z);
+   nearest=Math.min(nearest,distance);
+   if(distance<10)nearby++;
+  }
+  if(nearest<2.8)continue;
+  const score=nearby-Math.abs(nearest-3.8)*1.5;
+  if(!best||score>best.score)best={x,z,score};
+ }
+ const cameraX=best?.x??-12,cameraZ=best?.z??8;
+ const insideCamera={
+  position:[cameraX,world.heightAt(cameraX,cameraZ)+3.5,cameraZ] as [number,number,number],
+  target:[cameraX+3,world.heightAt(cameraX+3,cameraZ-18)+5,cameraZ-18] as [number,number,number],
+ };
  return {
-  world,batches,canopyClusters,
+  world,batches,canopyClusters,insideCamera,
   counts:{bamboo:bambooCount,backgroundTrees:backgroundCount,ground:groundCount,canopyLeaves:canopyClusters.length*4},
  };
 };
@@ -84,18 +104,19 @@ const Path:React.FC<{config:ForestConfig;world:ForestWorld}>=({config,world})=>{
 const BambooCanopy:React.FC<{clusters:PreparedBambooForest["canopyClusters"]}>=({clusters})=>{
  const mesh=useMemo(()=>{
   const geometry=new THREE.SphereGeometry(1,10,6);
-  const material=new THREE.MeshStandardMaterial({color:"#557b43",roughness:1});
+  const material=new THREE.MeshBasicMaterial({color:"#ffffff"});
   const leaves=new THREE.InstancedMesh(geometry,material,clusters.length*4);
-  leaves.castShadow=true;leaves.receiveShadow=true;
-  const position=new THREE.Vector3(),scale=new THREE.Vector3(1.3,0.16,0.66);
+  leaves.castShadow=false;leaves.receiveShadow=false;
+  const position=new THREE.Vector3(),scale=new THREE.Vector3();
   const quaternion=new THREE.Quaternion(),euler=new THREE.Euler(),matrix=new THREE.Matrix4();
-  const palette=["#527c40","#648b4c","#739455","#456f3b"].map(color=>new THREE.Color(color));
+  const palette=["#648f4c","#78a65a","#83ad60","#557e42"].map(color=>new THREE.Color(color));
   let index=0;
   for(const cluster of clusters){
    for(let leaf=0;leaf<4;leaf++){
     const angle=cluster.rotation+leaf*Math.PI/2;
     position.set(cluster.position[0]+Math.cos(angle)*0.48,cluster.position[1]+(leaf%2)*0.1,cluster.position[2]+Math.sin(angle)*0.48);
-    euler.set(0,angle,0);quaternion.setFromEuler(euler);
+    euler.set((leaf%2===0?0.12:-0.1),angle,(leaf%2===0?0.08:-0.08));quaternion.setFromEuler(euler);
+    scale.set(1.05+(leaf%2)*0.18,0.24,0.48+(leaf%2)*0.08);
     matrix.compose(position,quaternion,scale);
     leaves.setMatrixAt(index,matrix);
     leaves.setColorAt(index,palette[(index+leaf)%palette.length]!);
@@ -113,10 +134,12 @@ const BambooCanopy:React.FC<{clusters:PreparedBambooForest["canopyClusters"]}>=(
 const Scene:React.FC<{config:ForestConfig;prepared:PreparedBambooForest;viewIndex:number}>=({config,prepared,viewIndex})=>{
  const {camera}=useThree();
  const view=config.presentation.camera.views[Math.min(viewIndex,config.presentation.camera.views.length-1)]!;
- camera.position.set(...view.position);
+ const cameraPosition=viewIndex===1?prepared.insideCamera.position:view.position;
+ const cameraTarget=viewIndex===1?prepared.insideCamera.target:view.target;
+ camera.position.set(...cameraPosition);
  camera.up.set(0,1,0);
  if(view.top)camera.up.set(0,0,-1);
- camera.lookAt(...view.target);
+ camera.lookAt(...cameraTarget);
  if(camera instanceof THREE.PerspectiveCamera){camera.fov=view.fov;camera.updateProjectionMatrix();}
  camera.updateMatrixWorld();
  const lighting=config.presentation.lighting,atmosphere=config.presentation.atmosphere;
