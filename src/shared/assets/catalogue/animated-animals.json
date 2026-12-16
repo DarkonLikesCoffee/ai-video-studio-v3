@@ -89,7 +89,8 @@
           "sha256": "2f36e3c9c75ecddda85c5f9944e98ee1e88e7c679a546534aff1cea8ecde64c7",
           "sizeBytes": 3163174
         }
-      ]
+      ],
+      "catalogueDigestAlgorithm": "path-sha256-v3"
     },
     {
       "id": "animated-animals/horse",
@@ -159,7 +160,8 @@
           "sha256": "3deb61550dff1d2786d04b6e8559d63ad3907d6ab606ba28ce0af074ed96341b",
           "sizeBytes": 3610082
         }
-      ]
+      ],
+      "catalogueDigestAlgorithm": "path-sha256-v3"
     }
   ]
 }
