@@ -23,18 +23,18 @@ densePine.world.density.clearings = [
   {strength:0.24,centerX:35,centerZ:12,spreadX:8,spreadZ:9},
   {strength:0.22,centerX:-36,centerZ:37,spreadX:9,spreadZ:8},
 ];
-densePine.placement.trees.count = 850;
-densePine.placement.trees.attempts = 130000;
-densePine.placement.trees.spacingRadiusBase = 2.65;
-densePine.placement.trees.spacingDensityFactor = 0.9;
-densePine.placement.trees.youngProbability = 0.13;
-densePine.placement.understory.count = 6800;
-densePine.placement.understory.attempts = 210000;
-densePine.placement.understory.clusteredProbability = 0.82;
-densePine.placement.understory.minimumSpacing = 0.78;
-densePine.placement.assets.pineChanceBase = 0.7;
-densePine.placement.assets.pineChanceDensityFactor = 0.14;
-densePine.placement.assets.foliageColors = ["#486b38","#5e7d3e","#718c49","#3f6240","#879653","#55734a"];
+densePine.scatterLayers.canopy.count = 850;
+densePine.scatterLayers.canopy.attempts = 130000;
+densePine.scatterLayers.canopy.minimumSpacing.base = 2.65;
+densePine.scatterLayers.canopy.minimumSpacing.densityFactor = 0.9;
+densePine.scatterLayers.canopy.youngProbability = 0.13;
+densePine.scatterLayers.understory.count = 6800;
+densePine.scatterLayers.understory.attempts = 210000;
+densePine.scatterLayers.understory.clusterAround.probability = 0.82;
+densePine.scatterLayers.understory.minimumSpacing = 0.78;
+densePine.assets.pineChanceBase = 0.7;
+densePine.assets.pineChanceDensityFactor = 0.14;
+densePine.assets.foliageColors = ["#486b38","#5e7d3e","#718c49","#3f6240","#879653","#55734a"];
 densePine.presentation.ground.clearingColor = "#52644a";
 densePine.presentation.ground.woodlandColor = "#294432";
 densePine.presentation.ground.deepWoodlandColor = "#1c3529";
@@ -64,26 +64,26 @@ sparseWoodland.world.density.clearings = [
   {strength:0.78,centerX:35,centerZ:12,spreadX:16,spreadZ:17},
   {strength:0.72,centerX:-36,centerZ:37,spreadX:17,spreadZ:15},
 ];
-sparseWoodland.placement.trees.count = 300;
-sparseWoodland.placement.trees.attempts = 120000;
-sparseWoodland.placement.trees.spacingRadiusBase = 4.1;
-sparseWoodland.placement.trees.spacingDensityFactor = 1.25;
-sparseWoodland.placement.trees.neighbourCells = 3;
-sparseWoodland.placement.trees.densityAcceptance = 0.85;
-sparseWoodland.placement.trees.youngProbability = 0.14;
-sparseWoodland.placement.trees.youngScale = [0.52,0.72];
-sparseWoodland.placement.trees.matureScale = [0.85,1.22];
-sparseWoodland.placement.understory.count = 3200;
-sparseWoodland.placement.understory.attempts = 180000;
-sparseWoodland.placement.understory.clusteredProbability = 0.42;
-sparseWoodland.placement.understory.openMaxDensity = 0.78;
-sparseWoodland.placement.understory.openAcceptance = 0.9;
-sparseWoodland.placement.understory.minimumDensity = 0.08;
-sparseWoodland.placement.understory.minimumSpacing = 1.02;
-sparseWoodland.placement.assets.pineChanceBase = 0.03;
-sparseWoodland.placement.assets.pineChanceDensityFactor = 0.08;
-sparseWoodland.placement.assets.foliageColors = ["#5c8a47","#7fa34f","#a2ad55","#477348","#b5a85b","#8d9f57"];
-for (const asset of sparseWoodland.placement.assets.groundAssets) {
+sparseWoodland.scatterLayers.canopy.count = 300;
+sparseWoodland.scatterLayers.canopy.attempts = 120000;
+sparseWoodland.scatterLayers.canopy.minimumSpacing.base = 4.1;
+sparseWoodland.scatterLayers.canopy.minimumSpacing.densityFactor = 1.25;
+sparseWoodland.scatterLayers.canopy.neighbourCells = 3;
+sparseWoodland.scatterLayers.canopy.densityAcceptance.multiplier = 0.85;
+sparseWoodland.scatterLayers.canopy.youngProbability = 0.14;
+sparseWoodland.scatterLayers.canopy.youngScale = [0.52,0.72];
+sparseWoodland.scatterLayers.canopy.matureScale = [0.85,1.22];
+sparseWoodland.scatterLayers.understory.count = 3200;
+sparseWoodland.scatterLayers.understory.attempts = 180000;
+sparseWoodland.scatterLayers.understory.clusterAround.probability = 0.42;
+sparseWoodland.scatterLayers.understory.densityAcceptance.openMaxDensity = 0.78;
+sparseWoodland.scatterLayers.understory.densityAcceptance.openProbability = 0.9;
+sparseWoodland.scatterLayers.understory.densityAcceptance.minimumDensity = 0.08;
+sparseWoodland.scatterLayers.understory.minimumSpacing = 1.02;
+sparseWoodland.assets.pineChanceBase = 0.03;
+sparseWoodland.assets.pineChanceDensityFactor = 0.08;
+sparseWoodland.assets.foliageColors = ["#5c8a47","#7fa34f","#a2ad55","#477348","#b5a85b","#8d9f57"];
+for (const asset of sparseWoodland.assets.groundAssets) {
   if (asset.id.includes("grass")) { asset.openWeight = 0.42; asset.denseWeight = 0.25; }
   if (asset.id.includes("rock") || asset.id.includes("pebble")) { asset.openWeight = 0.18; asset.denseWeight = 0.1; }
   if (asset.id.includes("fern") || asset.id.includes("bush")) { asset.openWeight *= 0.65; }
