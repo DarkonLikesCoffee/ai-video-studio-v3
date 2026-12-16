@@ -17,10 +17,10 @@ const compositionAssetSetup=await readFile(path.join(root,"scripts/ensure-charac
 const orientationTestSource=await readFile(path.join(root,"src/compositions/asset-orientation-test/AssetOrientationTest.tsx"),"utf8");
 const orientationTestManifest=JSON.parse(await readFile(path.join(root,"src/compositions/asset-orientation-test/assets.json"),"utf8"));
 
-test("v1 catalogue contains 40 generated entries across at least two packs",()=>{
- assert.equal(Object.keys(catalogue).length,40);
+test("generated catalogue entries, import selections, and pack counts stay in sync",()=>{
+ assert.equal(Object.keys(catalogue).length,selection.assets.length);
+ assert.equal(Object.keys(catalogue).length,index.packs.reduce((sum,pack)=>sum+pack.assetCount,0));
  assert.ok(index.packs.length>=2);
- assert.equal(selection.assets.length,40);
 });
 test("catalogue entries contain pinned files, measured bounds, and derived pivots",()=>{
  for(const [id,asset] of Object.entries(catalogue)){
