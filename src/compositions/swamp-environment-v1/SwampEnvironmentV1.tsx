@@ -46,7 +46,7 @@ const Water:React.FC<{world:SwampWorld}>=({world})=>{
   for(let i=0;i<p.count;i++){const x=p.getX(i),z=p.getY(i),wx=b.x+x*c-z*s,wz=b.z+x*s+z*c;p.setXYZ(i,wx,world.heightAt(wx,wz)+.12,wz);}
   g.computeVertexNormals();return g;
  }),[world]);
- return <group>{surfaces.map((g,i)=><mesh key={i} geometry={g}><meshStandardMaterial color={i%3===0?"#496e67":"#3f665e"} roughness={.36} metalness:.02 transparent opacity={.88} side={THREE.DoubleSide}/></mesh>)}</group>;
+ return <group>{surfaces.map((g,i)=><mesh key={i} geometry={g}><meshStandardMaterial color={i%3===0?"#496e67":"#3f665e"} roughness={.36} metalness={0.02} transparent opacity={0.88} side={THREE.DoubleSide}/></mesh>)}</group>;
 };
 const MudEdges:React.FC<{world:SwampWorld}>=({world})=>{
  const meshes=useMemo(()=>BASINS.map(b=>{
