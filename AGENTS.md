@@ -65,3 +65,7 @@ Read [`docs/ENVIRONMENTS.md`](docs/ENVIRONMENTS.md) before creating or changing 
 - Village lots retain their dedicated street-relative algorithm in `src/compositions/village-environment-v1/village-world.ts`. It reuses shared world fields and `SpatialHash2D`, but it does not use `scatterLayer` and does not currently implement `EnvironmentConfig`. Do not describe or refactor it as generic natural scatter.
 - Keep environment-specific asset mapping, presentation, rendering, and validation local. Declare every catalogue ID used by an environment in its `assets.json`; validate it against both `catalogue.json` and the composition manifest. Use `EnvironmentAssetBatch` and the shared asset-instance/batch types for repeated GLTFs.
 - If an environment's geometric constraints do not fit `scatterLayer`, keep a dedicated algorithm and document the reason. Any proposal to make village adopt a broader common config shape is a separate architecture change, not a scatter migration.
+
+## Pre-render environment validation
+
+Before pushing a procedural environment review-render trigger, run `npm run validate:environment`. It validates each detected environment using its existing environment-specific validator, checks composition registration in `src/Root.tsx`, checks each `assets.json` against the central asset catalogue, and runs TypeScript. See `docs/ENVIRONMENT_VALIDATION.md` for targeted commands and limitations.
