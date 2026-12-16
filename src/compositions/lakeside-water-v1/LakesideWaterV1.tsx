@@ -35,7 +35,7 @@ const reeds=scatterLayer(fields,{
  count:190,attempts:18000,seed:1942,cellSize:.65,neighbourCells:2,
  minimumSpacing:.72,densityAcceptance:{mode:"fixed",probability:1},
  corridorClearance:0,heightOffset:0,placementRadius:.18,
- excludeAt:(x,z)=>{const d=water.signedShoreDistanceAt(x,z);return !(d<-.35&&d> -3.5);},
+ excludeAt:(x,z)=>{const d=water.signedShoreDistanceAt(x,z);return !(d<-.35&&d>-3.5);},
 });
 const clamp=(v:number,a:number,b:number)=>Math.max(a,Math.min(b,v));
 const smooth=(a:number,b:number,v:number)=>{const t=clamp((v-a)/(b-a),0,1);return t*t*(3-2*t);};
@@ -77,7 +77,7 @@ const Vegetation:React.FC=()=>{
   const dummy=new THREE.Object3D();
   trees.forEach((p,i)=>{
    const ground=terrainHeight(p.x,p.z),height=3.9+(.5+.5*Math.sin(p.x*3.1+p.z))*2.2;
-   const radius=.78+(.5+.5*Math.cos(p.z*2.7))* .32;
+   const radius=.78+(.5+.5*Math.cos(p.z*2.7))*.32;
    dummy.position.set(p.x,ground+height*.24,p.z);dummy.rotation.set(0,Math.sin(p.x+p.z)*.18,0);dummy.scale.set(radius,height/4,radius);dummy.updateMatrix();trunks.setMatrixAt(i,dummy.matrix);
    dummy.position.set(p.x,ground+height*.68,p.z);dummy.rotation.set(0,Math.sin(p.x*1.7+p.z)*.4,0);dummy.scale.set(radius*1.08,height/4,radius*1.08);dummy.updateMatrix();lowerCrowns.setMatrixAt(i,dummy.matrix);
    dummy.position.set(p.x,ground+height*1.02,p.z);dummy.rotation.set(0,Math.cos(p.z*1.3)*.35,0);dummy.scale.set(radius*.82,height/4*.88,radius*.82);dummy.updateMatrix();upperCrowns.setMatrixAt(i,dummy.matrix);
@@ -89,7 +89,7 @@ const Vegetation:React.FC=()=>{
   let reedIndex=0;
   reeds.forEach(p=>{
    for(let j=0;j<3;j++){
-    const angle=(p.x*17+p.z*11+j*2.094),offset=.1+.09*((Math.sin(angle*3)+1)*.5);
+    const angle=p.x*17+p.z*11+j*2.094,offset=.1+.09*((Math.sin(angle*3)+1)*.5);
     const x=p.x+Math.cos(angle)*offset,z=p.z+Math.sin(angle)*offset;
     const ground=terrainHeight(x,z),height=.75+(.5+.5*Math.sin(p.x*9+p.z*7+j*3))*.9;
     dummy.position.set(x,ground+height*.5,z);dummy.rotation.set(.08*Math.sin(angle),0,.17*Math.cos(angle));dummy.scale.set(1,height,1);dummy.updateMatrix();reedStems.setMatrixAt(reedIndex,dummy.matrix);
@@ -100,4 +100,33 @@ const Vegetation:React.FC=()=>{
   return{trunks,lowerCrowns,upperCrowns,reedStems};
  },[]);
  return <group><primitive object={instances.trunks}/><primitive object={instances.lowerCrowns}/><primitive object={instances.upperCrowns}/><primitive object={instances.reedStems}/></group>;
+};
+
+const Camera:React.FC=()=>{
+ const {camera}=useThree();camera.position.set(48,39,50);camera.lookAt(0,.1,0);
+ if(camera instanceof THREE.PerspectiveCamera){camera.fov=39;camera.updateProjectionMatrix();}
+ camera.updateMatrixWorld();return null;
+};
+const Scene:React.FC=()=>(
+ <>
+  <color attach="background" args={["#aabbb5"]}/>
+  <fog attach="fog" args={["#aabbb5",72,155]}/>
+  <hemisphereLight args={["#e1e9df","#354536",1.35]}/>
+  <ambientLight intensity={.32}/>
+  <directionalLight position={[-30,45,20]} intensity={2.15} color="#ffe5c4" castShadow/>
+  <directionalLight position={[28,22,-32]} intensity={.55} color="#bad4d6"/>
+  <Ground/><Vegetation/>
+  <WaterSurface body={body} color="#347c84" roughness={.25} metalness={.1} opacity={1} shorelineSegments={1}/>
+  <Camera/>
+ </>
+);
+export const LakesideWaterV1:React.FC=()=>{
+ const sample=water.sampleAt(0,0,terrainHeight);
+ return <AbsoluteFill style={{background:"#aabbb5"}}>
+  <ThreeCanvas width={1920} height={1080} camera={{position:[48,39,50],fov:39,near:.1,far:240}}><Scene/></ThreeCanvas>
+  <div style={{position:"absolute",top:24,left:30,color:"#f3f0e5",font:"700 23px Arial",letterSpacing:2,textShadow:"0 2px 8px #25342d"}}>WATER SYSTEM · WILLOWMERE</div>
+  <div style={{position:"absolute",bottom:24,left:30,color:"#f3f0e5",font:"600 14px Arial",letterSpacing:1,textShadow:"0 2px 8px #25342d"}}>
+   {body.boundary.points.length} SHORELINE SAMPLES · SURFACE {body.surfaceElevation.toFixed(2)}M · WATER DEPTH {sample?.waterDepth.toFixed(1)}M · {trees.length} LAND TREES · {reeds.length} SHORE REEDS
+  </div>
+ </AbsoluteFill>;
 };
