@@ -20,6 +20,13 @@ const orientationTestSource=await readFile(path.join(root,"src/compositions/asse
 const orientationTestManifest=JSON.parse(await readFile(path.join(root,"src/compositions/asset-orientation-test/assets.json"),"utf8"));
 
 test("generated catalogue entries, import selections, and pack counts stay in sync",()=>{
+ assert.equal(Object.keys(catalogue).length,55,"expected 55 assets across the four imported packs");
+ assert.deepEqual(Object.fromEntries(index.packs.map(pack=>[pack.id,pack.assetCount])),{
+  "medieval-village":15,
+  "stylized-nature":23,
+  "animated-animals":2,
+  "cube-world":15
+ },"pack asset counts changed unexpectedly");
  assert.equal(Object.keys(catalogue).length,selection.assets.length);
  assert.equal(new Set(selection.assets.map(item=>item.id)).size,selection.assets.length,"duplicate import selection IDs");
  assert.deepEqual([...Object.keys(catalogue)].sort(),selection.assets.map(item=>item.id).sort(),"catalogue IDs must exactly match import selections");
