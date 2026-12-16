@@ -96,7 +96,8 @@
         "sha256": "3bef920cbba4d124df4ca401439d893e0569f88f56049239e3480a04008fd0ac",
         "sizeBytes": 4169
       }
-    ]
+    ],
+    "catalogueDigestAlgorithm": "path-sha256-v3"
   },
   "medieval-village/wall-plaster-door-round": {
     "id": "medieval-village/wall-plaster-door-round",
@@ -213,7 +214,8 @@
         "sha256": "15514442b52ed9e4bea685faaf83c45ca68a227810d5cec5f66b0f311f5f6fc7",
         "sizeBytes": 5946
       }
-    ]
+    ],
+    "catalogueDigestAlgorithm": "path-sha256-v3"
   },
   "medieval-village/wall-plaster-window-wide-flat": {
     "id": "medieval-village/wall-plaster-window-wide-flat",
@@ -329,7 +331,8 @@
         "sha256": "548aab2c01d593a744a9704511068e5485d84bee6f722c50e071cf866aa2ba62",
         "sizeBytes": 5964
       }
-    ]
+    ],
+    "catalogueDigestAlgorithm": "path-sha256-v3"
   },
   "medieval-village/wall-uneven-brick-straight": {
     "id": "medieval-village/wall-uneven-brick-straight",
@@ -445,7 +448,8 @@
         "sha256": "3b004772bace43cc43bf76f3c75d47f68dce175510a26690468efe63bfc05f95",
         "sizeBytes": 5392
       }
-    ]
+    ],
+    "catalogueDigestAlgorithm": "path-sha256-v3"
   },
   "medieval-village/door-2-round": {
     "id": "medieval-village/door-2-round",
@@ -463,7 +467,7 @@
     "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
     "format": "gltf",
     "modelFile": "door-2-round.gltf",
-    "sha256": "a6a5798459901b00c1f42306f7a4415c2f989a87eeea05164980235667bf0954",
+    "sha256": "57af7db77211d4fea71c1bd705f6ed910732bd6a43a07776d61a320f098b120e",
     "fileSizeBytes": 8405302,
     "triangleCount": 6188,
     "boundsMeters": {
@@ -537,7 +541,8 @@
         "sha256": "e888464fd4199d458d8cf39e00fa07d56f8a0bcb658aa03b4a7c95d466ceefa3",
         "sizeBytes": 1697111
       }
-    ]
+    ],
+    "catalogueDigestAlgorithm": "path-sha256-v3"
   },
   "medieval-village/door-1-round": {
     "id": "medieval-village/door-1-round",
@@ -555,7 +560,7 @@
     "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
     "format": "gltf",
     "modelFile": "door-1-round.gltf",
-    "sha256": "5338e6918e4e76f43f620303d77afcb7eaa15d82bc15c19293851fb66dae8944",
+    "sha256": "1de1cfcc762ace34797dc57a918783fc1e2ad30e262f811273e54d62ab14835a",
     "fileSizeBytes": 7413523,
     "triangleCount": 470,
     "boundsMeters": {
@@ -617,7 +622,8 @@
         "sha256": "e888464fd4199d458d8cf39e00fa07d56f8a0bcb658aa03b4a7c95d466ceefa3",
         "sizeBytes": 1697111
       }
-    ]
+    ],
+    "catalogueDigestAlgorithm": "path-sha256-v3"
   },
   "medieval-village/roof-round-tiles-4x4": {
     "id": "medieval-village/roof-round-tiles-4x4",
@@ -635,7 +641,7 @@
     "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
     "format": "gltf",
     "modelFile": "roof-round-tiles-4x4.gltf",
-    "sha256": "404a49aa1ee3a51783898205629e5865e12b3dceee8fb69c0cf0e512e5c371d5",
+    "sha256": "0972131ff7b9f3b2e5a67df35d540bdd28696ed9179c6dc8bd959855935ddb98",
     "fileSizeBytes": 17256498,
     "triangleCount": 1996,
     "boundsMeters": {
@@ -715,7 +721,8 @@
         "sha256": "e888464fd4199d458d8cf39e00fa07d56f8a0bcb658aa03b4a7c95d466ceefa3",
         "sizeBytes": 1697111
       }
-    ]
+    ],
+    "catalogueDigestAlgorithm": "path-sha256-v3"
   },
   "medieval-village/roof-dormer-round-tile": {
     "id": "medieval-village/roof-dormer-round-tile",
@@ -733,7 +740,7 @@
     "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
     "format": "gltf",
     "modelFile": "roof-dormer-round-tile.gltf",
-    "sha256": "e8914a7c542e60ff5c54b04df9bee7f8a0cb9e16028968b341f6072bd152bc29",
+    "sha256": "913f3cbedb09b232771349a186a40749f444b77a1e3f8f27f9edf61c074c3564",
     "fileSizeBytes": 27519366,
     "triangleCount": 904,
     "boundsMeters": {
@@ -831,7 +838,8 @@
         "sha256": "e888464fd4199d458d8cf39e00fa07d56f8a0bcb658aa03b4a7c95d466ceefa3",
         "sizeBytes": 1697111
       }
-    ]
+    ],
+    "catalogueDigestAlgorithm": "path-sha256-v3"
   },
   "medieval-village/roof-front-brick4": {
     "id": "medieval-village/roof-front-brick4",
@@ -849,7 +857,7 @@
     "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
     "format": "gltf",
     "modelFile": "roof-front-brick4.gltf",
-    "sha256": "f97a347fdd7ac36190cc4f4cf6db015bee1ac6aab821a548333cbd5a6eee0ce7",
+    "sha256": "d507ac2deea2d6c7be7979c60f05c423fab20abc77bff9a033421424b31ae334",
     "fileSizeBytes": 17698673,
     "triangleCount": 252,
     "boundsMeters": {
@@ -929,7 +937,8 @@
         "sha256": "e888464fd4199d458d8cf39e00fa07d56f8a0bcb658aa03b4a7c95d466ceefa3",
         "sizeBytes": 1697111
       }
-    ]
+    ],
+    "catalogueDigestAlgorithm": "path-sha256-v3"
   },
   "medieval-village/stairs-exterior-straight": {
     "id": "medieval-village/stairs-exterior-straight",
@@ -946,7 +955,7 @@
     "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
     "format": "gltf",
     "modelFile": "stairs-exterior-straight.gltf",
-    "sha256": "cd13b46a82e21f2ca02ee673cd7dc54dba9b3b4537b9b46f7b873d711a1a549c",
+    "sha256": "8a92821f18b60011f517224a03acbd6b6514076b8c08c1c7008025fd3d86f2a9",
     "fileSizeBytes": 15079188,
     "triangleCount": 62,
     "boundsMeters": {
@@ -1026,7 +1035,8 @@
         "sha256": "5287dd9a4e9fb7423af8d8440a8de8bdb8910f9f37ba148f619a6eddf58d5bc8",
         "sizeBytes": 1625807
       }
-    ]
+    ],
+    "catalogueDigestAlgorithm": "path-sha256-v3"
   },
   "medieval-village/stairs-exterior-platform": {
     "id": "medieval-village/stairs-exterior-platform",
@@ -1043,7 +1053,7 @@
     "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
     "format": "gltf",
     "modelFile": "stairs-exterior-platform.gltf",
-    "sha256": "dbea1b319bf2fa46728b139af8e3e22e5d0e9a01463e16b93c1c6ebd45cb85b6",
+    "sha256": "4984a7b6d0c6d7d5428bfe83fe6609bc4dd57f2286438f8a5ed3ff22ac64f228",
     "fileSizeBytes": 15077220,
     "triangleCount": 32,
     "boundsMeters": {
@@ -1123,7 +1133,8 @@
         "sha256": "5287dd9a4e9fb7423af8d8440a8de8bdb8910f9f37ba148f619a6eddf58d5bc8",
         "sizeBytes": 1625807
       }
-    ]
+    ],
+    "catalogueDigestAlgorithm": "path-sha256-v3"
   },
   "medieval-village/prop-wagon": {
     "id": "medieval-village/prop-wagon",
@@ -1141,7 +1152,7 @@
     "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
     "format": "gltf",
     "modelFile": "prop-wagon.gltf",
-    "sha256": "fade467570f66f2b7eae4f3be7afba5c12ca662eee4747b4476cd97a39788cee",
+    "sha256": "ca50403c775478f689fbb7ef80e1eded5501076deb29e2e67b35bb52a4884e59",
     "fileSizeBytes": 7481616,
     "triangleCount": 1672,
     "boundsMeters": {
@@ -1203,7 +1214,8 @@
         "sha256": "e888464fd4199d458d8cf39e00fa07d56f8a0bcb658aa03b4a7c95d466ceefa3",
         "sizeBytes": 1697111
       }
-    ]
+    ],
+    "catalogueDigestAlgorithm": "path-sha256-v3"
   },
   "medieval-village/prop-crate": {
     "id": "medieval-village/prop-crate",
@@ -1221,7 +1233,7 @@
     "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
     "format": "gltf",
     "modelFile": "prop-crate.gltf",
-    "sha256": "d7bf5ad460a455320b8c9b7dca8e29b590110e019719f43718b6e85ab7e3b4cb",
+    "sha256": "538aca439d1310793e19e8bf6cb55ca9872aab399936407a8b94bb1f198b2108",
     "fileSizeBytes": 7394233,
     "triangleCount": 230,
     "boundsMeters": {
@@ -1283,7 +1295,8 @@
         "sha256": "e888464fd4199d458d8cf39e00fa07d56f8a0bcb658aa03b4a7c95d466ceefa3",
         "sizeBytes": 1697111
       }
-    ]
+    ],
+    "catalogueDigestAlgorithm": "path-sha256-v3"
   },
   "medieval-village/prop-wooden-fence-single": {
     "id": "medieval-village/prop-wooden-fence-single",
@@ -1301,7 +1314,7 @@
     "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
     "format": "gltf",
     "modelFile": "prop-wooden-fence-single.gltf",
-    "sha256": "a667e41342a80641806fa5484c137d3c2e23518376e144057e915c915a8bda76",
+    "sha256": "ad9e65e62647a1c5e90cdf843fc7ac9f123122a0c4a13b0970b7a86b2eb6d9e3",
     "fileSizeBytes": 7380952,
     "triangleCount": 40,
     "boundsMeters": {
@@ -1363,7 +1376,8 @@
         "sha256": "e888464fd4199d458d8cf39e00fa07d56f8a0bcb658aa03b4a7c95d466ceefa3",
         "sizeBytes": 1697111
       }
-    ]
+    ],
+    "catalogueDigestAlgorithm": "path-sha256-v3"
   },
   "medieval-village/prop-chimney": {
     "id": "medieval-village/prop-chimney",
@@ -1381,7 +1395,7 @@
     "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
     "format": "gltf",
     "modelFile": "prop-chimney.gltf",
-    "sha256": "9d8c9c485a6a2e726d1a6fac2ecb694e4714d735a62ed07d809e600a1e99b0fa",
+    "sha256": "151f1254708d357cad16edc580a1bfb00f07a46bd28cf6702889a9baa7b000d3",
     "fileSizeBytes": 15095539,
     "triangleCount": 618,
     "boundsMeters": {
@@ -1461,7 +1475,8 @@
         "sha256": "5287dd9a4e9fb7423af8d8440a8de8bdb8910f9f37ba148f619a6eddf58d5bc8",
         "sizeBytes": 1625807
       }
-    ]
+    ],
+    "catalogueDigestAlgorithm": "path-sha256-v3"
   },
   "stylized-nature/bush-common": {
     "id": "stylized-nature/bush-common",
@@ -1478,7 +1493,7 @@
     "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
     "format": "gltf",
     "modelFile": "bush-common.gltf",
-    "sha256": "4907012c4c2213e605affeba37eb97119f155ca35d95e94b01c224a006e5894d",
+    "sha256": "20e6011ef9dbabce7bc81a63f85eae0d43877c259db0332bd4435e70b53334a5",
     "fileSizeBytes": 164254,
     "triangleCount": 900,
     "boundsMeters": {
@@ -1528,7 +1543,8 @@
         "sha256": "0e459b56b14c0e81b1b7cf3d1e8c6f0bb71790eb6c46bb02a76a922d8df646ea",
         "sizeBytes": 70353
       }
-    ]
+    ],
+    "catalogueDigestAlgorithm": "path-sha256-v3"
   },
   "stylized-nature/bush-common-flowers": {
     "id": "stylized-nature/bush-common-flowers",
@@ -1546,7 +1562,7 @@
     "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
     "format": "gltf",
     "modelFile": "bush-common-flowers.gltf",
-    "sha256": "61d6c8c4b3f0782f095808e3fdacc89841bacb67991811dc5ff1612c3d2b5296",
+    "sha256": "7c1d1b4ab8edf597d323b11f1153d4a62302bab6ee6b5370f615dce6e06b7644",
     "fileSizeBytes": 735987,
     "triangleCount": 1368,
     "boundsMeters": {
@@ -1602,7 +1618,8 @@
         "sha256": "998612bdf0b76a22f5f54d65cd7a457815d2842d89653fa4348a4ebb42933ad3",
         "sizeBytes": 158796
       }
-    ]
+    ],
+    "catalogueDigestAlgorithm": "path-sha256-v3"
   },
   "stylized-nature/common-tree-1": {
     "id": "stylized-nature/common-tree-1",
@@ -1619,7 +1636,7 @@
     "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
     "format": "gltf",
     "modelFile": "common-tree-1.gltf",
-    "sha256": "7e72ce856614c75b18195204124731a718e4036f65830d53be87539a9e14cc66",
+    "sha256": "f41785197a11cb3998a9fcf2784992f31266b6f2b669488069686f9f7de9d766",
     "fileSizeBytes": 8933525,
     "triangleCount": 6265,
     "boundsMeters": {
@@ -1681,7 +1698,8 @@
         "sha256": "998612bdf0b76a22f5f54d65cd7a457815d2842d89653fa4348a4ebb42933ad3",
         "sizeBytes": 158796
       }
-    ]
+    ],
+    "catalogueDigestAlgorithm": "path-sha256-v3"
   },
   "stylized-nature/common-tree-2": {
     "id": "stylized-nature/common-tree-2",
@@ -1698,7 +1716,7 @@
     "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
     "format": "gltf",
     "modelFile": "common-tree-2.gltf",
-    "sha256": "dac3c942b76b17fb5ef7ce20ffbfba0636db8d999e34499a6968efab52185105",
+    "sha256": "68a246b3f01a3aa7ba84f9f656c4cbf16ceee04afdcc19c594e285daeba353d8",
     "fileSizeBytes": 8864970,
     "triangleCount": 5648,
     "boundsMeters": {
@@ -1760,7 +1778,8 @@
         "sha256": "998612bdf0b76a22f5f54d65cd7a457815d2842d89653fa4348a4ebb42933ad3",
         "sizeBytes": 158796
       }
-    ]
+    ],
+    "catalogueDigestAlgorithm": "path-sha256-v3"
   },
   "stylized-nature/common-tree-3": {
     "id": "stylized-nature/common-tree-3",
@@ -1777,7 +1796,7 @@
     "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
     "format": "gltf",
     "modelFile": "common-tree-3.gltf",
-    "sha256": "2d80369c69b90a3337f3b2634612d0816005ca0bc47a20de202e3b9925e34096",
+    "sha256": "6e47f29dc721e6724d50e729a31931417c6b2138c61fdf607374fbeed57c84c0",
     "fileSizeBytes": 8738928,
     "triangleCount": 3505,
     "boundsMeters": {
@@ -1839,7 +1858,8 @@
         "sha256": "998612bdf0b76a22f5f54d65cd7a457815d2842d89653fa4348a4ebb42933ad3",
         "sizeBytes": 158796
       }
-    ]
+    ],
+    "catalogueDigestAlgorithm": "path-sha256-v3"
   },
   "stylized-nature/common-tree-4": {
     "id": "stylized-nature/common-tree-4",
@@ -1856,7 +1876,7 @@
     "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
     "format": "gltf",
     "modelFile": "common-tree-4.gltf",
-    "sha256": "5b2f3a1c015acdf44339c1a6faf4551b7bbd971e8b6d6dd33c9942a4ce1ccc49",
+    "sha256": "1963dcdc03728308870fc493b05d97ef9deeb0b6ccaba06c87cc4c0bc47d8895",
     "fileSizeBytes": 8749541,
     "triangleCount": 4066,
     "boundsMeters": {
@@ -1918,7 +1938,8 @@
         "sha256": "998612bdf0b76a22f5f54d65cd7a457815d2842d89653fa4348a4ebb42933ad3",
         "sizeBytes": 158796
       }
-    ]
+    ],
+    "catalogueDigestAlgorithm": "path-sha256-v3"
   },
   "stylized-nature/common-tree-5": {
     "id": "stylized-nature/common-tree-5",
@@ -1935,7 +1956,7 @@
     "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
     "format": "gltf",
     "modelFile": "common-tree-5.gltf",
-    "sha256": "54db662a81829c478ead7cb9c55fd888436d564bdb0816798736eaea17475c13",
+    "sha256": "a1335721319fb7dfcb8d101850f5869bf10a5bcf5f0d7056bb5771d945f653a7",
     "fileSizeBytes": 8694936,
     "triangleCount": 3182,
     "boundsMeters": {
@@ -1997,7 +2018,8 @@
         "sha256": "998612bdf0b76a22f5f54d65cd7a457815d2842d89653fa4348a4ebb42933ad3",
         "sizeBytes": 158796
       }
-    ]
+    ],
+    "catalogueDigestAlgorithm": "path-sha256-v3"
   },
   "stylized-nature/fern-1": {
     "id": "stylized-nature/fern-1",
@@ -2014,7 +2036,7 @@
     "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
     "format": "gltf",
     "modelFile": "fern-1.gltf",
-    "sha256": "5d0889b00a6d324decc90faccd403c43437ccb5e7c81adb465865a30487179d2",
+    "sha256": "cfba9866b5747ec471b7f9097a724c58cf4ec4473659725438ea60dd1d1e175f",
     "fileSizeBytes": 2599938,
     "triangleCount": 288,
     "boundsMeters": {
@@ -2064,7 +2086,8 @@
         "sha256": "23248cebe28a24e78add32db3c2ee2f4d7b9219e9d2467279722f0197a7b6bd5",
         "sizeBytes": 2586432
       }
-    ]
+    ],
+    "catalogueDigestAlgorithm": "path-sha256-v3"
   },
   "stylized-nature/flower-3-group": {
     "id": "stylized-nature/flower-3-group",
@@ -2081,7 +2104,7 @@
     "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
     "format": "gltf",
     "modelFile": "flower-3-group.gltf",
-    "sha256": "272a60bc8375b084733f2c742f9e28fd41390b7bdc957e38253549b19141b6f0",
+    "sha256": "ea0820996528afd1dc90e95cc44f6661acde91f4fefb3304a64ad7adc2440d30",
     "fileSizeBytes": 3062442,
     "triangleCount": 755,
     "boundsMeters": {
@@ -2137,7 +2160,8 @@
         "sha256": "23248cebe28a24e78add32db3c2ee2f4d7b9219e9d2467279722f0197a7b6bd5",
         "sizeBytes": 2586432
       }
-    ]
+    ],
+    "catalogueDigestAlgorithm": "path-sha256-v3"
   },
   "stylized-nature/flower-4-group": {
     "id": "stylized-nature/flower-4-group",
@@ -2154,7 +2178,7 @@
     "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
     "format": "gltf",
     "modelFile": "flower-4-group.gltf",
-    "sha256": "48ef13c278a5cb425bba1da7144294aa7edb0098f373bd95bc53880e213c9bc7",
+    "sha256": "1d0290cb9ca6e15345827251f7485f21d45fcd8a14da53178d3a744850bab50b",
     "fileSizeBytes": 3096906,
     "triangleCount": 1690,
     "boundsMeters": {
@@ -2210,7 +2234,8 @@
         "sha256": "23248cebe28a24e78add32db3c2ee2f4d7b9219e9d2467279722f0197a7b6bd5",
         "sizeBytes": 2586432
       }
-    ]
+    ],
+    "catalogueDigestAlgorithm": "path-sha256-v3"
   },
   "stylized-nature/grass-common-short": {
     "id": "stylized-nature/grass-common-short",
@@ -2227,7 +2252,7 @@
     "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
     "format": "gltf",
     "modelFile": "grass-common-short.gltf",
-    "sha256": "73f27007983ad36fff30737a8b71d76980de8dcec78f0d5b2e8ffccc1848a1c8",
+    "sha256": "1a53abfaa7e01f1524b003e37920704e8b70d244799c60efc625a8dbe8b941db",
     "fileSizeBytes": 42680,
     "triangleCount": 155,
     "boundsMeters": {
@@ -2277,7 +2302,8 @@
         "sha256": "5d69048193b246a73c996b892607fb36c75d0c60afcb2dab8aa12de3c0b2d9bd",
         "sizeBytes": 33605
       }
-    ]
+    ],
+    "catalogueDigestAlgorithm": "path-sha256-v3"
   },
   "stylized-nature/grass-common-tall": {
     "id": "stylized-nature/grass-common-tall",
@@ -2294,7 +2320,7 @@
     "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
     "format": "gltf",
     "modelFile": "grass-common-tall.gltf",
-    "sha256": "b356c41a725f49585502bc3b5e1ffeea8b9c14fd4a88d55a16ecc94ebee9f84b",
+    "sha256": "32b0abf843dd271ad2a09d3c58a48ea7c8886eeee0d031b54e7cdaf933a3193f",
     "fileSizeBytes": 49706,
     "triangleCount": 326,
     "boundsMeters": {
@@ -2344,7 +2370,8 @@
         "sha256": "5d69048193b246a73c996b892607fb36c75d0c60afcb2dab8aa12de3c0b2d9bd",
         "sizeBytes": 33605
       }
-    ]
+    ],
+    "catalogueDigestAlgorithm": "path-sha256-v3"
   },
   "stylized-nature/mushroom-common": {
     "id": "stylized-nature/mushroom-common",
@@ -2361,7 +2388,7 @@
     "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
     "format": "gltf",
     "modelFile": "mushroom-common.gltf",
-    "sha256": "fede2353ca0a52cdf053b169c9fa2fbf54b5efbb5588a49d395e6de2116fe8f8",
+    "sha256": "215f4d8c8ea905a611564321adc03d3be8cc097ca738f0343390e75d6d74721a",
     "fileSizeBytes": 1233522,
     "triangleCount": 880,
     "boundsMeters": {
@@ -2411,7 +2438,8 @@
         "sha256": "e29eed2db831e44a29634fe25c62e9e31edf201e978a52912b9e5221ffd4a1f3",
         "sizeBytes": 1208660
       }
-    ]
+    ],
+    "catalogueDigestAlgorithm": "path-sha256-v3"
   },
   "stylized-nature/mushroom-laetiporus": {
     "id": "stylized-nature/mushroom-laetiporus",
@@ -2428,7 +2456,7 @@
     "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
     "format": "gltf",
     "modelFile": "mushroom-laetiporus.gltf",
-    "sha256": "c5f26eadc0989b03ee20c7fac9fb4389d1b1017f73a247b0d136c58aa5a7e748",
+    "sha256": "7b094402ab4021fc2ce0ac85eca9a21c613cba663c83769c76e80eb0a3b7632d",
     "fileSizeBytes": 1287581,
     "triangleCount": 3216,
     "boundsMeters": {
@@ -2478,7 +2506,8 @@
         "sha256": "e29eed2db831e44a29634fe25c62e9e31edf201e978a52912b9e5221ffd4a1f3",
         "sizeBytes": 1208660
       }
-    ]
+    ],
+    "catalogueDigestAlgorithm": "path-sha256-v3"
   },
   "stylized-nature/pebble-round-1": {
     "id": "stylized-nature/pebble-round-1",
@@ -2545,7 +2574,8 @@
         "sha256": "9f6261c81134915e73cf35eb4e37076238fd1e79434515ac686d15cbd1f779ab",
         "sizeBytes": 1850
       }
-    ]
+    ],
+    "catalogueDigestAlgorithm": "path-sha256-v3"
   },
   "stylized-nature/pebble-round-2": {
     "id": "stylized-nature/pebble-round-2",
@@ -2612,7 +2642,8 @@
         "sha256": "d840c072326701dd5b6c884871948b67cb38e7d10d28773c89ee2ae89da810eb",
         "sizeBytes": 1848
       }
-    ]
+    ],
+    "catalogueDigestAlgorithm": "path-sha256-v3"
   },
   "stylized-nature/pine-1": {
     "id": "stylized-nature/pine-1",
@@ -2630,7 +2661,7 @@
     "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
     "format": "gltf",
     "modelFile": "pine-1.gltf",
-    "sha256": "99434f3cb482fd75ecc965f5d0326a18f3e097d0c1becc13d94608ca5d0e67c2",
+    "sha256": "297a169299239745097ceeb4b918ff0ab02586a454079759035ae82f2e5e0719",
     "fileSizeBytes": 8628663,
     "triangleCount": 3947,
     "boundsMeters": {
@@ -2692,7 +2723,8 @@
         "sha256": "adc85a72e6f46f71317ca5f7630876bfb207f687427bc9e37cd97ec4af5f2cbc",
         "sizeBytes": 3832
       }
-    ]
+    ],
+    "catalogueDigestAlgorithm": "path-sha256-v3"
   },
   "stylized-nature/pine-2": {
     "id": "stylized-nature/pine-2",
@@ -2710,7 +2742,7 @@
     "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
     "format": "gltf",
     "modelFile": "pine-2.gltf",
-    "sha256": "8bd436896c754abe11dff715e0000b3c2b7f10fff356d839f84726d50fbb025c",
+    "sha256": "54a66ebe5bcfcdb8622c750123234c54ca98eccf0ef0ce55a79c67a0aa10e920",
     "fileSizeBytes": 8611508,
     "triangleCount": 3648,
     "boundsMeters": {
@@ -2772,7 +2804,8 @@
         "sha256": "57bd4732170b6c7e51bcf78fe5adaabf142f95a50378d8d3051d1f20a04d3c2f",
         "sizeBytes": 3833
       }
-    ]
+    ],
+    "catalogueDigestAlgorithm": "path-sha256-v3"
   },
   "stylized-nature/pine-3": {
     "id": "stylized-nature/pine-3",
@@ -2790,7 +2823,7 @@
     "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
     "format": "gltf",
     "modelFile": "pine-3.gltf",
-    "sha256": "03b6c6ae0c9f81f7c74b2c2c95a6d20b839eda97518d8feb0ba4b8944dc55263",
+    "sha256": "908211f36746c457d5b270e0a8ef1070ab9731ef3db00595829503ac8475865b",
     "fileSizeBytes": 8698454,
     "triangleCount": 4964,
     "boundsMeters": {
@@ -2852,7 +2885,8 @@
         "sha256": "54c72a4d614f053dd4b3d4404076a361de6085ec6a34560e42a76d7e79d89830",
         "sizeBytes": 3827
       }
-    ]
+    ],
+    "catalogueDigestAlgorithm": "path-sha256-v3"
   },
   "stylized-nature/pine-4": {
     "id": "stylized-nature/pine-4",
@@ -2870,7 +2904,7 @@
     "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
     "format": "gltf",
     "modelFile": "pine-4.gltf",
-    "sha256": "4c3312778d5762b5e7d8f36c0370a580a714619f98b0da6e585b91d44b8eac87",
+    "sha256": "6e35f082120e52c86c04301fcb2407501ceda55ce92e82465832615b6b75676a",
     "fileSizeBytes": 8608014,
     "triangleCount": 3370,
     "boundsMeters": {
@@ -2932,7 +2966,8 @@
         "sha256": "d8978cfd5a29a22446b9277f1789f44c3f953fb6e29adb625a8f61c3dd032952",
         "sizeBytes": 3831
       }
-    ]
+    ],
+    "catalogueDigestAlgorithm": "path-sha256-v3"
   },
   "stylized-nature/pine-5": {
     "id": "stylized-nature/pine-5",
@@ -2950,7 +2985,7 @@
     "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
     "format": "gltf",
     "modelFile": "pine-5.gltf",
-    "sha256": "971f135018ee9e181d23209cb75558c24631f191e0110c7df9bf224dc1170f97",
+    "sha256": "5a4a0e6c37a8cccd68344dd6d111870f4235141b010023fee0fe66e05582353d",
     "fileSizeBytes": 8474150,
     "triangleCount": 1646,
     "boundsMeters": {
@@ -3012,7 +3047,8 @@
         "sha256": "bb060ce1420af32dc996241078d36e4c991577397474aa64f4c691362c482cfa",
         "sizeBytes": 3815
       }
-    ]
+    ],
+    "catalogueDigestAlgorithm": "path-sha256-v3"
   },
   "stylized-nature/plant-1": {
     "id": "stylized-nature/plant-1",
@@ -3079,7 +3115,8 @@
         "sha256": "11749feb4c196bc69eaba0c0ad938fab09e3fe33c02e0d0f86b329eacf633b55",
         "sizeBytes": 2057
       }
-    ]
+    ],
+    "catalogueDigestAlgorithm": "path-sha256-v3"
   },
   "stylized-nature/rock-medium-1": {
     "id": "stylized-nature/rock-medium-1",
@@ -3096,7 +3133,7 @@
     "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
     "format": "gltf",
     "modelFile": "rock-medium-1.gltf",
-    "sha256": "0b4c91caa81f13541b0176d19041fc0cf6cd5a55bb9224832c5c1339c993f15a",
+    "sha256": "5ea05e1fdf05080b3264cc75856d83bfdf91181689eaf4a39d5d1142c1ad0737",
     "fileSizeBytes": 2532513,
     "triangleCount": 342,
     "boundsMeters": {
@@ -3146,7 +3183,8 @@
         "sha256": "b813696df6081f469a127092eb0ce45cc39d56f3ccc0699152bfcd3804810b48",
         "sizeBytes": 2517398
       }
-    ]
+    ],
+    "catalogueDigestAlgorithm": "path-sha256-v3"
   },
   "animated-animals/fox": {
     "id": "animated-animals/fox",
@@ -3215,7 +3253,8 @@
         "sha256": "2f36e3c9c75ecddda85c5f9944e98ee1e88e7c679a546534aff1cea8ecde64c7",
         "sizeBytes": 3163174
       }
-    ]
+    ],
+    "catalogueDigestAlgorithm": "path-sha256-v3"
   },
   "animated-animals/horse": {
     "id": "animated-animals/horse",
@@ -3285,7 +3324,8 @@
         "sha256": "3deb61550dff1d2786d04b6e8559d63ad3907d6ab606ba28ce0af074ed96341b",
         "sizeBytes": 3610082
       }
-    ]
+    ],
+    "catalogueDigestAlgorithm": "path-sha256-v3"
   },
   "cube-world/bamboo": {
     "id": "cube-world/bamboo",
@@ -3342,7 +3382,8 @@
         "sha256": "c740c1d45c4c09756038fc7ae8c36d91e25dcf279c66642a77627dbbf16c1abd",
         "sizeBytes": 91150
       }
-    ]
+    ],
+    "catalogueDigestAlgorithm": "path-sha256-v3"
   },
   "cube-world/bamboo-mid": {
     "id": "cube-world/bamboo-mid",
@@ -3399,7 +3440,8 @@
         "sha256": "e620a32bab4be8cf226926290facd444c5e661847b1712e8d1536c9162d1bed2",
         "sizeBytes": 54031
       }
-    ]
+    ],
+    "catalogueDigestAlgorithm": "path-sha256-v3"
   },
   "cube-world/bamboo-small": {
     "id": "cube-world/bamboo-small",
@@ -3456,7 +3498,8 @@
         "sha256": "f2d85ab43be36de3abcca52304a7f5fc79a5be1f432d79fed2d2847c77de0e69",
         "sizeBytes": 35598
       }
-    ]
+    ],
+    "catalogueDigestAlgorithm": "path-sha256-v3"
   },
   "cube-world/bush": {
     "id": "cube-world/bush",
@@ -3512,7 +3555,8 @@
         "sha256": "2e1e490f8018c9956ec001936d529d5883a21ef0778a7f8a22cd67027d3b08ee",
         "sizeBytes": 107148
       }
-    ]
+    ],
+    "catalogueDigestAlgorithm": "path-sha256-v3"
   },
   "cube-world/grass-big": {
     "id": "cube-world/grass-big",
@@ -3568,7 +3612,8 @@
         "sha256": "8249d23c9497792c1b783dc7666f92e0a7dac9726bae809c24b744c39fc7a00d",
         "sizeBytes": 22196
       }
-    ]
+    ],
+    "catalogueDigestAlgorithm": "path-sha256-v3"
   },
   "cube-world/grass-small": {
     "id": "cube-world/grass-small",
@@ -3624,7 +3669,8 @@
         "sha256": "5be1187acea72259e55bf223a743b23e91f4167543dbe53a24da20c650932066",
         "sizeBytes": 14997
       }
-    ]
+    ],
+    "catalogueDigestAlgorithm": "path-sha256-v3"
   },
   "cube-world/plant-2": {
     "id": "cube-world/plant-2",
@@ -3680,7 +3726,8 @@
         "sha256": "a39874a6a17050d46735468c7a43272732aa9950ab412aef98e305ca2c007a02",
         "sizeBytes": 29356
       }
-    ]
+    ],
+    "catalogueDigestAlgorithm": "path-sha256-v3"
   },
   "cube-world/plant-3": {
     "id": "cube-world/plant-3",
@@ -3736,7 +3783,8 @@
         "sha256": "b9f4e12c603b92b77e025d6c32c2e57aa4ae3e156c0cea84fd7df8690c75504c",
         "sizeBytes": 56543
       }
-    ]
+    ],
+    "catalogueDigestAlgorithm": "path-sha256-v3"
   },
   "cube-world/tree-1": {
     "id": "cube-world/tree-1",
@@ -3792,7 +3840,8 @@
         "sha256": "f4f4bd56416e432721cdc1f42c2ca2a17793660455ca494fe3bb44a738cd02f4",
         "sizeBytes": 69360
       }
-    ]
+    ],
+    "catalogueDigestAlgorithm": "path-sha256-v3"
   },
   "cube-world/tree-2": {
     "id": "cube-world/tree-2",
@@ -3848,7 +3897,8 @@
         "sha256": "a3dcf4fc33b70e6844afdb9f8f6a2543b373f6973f438b0377e3309b08acabee",
         "sizeBytes": 51504
       }
-    ]
+    ],
+    "catalogueDigestAlgorithm": "path-sha256-v3"
   },
   "cube-world/tree-3": {
     "id": "cube-world/tree-3",
@@ -3904,7 +3954,8 @@
         "sha256": "acbbf1ed786a58ce2f31843a59127e38c7cde70e7ba2e34af01df37aabca9004",
         "sizeBytes": 72502
       }
-    ]
+    ],
+    "catalogueDigestAlgorithm": "path-sha256-v3"
   },
   "cube-world/rock-1": {
     "id": "cube-world/rock-1",
@@ -3960,7 +4011,8 @@
         "sha256": "8aafa87d57cdf4649480ed09c78e292d2573f2a53855f9dabeb5deb9d33d3b77",
         "sizeBytes": 12911
       }
-    ]
+    ],
+    "catalogueDigestAlgorithm": "path-sha256-v3"
   },
   "cube-world/rock-2": {
     "id": "cube-world/rock-2",
@@ -4016,7 +4068,8 @@
         "sha256": "b1450d24b1f18730502d3e4eb18273c8cc151b086ae2bea280181fd7f26f3a6f",
         "sizeBytes": 22839
       }
-    ]
+    ],
+    "catalogueDigestAlgorithm": "path-sha256-v3"
   },
   "cube-world/flowers-1": {
     "id": "cube-world/flowers-1",
@@ -4072,7 +4125,8 @@
         "sha256": "a79267e588fb84207655b42ebefaffd1f248c2ecc8f852ba30fd8a65fb4d7cfb",
         "sizeBytes": 162928
       }
-    ]
+    ],
+    "catalogueDigestAlgorithm": "path-sha256-v3"
   },
   "cube-world/flowers-2": {
     "id": "cube-world/flowers-2",
@@ -4128,6 +4182,7 @@
         "sha256": "04068581f19bb875eb29cf118a67d9320f2ea410409353231a97e0f8f9c64899",
         "sizeBytes": 200640
       }
-    ]
+    ],
+    "catalogueDigestAlgorithm": "path-sha256-v3"
   }
 }
