@@ -151,6 +151,97 @@ const Vegetation:React.FC<{index:number}>=({index})=>{
  },[index,trees,reeds,terrainHeight]);
  return <group><primitive object={instances.trunks}/><primitive object={instances.lower}/><primitive object={instances.upper}/><primitive object={instances.reedStems}/></group>;
 };
+const SwampVegetation:React.FC=()=>{
+ const {water,terrainHeight,reeds,swampTreeBatches}=WORLD_BY_VARIATION[2]!;
+ const plants=useMemo(()=>{
+  const common={attempts:28000,cellSize:1.2,neighbourCells:2,minimumSpacing:1.05,densityAcceptance:{mode:"fixed" as const,probability:1},corridorClearance:0,heightOffset:0,placementRadius:.42,excludeAt:(x:number,z:number)=>{const d=water.signedShoreDistanceAt(x,z);return !(d<-.45&&d>-7.5);}};
+  const grass=scatterLayer(fields,{...common,count:115,seed:9182,minimumSpacing:.9});
+  const ferns=scatterLayer(fields,{...common,count:34,seed:9183,minimumSpacing:2.1,cellSize:2.1,placementRadius:.8});
+  const mushrooms=scatterLayer(fields,{...common,count:18,seed:9184,minimumSpacing:2.7,cellSize:2.7,placementRadius:.5});
+  const batch=(id:string,points:typeof grass,min:number,max:number,seed:number)=>{
+   const random=createSeededRandom(seed);
+   return{id,instances:points.map(p=>({position:[p.x,terrainHeight(p.x,p.z),p.z] as [number,number,number],rotation:random()*Math.PI*2,scale:min+random()*(max-min)}))};
+  };
+  return[
+   batch("stylized-nature/grass-common-tall",grass,.58,1.12,9185),
+   batch("stylized-nature/fern-1",ferns,.3,.52,9186),
+   batch("stylized-nature/mushroom-common",mushrooms,.7,1.25,9187),
+  ];
+ },[water,terrainHeight]);
+ const vines=useMemo(()=>{
+  const count=swampTreeBatches.reduce((sum,b)=>sum+b.instances.length,0)*4;
+  const geometry=new THREE.CylinderGeometry(.018,.032,1,5);
+  const material=new THREE.MeshStandardMaterial({color:"#526c39",roughness:1});
+  const mesh=new THREE.InstancedMesh(geometry,material,count),dummy=new THREE.Object3D(),up=new THREE.Vector3(0,1,0),start=new THREE.Vector3(),end=new THREE.Vector3(),dir=new THREE.Vector3();
+  const random=createSeededRandom(44218);let index=0;
+  for(const batch of swampTreeBatches)for(const tree of batch.instances){
+   const [x,y,z]=tree.position,scale=tree.scale;
+   for(let j=0;j<4;j++){
+    const angle=tree.rotation+j*Math.PI*.5+(random()-.5)*.45,radius=.85*scale;
+    start.set(x+Math.cos(angle)*radius,y+(5.8+random()*.7)*scale,z+Math.sin(angle)*radius);
+    end.set(x+Math.cos(angle)*(radius+.18),y+(1.9+random()*1.8)*scale,z+Math.sin(angle)*(radius+.18));
+    dir.subVectors(end,start);dummy.position.copy(start).add(end).multiplyScalar(.5);
+    dummy.quaternion.setFromUnitVectors(up,dir.clone().normalize());dummy.scale.set(1,dir.length(),1);dummy.updateMatrix();mesh.setMatrixAt(index++,dummy.matrix);
+   }
+  }
+  mesh.count=index;mesh.instanceMatrix.needsUpdate=true;return mesh;
+ },[swampTreeBatches]);
+ const lilyPads=useMemo(()=>{
+  const shape=new THREE.Shape(),r=1,start=.28,end=Math.PI*2-.28;
+  shape.moveTo(0,0);shape.lineTo(r*Math.cos(start),r*Math.sin(start));shape.absarc(0,0,r,start,end,false);shape.lineTo(0,0);shape.closePath();
+  const geometry=new THREE.ShapeGeometry(shape,16);geometry.rotateX(-Math.PI/2);
+  const material=new THREE.MeshStandardMaterial({color:"#748b4b",roughness:.92,side:THREE.DoubleSide});
+  const candidates:THREE.Object3D[]=[];
+  const random=createSeededRandom(77831);
+  for(let x=-42;x<=42;x+=2.8)for(let z=-36;z<=36;z+=2.9){
+   const px=x+(random()-.5)*1.3,pz=z+(random()-.5)*1.3;
+   if(water.isWaterAt(px,pz)&&random()<.38){
+    const o=new THREE.Object3D(),s=.38+random()*.48;
+    o.position.set(px,.846+random()*.018,pz);o.rotation.y=random()*Math.PI*2;o.scale.set(s,s,s);o.updateMatrix();candidates.push(o);
+   }
+  }
+  const mesh=new THREE.InstancedMesh(geometry,material,candidates.length);
+  candidates.forEach((o,i)=>{mesh.setMatrixAt(i,o.matrix);mesh.setColorAt(i,new THREE.Color(["#718448","#82924e","#62763f"][i%3]!));});
+  mesh.instanceMatrix.needsUpdate=true;if(mesh.instanceColor)mesh.instanceColor.needsUpdate=true;return mesh;
+ },[water]);
+ const cattails=useMemo(()=>{
+  const random=createSeededRandom(9917),perPoint=2,count=reeds.length*perPoint;
+  const stems=new THREE.InstancedMesh(new THREE.CylinderGeometry(.018,.035,1,5),new THREE.MeshStandardMaterial({color:"#657747",roughness:1}),count);
+  const heads=new THREE.InstancedMesh(new THREE.CylinderGeometry(.055,.065,.28,6),new THREE.MeshStandardMaterial({color:"#60452e",roughness:1}),count);
+  const leaves=new THREE.InstancedMesh(new THREE.ConeGeometry(.075,1.15,5),new THREE.MeshStandardMaterial({color:"#87904d",roughness:1}),count*2);
+  const dummy=new THREE.Object3D();let index=0,leafIndex=0;
+  reeds.forEach(p=>{for(let j=0;j<perPoint;j++){
+   const angle=random()*Math.PI*2,offset=.18+random()*.28,x=p.x+Math.cos(angle)*offset,z=p.z+Math.sin(angle)*offset;
+   const ground=terrainHeight(x,z),height=1.25+random()*.75;
+   dummy.position.set(x,ground+height*.5,z);dummy.rotation.set(.07*Math.sin(angle),0,.1*Math.cos(angle));dummy.scale.set(1,height,1);dummy.updateMatrix();stems.setMatrixAt(index,dummy.matrix);
+   dummy.position.set(x,ground+height+.1,z);dummy.rotation.set(0,0,0);dummy.scale.set(1,1,1);dummy.updateMatrix();heads.setMatrixAt(index,dummy.matrix);
+   for(let k=0;k<2;k++){
+    const side=angle+k*Math.PI;
+    dummy.position.set(x+Math.cos(side)*.12,ground+height*.34,z+Math.sin(side)*.12);dummy.rotation.set(.12*Math.sin(side),0,-Math.cos(side)*.28);dummy.scale.set(1,.8+random()*.4,1);dummy.updateMatrix();leaves.setMatrixAt(leafIndex++,dummy.matrix);
+   }
+   index++;
+  }});
+  stems.instanceMatrix.needsUpdate=true;heads.instanceMatrix.needsUpdate=true;leaves.instanceMatrix.needsUpdate=true;return{stems,heads,leaves};
+ },[reeds,terrainHeight]);
+ const logs=useMemo(()=>{
+  const geometry=new THREE.CylinderGeometry(.18,.22,1,7),material=new THREE.MeshStandardMaterial({color:"#59412e",roughness:1});
+  const mesh=new THREE.InstancedMesh(geometry,material,6),dummy=new THREE.Object3D();
+  const positions=[[-37,-12],[-12,-5],[14,-14],[35,14],[-9,36],[40,-1]];
+  positions.forEach(([x,z],i)=>{
+   const y=water.surfaceElevationAt(x,z)??terrainHeight(x,z);
+   dummy.position.set(x,y-.05,z);dummy.rotation.set(Math.PI/2,0,i*.73);dummy.scale.set(1,1,3+((i%3)*.65));dummy.updateMatrix();mesh.setMatrixAt(i,dummy.matrix);
+  });
+  mesh.instanceMatrix.needsUpdate=true;return mesh;
+ },[water,terrainHeight]);
+ return <group>
+  {swampTreeBatches.map(batch=><EnvironmentAssetBatch key={batch.id} id={batch.id} instances={batch.instances} tintFoliage/>)}
+  {plants.map(batch=><EnvironmentAssetBatch key={batch.id} id={batch.id} instances={batch.instances}/>)}
+  <primitive object={vines}/>
+  <primitive object={lilyPads}/>
+  <primitive object={cattails.stems}/><primitive object={cattails.heads}/><primitive object={cattails.leaves}/>
+  <primitive object={logs}/>
+ </group>;
+};
 const SurfaceDetails:React.FC<{index:number}>=({index})=>{
  const v=VARIATIONS[index]!,{water}=WORLD_BY_VARIATION[index]!;
  const waves=useMemo(()=>{
@@ -165,15 +256,17 @@ const SurfaceDetails:React.FC<{index:number}>=({index})=>{
  return <>{waves?<primitive object={waves}/>:null}</>;
 };
 const Camera:React.FC=()=>{
- const {camera}=useThree();camera.position.set(0,100,0);camera.up.set(0,0,-1);camera.lookAt(0,0,0);
- if(camera instanceof THREE.PerspectiveCamera){camera.fov=48;camera.updateProjectionMatrix();}camera.updateMatrixWorld();return null;
+ const {camera}=useThree(),index=Math.min(Math.max(0,useCurrentFrame()),VARIATIONS.length-1);
+ if(index===2){camera.position.set(58,54,68);camera.up.set(0,1,0);camera.lookAt(0,0,0);}
+ else{camera.position.set(0,100,0);camera.up.set(0,0,-1);camera.lookAt(0,0,0);}
+ if(camera instanceof THREE.PerspectiveCamera){camera.fov=index===2?46:48;camera.updateProjectionMatrix();}camera.updateMatrixWorld();return null;
 };
 const Scene:React.FC=()=>{
  const index=Math.min(Math.max(0,useCurrentFrame()),VARIATIONS.length-1),v=VARIATIONS[index]!;
  return <><color attach="background" args={["#aabbb5"]}/><fog attach="fog" args={["#aabbb5",72,155]}/>
   <hemisphereLight args={["#e1e9df","#354536",1.35]}/><ambientLight intensity={.32}/>
   <directionalLight position={[-30,45,20]} intensity={2.15} color="#ffe5c4" castShadow/><directionalLight position={[28,22,-32]} intensity={.55} color="#bad4d6"/>
-  <Ground index={index} shoreColor={v.shore} isSwamp={index===2}/><Vegetation index={index}/>
+  <Ground index={index} shoreColor={v.shore} isSwamp={index===2}/>{index===2?<SwampVegetation/>:<Vegetation index={index}/>}
   {v.bodies.map(body=><WaterSurface key={body.id} body={body} color={v.color} roughness={v.roughness} metalness={v.metalness} opacity={v.opacity} shorelineSegments={2}/>)}
   <SurfaceDetails index={index}/><Camera/>
  </>;
@@ -182,7 +275,7 @@ export const LakesideWaterV1:React.FC=()=>{
  const frame=useCurrentFrame(),index=Math.min(Math.max(0,frame),VARIATIONS.length-1),v=VARIATIONS[index]!;
  const world=WORLD_BY_VARIATION[index]!;
  return <AbsoluteFill style={{background:"#aabbb5"}}>
-  <ThreeCanvas width={1920} height={1080} camera={{position:[0,100,0],up:[0,0,-1],fov:48,near:.1,far:240}}><Scene/></ThreeCanvas>
+  <ThreeCanvas width={1920} height={1080} camera={{position:[58,54,68],up:[0,1,0],fov:46,near:.1,far:240}}><Scene/></ThreeCanvas>
   <div style={{position:"absolute",top:24,left:30,color:"#f3f0e5",font:"700 23px Arial",letterSpacing:2,textShadow:"0 2px 8px #25342d"}}>WATER ENVIRONMENT STUDY · {v.label}</div>
   <div style={{position:"absolute",bottom:24,left:30,color:"#f3f0e5",font:"600 14px Arial",letterSpacing:1,textShadow:"0 2px 8px #25342d"}}>
    {v.bodies.length} WATER BODY{v.bodies.length===1?"":"IES"} · {v.kind.toUpperCase()} · {world.trees.length} LAND TREES · {world.reeds.length} SHORE REEDS · VIEW {index+1}/4
