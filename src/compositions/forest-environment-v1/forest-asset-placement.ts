@@ -8,8 +8,8 @@ export type ForestAssetBatchData=EnvironmentAssetBatchData;
 
 type GroundChoice={id:string;minScale:number;maxScale:number;weight:number};
 const chooseGroundAsset=(random:()=>number,density:number,config:ForestConfig):GroundChoice=>{
-  const dense=density>config.placement.assets.denseDensityThreshold;
-  const choices=config.placement.assets.groundAssets.map(asset=>({
+  const dense=density>config.assets.denseDensityThreshold;
+  const choices=config.assets.groundAssets.map(asset=>({
     id:asset.id,
     minScale:(dense?asset.denseScale:asset.openScale)[0],
     maxScale:(dense?asset.denseScale:asset.openScale)[1],
@@ -30,7 +30,7 @@ export const buildForestAssetPlacements=(
   world:ForestWorld,
   config:ForestConfig=DEFAULT_FOREST_CONFIG
 ):ForestAssetBatchData[]=>{
-  const settings=config.placement.assets;
+  const settings=config.assets;
   if(settings.deciduousModels.length===0||settings.coniferModels.length===0)
     throw new Error("ForestConfig must define at least one deciduous model and one conifer model.");
   if(settings.foliageColors.length===0)throw new Error("ForestConfig must define at least one foliage colour.");
@@ -50,8 +50,8 @@ export const buildForestAssetPlacements=(
     const isPine=random()<pineChance;
     const species=isPine?settings.coniferModels:settings.deciduousModels;
     const id=species[Math.floor(random()*species.length)]!;
-    const youngTree=random()<config.placement.trees.youngProbability;
-    const scaleRange=youngTree?config.placement.trees.youngScale:config.placement.trees.matureScale;
+    const youngTree=random()<config.scatterLayers.canopy.youngProbability;
+    const scaleRange=youngTree?config.scatterLayers.canopy.youngScale:config.scatterLayers.canopy.matureScale;
     const scale=scaleRange[0]+random()*(scaleRange[1]-scaleRange[0]);
     add(id,{
       position:[point.x,point.y-.045,point.z],
