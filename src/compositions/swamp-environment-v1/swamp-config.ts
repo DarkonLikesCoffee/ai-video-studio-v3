@@ -36,7 +36,6 @@ export const SWAMP_CONFIG:ForestConfig={
   pineChanceBase:0,pineChanceDensityFactor:0,
   foliageColors:["#536c45","#667b4c","#778751","#405c42","#8a9858","#49634b","#64734a"],denseDensityThreshold:.54,
   groundAssets:[
-   {id:"stylized-nature/bush-common",denseWeight:.12,denseScale:[.52,.85],openWeight:.08,openScale:[.48,.76]},
    {id:"stylized-nature/fern-1",denseWeight:.14,denseScale:[.11,.17],openWeight:.04,openScale:[.1,.15]},
    {id:"stylized-nature/grass-common-short",denseWeight:.07,denseScale:[.65,.95],openWeight:.14,openScale:[.65,1.05]},
    {id:"stylized-nature/grass-common-tall",denseWeight:.22,denseScale:[.52,.83],openWeight:.2,openScale:[.55,.88]},
