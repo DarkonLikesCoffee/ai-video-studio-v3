@@ -59,3 +59,8 @@ Run `npm run test:forest` for the shared primitives and all three environment su
 - `../three/environment/WaterSurface.tsx`: shared still-water mesh renderer with caller-configurable material properties.
 
 Water is an independent world field layered alongside terrain. Call `createWaterWorldFields(config)` and pass the terrain `heightAt` function to `sampleAt`/ `depthAt`. Query `isWaterAt`, `isShorelineAt`, `signedShoreDistanceAt` and `isSubmergedAt` to adapt terrain and vegetation. See [water-world.md](./water-world.md) and the `LakesideWaterV1` demonstration.
+
+
+### Shared water fields
+
+`water-world.ts` defines water-body geometry, hydrology metadata, polygon validation, union shoreline queries, bed/surface/terrain depth sampling and a generic terrain-height adapter. Water-aware scatter layers can use the optional `excludeAt(x,z)` predicate to keep placements out of water or other domain-specific regions. See [water-world.md](./water-world.md) for elevation semantics and limitations.
