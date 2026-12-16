@@ -2,13 +2,13 @@ import {createEnvironmentWorldFields,type EnvironmentWorldFields} from "../../sh
 import {scatterLayer,type ScatterPlacement} from "../../shared/world/scatter.ts";
 import type {DesertConfig} from "./desert-config.ts";
 
-export type DesertPlacement=ScatterPlacement&{layer:"surface" as const};
+export type DesertPlacement=ScatterPlacement&{layer:"surface"};
 export type DesertWorld=EnvironmentWorldFields&{placements:DesertPlacement[]};
 
 /** Samples desert rocks through the shared fixed-spacing scatter layer. */
 export const generateDesertWorld=(config:DesertConfig):DesertWorld=>{
   const fields=createEnvironmentWorldFields(config.world);
   const placements:DesertPlacement[]=scatterLayer(fields,config.scatterLayers.surface)
-    .map(point=>({...point,layer:"surface"}));
+    .map(point=>({...point,layer:"surface" as const}));
   return {...fields,placements};
 };
