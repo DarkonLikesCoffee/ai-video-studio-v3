@@ -38,8 +38,7 @@ const legacyDesertPlacements=(config)=>{
 
 test("desert uses only its own config and declared rock catalogue assets",()=>{
   assert.ok(DESERT_CONFIG.world&&DESERT_CONFIG.scatterLayers.surface&&DESERT_CONFIG.assets.choices);
-  assert.equal("trees" in DESERT_CONFIG.placement,false);
-  assert.equal("understory" in DESERT_CONFIG.placement,false);
+  assert.deepEqual(Object.keys(DESERT_CONFIG.scatterLayers),["surface"]);
   for(const choice of DESERT_CONFIG.assets.choices){
     assert.ok(catalogueIds.has(choice.id));
     assert.ok(manifestIds.has(choice.id));
