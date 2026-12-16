@@ -72,7 +72,7 @@ const oceanCoast=(()=>{
 const VARIATIONS=[
  {id:"crystal",label:"01 · CRYSTAL-CLEAR SPRING",kind:"lake" as const,bodies:[ellipse("spring-pool",-8,0,18,14,"lake",1.55,-2.7,.4)],color:"#79cbd0",roughness:.09,metalness:.03,opacity:.64,shore:"#b8c5a0",trees:70,reeds:120,reedBand:3.8,detail:"none" as const},
  {id:"deep",label:"02 · DEEP GLACIAL LAKE",kind:"lake" as const,bodies:[ellipse("deep-lake",-2,0,34,11,"lake",1.55,-7.8,1.3)],color:"#123b62",roughness:.2,metalness:.12,opacity:1,shore:"#a49b79",trees:66,reeds:90,reedBand:2.8,detail:"none" as const},
- {id:"swamp",label:"03 · SHALLOW SWAMP & MARSH",kind:"swamp" as const,bodies:swampBodies,color:"#617b64",roughness:.68,metalness:0,opacity:.78,shore:"#75634a",trees:24,reeds:150,reedBand:6.5,detail:"swamp" as const},
+ {id:"swamp",label:"03 · SHALLOW SWAMP & MARSH",kind:"swamp" as const,bodies:swampBodies,color:"#4c6a58",roughness:.72,metalness:0,opacity:.86,shore:"#75634a",trees:32,reeds:225,reedBand:6.5,detail:"swamp" as const},
  {id:"ocean",label:"04 · OPEN COASTAL OCEAN",kind:"ocean" as const,bodies:[oceanCoast],color:"#087fa7",roughness:.2,metalness:.06,opacity:.98,shore:"#d5c49a",trees:38,reeds:45,reedBand:2.2,detail:"waves" as const},
 ] as const;
 const clamp=(v:number,a:number,b:number)=>Math.max(a,Math.min(b,v));
@@ -99,7 +99,7 @@ const WORLD_BY_VARIATION=VARIATIONS.map(worldFor);
 const Ground:React.FC<{index:number;shoreColor:string;isSwamp:boolean}>=({index,shoreColor,isSwamp})=>{
  const {terrainHeight,water}=WORLD_BY_VARIATION[index]!;
  const geometry=useMemo(()=>{
-  const g=new THREE.PlaneGeometry(96,84,220,192);g.rotateX(-Math.PI/2);
+  const g=new THREE.PlaneGeometry(isSwamp?148:96,isSwamp?132:84,isSwamp?270:220,isSwamp?240:192);g.rotateX(-Math.PI/2);
   const p=g.attributes.position as THREE.BufferAttribute,colors:number[]=[];
   const low=new THREE.Color(isSwamp?"#4c5030":"#40563f"),high=new THREE.Color(isSwamp?"#6a7039":"#697c53");
   const moss=new THREE.Color(isSwamp?"#69733c":"#82836a"),soil=new THREE.Color(isSwamp?"#594631":"#685441"),silt=new THREE.Color(isSwamp?"#81704c":shoreColor),clay=new THREE.Color("#8a7957");
@@ -187,7 +187,7 @@ const SwampVegetation:React.FC=()=>{
   mesh.count=index;mesh.instanceMatrix.needsUpdate=true;return mesh;
  },[swampTreeBatches]);
  const lilyPads=useMemo(()=>{
-  const shape=new THREE.Shape(),r=1,start=.28,end=Math.PI*2-.28;
+  const shape=new THREE.Shape(),r=1,start=.52,end=Math.PI*2-.52;
   shape.moveTo(0,0);shape.lineTo(r*Math.cos(start),r*Math.sin(start));shape.absarc(0,0,r,start,end,false);shape.lineTo(0,0);shape.closePath();
   const geometry=new THREE.ShapeGeometry(shape,16);geometry.rotateX(-Math.PI/2);
   const material=new THREE.MeshStandardMaterial({color:"#748b4b",roughness:.92,side:THREE.DoubleSide});
@@ -195,9 +195,9 @@ const SwampVegetation:React.FC=()=>{
   const random=createSeededRandom(77831);
   for(let x=-42;x<=42;x+=2.8)for(let z=-36;z<=36;z+=2.9){
    const px=x+(random()-.5)*1.3,pz=z+(random()-.5)*1.3;
-   if(water.isWaterAt(px,pz)&&random()<.38){
-    const o=new THREE.Object3D(),s=.38+random()*.48;
-    o.position.set(px,.846+random()*.018,pz);o.rotation.y=random()*Math.PI*2;o.scale.set(s,s,s);o.updateMatrix();candidates.push(o);
+   if(water.isWaterAt(px,pz)&&random()<.48){
+    const o=new THREE.Object3D(),s=.68+random()*.55;
+    o.position.set(px,.864+random()*.018,pz);o.rotation.y=random()*Math.PI*2;o.scale.set(s,s,s);o.updateMatrix();candidates.push(o);
    }
   }
   const mesh=new THREE.InstancedMesh(geometry,material,candidates.length);
@@ -257,9 +257,9 @@ const SurfaceDetails:React.FC<{index:number}>=({index})=>{
 };
 const Camera:React.FC=()=>{
  const {camera}=useThree(),index=Math.min(Math.max(0,useCurrentFrame()),VARIATIONS.length-1);
- if(index===2){camera.position.set(58,54,68);camera.up.set(0,1,0);camera.lookAt(0,0,0);}
+ if(index===2){camera.position.set(47,43,56);camera.up.set(0,1,0);camera.lookAt(0,0,0);}
  else{camera.position.set(0,100,0);camera.up.set(0,0,-1);camera.lookAt(0,0,0);}
- if(camera instanceof THREE.PerspectiveCamera){camera.fov=index===2?46:48;camera.updateProjectionMatrix();}camera.updateMatrixWorld();return null;
+ if(camera instanceof THREE.PerspectiveCamera){camera.fov=index===2?50:48;camera.updateProjectionMatrix();}camera.updateMatrixWorld();return null;
 };
 const Scene:React.FC=()=>{
  const index=Math.min(Math.max(0,useCurrentFrame()),VARIATIONS.length-1),v=VARIATIONS[index]!;
@@ -275,7 +275,7 @@ export const LakesideWaterV1:React.FC=()=>{
  const frame=useCurrentFrame(),index=Math.min(Math.max(0,frame),VARIATIONS.length-1),v=VARIATIONS[index]!;
  const world=WORLD_BY_VARIATION[index]!;
  return <AbsoluteFill style={{background:"#aabbb5"}}>
-  <ThreeCanvas width={1920} height={1080} camera={{position:[58,54,68],up:[0,1,0],fov:46,near:.1,far:240}}><Scene/></ThreeCanvas>
+  <ThreeCanvas width={1920} height={1080} camera={{position:[47,43,56],up:[0,1,0],fov:50,near:.1,far:240}}><Scene/></ThreeCanvas>
   <div style={{position:"absolute",top:24,left:30,color:"#f3f0e5",font:"700 23px Arial",letterSpacing:2,textShadow:"0 2px 8px #25342d"}}>WATER ENVIRONMENT STUDY · {v.label}</div>
   <div style={{position:"absolute",bottom:24,left:30,color:"#f3f0e5",font:"600 14px Arial",letterSpacing:1,textShadow:"0 2px 8px #25342d"}}>
    {v.bodies.length} WATER BODY{v.bodies.length===1?"":"IES"} · {v.kind.toUpperCase()} · {world.trees.length} LAND TREES · {world.reeds.length} SHORE REEDS · VIEW {index+1}/4
