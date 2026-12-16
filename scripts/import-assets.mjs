@@ -3,6 +3,7 @@ import {readFile, readdir, writeFile} from "node:fs/promises";
 import path from "node:path";
 import {fileURLToPath} from "node:url";
 import * as THREE from "three";
+import {ASSET_CATALOGUE_DIGEST_ALGORITHM, compareAssetPaths, createAssetCatalogueDigest} from "./asset-catalogue-digest.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const CACHE = path.join(ROOT, ".cache", "asset-import");
@@ -297,10 +298,9 @@ for (const pack of index.packs) {
     const stats = await geometryStats(gltf, directory, parsed.binary);
     const facingMetadata = inferFacing(gltf, nodeWorldMatrices(gltf), item.id);
     const files = [];
-    const aggregate = createHash("sha256");
     let fileSizeBytes = 0;
     const seenHashes = new Set();
-    for (const record of [...sourceManifest.files].sort((a,b) => a.path.localeCompare(b.path))) {
+    for (const record of [...sourceManifest.files].sort(compareAssetPaths)) {
       const bytes = await readFile(path.join(directory, record.path));
       const sha256 = createHash("sha256").update(bytes).digest("hex");
       if (sha256 !== record.sha256 || bytes.length !== record.sizeBytes) {
@@ -308,10 +308,9 @@ for (const pack of index.packs) {
       }
       if (seenHashes.has(sha256)) throw new Error("Per-asset file list contains duplicate SHA-256 values: " + item.id);
       seenHashes.add(sha256);
-      aggregate.update(record.path).update("\0").update(sha256).update("\n");
       fileSizeBytes += bytes.length;
       const file = {path: record.path, sourceUrl: record.sourceUrl, sha256, sizeBytes: bytes.length};
-      if (record.aliases?.length) file.aliases = [...record.aliases].sort();
+      if (record.aliases?.length) file.aliases = [...record.aliases].sort(compareAssetPaths);
       files.push(file);
     }
     const modelUrl = sourceManifest.sourceUrl;
@@ -327,7 +326,8 @@ for (const pack of index.packs) {
       sourceRevision: index.sourceRevision,
       format: modelFile.endsWith(".glb") ? "glb" : "gltf",
       modelFile,
-      sha256: aggregate.digest("hex"),
+      sha256: createAssetCatalogueDigest(files),
+      catalogueDigestAlgorithm: ASSET_CATALOGUE_DIGEST_ALGORITHM,
       fileSizeBytes,
       triangleCount: stats.triangleCount,
       boundsMeters: stats.boundsMeters,
