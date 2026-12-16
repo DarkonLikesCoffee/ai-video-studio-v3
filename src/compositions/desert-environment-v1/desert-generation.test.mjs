@@ -6,14 +6,38 @@ import {generateDesertWorld} from "./desert-world.ts";
 import {buildDesertAssetPlacements} from "./desert-asset-placement.ts";
 import {SpatialHash2D} from "../../shared/world/spatial-hash-2d.ts";
 import {createEnvironmentWorldFields} from "../../shared/world/environment-world.ts";
+import {createSeededRandom} from "../../shared/three/core/seeded-random.ts";
 
 const catalogue=JSON.parse(await readFile(new URL("../../shared/assets/catalogue.json",import.meta.url),"utf8"));
 const manifest=JSON.parse(await readFile(new URL("./assets.json",import.meta.url),"utf8"));
 const catalogueIds=new Set(Object.keys(catalogue));
 const manifestIds=new Set(manifest.assets);
 
+// Frozen copy of the original desert rejection sampler for exact regression comparison.
+const legacyDesertPlacements=(config)=>{
+  const fields=createEnvironmentWorldFields(config.world);
+  const settings=config.scatterLayers.surface;
+  const random=createSeededRandom(settings.seed);
+  const placements=[];
+  const spatialHash=new SpatialHash2D(settings.cellSize);
+  for(let attempt=0;attempt<settings.attempts&&placements.length<settings.count;attempt++){
+    const x=config.world.bounds.minX+random()*(config.world.bounds.maxX-config.world.bounds.minX);
+    const z=config.world.bounds.minZ+random()*(config.world.bounds.maxZ-config.world.bounds.minZ);
+    if(fields.isInsideCorridor(x,z,settings.corridorClearance))continue;
+    if(random()>settings.densityAcceptance.probability)continue;
+    if(spatialHash.nearby(x,z,settings.neighbourCells).some(point=>
+      (x-point.x)**2+(z-point.z)**2<settings.minimumSpacing**2
+    ))continue;
+    const point={x,y:fields.heightAt(x,z)+settings.heightOffset,z,
+      radius:settings.placementRadius,layer:"surface"};
+    placements.push(point);spatialHash.insert(point);
+  }
+  return placements;
+};
+
+
 test("desert uses only its own config and declared rock catalogue assets",()=>{
-  assert.ok(DESERT_CONFIG.world&&DESERT_CONFIG.placement.rocks&&DESERT_CONFIG.assets.choices);
+  assert.ok(DESERT_CONFIG.world&&DESERT_CONFIG.scatterLayers.surface&&DESERT_CONFIG.assets.choices);
   assert.equal("trees" in DESERT_CONFIG.placement,false);
   assert.equal("understory" in DESERT_CONFIG.placement,false);
   for(const choice of DESERT_CONFIG.assets.choices){
@@ -45,8 +69,10 @@ test("desert placement is deterministic, bounded, spaced, and avoids the dry was
   const first=generateDesertWorld(DESERT_CONFIG);
   const second=generateDesertWorld(DESERT_CONFIG);
   assert.deepEqual(first.placements,second.placements);
-  assert.equal(first.placements.length,DESERT_CONFIG.placement.rocks.count);
-  const settings=DESERT_CONFIG.placement.rocks;
+  assert.deepEqual(first.placements,legacyDesertPlacements(DESERT_CONFIG),
+    "desert placements must be byte-for-byte compatible with the original generator");
+  assert.equal(first.placements.length,DESERT_CONFIG.scatterLayers.surface.count);
+  const settings=DESERT_CONFIG.scatterLayers.surface;
   const hash=new SpatialHash2D(settings.minimumSpacing);
   for(const point of first.placements){
     assert.equal(point.layer,"surface");
