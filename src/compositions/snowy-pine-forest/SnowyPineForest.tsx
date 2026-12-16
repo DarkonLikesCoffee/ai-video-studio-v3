@@ -5,10 +5,10 @@ import {useThree} from "@react-three/fiber";
 import * as THREE from "three";
 import {generateForestWorld} from "../forest-environment-v1/forest-world";
 import {buildForestAssetPlacements} from "../forest-environment-v1/forest-asset-placement";
-import {EnvironmentAssetBatch} from "../../../shared/three/environment/EnvironmentAssetBatch";
+import {EnvironmentAssetBatch} from "../../shared/three/environment/EnvironmentAssetBatch";
 import {SNOWY_PINE_CONFIG} from "./snowy-pine-config";
 import {assertForestConfigValid} from "../forest-environment-v1/forest-config-validation";
-import catalogueJson from "../../../shared/assets/catalogue.json";
+import catalogueJson from "../../shared/assets/catalogue.json";
 import assetManifest from "./assets.json";
 
 const catalogueIds=new Set(Object.keys(catalogueJson));
