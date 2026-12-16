@@ -18,7 +18,7 @@ test("swamp world and selected assets are deterministic",()=>{
  assert.ok(aa.reeds.length>0&&aa.logs.length>0&&aa.knees.length>0&&aa.twistedTrees.length>0);
  const nativeTrees=aa.catalogue.filter(batch=>SWAMP_CONFIG.assets.deciduousModels.includes(batch.id)).reduce((sum,batch)=>sum+batch.instances.length,0);
  assert.equal(nativeTrees+aa.twistedTrees.length,SWAMP_CONFIG.scatterLayers.canopy.count);
- assert.ok(!aa.catalogue.some(batch=>batch.id==="stylized-nature/mushroom-common"));
+ assert.ok(!aa.catalogue.some(batch=>batch.id==="stylized-nature/mushroom-common"||batch.id==="stylized-nature/bush-common"));
 });
 test("changing asset seed does not move the sampled world",()=>{
  const world=generateSwampWorld(),before=world.placements.map(({x,y,z,radius,layer})=>({x,y,z,radius,layer})),a=buildSwampAssetPlacements(world);
