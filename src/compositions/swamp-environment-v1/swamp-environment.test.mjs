@@ -15,7 +15,10 @@ test("swamp world and selected assets are deterministic",()=>{
  assert.equal(a.placements.filter(p=>p.layer==="canopy").length,SWAMP_CONFIG.scatterLayers.canopy.count);
  assert.equal(a.placements.filter(p=>p.layer==="understory").length,SWAMP_CONFIG.scatterLayers.understory.count);
  for(const batch of aa.catalogue){assert.ok(options.catalogueIds.has(batch.id));assert.ok(options.compositionAssetIds.has(batch.id));for(const item of batch.instances)assert.ok(item.scale>0&&item.position.every(Number.isFinite));}
- assert.ok(aa.reeds.length>0&&aa.logs.length>0&&aa.knees.length>0);
+ assert.ok(aa.reeds.length>0&&aa.logs.length>0&&aa.knees.length>0&&aa.twistedTrees.length>0);
+ const nativeTrees=aa.catalogue.filter(batch=>SWAMP_CONFIG.assets.deciduousModels.includes(batch.id)).reduce((sum,batch)=>sum+batch.instances.length,0);
+ assert.equal(nativeTrees+aa.twistedTrees.length,SWAMP_CONFIG.scatterLayers.canopy.count);
+ assert.ok(!aa.catalogue.some(batch=>batch.id==="stylized-nature/mushroom-common"));
 });
 test("changing asset seed does not move the sampled world",()=>{
  const world=generateSwampWorld(),before=world.placements.map(({x,y,z,radius,layer})=>({x,y,z,radius,layer})),a=buildSwampAssetPlacements(world);
