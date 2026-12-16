@@ -1,5 +1,9 @@
 # Lakeside water vertical slice
 
-A one-frame composition demonstrating the shared still-water contract. It combines the common terrain height field, shared water data/query fields and shared WaterSurface geometry renderer. Ground material tint is driven by shoreline distance to prove another environment subsystem can consume water state.
+A one-frame composition demonstrating the shared still-water contract. It combines the common terrain field with `createWaterTerrainHeightAt` to form a basin that rises to the water surface at the shoreline and returns smoothly to the original terrain outside the bank.
 
-Render with `npm run still -- LakesideWaterV1 0`. No catalogue assets or dependencies are introduced. Flow, tides, waves, reflection/refraction and full bathymetry are future work.
+The shared `scatterLayer` sampler consumes the water union distance through `excludeAt`: tree placements avoid water and the immediate bank, while a second reed layer is restricted to the near-shore exterior band. This makes water data a real constraint on another environment subsystem.
+
+The shoreline outline is composition-authored at higher resolution; shared water modules do not hardcode a lake-specific shape. Render with `npm run still -- LakesideWaterV1 0`. No catalogue assets or dependencies are introduced.
+
+Flow, tides, waves, reflection/refraction, full bathymetry and biome-specific vegetation assets remain future work.
