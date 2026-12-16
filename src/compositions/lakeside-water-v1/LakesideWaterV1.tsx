@@ -106,7 +106,7 @@ const WATER_VARIATIONS=[
  {id:"crystal-clear",label:"01 · CRYSTAL-CLEAR WATER",color:"#72c9d0",roughness:.08,metalness:.04,opacity:.58},
  {id:"deep-lake",label:"02 · DEEP LAKE",color:"#123b62",roughness:.18,metalness:.2,opacity:1},
  {id:"swamp",label:"03 · SWAMP WATER",color:"#596345",roughness:.86,metalness:.02,opacity:.98},
- {id:"ocean",label:"04 · OCEAN WATER",color:"#087f9d",roughness:.22,metalness:.16,opacity:1},
+ {id:"ocean",label:"04 · OCEAN WATER",color:"#1a9fc9",roughness:.16,metalness:.08,opacity:1},
 ] as const;
 const variationAt=(frame:number)=>WATER_VARIATIONS[Math.min(Math.max(0,frame),WATER_VARIATIONS.length-1)]!;
 const Camera:React.FC=()=>{
