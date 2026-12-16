@@ -124,7 +124,7 @@ config.presentation.camera={
  near:0.1,far:220,initialFov:58,initialPosition:[0,4,28],
  views:[
   {name:"PATH PERSPECTIVE",position:[-2,3.8,34],target:[1,2.4,-32],fov:58},
-  {name:"INSIDE THE GROVE",position:[4.5,4,12],target:[9,6.2,-18],fov:66},
+  {name:"INSIDE THE GROVE",position:[0,3.8,12],target:[5,6,-18],fov:66},
   {name:"ELEVATED WIDE VIEW",position:[0,86,96],target:[0,0,0],fov:52},
  ],
 };
