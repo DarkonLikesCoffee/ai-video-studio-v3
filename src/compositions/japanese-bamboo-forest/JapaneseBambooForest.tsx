@@ -12,7 +12,7 @@ import {JAPANESE_BAMBOO_FOREST_CONFIG} from "./japanese-bamboo-forest-config";
 import type {ForestConfig} from "../forest-environment-v1/forest-config.ts";
 import assetManifest from "./assets.json";
 
-type PreparedBambooForest={world:ForestWorld;batches:ForestAssetBatchData[];counts:{bamboo:number;backgroundTrees:number;ground:number}};
+type PreparedBambooForest={world:ForestWorld;batches:ForestAssetBatchData[];counts:{bamboo:number;backgroundTrees:number;ground:number;canopyLeaves:number}};
 const catalogueIds=new Set(Object.keys(catalogueJson));
 const manifestIds=new Set(assetManifest.assets);
 const prepare=(config:ForestConfig):PreparedBambooForest=>{
@@ -21,13 +21,32 @@ const prepare=(config:ForestConfig):PreparedBambooForest=>{
  const batches=buildForestAssetPlacements(world,config);
  const bambooIds=new Set(config.assets.deciduousModels);
  const backgroundIds=new Set(config.assets.coniferModels);
+ const bambooBatches=batches.filter(batch=>bambooIds.has(batch.id));
+ const bambooCount=bambooBatches.reduce((sum,batch)=>sum+batch.instances.length,0);
+ const backgroundCount=batches.filter(batch=>backgroundIds.has(batch.id)).reduce((sum,batch)=>sum+batch.instances.length,0);
+ const groundCount=batches.filter(batch=>!bambooIds.has(batch.id)&&!backgroundIds.has(batch.id)).reduce((sum,batch)=>sum+batch.instances.length,0);
+
+ // Reuse the catalogue fern as small foliage clusters at the tops of existing bamboo placements.
+ // This adds canopy volume without a second scatter pass or changing shared placement algorithms.
+ const canopyFoliage:ForestAssetBatchData["instances"]=[];
+ for(const batch of bambooBatches){
+  const height=batch.id==="cube-world/bamboo"?4.44:batch.id==="cube-world/bamboo-mid"?2.612:1.724;
+  for(let index=0;index<batch.instances.length;index++){
+   if(index%3!==0)continue;
+   const stem=batch.instances[index]!;
+   canopyFoliage.push({
+    position:[stem.position[0],stem.position[1]+height*stem.scale-0.22,stem.position[2]],
+    rotation:stem.rotation,
+    scale:0.19,
+   });
+  }
+ }
+ const fernBatch=batches.find(batch=>batch.id==="stylized-nature/fern-1");
+ if(fernBatch)fernBatch.instances.push(...canopyFoliage);
+ else batches.push({id:"stylized-nature/fern-1",instances:canopyFoliage});
  return {
   world,batches,
-  counts:{
-   bamboo:batches.filter(batch=>bambooIds.has(batch.id)).reduce((sum,batch)=>sum+batch.instances.length,0),
-   backgroundTrees:batches.filter(batch=>backgroundIds.has(batch.id)).reduce((sum,batch)=>sum+batch.instances.length,0),
-   ground:batches.filter(batch=>!bambooIds.has(batch.id)&&!backgroundIds.has(batch.id)).reduce((sum,batch)=>sum+batch.instances.length,0),
-  },
+  counts:{bamboo:bambooCount,backgroundTrees:backgroundCount,ground:groundCount,canopyLeaves:canopyFoliage.length},
  };
 };
 
@@ -111,7 +130,7 @@ export const JapaneseBambooForest:React.FC=()=>{
    JAPANESE BAMBOO FOREST · {view.name}
   </div>
   <div style={{position:"absolute",bottom:22,left:30,color:"#f3f5e9",font:"600 14px Arial",textShadow:"0 2px 7px #1a2c20"}}>
-   {prepared.counts.bamboo} BAMBOO · {prepared.counts.backgroundTrees} BACKGROUND TREES · {prepared.counts.ground} UNDERSTORY
+   {prepared.counts.bamboo} BAMBOO · {prepared.counts.canopyLeaves} CANOPY CLUSTERS · {prepared.counts.backgroundTrees} BACKGROUND TREES · {prepared.counts.ground} GROUND ASSETS
   </div>
  </AbsoluteFill>;
 };
