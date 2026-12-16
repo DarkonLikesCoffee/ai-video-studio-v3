@@ -226,7 +226,7 @@ const SwampVegetation:React.FC=()=>{
  const logs=useMemo(()=>{
   const geometry=new THREE.CylinderGeometry(.18,.22,1,7),material=new THREE.MeshStandardMaterial({color:"#59412e",roughness:1});
   const mesh=new THREE.InstancedMesh(geometry,material,6),dummy=new THREE.Object3D();
-  const positions=[[-37,-12],[-12,-5],[14,-14],[35,14],[-9,36],[40,-1]];
+  const positions:[number,number][]=[[-37,-12],[-12,-5],[14,-14],[35,14],[-9,36],[40,-1]];
   positions.forEach(([x,z],i)=>{
    const y=water.surfaceElevationAt(x,z)??terrainHeight(x,z);
    dummy.position.set(x,y-.05,z);dummy.rotation.set(Math.PI/2,0,i*.73);dummy.scale.set(1,1,3+((i%3)*.65));dummy.updateMatrix();mesh.setMatrixAt(i,dummy.matrix);
