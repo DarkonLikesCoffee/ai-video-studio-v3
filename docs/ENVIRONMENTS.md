@@ -122,7 +122,7 @@ A cluster feature changes the density field; it is not the same as `scatterLayer
 | `edgeWaves[]` | Additional lateral edge offset; each entry also specifies `shape: "sin" | "cos"`. |
 | `surfaceOffset` | Vertical offset above the sampled terrain used by the environment's corridor mesh. |
 
-The world engine exposes `corridorCenterAt`, `corridorHalfWidthAt`, `corridorEdgeOffsetAt`, and `isInsideCorridor`. A scatter layer's `corridorClearance` expands the excluded corridor by that amount. A value of zero still excludes the corridor itself. Keep this value aligned with the actual path/road width and the desired object setback.
+The world engine exposes `corridorCenterAt`, `corridorHalfWidthAt`, `corridorEdgeOffsetAt`, and `isInsideCorridor`. A scatter layer's `corridorClearance` expands the excluded corridor by that amount. The optional `excludeAt(x,z)` callback can additionally reject domain-specific regions (for example water bodies and shore buffers) after a candidate coordinate is chosen and before density/spacing acceptance. A value of zero still excludes the corridor itself. Keep this value aligned with the actual path/road width and the desired object setback.
 
 The shared schema currently requires a corridor even for environments whose renderer calls it something else (the desert renders a dry wash). Do not remove or bypass that field locally; if an environment genuinely has no meaningful corridor, treat that as a shared-world-schema design question rather than inventing a parallel world engine.
 
