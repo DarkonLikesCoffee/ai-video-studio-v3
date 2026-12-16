@@ -6,7 +6,7 @@ import * as THREE from "three";
 import {createEnvironmentWorldFields} from "../../shared/world/environment-world.ts";
 import {createWaterWorldFields} from "../../shared/world/water-world.ts";
 import {WaterSurface} from "../../shared/three/environment/WaterSurface.tsx";
-import {LAKESIDE_WATER_CONFIG} from "./water-config.ts";
+import {LAKESIDE_WATER_CONFIG} from "./lakeside-water-system.ts";
 const WORLD_CONFIG={bounds:{minX:-48,maxX:48,minZ:-42,maxZ:42},terrain:{ridges:[{amplitude:2.2,centerX:-30,zSlope:.04,widthSquared:100},{amplitude:2.7,centerX:31,zSlope:-.03,widthSquared:125}],hills:[{strength:3.2,centerX:-30,centerZ:-21,spreadX:17,spreadZ:15},{strength:3.8,centerX:32,centerZ:21,spreadX:18,spreadZ:16},{strength:2.4,centerX:-32,centerZ:25,spreadX:16,spreadZ:14}],depressions:[{strength:1.4,centerX:0,centerZ:0,spreadX:25,spreadZ:19}],rollingWaves:[{amplitude:.45,xFrequency:.04,zFrequency:.07,shape:"sin" as const},{amplitude:.32,xFrequency:-.06,zFrequency:.035,shape:"cos" as const}],detailWaves:[{amplitude:.08,xFrequency:.2,zFrequency:.17,shape:"sin" as const}]},density:{base:.5,waves:[],clusters:[],clearings:[],min:.1,max:.9},corridor:{startZ:-42,endZ:42,segments:80,centerOffset:0,centerWaves:[],halfWidthBase:1,widthWaves:[],edgeWaves:[],surfaceOffset:.05}};
 const fields=createEnvironmentWorldFields(WORLD_CONFIG),water=createWaterWorldFields(LAKESIDE_WATER_CONFIG),terrainHeight=(x:number,z:number)=>fields.heightAt(x,z);
 const clamp=(v:number,a:number,b:number)=>Math.max(a,Math.min(b,v));
