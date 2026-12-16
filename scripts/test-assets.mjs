@@ -3,6 +3,7 @@ import {createHash} from "node:crypto";
 import assert from "node:assert/strict";
 import {readFile} from "node:fs/promises";
 import path from "node:path";
+import {execFileSync} from "node:child_process";
 import {ASSET_CATALOGUE_DIGEST_ALGORITHM, compareAssetPaths, createAssetCatalogueDigest, sortAssetFiles} from "./asset-catalogue-digest.mjs";
 
 const root=process.cwd();
@@ -44,17 +45,14 @@ test("aggregate digest v3 is deterministic across record order and locale enviro
  const expected=createAssetCatalogueDigest(records);
  assert.equal(ASSET_CATALOGUE_DIGEST_ALGORITHM,"path-sha256-v3");
  assert.deepEqual(sortAssetFiles(records).map(file=>file.path),["a-tree/model.gltf","alpha/model.gltf","zeta/model.gltf","Ä-tree/model.gltf"]);
+ const helperUrl=new URL("./asset-catalogue-digest.mjs",import.meta.url).href;
+ const childCode=`import {createAssetCatalogueDigest} from ${JSON.stringify(helperUrl)}; const records=${JSON.stringify(records)}; console.log(createAssetCatalogueDigest(records));`;
  for(const locale of ["C","C.UTF-8","tr_TR.UTF-8","sv_SE.UTF-8","en_US.UTF-8"]){
-  const previous=process.env.LANG;
-  try{
-   process.env.LANG=locale;
-   for(const shuffled of [records,[...records].reverse(),[records[2],records[0],records[3],records[1]]]){
-    assert.equal(createAssetCatalogueDigest(shuffled),expected,"digest changed with LANG="+locale);
-   }
-  }finally{
-   if(previous===undefined) delete process.env.LANG;
-   else process.env.LANG=previous;
-  }
+  const output=execFileSync(process.execPath,["--input-type=module","-e",childCode],{
+   encoding:"utf8",
+   env:{...process.env,LANG:locale,LC_ALL:locale}
+  }).trim();
+  assert.equal(output,expected,"digest changed in a fresh Node process with locale "+locale);
  }
  assert.equal(compareAssetPaths("a","A"),1,"ordering must use deterministic UTF-16 code-unit comparison");
  assert.doesNotMatch(importerSource,/localeCompare/);
