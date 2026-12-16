@@ -36,6 +36,8 @@ The three generic arguments are intentional:
 - `assets` is an environment-specific asset map. The shared type does not impose one universal asset-choice schema.
 - `presentation` is also environment-specific. The shared type does not impose one universal ground, lighting, or camera schema.
 
+`validateEnvironmentConfig(value)` in `environment-config-validation.ts` returns a `string[]` of shared world, corridor, bounds, and scatter-layer validation errors. It checks that the common `assets` and `presentation` objects exist, but it does not know the keys or rules inside a composition's custom asset map or presentation type. Forest and desert call this shared validator from their own validators, then add their own asset-membership, asset-choice, and presentation checks. A new environment should follow that pattern rather than treating the common validator as complete validation of its custom config.
+
 Forest and desert use this common envelope, but supply different concrete types:
 
 - `src/compositions/forest-environment-v1/forest-config.ts` defines `ForestConfig` with `canopy` and `understory` layers, a forest asset map, and forest presentation fields. Canopy has extra young/mature tree scale settings; understory has an `open-clustered` acceptance rule and clusters around the canopy layer.
@@ -195,7 +197,7 @@ Practical selection process:
 
 ### Declare the composition manifest
 
-Every composition that uses catalogue assets has a local `src/compositions/<slug>/assets.json` manifest. Its actual shape is an `assets` array of catalogue IDs:
+The environment asset-download flow used by forest, desert, and village has a local `src/compositions/<slug>/assets.json` manifest. Its actual shape is an `assets` array of catalogue IDs:
 
 ```json
 {
