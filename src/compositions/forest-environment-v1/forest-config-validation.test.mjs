@@ -25,26 +25,26 @@ test("validation aggregates invalid bounds, density, path and fog settings",()=>
   config.world.bounds.minX=80;
   config.world.density.min=.9;
   config.world.density.max=.1;
-  config.world.path.startZ=90;
-  config.world.path.endZ=-90;
+  config.world.corridor.startZ=90;
+  config.world.corridor.endZ=-90;
   config.presentation.atmosphere.fogFar=20;
   const errors=validateForestConfig(config,options);
   assert.ok(errors.some(error=>error.includes("world.bounds.minX must be less than maxX")));
   assert.ok(errors.some(error=>error.includes("world.density.min must not exceed max")));
-  assert.ok(errors.some(error=>error.includes("world.path.startZ must be less than endZ")));
+  assert.ok(errors.some(error=>error.includes("world.corridor.startZ must be less than endZ")));
   assert.ok(errors.some(error=>error.includes("fogFar must be greater")));
 });
 
 test("validation rejects impossible placement targets and unsafe spatial-hash settings",()=>{
   const config=copy(DEFAULT_FOREST_CONFIG);
-  config.placement.trees.count=50000;
-  config.placement.trees.attempts=100;
-  config.placement.trees.neighbourCells=0;
-  config.placement.understory.attempts=10;
-  config.placement.understory.neighbourCells=0;
+  config.scatterLayers.canopy.count=50000;
+  config.scatterLayers.canopy.attempts=100;
+  config.scatterLayers.canopy.neighbourCells=0;
+  config.scatterLayers.understory.attempts=10;
+  config.scatterLayers.understory.neighbourCells=0;
   const errors=validateForestConfig(config,options);
   assert.ok(errors.some(error=>error.includes("trees.attempts must be at least")));
-  assert.ok(errors.some(error=>error.includes("trees.count exceeds the approximate spacing capacity")));
+  assert.ok(errors.some(error=>error.includes("canopy.count exceeds the approximate spacing capacity")));
   assert.ok(errors.some(error=>error.includes("trees.neighbourCells is too small")));
   assert.ok(errors.some(error=>error.includes("understory.attempts must be at least")));
   assert.ok(errors.some(error=>error.includes("understory.neighbourCells is too small")));
@@ -52,8 +52,8 @@ test("validation rejects impossible placement targets and unsafe spatial-hash se
 
 test("validation rejects asset IDs absent from catalogue or composition manifest",()=>{
   const config=copy(DEFAULT_FOREST_CONFIG);
-  config.placement.assets.deciduousModels[0]="missing-pack/missing-tree";
-  config.placement.assets.groundAssets[0].id="missing-pack/missing-bush";
+  config.assets.deciduousModels[0]="missing-pack/missing-tree";
+  config.assets.groundAssets[0].id="missing-pack/missing-bush";
   const errors=validateForestConfig(config,options);
   assert.ok(errors.some(error=>error.includes("missing from the shared catalogue: missing-pack/missing-tree")));
   assert.ok(errors.some(error=>error.includes("missing from this composition's assets.json manifest: missing-pack/missing-tree")));
@@ -62,9 +62,9 @@ test("validation rejects asset IDs absent from catalogue or composition manifest
 
 test("validation rejects duplicate or empty asset sets and unusable weights",()=>{
   const config=copy(DEFAULT_FOREST_CONFIG);
-  config.placement.assets.deciduousModels=[];
-  config.placement.assets.coniferModels[1]=config.placement.assets.coniferModels[0];
-  for(const asset of config.placement.assets.groundAssets){
+  config.assets.deciduousModels=[];
+  config.assets.coniferModels[1]=config.assets.coniferModels[0];
+  for(const asset of config.assets.groundAssets){
     asset.denseWeight=0;
     asset.openWeight=0;
   }
@@ -77,16 +77,16 @@ test("validation rejects duplicate or empty asset sets and unusable weights",()=
 
 test("validation rejects malformed scales, colours, probabilities and path widths",()=>{
   const config=copy(DEFAULT_FOREST_CONFIG);
-  config.placement.trees.youngScale=[1.2,.4];
-  config.placement.assets.pineChanceBase=1.5;
-  config.placement.assets.foliageColors=["orange"];
-  config.world.path.halfWidthBase=.1;
-  config.world.path.widthWaves=[{amplitude:2,frequency:1,phase:0}];
+  config.scatterLayers.canopy.youngScale=[1.2,.4];
+  config.assets.pineChanceBase=1.5;
+  config.assets.foliageColors=["orange"];
+  config.world.corridor.halfWidthBase=.1;
+  config.world.corridor.widthWaves=[{amplitude:2,frequency:1,phase:0}];
   const errors=validateForestConfig(config,options);
   assert.ok(errors.some(error=>error.includes("youngScale minimum must not exceed maximum")));
   assert.ok(errors.some(error=>error.includes("pine probability must stay between 0 and 1")));
   assert.ok(errors.some(error=>error.includes("foliageColors[0] must be a hexadecimal CSS colour")));
-  assert.ok(errors.some(error=>error.includes("path width becomes zero or negative")));
+  assert.ok(errors.some(error=>error.includes("corridor width becomes zero or negative")));
 });
 
 test("assertForestConfigValid throws one actionable error containing all detected problems",()=>{
