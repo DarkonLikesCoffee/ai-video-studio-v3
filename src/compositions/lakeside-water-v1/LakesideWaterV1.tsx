@@ -99,7 +99,7 @@ const WORLD_BY_VARIATION=VARIATIONS.map(worldFor);
 const Ground:React.FC<{index:number;shoreColor:string;isSwamp:boolean}>=({index,shoreColor,isSwamp})=>{
  const {terrainHeight,water}=WORLD_BY_VARIATION[index]!;
  const geometry=useMemo(()=>{
-  const g=new THREE.PlaneGeometry(isSwamp?220:96,isSwamp?200:84,isSwamp?360:220,isSwamp?330:192);g.rotateX(-Math.PI/2);
+  const g=new THREE.PlaneGeometry(isSwamp?220:96,isSwamp?200:84,isSwamp?260:220,isSwamp?240:192);g.rotateX(-Math.PI/2);
   const p=g.attributes.position as THREE.BufferAttribute,colors:number[]=[];
   const low=new THREE.Color(isSwamp?"#4c5030":"#40563f"),high=new THREE.Color(isSwamp?"#6a7039":"#697c53");
   const moss=new THREE.Color(isSwamp?"#69733c":"#82836a"),soil=new THREE.Color(isSwamp?"#594631":"#685441"),silt=new THREE.Color(isSwamp?"#81704c":shoreColor),clay=new THREE.Color("#8a7957");
@@ -173,12 +173,10 @@ const SwampVegetation:React.FC=()=>{
   const material=new THREE.MeshStandardMaterial({color:"#71845a",roughness:1,side:THREE.DoubleSide});
   const candidates:THREE.Object3D[]=[];
   const random=createSeededRandom(66127);
-  for(let x=-42;x<=42;x+=1.35)for(let z=-36;z<=36;z+=1.45){
-   const px=x+(random()-.5)*.8,pz=z+(random()-.5)*.8;
-   if(water.isWaterAt(px,pz)&&random()<.34){
-    const sample=water.sampleAt(px,pz,terrainHeight);
-    if(!sample||sample.waterDepth<.48)continue;
-    const bed=terrainHeight(px,pz),height=.48+random()*.42;
+  for(let x=-42;x<=42;x+=2.65)for(let z=-36;z<=36;z+=2.85){
+   const px=x+(random()-.5)*1.1,pz=z+(random()-.5)*1.1,body=water.bodyAt(px,pz);
+   if(body&&body.surfaceElevation-(body.bedElevation??0)>=.48&&random()<.42){
+    const bed=body.bedElevation??-.2,height=.48+random()*.42;
     for(let blade=0;blade<3;blade++){
      const angle=random()*Math.PI*2,offset=.09+random()*.08,o=new THREE.Object3D();
      o.position.set(px+Math.cos(angle)*offset,bed+height*.5,pz+Math.sin(angle)*offset);
