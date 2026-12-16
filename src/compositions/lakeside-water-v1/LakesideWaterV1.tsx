@@ -30,11 +30,13 @@ const ellipse=(id:string,cx:number,cz:number,rx:number,rz:number,kind:WaterBodyD
  return{id,kind,surfaceElevation:surface,bedElevation:bed,boundary:{kind:"polygon",points},hydrology:{regime:"still",connections:[]}};
 };
 const channel=(id:string,points:{x:number;z:number}[],width:number,surface:number,bed:number):WaterBodyDefinition=>{
- const left:{x:number;z:number}[]=[],right:{x:number;z:number}[]=[];
- points.forEach((p,i)=>{
-  const before=points[Math.max(0,i-1)]!,after=points[Math.min(points.length-1,i+1)]!;
+ const curve=new THREE.CatmullRomCurve3(points.map(p=>new THREE.Vector3(p.x,0,p.z)),false,"centripetal");
+ const path=curve.getPoints((points.length-1)*8),left:{x:number;z:number}[]=[],right:{x:number;z:number}[]=[];
+ path.forEach((p,i)=>{
+  const before=path[Math.max(0,i-1)]!,after=path[Math.min(path.length-1,i+1)]!;
   const dx=after.x-before.x,dz=after.z-before.z,len=Math.hypot(dx,dz)||1;
-  const w=width*(.82+.18*Math.sin(i*1.7+1));
+  const taper=.84+.16*Math.sin(Math.PI*i/(path.length-1));
+  const w=width*taper*(.96+.04*Math.sin(i*.19));
   left.push({x:p.x-dz/len*w,z:p.z+dx/len*w});
   right.push({x:p.x+dz/len*w,z:p.z-dx/len*w});
  });
@@ -54,7 +56,7 @@ const oceanCoast=(()=>{
 const VARIATIONS=[
  {id:"crystal",label:"01 · CRYSTAL-CLEAR SPRING",kind:"lake" as const,bodies:[ellipse("spring-pool",-8,0,18,14,"lake",1.55,-2.7,.4)],color:"#79cbd0",roughness:.09,metalness:.03,opacity:.64,shore:"#b8c5a0",trees:70,reeds:120,reedBand:3.8,detail:"none" as const},
  {id:"deep",label:"02 · DEEP GLACIAL LAKE",kind:"lake" as const,bodies:[ellipse("deep-lake",-2,0,34,11,"lake",1.55,-7.8,1.3)],color:"#123b62",roughness:.2,metalness:.12,opacity:1,shore:"#a49b79",trees:66,reeds:90,reedBand:2.8,detail:"none" as const},
- {id:"swamp",label:"03 · SHALLOW SWAMP & MARSH",kind:"swamp" as const,bodies:[swampChannel,ellipse("swamp-pool-west",-27,-25,8,5,"swamp",.92,-.45,2.1),ellipse("swamp-pool-east",28,30,9,6,"swamp",.92,-.45,3.2),ellipse("swamp-pool-north",5,-29,6,4,"swamp",.92,-.45,4.1)],color:"#53664a",roughness:.82,metalness:0,opacity:.97,shore:"#75634a",trees:48,reeds:270,reedBand:7.5,detail:"swamp" as const},
+ {id:"swamp",label:"03 · SHALLOW SWAMP & MARSH",kind:"swamp" as const,bodies:[swampChannel,ellipse("swamp-pool-west",-27,-25,8,5,"swamp",.92,-.45,2.1),ellipse("swamp-pool-east",28,30,9,6,"swamp",.92,-.45,3.2),ellipse("swamp-pool-north",5,-29,6,4,"swamp",.92,-.45,4.1)],color:"#263b2b",roughness:.94,metalness:0,opacity:1,shore:"#75634a",trees:48,reeds:270,reedBand:7.5,detail:"swamp" as const},
  {id:"ocean",label:"04 · OPEN COASTAL OCEAN",kind:"ocean" as const,bodies:[oceanCoast],color:"#087fa7",roughness:.2,metalness:.06,opacity:.98,shore:"#d5c49a",trees:38,reeds:45,reedBand:2.2,detail:"waves" as const},
 ] as const;
 const clamp=(v:number,a:number,b:number)=>Math.max(a,Math.min(b,v));
@@ -132,10 +134,10 @@ const SurfaceDetails:React.FC<{index:number}>=({index})=>{
  const pads=useMemo(()=>{
   if(v.detail!=="swamp")return null;
   const geometry=new THREE.CircleGeometry(1,8);geometry.rotateX(-Math.PI/2);
-  const material=new THREE.MeshStandardMaterial({color:"#788052",roughness:1,side:THREE.DoubleSide});
+  const material=new THREE.MeshStandardMaterial({color:"#536b3c",roughness:1,side:THREE.DoubleSide});
   const positions:THREE.Object3D[]=[];
-  for(let x=-40;x<42;x+=2.4)for(let z=-38;z<39;z+=2.7)if(water.isWaterAt(x,z)&&Math.sin(x*2.3+z*1.7)>.55){
-   const o=new THREE.Object3D();o.position.set(x,.96,z);o.rotation.y=Math.sin(x+z);const s=.22+.24*(.5+.5*Math.cos(x*3-z));o.scale.set(s,s,s);o.updateMatrix();positions.push(o);
+  for(let x=-40;x<42;x+=2.4)for(let z=-38;z<39;z+=2.7)if(water.isWaterAt(x,z)&&Math.sin(x*2.3+z*1.7)>.82){
+   const o=new THREE.Object3D();o.position.set(x,.96,z);o.rotation.y=Math.sin(x+z);const s=.34+.36*(.5+.5*Math.cos(x*3-z));o.scale.set(s,s,s);o.updateMatrix();positions.push(o);
   }
   const mesh=new THREE.InstancedMesh(geometry,material,positions.length);positions.forEach((p,i)=>mesh.setMatrixAt(i,p.matrix));mesh.instanceMatrix.needsUpdate=true;return mesh;
  },[index,water,v.detail]);
