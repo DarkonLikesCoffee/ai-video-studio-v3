@@ -15,12 +15,12 @@ export type ForestWorld=EnvironmentWorldFields&{
 export const generateForestWorld=(config:ForestConfig=DEFAULT_FOREST_CONFIG):ForestWorld=>{
   const fields=createEnvironmentWorldFields(config.world);
   const canopy:WorldPlacement[]=scatterLayer(fields,config.scatterLayers.canopy)
-    .map(point=>({...point,layer:"canopy"}));
+    .map(point=>({...point,layer:"canopy" as const}));
   const understory:WorldPlacement[]=scatterLayer(
     fields,
     config.scatterLayers.understory,
     {canopy}
-  ).map(point=>({...point,layer:"understory"}));
+  ).map(point=>({...point,layer:"understory" as const}));
   return {
     ...fields,
     pathCenterAt:fields.corridorCenterAt,
