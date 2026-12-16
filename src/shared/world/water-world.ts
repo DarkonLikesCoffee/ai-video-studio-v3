@@ -177,12 +177,14 @@ export const createWaterTerrainHeightAt=(water:WaterWorldFields,terrainHeightAt:
     if(d<nearest){nearest=d;body=candidate;}
    }
   }
-  if(!body||Math.abs(distance)>=shorelineTransitionWidth)return original;
+  if(!body)return original;
+  if(distance>=shorelineTransitionWidth)return body.bedElevation??original;
   if(distance>=0){
    const t=Math.max(0,Math.min(1,distance/shorelineTransitionWidth)),s=t*t*(3-2*t);
    const bed=body.bedElevation??original;
    return body.surfaceElevation+(bed-body.surfaceElevation)*s;
   }
+  if(-distance>=shorelineTransitionWidth)return original;
   const t=Math.max(0,Math.min(1,-distance/shorelineTransitionWidth)),s=t*t*(3-2*t);
   return body.surfaceElevation+(original-body.surfaceElevation)*s;
  };
