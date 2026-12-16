@@ -95,6 +95,8 @@ jobs:
         run: node scripts/ensure-character-assets-for-composition.mjs "${{ steps.inputs.outputs.composition }}"
       - name: Type-check the project
         run: npm run check
+      - name: Validate procedural environment configurations
+        run: npm run test:forest
       - name: Validate generated asset catalogue
         run: npm run test:assets
       - name: Render TinyTown review stills from three camera angles
