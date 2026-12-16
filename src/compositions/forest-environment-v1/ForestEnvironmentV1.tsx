@@ -73,7 +73,7 @@ const Ground:React.FC<{config:ForestConfig;world:ForestWorld}> = ({config,world}
 };
 
 const Path:React.FC<{config:ForestConfig;world:ForestWorld}> = ({config,world})=>{
- const settings=config.world.path;
+ const settings=config.world.corridor;
  const geometry=useMemo(()=>{
   const vertices:number[]=[],indices:number[]=[];
   for(let i=0;i<=settings.segments;i++){
@@ -91,7 +91,7 @@ const Path:React.FC<{config:ForestConfig;world:ForestWorld}> = ({config,world})=
 };
 
 const Forest:React.FC<{config:ForestConfig;prepared:PreparedForest;hideTrees:boolean}> = ({config,prepared,hideTrees})=>{
- const treeModelIds=new Set([...config.placement.assets.deciduousModels,...config.placement.assets.coniferModels]);
+ const treeModelIds=new Set([...config.assets.deciduousModels,...config.assets.coniferModels]);
  const batches=hideTrees?prepared.assetBatches.filter(batch=>!treeModelIds.has(batch.id)):prepared.assetBatches;
  return <>{batches.map(batch=><EnvironmentAssetBatch key={batch.id} id={batch.id} instances={batch.instances}/>)}</>;
 };
