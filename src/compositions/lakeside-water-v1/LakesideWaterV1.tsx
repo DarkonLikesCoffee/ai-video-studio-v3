@@ -148,7 +148,7 @@ const Camera:React.FC=()=>{
 const Scene:React.FC=()=>{
  const index=Math.min(Math.max(0,useCurrentFrame()),VARIATIONS.length-1),v=VARIATIONS[index]!;
  return <><color attach="background" args={["#aabbb5"]}/><fog attach="fog" args={["#aabbb5",72,155]}/>
-  <hemisphereLight args={["#e1e9df","#354536",1.35}/><ambientLight intensity={.32}/>
+  <hemisphereLight args={["#e1e9df","#354536",1.35]}/><ambientLight intensity={.32}/>
   <directionalLight position={[-30,45,20]} intensity={2.15} color="#ffe5c4" castShadow/><directionalLight position={[28,22,-32]} intensity={.55} color="#bad4d6"/>
   <Ground index={index} shoreColor={v.shore} isSwamp={index===2}/><Vegetation index={index}/>
   {v.bodies.map(body=><WaterSurface key={body.id} body={body} color={v.color} roughness={v.roughness} metalness={v.metalness} opacity={v.opacity} shorelineSegments={2}/>)}
@@ -157,7 +157,7 @@ const Scene:React.FC=()=>{
 };
 export const LakesideWaterV1:React.FC=()=>{
  const frame=useCurrentFrame(),index=Math.min(Math.max(0,frame),VARIATIONS.length-1),v=VARIATIONS[index]!;
- const world=WORLD_BY_VARIATION[index]!,body=v.bodies[0]!,sample=world.water.sampleAt(body.boundary.points[0]!.x*.25,body.boundary.points[0]!.z*.25,world.terrainHeight);
+ const world=WORLD_BY_VARIATION[index]!;
  return <AbsoluteFill style={{background:"#aabbb5"}}>
   <ThreeCanvas width={1920} height={1080} camera={{position:[0,100,0],up:[0,0,-1],fov:48,near:.1,far:240}}><Scene/></ThreeCanvas>
   <div style={{position:"absolute",top:24,left:30,color:"#f3f0e5",font:"700 23px Arial",letterSpacing:2,textShadow:"0 2px 8px #25342d"}}>WATER ENVIRONMENT STUDY · {v.label}</div>
