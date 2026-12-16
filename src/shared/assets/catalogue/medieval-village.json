@@ -122,7 +122,8 @@
           "sha256": "3bef920cbba4d124df4ca401439d893e0569f88f56049239e3480a04008fd0ac",
           "sizeBytes": 4169
         }
-      ]
+      ],
+      "catalogueDigestAlgorithm": "path-sha256-v3"
     },
     {
       "id": "medieval-village/wall-plaster-door-round",
@@ -239,7 +240,8 @@
           "sha256": "15514442b52ed9e4bea685faaf83c45ca68a227810d5cec5f66b0f311f5f6fc7",
           "sizeBytes": 5946
         }
-      ]
+      ],
+      "catalogueDigestAlgorithm": "path-sha256-v3"
     },
     {
       "id": "medieval-village/wall-plaster-window-wide-flat",
@@ -355,7 +357,8 @@
           "sha256": "548aab2c01d593a744a9704511068e5485d84bee6f722c50e071cf866aa2ba62",
           "sizeBytes": 5964
         }
-      ]
+      ],
+      "catalogueDigestAlgorithm": "path-sha256-v3"
     },
     {
       "id": "medieval-village/wall-uneven-brick-straight",
@@ -471,7 +474,8 @@
           "sha256": "3b004772bace43cc43bf76f3c75d47f68dce175510a26690468efe63bfc05f95",
           "sizeBytes": 5392
         }
-      ]
+      ],
+      "catalogueDigestAlgorithm": "path-sha256-v3"
     },
     {
       "id": "medieval-village/door-2-round",
@@ -489,7 +493,7 @@
       "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
       "format": "gltf",
       "modelFile": "door-2-round.gltf",
-      "sha256": "a6a5798459901b00c1f42306f7a4415c2f989a87eeea05164980235667bf0954",
+      "sha256": "57af7db77211d4fea71c1bd705f6ed910732bd6a43a07776d61a320f098b120e",
       "fileSizeBytes": 8405302,
       "triangleCount": 6188,
       "boundsMeters": {
@@ -563,7 +567,8 @@
           "sha256": "e888464fd4199d458d8cf39e00fa07d56f8a0bcb658aa03b4a7c95d466ceefa3",
           "sizeBytes": 1697111
         }
-      ]
+      ],
+      "catalogueDigestAlgorithm": "path-sha256-v3"
     },
     {
       "id": "medieval-village/door-1-round",
@@ -581,7 +586,7 @@
       "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
       "format": "gltf",
       "modelFile": "door-1-round.gltf",
-      "sha256": "5338e6918e4e76f43f620303d77afcb7eaa15d82bc15c19293851fb66dae8944",
+      "sha256": "1de1cfcc762ace34797dc57a918783fc1e2ad30e262f811273e54d62ab14835a",
       "fileSizeBytes": 7413523,
       "triangleCount": 470,
       "boundsMeters": {
@@ -643,7 +648,8 @@
           "sha256": "e888464fd4199d458d8cf39e00fa07d56f8a0bcb658aa03b4a7c95d466ceefa3",
           "sizeBytes": 1697111
         }
-      ]
+      ],
+      "catalogueDigestAlgorithm": "path-sha256-v3"
     },
     {
       "id": "medieval-village/roof-round-tiles-4x4",
@@ -661,7 +667,7 @@
       "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
       "format": "gltf",
       "modelFile": "roof-round-tiles-4x4.gltf",
-      "sha256": "404a49aa1ee3a51783898205629e5865e12b3dceee8fb69c0cf0e512e5c371d5",
+      "sha256": "0972131ff7b9f3b2e5a67df35d540bdd28696ed9179c6dc8bd959855935ddb98",
       "fileSizeBytes": 17256498,
       "triangleCount": 1996,
       "boundsMeters": {
@@ -741,7 +747,8 @@
           "sha256": "e888464fd4199d458d8cf39e00fa07d56f8a0bcb658aa03b4a7c95d466ceefa3",
           "sizeBytes": 1697111
         }
-      ]
+      ],
+      "catalogueDigestAlgorithm": "path-sha256-v3"
     },
     {
       "id": "medieval-village/roof-dormer-round-tile",
@@ -759,7 +766,7 @@
       "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
       "format": "gltf",
       "modelFile": "roof-dormer-round-tile.gltf",
-      "sha256": "e8914a7c542e60ff5c54b04df9bee7f8a0cb9e16028968b341f6072bd152bc29",
+      "sha256": "913f3cbedb09b232771349a186a40749f444b77a1e3f8f27f9edf61c074c3564",
       "fileSizeBytes": 27519366,
       "triangleCount": 904,
       "boundsMeters": {
@@ -857,7 +864,8 @@
           "sha256": "e888464fd4199d458d8cf39e00fa07d56f8a0bcb658aa03b4a7c95d466ceefa3",
           "sizeBytes": 1697111
         }
-      ]
+      ],
+      "catalogueDigestAlgorithm": "path-sha256-v3"
     },
     {
       "id": "medieval-village/roof-front-brick4",
@@ -875,7 +883,7 @@
       "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
       "format": "gltf",
       "modelFile": "roof-front-brick4.gltf",
-      "sha256": "f97a347fdd7ac36190cc4f4cf6db015bee1ac6aab821a548333cbd5a6eee0ce7",
+      "sha256": "d507ac2deea2d6c7be7979c60f05c423fab20abc77bff9a033421424b31ae334",
       "fileSizeBytes": 17698673,
       "triangleCount": 252,
       "boundsMeters": {
@@ -955,7 +963,8 @@
           "sha256": "e888464fd4199d458d8cf39e00fa07d56f8a0bcb658aa03b4a7c95d466ceefa3",
           "sizeBytes": 1697111
         }
-      ]
+      ],
+      "catalogueDigestAlgorithm": "path-sha256-v3"
     },
     {
       "id": "medieval-village/stairs-exterior-straight",
@@ -972,7 +981,7 @@
       "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
       "format": "gltf",
       "modelFile": "stairs-exterior-straight.gltf",
-      "sha256": "cd13b46a82e21f2ca02ee673cd7dc54dba9b3b4537b9b46f7b873d711a1a549c",
+      "sha256": "8a92821f18b60011f517224a03acbd6b6514076b8c08c1c7008025fd3d86f2a9",
       "fileSizeBytes": 15079188,
       "triangleCount": 62,
       "boundsMeters": {
@@ -1052,7 +1061,8 @@
           "sha256": "5287dd9a4e9fb7423af8d8440a8de8bdb8910f9f37ba148f619a6eddf58d5bc8",
           "sizeBytes": 1625807
         }
-      ]
+      ],
+      "catalogueDigestAlgorithm": "path-sha256-v3"
     },
     {
       "id": "medieval-village/stairs-exterior-platform",
@@ -1069,7 +1079,7 @@
       "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
       "format": "gltf",
       "modelFile": "stairs-exterior-platform.gltf",
-      "sha256": "dbea1b319bf2fa46728b139af8e3e22e5d0e9a01463e16b93c1c6ebd45cb85b6",
+      "sha256": "4984a7b6d0c6d7d5428bfe83fe6609bc4dd57f2286438f8a5ed3ff22ac64f228",
       "fileSizeBytes": 15077220,
       "triangleCount": 32,
       "boundsMeters": {
@@ -1149,7 +1159,8 @@
           "sha256": "5287dd9a4e9fb7423af8d8440a8de8bdb8910f9f37ba148f619a6eddf58d5bc8",
           "sizeBytes": 1625807
         }
-      ]
+      ],
+      "catalogueDigestAlgorithm": "path-sha256-v3"
     },
     {
       "id": "medieval-village/prop-wagon",
@@ -1167,7 +1178,7 @@
       "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
       "format": "gltf",
       "modelFile": "prop-wagon.gltf",
-      "sha256": "fade467570f66f2b7eae4f3be7afba5c12ca662eee4747b4476cd97a39788cee",
+      "sha256": "ca50403c775478f689fbb7ef80e1eded5501076deb29e2e67b35bb52a4884e59",
       "fileSizeBytes": 7481616,
       "triangleCount": 1672,
       "boundsMeters": {
@@ -1229,7 +1240,8 @@
           "sha256": "e888464fd4199d458d8cf39e00fa07d56f8a0bcb658aa03b4a7c95d466ceefa3",
           "sizeBytes": 1697111
         }
-      ]
+      ],
+      "catalogueDigestAlgorithm": "path-sha256-v3"
     },
     {
       "id": "medieval-village/prop-crate",
@@ -1247,7 +1259,7 @@
       "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
       "format": "gltf",
       "modelFile": "prop-crate.gltf",
-      "sha256": "d7bf5ad460a455320b8c9b7dca8e29b590110e019719f43718b6e85ab7e3b4cb",
+      "sha256": "538aca439d1310793e19e8bf6cb55ca9872aab399936407a8b94bb1f198b2108",
       "fileSizeBytes": 7394233,
       "triangleCount": 230,
       "boundsMeters": {
@@ -1309,7 +1321,8 @@
           "sha256": "e888464fd4199d458d8cf39e00fa07d56f8a0bcb658aa03b4a7c95d466ceefa3",
           "sizeBytes": 1697111
         }
-      ]
+      ],
+      "catalogueDigestAlgorithm": "path-sha256-v3"
     },
     {
       "id": "medieval-village/prop-wooden-fence-single",
@@ -1327,7 +1340,7 @@
       "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
       "format": "gltf",
       "modelFile": "prop-wooden-fence-single.gltf",
-      "sha256": "a667e41342a80641806fa5484c137d3c2e23518376e144057e915c915a8bda76",
+      "sha256": "ad9e65e62647a1c5e90cdf843fc7ac9f123122a0c4a13b0970b7a86b2eb6d9e3",
       "fileSizeBytes": 7380952,
       "triangleCount": 40,
       "boundsMeters": {
@@ -1389,7 +1402,8 @@
           "sha256": "e888464fd4199d458d8cf39e00fa07d56f8a0bcb658aa03b4a7c95d466ceefa3",
           "sizeBytes": 1697111
         }
-      ]
+      ],
+      "catalogueDigestAlgorithm": "path-sha256-v3"
     },
     {
       "id": "medieval-village/prop-chimney",
@@ -1407,7 +1421,7 @@
       "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
       "format": "gltf",
       "modelFile": "prop-chimney.gltf",
-      "sha256": "9d8c9c485a6a2e726d1a6fac2ecb694e4714d735a62ed07d809e600a1e99b0fa",
+      "sha256": "151f1254708d357cad16edc580a1bfb00f07a46bd28cf6702889a9baa7b000d3",
       "fileSizeBytes": 15095539,
       "triangleCount": 618,
       "boundsMeters": {
@@ -1487,7 +1501,8 @@
           "sha256": "5287dd9a4e9fb7423af8d8440a8de8bdb8910f9f37ba148f619a6eddf58d5bc8",
           "sizeBytes": 1625807
         }
-      ]
+      ],
+      "catalogueDigestAlgorithm": "path-sha256-v3"
     }
   ]
 }
