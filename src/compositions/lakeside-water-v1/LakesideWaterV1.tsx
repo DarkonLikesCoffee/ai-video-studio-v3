@@ -111,7 +111,8 @@ const WATER_VARIATIONS=[
 const variationAt=(frame:number)=>WATER_VARIATIONS[Math.min(Math.max(0,frame),WATER_VARIATIONS.length-1)]!;
 const Camera:React.FC=()=>{
  const {camera}=useThree();
- camera.position.set(0,7.5,-25);camera.up.set(0,1,0);camera.lookAt(0,1,-7);
+ // Overhead plan view: show the complete shoreline footprint and surrounding terrain.
+ camera.position.set(0,100,0);camera.up.set(0,0,-1);camera.lookAt(0,0,0);
  if(camera instanceof THREE.PerspectiveCamera){camera.fov=48;camera.updateProjectionMatrix();}
  camera.updateMatrixWorld();return null;
 };
@@ -135,7 +136,7 @@ export const LakesideWaterV1:React.FC=()=>{
  const frame=useCurrentFrame(),variation=variationAt(frame);
  const sample=water.sampleAt(0,0,terrainHeight);
  return <AbsoluteFill style={{background:"#aabbb5"}}>
-  <ThreeCanvas width={1920} height={1080} camera={{position:[0,7.5,-25],fov:48,near:.1,far:240}}><Scene/></ThreeCanvas>
+  <ThreeCanvas width={1920} height={1080} camera={{position:[0,100,0],up:[0,0,-1],fov:48,near:.1,far:240}}><Scene/></ThreeCanvas>
   <div style={{position:"absolute",top:24,left:30,color:"#f3f0e5",font:"700 23px Arial",letterSpacing:2,textShadow:"0 2px 8px #25342d"}}>WATER MATERIAL STUDY · {variation.label}</div>
   <div style={{position:"absolute",bottom:24,left:30,color:"#f3f0e5",font:"600 14px Arial",letterSpacing:1,textShadow:"0 2px 8px #25342d"}}>
    SHORELINE DETAIL · SURFACE {body.surfaceElevation.toFixed(2)}M · WATER DEPTH {sample?.waterDepth.toFixed(1)}M · {trees.length} LAND TREES · {reeds.length} SHORE REEDS · VARIATION {frame+1}/4
