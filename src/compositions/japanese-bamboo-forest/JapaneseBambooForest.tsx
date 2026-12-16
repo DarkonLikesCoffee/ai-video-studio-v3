@@ -8,7 +8,8 @@ import catalogueJson from "../../shared/assets/catalogue.json";
 import {assertForestConfigValid} from "../forest-environment-v1/forest-config-validation";
 import {generateForestWorld,type ForestWorld} from "../forest-environment-v1/forest-world";
 import {buildForestAssetPlacements,type ForestAssetBatchData} from "../forest-environment-v1/forest-asset-placement";
-import {JAPANESE_BAMBOO_FOREST_CONFIG,type ForestConfig} from "./japanese-bamboo-forest-config";
+import {JAPANESE_BAMBOO_FOREST_CONFIG} from "./japanese-bamboo-forest-config";
+import type {ForestConfig} from "../forest-environment-v1/forest-config.ts";
 import assetManifest from "./assets.json";
 
 type PreparedBambooForest={world:ForestWorld;batches:ForestAssetBatchData[];counts:{bamboo:number;backgroundTrees:number;ground:number}};
