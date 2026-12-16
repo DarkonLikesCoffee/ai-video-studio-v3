@@ -77,7 +77,7 @@ export const validateDesertConfig=(value:unknown,options:DesertConfigValidationO
   tuple(ground.segments,"presentation.ground.segments",errors,2,1);
   if(Array.isArray(ground.segments)&&ground.segments.length===2&&ground.segments.every(finite)){
     ground.segments.forEach((entry,index)=>{if(!Number.isInteger(entry))errors.push("presentation.ground.segments["+index+"] must be an integer");});
-    if(ground.segments[0]*ground.segments[1]>1000000)
+    if(ground.segments[0]!*ground.segments[1]!>1000000)
       errors.push("presentation.ground.segments may create more than one million cells");
   }
   for(const key of ["sandColor","rockyColor","darkRockColor","soilColor"])
@@ -86,8 +86,8 @@ export const validateDesertConfig=(value:unknown,options:DesertConfigValidationO
     const range=ground[key];
     tuple(range,"presentation.ground."+key,errors,2,0);
     if(Array.isArray(range)&&range.length===2&&range.every(finite)){
-      if(range[0]>range[1])errors.push("presentation.ground."+key+" minimum must not exceed maximum");
-      if(range[1]>1)errors.push("presentation.ground."+key+" values must be between 0 and 1");
+      if(range[0]!>range[1]!)errors.push("presentation.ground."+key+" minimum must not exceed maximum");
+      if(range[1]!>1)errors.push("presentation.ground."+key+" values must be between 0 and 1");
     }
   }
   number(ground.darkBlendStrength,"presentation.ground.darkBlendStrength",errors,0,1);
