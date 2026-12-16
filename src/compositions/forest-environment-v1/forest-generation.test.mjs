@@ -220,7 +220,7 @@ test("placement seeds are independent between canopy and understory generation",
   const preset=FOREST_CONFIG_PRESETS[0];
   const baseConfig=structuredClone(preset.config);
   const changedUnderstory=structuredClone(preset.config);
-  changedUnderstory.placement.understory.seed+=1;
+  changedUnderstory.scatterLayers.understory.seed+=1;
 
   const baseWorld=generateForestWorld(baseConfig);
   const changedUnderstoryWorld=generateForestWorld(changedUnderstory);
@@ -228,7 +228,7 @@ test("placement seeds are independent between canopy and understory generation",
   assert.notDeepEqual(layer(changedUnderstoryWorld,"understory"),layer(baseWorld,"understory"));
 
   const changedTrees=structuredClone(preset.config);
-  changedTrees.placement.trees.seed+=1;
+  changedTrees.scatterLayers.canopy.seed+=1;
   const changedTreeWorld=generateForestWorld(changedTrees);
   assert.notDeepEqual(layer(changedTreeWorld,"canopy"),layer(baseWorld,"canopy"));
 });
