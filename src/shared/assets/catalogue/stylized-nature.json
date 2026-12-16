@@ -38,7 +38,7 @@
       "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
       "format": "gltf",
       "modelFile": "bush-common.gltf",
-      "sha256": "ab0c17f0d2f836f695ea97d4e9afb7f12677ae15c8c5b13bade4849912df913f",
+      "sha256": "4907012c4c2213e605affeba37eb97119f155ca35d95e94b01c224a006e5894d",
       "fileSizeBytes": 164254,
       "triangleCount": 900,
       "boundsMeters": {
@@ -57,6 +57,16 @@
         1.9149,
         1.5818,
         1.9652
+      ],
+      "facing": [
+        0,
+        1
+      ],
+      "facingSource": "gltf-convention",
+      "pivotOffsetMeters": [
+        -0.0339,
+        0.2347,
+        -0.0082
       ],
       "animationNames": [],
       "files": [
@@ -78,17 +88,7 @@
           "sha256": "0e459b56b14c0e81b1b7cf3d1e8c6f0bb71790eb6c46bb02a76a922d8df646ea",
           "sizeBytes": 70353
         }
-      ],
-      "pivotOffsetMeters": [
-        -0.0339,
-        0.2347,
-        -0.0082
-      ],
-      "facing": [
-        0,
-        1
-      ],
-      "facingSource": "gltf-convention"
+      ]
     },
     {
       "id": "stylized-nature/bush-common-flowers",
@@ -106,7 +106,7 @@
       "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
       "format": "gltf",
       "modelFile": "bush-common-flowers.gltf",
-      "sha256": "7c0a2935389f411f4822cdae4e599f2f3c12341c7195008a13464322895262b3",
+      "sha256": "61d6c8c4b3f0782f095808e3fdacc89841bacb67991811dc5ff1612c3d2b5296",
       "fileSizeBytes": 735987,
       "triangleCount": 1368,
       "boundsMeters": {
@@ -125,6 +125,16 @@
         1.9149,
         1.5818,
         1.9652
+      ],
+      "facing": [
+        0,
+        1
+      ],
+      "facingSource": "gltf-convention",
+      "pivotOffsetMeters": [
+        -0.0339,
+        0.2347,
+        -0.0082
       ],
       "animationNames": [],
       "files": [
@@ -152,17 +162,7 @@
           "sha256": "998612bdf0b76a22f5f54d65cd7a457815d2842d89653fa4348a4ebb42933ad3",
           "sizeBytes": 158796
         }
-      ],
-      "pivotOffsetMeters": [
-        -0.0339,
-        0.2347,
-        -0.0082
-      ],
-      "facing": [
-        0,
-        1
-      ],
-      "facingSource": "gltf-convention"
+      ]
     },
     {
       "id": "stylized-nature/common-tree-1",
@@ -179,7 +179,7 @@
       "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
       "format": "gltf",
       "modelFile": "common-tree-1.gltf",
-      "sha256": "5bd7d36b769f85b9d3fd45f3bf40be8222cc0183ea3d81ce0ba6193eb9ce9b79",
+      "sha256": "7e72ce856614c75b18195204124731a718e4036f65830d53be87539a9e14cc66",
       "fileSizeBytes": 8933525,
       "triangleCount": 6265,
       "boundsMeters": {
@@ -198,6 +198,16 @@
         4.3115,
         7.2648,
         4.5777
+      ],
+      "facing": [
+        0,
+        1
+      ],
+      "facingSource": "gltf-convention",
+      "pivotOffsetMeters": [
+        0.0388,
+        0.2428,
+        -0.0644
       ],
       "animationNames": [],
       "files": [
@@ -231,17 +241,7 @@
           "sha256": "998612bdf0b76a22f5f54d65cd7a457815d2842d89653fa4348a4ebb42933ad3",
           "sizeBytes": 158796
         }
-      ],
-      "pivotOffsetMeters": [
-        0.0388,
-        0.2428,
-        -0.0644
-      ],
-      "facing": [
-        0,
-        1
-      ],
-      "facingSource": "gltf-convention"
+      ]
     },
     {
       "id": "stylized-nature/common-tree-2",
@@ -258,7 +258,7 @@
       "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
       "format": "gltf",
       "modelFile": "common-tree-2.gltf",
-      "sha256": "aa55832b23f16d54b266f86142805d31debb723717f6b76bed798a95bcaeace3",
+      "sha256": "dac3c942b76b17fb5ef7ce20ffbfba0636db8d999e34499a6968efab52185105",
       "fileSizeBytes": 8864970,
       "triangleCount": 5648,
       "boundsMeters": {
@@ -277,6 +277,16 @@
         4.4643,
         7.643,
         4.2759
+      ],
+      "facing": [
+        0,
+        1
+      ],
+      "facingSource": "gltf-convention",
+      "pivotOffsetMeters": [
+        -0.0091,
+        0.2428,
+        -0.2864
       ],
       "animationNames": [],
       "files": [
@@ -310,17 +320,7 @@
           "sha256": "998612bdf0b76a22f5f54d65cd7a457815d2842d89653fa4348a4ebb42933ad3",
           "sizeBytes": 158796
         }
-      ],
-      "pivotOffsetMeters": [
-        -0.0091,
-        0.2428,
-        -0.2864
-      ],
-      "facing": [
-        0,
-        1
-      ],
-      "facingSource": "gltf-convention"
+      ]
     },
     {
       "id": "stylized-nature/common-tree-3",
@@ -337,7 +337,7 @@
       "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
       "format": "gltf",
       "modelFile": "common-tree-3.gltf",
-      "sha256": "42cf852423f822d8e6690203c214ec52289c4a43a4cbd227211371e7cee0b04b",
+      "sha256": "2d80369c69b90a3337f3b2634612d0816005ca0bc47a20de202e3b9925e34096",
       "fileSizeBytes": 8738928,
       "triangleCount": 3505,
       "boundsMeters": {
@@ -356,6 +356,16 @@
         4.0629,
         9.4252,
         4.2411
+      ],
+      "facing": [
+        0,
+        1
+      ],
+      "facingSource": "gltf-convention",
+      "pivotOffsetMeters": [
+        -0.045,
+        0.2428,
+        -0.0595
       ],
       "animationNames": [],
       "files": [
@@ -389,17 +399,7 @@
           "sha256": "998612bdf0b76a22f5f54d65cd7a457815d2842d89653fa4348a4ebb42933ad3",
           "sizeBytes": 158796
         }
-      ],
-      "pivotOffsetMeters": [
-        -0.045,
-        0.2428,
-        -0.0595
-      ],
-      "facing": [
-        0,
-        1
-      ],
-      "facingSource": "gltf-convention"
+      ]
     },
     {
       "id": "stylized-nature/common-tree-4",
@@ -416,7 +416,7 @@
       "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
       "format": "gltf",
       "modelFile": "common-tree-4.gltf",
-      "sha256": "71803b9c0a919ddce60fa52cb4be80a07c07f5dfdf6780832878866f7a5e7dc4",
+      "sha256": "5b2f3a1c015acdf44339c1a6faf4551b7bbd971e8b6d6dd33c9942a4ce1ccc49",
       "fileSizeBytes": 8749541,
       "triangleCount": 4066,
       "boundsMeters": {
@@ -435,6 +435,16 @@
         3.8255,
         9.4384,
         3.7554
+      ],
+      "facing": [
+        0,
+        1
+      ],
+      "facingSource": "gltf-convention",
+      "pivotOffsetMeters": [
+        -0.1157,
+        0.2428,
+        0.2019
       ],
       "animationNames": [],
       "files": [
@@ -468,17 +478,7 @@
           "sha256": "998612bdf0b76a22f5f54d65cd7a457815d2842d89653fa4348a4ebb42933ad3",
           "sizeBytes": 158796
         }
-      ],
-      "pivotOffsetMeters": [
-        -0.1157,
-        0.2428,
-        0.2019
-      ],
-      "facing": [
-        0,
-        1
-      ],
-      "facingSource": "gltf-convention"
+      ]
     },
     {
       "id": "stylized-nature/common-tree-5",
@@ -495,7 +495,7 @@
       "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
       "format": "gltf",
       "modelFile": "common-tree-5.gltf",
-      "sha256": "dad76a0757f0f8adec2eae9948385cc408efa28ccdff861db34112a7f6b123e2",
+      "sha256": "54db662a81829c478ead7cb9c55fd888436d564bdb0816798736eaea17475c13",
       "fileSizeBytes": 8694936,
       "triangleCount": 3182,
       "boundsMeters": {
@@ -514,6 +514,16 @@
         3.6712,
         7.0063,
         4.2196
+      ],
+      "facing": [
+        0,
+        1
+      ],
+      "facingSource": "gltf-convention",
+      "pivotOffsetMeters": [
+        0.0768,
+        0.2428,
+        0.0526
       ],
       "animationNames": [],
       "files": [
@@ -547,17 +557,7 @@
           "sha256": "998612bdf0b76a22f5f54d65cd7a457815d2842d89653fa4348a4ebb42933ad3",
           "sizeBytes": 158796
         }
-      ],
-      "pivotOffsetMeters": [
-        0.0768,
-        0.2428,
-        0.0526
-      ],
-      "facing": [
-        0,
-        1
-      ],
-      "facingSource": "gltf-convention"
+      ]
     },
     {
       "id": "stylized-nature/fern-1",
@@ -574,7 +574,7 @@
       "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
       "format": "gltf",
       "modelFile": "fern-1.gltf",
-      "sha256": "8575fbdd0acbe7ab71da5d4db1d3b05227defdc25cec3e8074f84ddd3f7f2eac",
+      "sha256": "5d0889b00a6d324decc90faccd403c43437ccb5e7c81adb465865a30487179d2",
       "fileSizeBytes": 2599938,
       "triangleCount": 288,
       "boundsMeters": {
@@ -593,6 +593,16 @@
         9.0462,
         2.6888,
         8.4874
+      ],
+      "facing": [
+        0,
+        1
+      ],
+      "facingSource": "gltf-convention",
+      "pivotOffsetMeters": [
+        -0.1031,
+        0.2475,
+        -0.1524
       ],
       "animationNames": [],
       "files": [
@@ -614,17 +624,7 @@
           "sha256": "23248cebe28a24e78add32db3c2ee2f4d7b9219e9d2467279722f0197a7b6bd5",
           "sizeBytes": 2586432
         }
-      ],
-      "pivotOffsetMeters": [
-        -0.1031,
-        0.2475,
-        -0.1524
-      ],
-      "facing": [
-        0,
-        1
-      ],
-      "facingSource": "gltf-convention"
+      ]
     },
     {
       "id": "stylized-nature/flower-3-group",
@@ -641,7 +641,7 @@
       "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
       "format": "gltf",
       "modelFile": "flower-3-group.gltf",
-      "sha256": "db7261c6ebf7fe7025a48548e18acdc4e0c997d7e9fb0151c004596a81707d8c",
+      "sha256": "272a60bc8375b084733f2c742f9e28fd41390b7bdc957e38253549b19141b6f0",
       "fileSizeBytes": 3062442,
       "triangleCount": 755,
       "boundsMeters": {
@@ -660,6 +660,16 @@
         1.4885,
         2.0549,
         1.5912
+      ],
+      "facing": [
+        0,
+        1
+      ],
+      "facingSource": "gltf-convention",
+      "pivotOffsetMeters": [
+        -0.1306,
+        0.0346,
+        0.0062
       ],
       "animationNames": [],
       "files": [
@@ -687,17 +697,7 @@
           "sha256": "23248cebe28a24e78add32db3c2ee2f4d7b9219e9d2467279722f0197a7b6bd5",
           "sizeBytes": 2586432
         }
-      ],
-      "pivotOffsetMeters": [
-        -0.1306,
-        0.0346,
-        0.0062
-      ],
-      "facing": [
-        0,
-        1
-      ],
-      "facingSource": "gltf-convention"
+      ]
     },
     {
       "id": "stylized-nature/flower-4-group",
@@ -714,7 +714,7 @@
       "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
       "format": "gltf",
       "modelFile": "flower-4-group.gltf",
-      "sha256": "781170b62f04ba668bb43e81ea5d59e1bd934ceed788fbd422a99decaa685e42",
+      "sha256": "48ef13c278a5cb425bba1da7144294aa7edb0098f373bd95bc53880e213c9bc7",
       "fileSizeBytes": 3096906,
       "triangleCount": 1690,
       "boundsMeters": {
@@ -733,6 +733,16 @@
         1.7805,
         2.4868,
         1.3676
+      ],
+      "facing": [
+        0,
+        1
+      ],
+      "facingSource": "gltf-convention",
+      "pivotOffsetMeters": [
+        0.0412,
+        0.057,
+        -0.0476
       ],
       "animationNames": [],
       "files": [
@@ -760,17 +770,7 @@
           "sha256": "23248cebe28a24e78add32db3c2ee2f4d7b9219e9d2467279722f0197a7b6bd5",
           "sizeBytes": 2586432
         }
-      ],
-      "pivotOffsetMeters": [
-        0.0412,
-        0.057,
-        -0.0476
-      ],
-      "facing": [
-        0,
-        1
-      ],
-      "facingSource": "gltf-convention"
+      ]
     },
     {
       "id": "stylized-nature/grass-common-short",
@@ -787,7 +787,7 @@
       "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
       "format": "gltf",
       "modelFile": "grass-common-short.gltf",
-      "sha256": "afda7a53e2390bcf7ddf8360115f51bada799ab8750ea004ae17303ff89b525e",
+      "sha256": "73f27007983ad36fff30737a8b71d76980de8dcec78f0d5b2e8ffccc1848a1c8",
       "fileSizeBytes": 42680,
       "triangleCount": 155,
       "boundsMeters": {
@@ -806,6 +806,16 @@
         0.6388,
         1.3341,
         0.7373
+      ],
+      "facing": [
+        0,
+        1
+      ],
+      "facingSource": "gltf-convention",
+      "pivotOffsetMeters": [
+        0.0362,
+        0.0224,
+        0.1107
       ],
       "animationNames": [],
       "files": [
@@ -827,17 +837,7 @@
           "sha256": "5d69048193b246a73c996b892607fb36c75d0c60afcb2dab8aa12de3c0b2d9bd",
           "sizeBytes": 33605
         }
-      ],
-      "pivotOffsetMeters": [
-        0.0362,
-        0.0224,
-        0.1107
-      ],
-      "facing": [
-        0,
-        1
-      ],
-      "facingSource": "gltf-convention"
+      ]
     },
     {
       "id": "stylized-nature/grass-common-tall",
@@ -854,7 +854,7 @@
       "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
       "format": "gltf",
       "modelFile": "grass-common-tall.gltf",
-      "sha256": "64240a7330484f86dfa18cd171e90ae42ad3923a4095d3f7e36cca761bff3433",
+      "sha256": "b356c41a725f49585502bc3b5e1ffeea8b9c14fd4a88d55a16ecc94ebee9f84b",
       "fileSizeBytes": 49706,
       "triangleCount": 326,
       "boundsMeters": {
@@ -873,6 +873,16 @@
         0.8951,
         1.8727,
         0.9931
+      ],
+      "facing": [
+        0,
+        1
+      ],
+      "facingSource": "gltf-convention",
+      "pivotOffsetMeters": [
+        -0.0439,
+        0.0314,
+        -0.0176
       ],
       "animationNames": [],
       "files": [
@@ -894,17 +904,7 @@
           "sha256": "5d69048193b246a73c996b892607fb36c75d0c60afcb2dab8aa12de3c0b2d9bd",
           "sizeBytes": 33605
         }
-      ],
-      "pivotOffsetMeters": [
-        -0.0439,
-        0.0314,
-        -0.0176
-      ],
-      "facing": [
-        0,
-        1
-      ],
-      "facingSource": "gltf-convention"
+      ]
     },
     {
       "id": "stylized-nature/mushroom-common",
@@ -921,7 +921,7 @@
       "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
       "format": "gltf",
       "modelFile": "mushroom-common.gltf",
-      "sha256": "612f3e72f9c2a0cd2074250e346ec6944b338440d634317ecc0cdf629fce78c9",
+      "sha256": "fede2353ca0a52cdf053b169c9fa2fbf54b5efbb5588a49d395e6de2116fe8f8",
       "fileSizeBytes": 1233522,
       "triangleCount": 880,
       "boundsMeters": {
@@ -940,6 +940,16 @@
         0.5637,
         0.4635,
         0.7791
+      ],
+      "facing": [
+        0,
+        1
+      ],
+      "facingSource": "gltf-convention",
+      "pivotOffsetMeters": [
+        0.0515,
+        0.0175,
+        0.0557
       ],
       "animationNames": [],
       "files": [
@@ -961,17 +971,7 @@
           "sha256": "e29eed2db831e44a29634fe25c62e9e31edf201e978a52912b9e5221ffd4a1f3",
           "sizeBytes": 1208660
         }
-      ],
-      "pivotOffsetMeters": [
-        0.0515,
-        0.0175,
-        0.0557
-      ],
-      "facing": [
-        0,
-        1
-      ],
-      "facingSource": "gltf-convention"
+      ]
     },
     {
       "id": "stylized-nature/mushroom-laetiporus",
@@ -988,7 +988,7 @@
       "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
       "format": "gltf",
       "modelFile": "mushroom-laetiporus.gltf",
-      "sha256": "aa6d431851f6153ab8840e147312440f69fccf2cd61126731290dfc69a859602",
+      "sha256": "c5f26eadc0989b03ee20c7fac9fb4389d1b1017f73a247b0d136c58aa5a7e748",
       "fileSizeBytes": 1287581,
       "triangleCount": 3216,
       "boundsMeters": {
@@ -1007,6 +1007,16 @@
         1.366,
         0.7669,
         1.1032
+      ],
+      "facing": [
+        0,
+        1
+      ],
+      "facingSource": "gltf-convention",
+      "pivotOffsetMeters": [
+        -0.0332,
+        0.1602,
+        -0.2233
       ],
       "animationNames": [],
       "files": [
@@ -1028,17 +1038,7 @@
           "sha256": "e29eed2db831e44a29634fe25c62e9e31edf201e978a52912b9e5221ffd4a1f3",
           "sizeBytes": 1208660
         }
-      ],
-      "pivotOffsetMeters": [
-        -0.0332,
-        0.1602,
-        -0.2233
-      ],
-      "facing": [
-        0,
-        1
-      ],
-      "facingSource": "gltf-convention"
+      ]
     },
     {
       "id": "stylized-nature/pebble-round-1",
@@ -1055,7 +1055,7 @@
       "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
       "format": "gltf",
       "modelFile": "pebble-round-1.gltf",
-      "sha256": "b60d64bb85508f8a2d82f19e14042979cc1a091f5f57e1643ae016e19de8e0b1",
+      "sha256": "34fbec49bf01f98694d5f15be6e8bbe3e9b2c0a47130e494fd38bbe61b6396df",
       "fileSizeBytes": 823742,
       "triangleCount": 136,
       "boundsMeters": {
@@ -1074,6 +1074,16 @@
         0.5,
         0.0955,
         0.367
+      ],
+      "facing": [
+        0,
+        1
+      ],
+      "facingSource": "gltf-convention",
+      "pivotOffsetMeters": [
+        -0.0302,
+        0.0078,
+        -0.0239
       ],
       "animationNames": [],
       "files": [
@@ -1095,17 +1105,7 @@
           "sha256": "9f6261c81134915e73cf35eb4e37076238fd1e79434515ac686d15cbd1f779ab",
           "sizeBytes": 1850
         }
-      ],
-      "pivotOffsetMeters": [
-        -0.0302,
-        0.0078,
-        -0.0239
-      ],
-      "facing": [
-        0,
-        1
-      ],
-      "facingSource": "gltf-convention"
+      ]
     },
     {
       "id": "stylized-nature/pebble-round-2",
@@ -1122,7 +1122,7 @@
       "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
       "format": "gltf",
       "modelFile": "pebble-round-2.gltf",
-      "sha256": "4271632e9442be48ede6c95501bf0b953cbb94139b0abb36ce8a7f57953b44d8",
+      "sha256": "be54e3603b7eda86054774cc827cdcac5854b98b6a98836a54376c3b8b7cdeee",
       "fileSizeBytes": 821048,
       "triangleCount": 114,
       "boundsMeters": {
@@ -1141,6 +1141,16 @@
         0.4495,
         0.0942,
         0.4111
+      ],
+      "facing": [
+        0,
+        1
+      ],
+      "facingSource": "gltf-convention",
+      "pivotOffsetMeters": [
+        -0.0096,
+        0.003,
+        0.0168
       ],
       "animationNames": [],
       "files": [
@@ -1162,17 +1172,7 @@
           "sha256": "d840c072326701dd5b6c884871948b67cb38e7d10d28773c89ee2ae89da810eb",
           "sizeBytes": 1848
         }
-      ],
-      "pivotOffsetMeters": [
-        -0.0096,
-        0.003,
-        0.0168
-      ],
-      "facing": [
-        0,
-        1
-      ],
-      "facingSource": "gltf-convention"
+      ]
     },
     {
       "id": "stylized-nature/pine-1",
@@ -1190,7 +1190,7 @@
       "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
       "format": "gltf",
       "modelFile": "pine-1.gltf",
-      "sha256": "1a9798fa99c6067d9dd692ff947fa9af9936bbdcf7d3ed1ee50243f21c2ae5e3",
+      "sha256": "99434f3cb482fd75ecc965f5d0326a18f3e097d0c1becc13d94608ca5d0e67c2",
       "fileSizeBytes": 8628663,
       "triangleCount": 3947,
       "boundsMeters": {
@@ -1209,6 +1209,16 @@
         4.9447,
         7.3169,
         4.5384
+      ],
+      "facing": [
+        0,
+        1
+      ],
+      "facingSource": "gltf-convention",
+      "pivotOffsetMeters": [
+        -0.0235,
+        0.2351,
+        0.2077
       ],
       "animationNames": [],
       "files": [
@@ -1242,17 +1252,7 @@
           "sha256": "adc85a72e6f46f71317ca5f7630876bfb207f687427bc9e37cd97ec4af5f2cbc",
           "sizeBytes": 3832
         }
-      ],
-      "pivotOffsetMeters": [
-        -0.0235,
-        0.2351,
-        0.2077
-      ],
-      "facing": [
-        0,
-        1
-      ],
-      "facingSource": "gltf-convention"
+      ]
     },
     {
       "id": "stylized-nature/pine-2",
@@ -1270,7 +1270,7 @@
       "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
       "format": "gltf",
       "modelFile": "pine-2.gltf",
-      "sha256": "c473c49adaf6c54ae56cd2543a57b6052e1a7ef8f1b59a32897134d7d512ade8",
+      "sha256": "8bd436896c754abe11dff715e0000b3c2b7f10fff356d839f84726d50fbb025c",
       "fileSizeBytes": 8611508,
       "triangleCount": 3648,
       "boundsMeters": {
@@ -1289,6 +1289,16 @@
         5.7281,
         7.3762,
         5.2212
+      ],
+      "facing": [
+        0,
+        1
+      ],
+      "facingSource": "gltf-convention",
+      "pivotOffsetMeters": [
+        0.0279,
+        0.2351,
+        0.0831
       ],
       "animationNames": [],
       "files": [
@@ -1322,17 +1332,7 @@
           "sha256": "57bd4732170b6c7e51bcf78fe5adaabf142f95a50378d8d3051d1f20a04d3c2f",
           "sizeBytes": 3833
         }
-      ],
-      "pivotOffsetMeters": [
-        0.0279,
-        0.2351,
-        0.0831
-      ],
-      "facing": [
-        0,
-        1
-      ],
-      "facingSource": "gltf-convention"
+      ]
     },
     {
       "id": "stylized-nature/pine-3",
@@ -1350,7 +1350,7 @@
       "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
       "format": "gltf",
       "modelFile": "pine-3.gltf",
-      "sha256": "46247638c83a312eead0264a5ac6bd4f0b75cde2febd09b064d2ec5f0f82a904",
+      "sha256": "03b6c6ae0c9f81f7c74b2c2c95a6d20b839eda97518d8feb0ba4b8944dc55263",
       "fileSizeBytes": 8698454,
       "triangleCount": 4964,
       "boundsMeters": {
@@ -1369,6 +1369,16 @@
         3.6114,
         7.3922,
         3.9958
+      ],
+      "facing": [
+        0,
+        1
+      ],
+      "facingSource": "gltf-convention",
+      "pivotOffsetMeters": [
+        0.308,
+        0.2351,
+        0.2944
       ],
       "animationNames": [],
       "files": [
@@ -1402,17 +1412,7 @@
           "sha256": "54c72a4d614f053dd4b3d4404076a361de6085ec6a34560e42a76d7e79d89830",
           "sizeBytes": 3827
         }
-      ],
-      "pivotOffsetMeters": [
-        0.308,
-        0.2351,
-        0.2944
-      ],
-      "facing": [
-        0,
-        1
-      ],
-      "facingSource": "gltf-convention"
+      ]
     },
     {
       "id": "stylized-nature/pine-4",
@@ -1430,7 +1430,7 @@
       "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
       "format": "gltf",
       "modelFile": "pine-4.gltf",
-      "sha256": "53a744faeaab49358d5f2bb85da8c3fc2220c8a52c1429a53efcdbb61a18c841",
+      "sha256": "4c3312778d5762b5e7d8f36c0370a580a714619f98b0da6e585b91d44b8eac87",
       "fileSizeBytes": 8608014,
       "triangleCount": 3370,
       "boundsMeters": {
@@ -1449,6 +1449,16 @@
         5.802,
         10.2364,
         5.3708
+      ],
+      "facing": [
+        0,
+        1
+      ],
+      "facingSource": "gltf-convention",
+      "pivotOffsetMeters": [
+        -0.0292,
+        0.2351,
+        0.2605
       ],
       "animationNames": [],
       "files": [
@@ -1482,17 +1492,7 @@
           "sha256": "d8978cfd5a29a22446b9277f1789f44c3f953fb6e29adb625a8f61c3dd032952",
           "sizeBytes": 3831
         }
-      ],
-      "pivotOffsetMeters": [
-        -0.0292,
-        0.2351,
-        0.2605
-      ],
-      "facing": [
-        0,
-        1
-      ],
-      "facingSource": "gltf-convention"
+      ]
     },
     {
       "id": "stylized-nature/pine-5",
@@ -1510,7 +1510,7 @@
       "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
       "format": "gltf",
       "modelFile": "pine-5.gltf",
-      "sha256": "38c4fc9ad61b1a867487b5e3cb8b202856761ca7d7358c65b1134122d0a23063",
+      "sha256": "971f135018ee9e181d23209cb75558c24631f191e0110c7df9bf224dc1170f97",
       "fileSizeBytes": 8474150,
       "triangleCount": 1646,
       "boundsMeters": {
@@ -1529,6 +1529,16 @@
         6.4201,
         8.7238,
         6.222
+      ],
+      "facing": [
+        0,
+        1
+      ],
+      "facingSource": "gltf-convention",
+      "pivotOffsetMeters": [
+        -0.2224,
+        0.2351,
+        0.6674
       ],
       "animationNames": [],
       "files": [
@@ -1562,17 +1572,7 @@
           "sha256": "bb060ce1420af32dc996241078d36e4c991577397474aa64f4c691362c482cfa",
           "sizeBytes": 3815
         }
-      ],
-      "pivotOffsetMeters": [
-        -0.2224,
-        0.2351,
-        0.6674
-      ],
-      "facing": [
-        0,
-        1
-      ],
-      "facingSource": "gltf-convention"
+      ]
     },
     {
       "id": "stylized-nature/plant-1",
@@ -1589,7 +1589,7 @@
       "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
       "format": "gltf",
       "modelFile": "plant-1.gltf",
-      "sha256": "ad88c9c6601d32df74c6dcc49ef997fecfef96b6096ace654247cdb8245bb4cd",
+      "sha256": "cd30bf504c63703f528715983a920b12c7c7e2b480f86b1c1d4b23e8a102d0a0",
       "fileSizeBytes": 2594009,
       "triangleCount": 120,
       "boundsMeters": {
@@ -1608,6 +1608,16 @@
         1.2734,
         1.0135,
         1.386
+      ],
+      "facing": [
+        0,
+        1
+      ],
+      "facingSource": "gltf-convention",
+      "pivotOffsetMeters": [
+        0.074,
+        0.035,
+        0.0706
       ],
       "animationNames": [],
       "files": [
@@ -1629,17 +1639,7 @@
           "sha256": "11749feb4c196bc69eaba0c0ad938fab09e3fe33c02e0d0f86b329eacf633b55",
           "sizeBytes": 2057
         }
-      ],
-      "pivotOffsetMeters": [
-        0.074,
-        0.035,
-        0.0706
-      ],
-      "facing": [
-        0,
-        1
-      ],
-      "facingSource": "gltf-convention"
+      ]
     },
     {
       "id": "stylized-nature/rock-medium-1",
@@ -1656,7 +1656,7 @@
       "sourceRevision": "db3df04d1e4714298a09510b26fb6de6645138a2",
       "format": "gltf",
       "modelFile": "rock-medium-1.gltf",
-      "sha256": "f8911762c2c48c67e869b7a1b623187cb41337531fcef1881f1394a16c0c0cc2",
+      "sha256": "0b4c91caa81f13541b0176d19041fc0cf6cd5a55bb9224832c5c1339c993f15a",
       "fileSizeBytes": 2532513,
       "triangleCount": 342,
       "boundsMeters": {
@@ -1675,6 +1675,16 @@
         3.2252,
         2.2598,
         2.9892
+      ],
+      "facing": [
+        0,
+        1
+      ],
+      "facingSource": "gltf-convention",
+      "pivotOffsetMeters": [
+        0.1147,
+        0.2711,
+        -0.3447
       ],
       "animationNames": [],
       "files": [
@@ -1696,17 +1706,7 @@
           "sha256": "b813696df6081f469a127092eb0ce45cc39d56f3ccc0699152bfcd3804810b48",
           "sizeBytes": 2517398
         }
-      ],
-      "pivotOffsetMeters": [
-        0.1147,
-        0.2711,
-        -0.3447
-      ],
-      "facing": [
-        0,
-        1
-      ],
-      "facingSource": "gltf-convention"
+      ]
     }
   ]
 }
