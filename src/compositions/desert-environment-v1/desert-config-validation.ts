@@ -45,7 +45,8 @@ export const validateDesertConfig=(value:unknown,options:DesertConfigValidationO
   const errors=validateEnvironmentConfig(value);
   if(!record(value))return errors;
   const assets=record(value.assets)?value.assets:{};
-  number(assets.seed,"assets.seed",errors,0,0xffffffff);
+  const assetSeed=number(assets.seed,"assets.seed",errors,0,0xffffffff);
+  if(Number.isFinite(assetSeed)&&!Number.isInteger(assetSeed))errors.push("assets.seed must be an integer");
   if(!Array.isArray(assets.choices)||assets.choices.length===0){
     errors.push("assets.choices must not be empty");
   }else{
