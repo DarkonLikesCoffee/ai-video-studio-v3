@@ -44,6 +44,7 @@ Before adding or combining an external production tool (for example Manim, Blend
 28. Directional assets (animals, characters, vehicles) must be oriented with `AssetModel`'s scene-space `heading={[x,0,z]}` prop, never hand-typed Euler yaw angles. `heading` is resolved against the asset's catalogue `facing` vector; use `rotation` only for non-directional props. The importer derives facing from world-space head/tail skeleton bones when both exist; otherwise it records `+Z` with `facingSource: "gltf-convention"` and that convention is explicitly unverified.
 
 ## Caption styling system
+
 28. The canonical reusable caption library is `src/shared/captions/caption-presets.json`. Its schema and validation live in `caption-preset-schema.ts`; the typed lookup and style resolver live in `caption-presets.ts`. Narrated videos must use the shared `WordCaptions` renderer so timing/highlighting behavior remains consistent.
 29. For every natural-language caption-style request, inspect preset IDs, names, descriptions and tags before creating anything. Reuse the closest existing preset when it satisfies the request; do not create near-duplicates just because the user uses different wording.
 30. For a small, composition-specific change to an existing preset, use `styleOverrides` on `WordCaptions`. Overrides are partial CSS properties for `container`, `activeWord` and/or `inactiveWord`; they affect only that composition and must not mutate the canonical JSON preset.
@@ -53,3 +54,14 @@ Before adding or combining an external production tool (for example Manim, Blend
 34. Do not silently change the library's `defaultPresetId`. Change it only when the user explicitly asks to change the default.
 35. The browser editor is `tools/caption-preset-editor/index.html`. Run `python3 -m http.server 4173` from the repository root and open `http://localhost:4173/tools/caption-preset-editor/`. It supports live preview, edit, create, duplicate, delete, import and JSON export. Browser changes are local until exported JSON is copied back to `src/shared/captions/caption-presets.json` and committed.
 36. Previously rendered videos are immutable. Updating a global preset affects future renders only; never imply that already-rendered MP4s have changed.
+
+## Reusable procedural environments
+
+Read [`docs/ENVIRONMENTS.md`](docs/ENVIRONMENTS.md) before creating or changing a procedural environment. It documents the current config shape, world and scatter fields, asset catalogue/manifests, environment examples, and the village boundary.
+
+- Shared world fields live in `src/shared/world/environment-world.ts`; `EnvironmentConfig` is defined in `environment-config.ts`, and common validation is in `environment-config-validation.ts`.
+- Forest canopy and understory, and desert surface rocks, must use `scatterLayer` from `src/shared/world/scatter.ts`. New natural scatter layers should use it when the required spacing, density, corridor, and optional source-layer clustering rules fit its contract.
+- Do not add another rejection-sampling or spacing loop when `scatterLayer` already expresses the required behaviour. Generate a cluster source layer first and pass it to dependent layers by name.
+- Village lots retain their dedicated street-relative algorithm in `src/compositions/village-environment-v1/village-world.ts`. It reuses shared world fields and `SpatialHash2D`, but it does not use `scatterLayer` and does not currently implement `EnvironmentConfig`. Do not describe or refactor it as generic natural scatter.
+- Keep environment-specific asset mapping, presentation, rendering, and validation local. Declare every catalogue ID used by an environment in its `assets.json`; validate it against both `catalogue.json` and the composition manifest. Use `EnvironmentAssetBatch` and the shared asset-instance/batch types for repeated GLTFs.
+- If an environment's geometric constraints do not fit `scatterLayer`, keep a dedicated algorithm and document the reason. Any proposal to make village adopt a broader common config shape is a separate architecture change, not a scatter migration.

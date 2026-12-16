@@ -12,13 +12,18 @@ const slug = compositionId
   .replace(/([a-z0-9])([A-Z])/g, "$1-$2")
   .replace(/([A-Z])([A-Z][a-z])/g, "$1-$2")
   .toLowerCase();
-const aliases = {CharacterCastRecipeDemo: "character-cast-recipe"};
+const aliases = {
+  CharacterCastRecipeDemo: "character-cast-recipe",
+  ForestConfigurationShowcase: "forest-environment-v1",
+};
 const compositionDirectory = path.join(ROOT, "src", "compositions", aliases[compositionId] ?? slug);
 const assetManifest = path.join(compositionDirectory, "assets.json");
 
 try {
   await readFile(assetManifest, "utf8");
-  const result = spawnSync(process.execPath, [path.join(ROOT, "scripts", "ensure-assets.mjs"), compositionId], {stdio:"inherit"});
+  // ensure-assets resolves manifests from the composition folder, not the Remotion ID.
+  const assetManifestId = path.basename(compositionDirectory);
+  const result = spawnSync(process.execPath, [path.join(ROOT, "scripts", "ensure-assets.mjs"), assetManifestId], {stdio:"inherit"});
   if (result.error) throw result.error;
   process.exit(result.status ?? 1);
 } catch (error) {

@@ -1,0 +1,66 @@
+import type {EnvironmentWorldFieldConfig} from "../../shared/world/environment-world";
+
+export type VillageConfig={
+  world:EnvironmentWorldFieldConfig;
+  placement:{
+    lots:{
+      count:number;attempts:number;seed:number;cellSize:number;neighbourCells:number;
+      minimumSpacing:number;roadClearance:number;setback:number;placementRadius:number;
+    };
+    assets:{seed:number;roofScale:[number,number];crateProbability:number};
+  };
+  presentation:{
+    ground:{size:[number,number];segments:[number,number];fieldColor:string;lowlandColor:string;plazaColor:string};
+    street:{color:string};
+    atmosphere:{background:string;fogColor:string;fogNear:number;fogFar:number};
+    lighting:{
+      hemisphereSky:string;hemisphereGround:string;hemisphereIntensity:number;ambientIntensity:number;
+      keyPosition:[number,number,number];keyIntensity:number;keyColor:string;
+      fillPosition:[number,number,number];fillIntensity:number;fillColor:string;
+    };
+    camera:{near:number;far:number;initialFov:number;initialPosition:[number,number,number];position:[number,number,number];target:[number,number,number];fov:number};
+  };
+};
+
+export const VILLAGE_CONFIG:VillageConfig={
+  world:{
+    bounds:{minX:-48,maxX:48,minZ:-44,maxZ:44},
+    terrain:{
+      ridges:[{amplitude:1.2,centerX:-38,zSlope:0.08,widthSquared:100},{amplitude:0.9,centerX:36,zSlope:-0.06,widthSquared:130}],
+      hills:[{strength:1.1,centerX:-27,centerZ:-27,spreadX:18,spreadZ:22},{strength:0.8,centerX:29,centerZ:26,spreadX:20,spreadZ:18}],
+      depressions:[{strength:0.55,centerX:0,centerZ:0,spreadX:20,spreadZ:35}],
+      rollingWaves:[{amplitude:0.38,xFrequency:0.035,zFrequency:0.048,shape:"sin"},{amplitude:0.24,xFrequency:-0.044,zFrequency:0.029,shape:"cos"}],
+      detailWaves:[{amplitude:0.055,xFrequency:0.16,zFrequency:0.13,shape:"sin"}],
+    },
+    density:{
+      base:0.24,
+      waves:[{amplitude:0.08,xFrequency:0.06,zFrequency:0.05,shape:"sin"}],
+      clusters:[{strength:0.22,centerX:-31,centerZ:-20,spreadX:14,spreadZ:18},{strength:0.18,centerX:33,centerZ:23,spreadX:15,spreadZ:16}],
+      clearings:[{strength:0.2,centerX:0,centerZ:0,spreadX:14,spreadZ:32}],
+      min:0.04,max:0.72,
+    },
+    corridor:{
+      startZ:-42,endZ:42,segments:220,centerOffset:0,
+      centerWaves:[{amplitude:2.1,frequency:0.052,phase:0.3},{amplitude:0.55,frequency:0.16,phase:1.1}],
+      halfWidthBase:3.7,
+      widthWaves:[{amplitude:0.35,frequency:0.11,phase:0.5}],
+      edgeWaves:[{amplitude:0.16,frequency:0.21,phase:0.4,shape:"sin"}],
+      surfaceOffset:0.08,
+    },
+  },
+  placement:{
+    lots:{count:10,attempts:12000,seed:39517,cellSize:4,neighbourCells:3,minimumSpacing:8.6,roadClearance:2.1,setback:3.3,placementRadius:3.2},
+    assets:{seed:81403,roofScale:[0.82,0.9],crateProbability:0.58},
+  },
+  presentation:{
+    ground:{size:[104,96],segments:[180,170],fieldColor:"#8d9b70",lowlandColor:"#b6a27a",plazaColor:"#a68c68"},
+    street:{color:"#b49a72"},
+    atmosphere:{background:"#b7c8c0",fogColor:"#b7c8c0",fogNear:68,fogFar:155},
+    lighting:{
+      hemisphereSky:"#e6eee6",hemisphereGround:"#594a3a",hemisphereIntensity:1.35,ambientIntensity:0.38,
+      keyPosition:[-32,46,24],keyIntensity:2.05,keyColor:"#ffe0b0",
+      fillPosition:[30,20,-28],fillIntensity:0.48,fillColor:"#c5d6e0",
+    },
+    camera:{near:0.1,far:240,initialFov:46,initialPosition:[0,34,58],position:[0,34,58],target:[0,1,-2],fov:46},
+  },
+};
