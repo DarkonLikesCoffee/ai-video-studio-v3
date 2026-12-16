@@ -6,7 +6,7 @@ const fields={
   bounds:{minX:-10,maxX:10,minZ:-10,maxZ:10},
   heightAt:(x,z)=>x*0.1+z*0.2,
   densityAt:()=>0.8,
-  isInsideCorridor:(x)=>Math.abs(x)<2,
+  isInsideCorridor:(x,z,clearance=0)=>Math.abs(x)<2+clearance,
   corridorCenterAt:()=>0,
   corridorHalfWidthAt:()=>2,
   corridorEdgeOffsetAt:()=>0,
