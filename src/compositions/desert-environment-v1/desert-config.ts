@@ -1,31 +1,27 @@
-import type {EnvironmentWave,EnvironmentWorldFieldConfig} from "../../shared/world/environment-world";
+import type {EnvironmentWave} from "../../shared/world/environment-world.ts";
+import type {EnvironmentConfig} from "../../shared/world/environment-config.ts";
+import type {ScatterLayerConfig} from "../../shared/world/scatter.ts";
 
-export type DesertConfig={
-  world:EnvironmentWorldFieldConfig;
-  placement:{rocks:{
-    count:number;attempts:number;seed:number;cellSize:number;neighbourCells:number;
-    minimumSpacing:number;corridorClearance:number;acceptance:number;heightOffset:number;placementRadius:number;
-  }};
-  assets:{seed:number;choices:Array<{id:string;weight:number;scale:[number,number]}>};
-  presentation:{
-    ground:{
-      size:[number,number];segments:[number,number];sandColor:string;rockyColor:string;darkRockColor:string;
-      soilColor:string;rockyBlendRange:[number,number];darkBlendRange:[number,number];darkBlendStrength:number;
-      soilWaves:EnvironmentWave[];soilVariationScale:number;soilVariationOffset:number;soilVariationMax:number;
-    };
-    corridor:{color:string};
-    atmosphere:{background:string;fogColor:string;fogNear:number;fogFar:number};
-    lighting:{
-      hemisphereSky:string;hemisphereGround:string;hemisphereIntensity:number;ambientIntensity:number;
-      keyPosition:[number,number,number];keyIntensity:number;keyColor:string;
-      fillPosition:[number,number,number];fillIntensity:number;fillColor:string;
-    };
-    camera:{
-      near:number;far:number;initialFov:number;initialPosition:[number,number,number];
-      position:[number,number,number];target:[number,number,number];fov:number;
-    };
+type DesertAssets={seed:number;choices:Array<{id:string;weight:number;scale:[number,number]}>};
+type DesertPresentation={
+  ground:{
+    size:[number,number];segments:[number,number];sandColor:string;rockyColor:string;darkRockColor:string;
+    soilColor:string;rockyBlendRange:[number,number];darkBlendRange:[number,number];darkBlendStrength:number;
+    soilWaves:EnvironmentWave[];soilVariationScale:number;soilVariationOffset:number;soilVariationMax:number;
+  };
+  corridor:{color:string};
+  atmosphere:{background:string;fogColor:string;fogNear:number;fogFar:number};
+  lighting:{
+    hemisphereSky:string;hemisphereGround:string;hemisphereIntensity:number;ambientIntensity:number;
+    keyPosition:[number,number,number];keyIntensity:number;keyColor:string;
+    fillPosition:[number,number,number];fillIntensity:number;fillColor:string;
+  };
+  camera:{
+    near:number;far:number;initialFov:number;initialPosition:[number,number,number];
+    position:[number,number,number];target:[number,number,number];fov:number;
   };
 };
+export type DesertConfig=EnvironmentConfig<{surface:ScatterLayerConfig},DesertAssets,DesertPresentation>;
 
 export const DESERT_CONFIG:DesertConfig={
   world:{
@@ -75,9 +71,9 @@ export const DESERT_CONFIG:DesertConfig={
       surfaceOffset:0.09,
     },
   },
-  placement:{rocks:{
+  scatterLayers: {surface:{
     count:240,attempts:42000,seed:72419,cellSize:1.5,neighbourCells:2,
-    minimumSpacing:2.2,corridorClearance:3.2,acceptance:0.88,heightOffset:0.04,placementRadius:0.4,
+    minimumSpacing:2.2,corridorClearance:3.2,densityAcceptance:{mode:"fixed", probability:0.88},heightOffset:0.04,placementRadius:0.4,
   }},
   assets:{
     seed:84107,
