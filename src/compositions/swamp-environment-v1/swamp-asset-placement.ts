@@ -5,7 +5,8 @@ import {SWAMP_CONFIG} from "./swamp-config.ts";
 export type ReedInstance={position:[number,number,number];rotation:number;scale:number};
 export type LogInstance={position:[number,number,number];rotation:number;scale:number;branch:number};
 export type KneeInstance={position:[number,number,number];rotation:number;scale:number};
-export type SwampAssetBatches={catalogue:EnvironmentAssetBatchData[];reeds:ReedInstance[];logs:LogInstance[];knees:KneeInstance[]};
+export type TwistedTreeInstance={position:[number,number,number];rotation:number;scale:number};
+export type SwampAssetBatches={catalogue:EnvironmentAssetBatchData[];reeds:ReedInstance[];logs:LogInstance[];knees:KneeInstance[];twistedTrees:TwistedTreeInstance[]};
 const waterInfluence=(x:number,z:number)=>{
  const spots:[number,number,number,number][]=[[-19,-10,22,18],[20,9,24,20],[4,43,27,13],[-42,42,12,20]];
  let value=0;for(const [cx,cz,sx,sz] of spots)value=Math.max(value,Math.exp(-((((x-cx)/sx)**2+((z-cz)/sz)**2)*.5)));
@@ -20,11 +21,19 @@ export const buildSwampAssetPlacements=(world:SwampWorld,config=SWAMP_CONFIG):Sw
  const random=createSeededRandom(config.assets.seed),batches=new Map<string,EnvironmentAssetInstance[]>();
  const add=(id:string,item:EnvironmentAssetInstance)=>{const a=batches.get(id)??[];a.push(item);batches.set(id,a);};
  const canopy=world.placements.filter(p=>p.layer==="canopy"),understory=world.placements.filter(p=>p.layer==="understory");
- const treeIds=config.assets.deciduousModels;
+ const treeIds=config.assets.deciduousModels,twistedTrees:TwistedTreeInstance[]=[];
  for(const p of canopy){
-  const id=treeIds[Math.floor(random()*treeIds.length)]!,young=random()<config.scatterLayers.canopy.youngProbability;
+  const young=random()<config.scatterLayers.canopy.youngProbability;
   const range=young?config.scatterLayers.canopy.youngScale:config.scatterLayers.canopy.matureScale;
-  add(id,{position:[p.x,p.y-.04,p.z],rotation:random()*Math.PI*2,scale:range[0]+random()*(range[1]-range[0]),foliageColor:config.assets.foliageColors[Math.floor(random()*config.assets.foliageColors.length)]!});
+  const scale=range[0]+random()*(range[1]-range[0]),rotation=random()*Math.PI*2;
+  // Reserve a minority of canopy slots for composition-local twisted cypress forms;
+  // catalogue trees fill the remaining slots, avoiding two crowns at the same coordinate.
+  if(random()<.32){
+   twistedTrees.push({position:[p.x,p.y-.04,p.z],rotation,scale});
+  }else{
+   const id=treeIds[Math.floor(random()*treeIds.length)]!;
+   add(id,{position:[p.x,p.y-.04,p.z],rotation,scale,foliageColor:config.assets.foliageColors[Math.floor(random()*config.assets.foliageColors.length)]!});
+  }
  }
  for(const p of understory){
   const dense=world.densityAt(p.x,p.z)>config.assets.denseDensityThreshold;
@@ -45,5 +54,5 @@ export const buildSwampAssetPlacements=(world:SwampWorld,config=SWAMP_CONFIG):Sw
   const x=-61+random()*122,z=-61+random()*122;if(world.isInsideCorridor(x,z,.3)||world.densityAt(x,z)<.4)continue;
   knees.push({position:[x,world.heightAt(x,z)+.02,z],rotation:random()*Math.PI*2,scale:.5+random()*.8});
  }
- return {catalogue:[...batches.entries()].sort(([a],[b])=>a<b?-1:a>b?1:0).map(([id,instances])=>({id,instances})),reeds,logs,knees};
+ return {catalogue:[...batches.entries()].sort(([a],[b])=>a<b?-1:a>b?1:0).map(([id,instances])=>({id,instances})),reeds,logs,knees,twistedTrees};
 };
