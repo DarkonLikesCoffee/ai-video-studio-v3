@@ -1,9 +1,14 @@
-# Lakeside water shoreline views
+# Water environment comparison
 
-A four-frame review composition demonstrating the shared still-water contract from four close shoreline camera positions: north, east, south and west. Each frame keeps the same generated lake, basin terrain, trees and reeds; only the camera and view label change.
+A four-frame, overhead review composition comparing four genuinely different water layouts, not four material swatches on one shared lake.
 
-It combines the common terrain field with `createWaterTerrainHeightAt` to form a basin that rises to the water surface at the shoreline and returns smoothly to the original terrain outside the bank. The shared `scatterLayer` sampler consumes the water union distance through `excludeAt`: tree placements avoid water and the immediate bank, while a second reed layer is restricted to the near-shore exterior band.
+- **Crystal-clear spring:** a compact, irregular pool with a light, translucent surface and a narrow natural bank.
+- **Deep glacial lake:** a long, narrow, deep basin with dark blue water and a different shoreline footprint.
+- **Swamp and marsh:** a winding shallow channel plus disconnected pools. The dark olive water is intentionally opaque enough to remain legible; wet mud and dense reeds define the margins, with small floating vegetation details.
+- **Open coastal ocean:** a broad water body extending beyond the land domain, meeting an irregular coast. It includes a pale coastal margin and subtle surface streaks so it reads as open water rather than an enclosed lake.
 
-The shoreline outline is composition-authored at higher resolution; shared water modules do not hardcode a lake-specific shape. Render all four views together with `npm run still -- LakesideWaterV1 0,1,2,3`. The review workflow produces a single four-frame contact sheet. No catalogue assets or dependencies are introduced.
+Each variation gets its own water-body geometry, terrain adaptation, tree/reed exclusions and shoreline palette. The shared water-world and surface renderer remain the common foundations; the biome-specific layout and presentation stay local to this review composition.
 
-Flow, tides, waves, reflection/refraction, full bathymetry and biome-specific vegetation assets remain future work.
+The top-down camera is intentional: it makes the different water footprints, coastlines, channels and pools directly comparable. Render with `npm run still -- LakesideWaterV1 0,1,2,3`.
+
+This is still a visual vertical slice. It does not claim to implement wave simulation, tides, currents, refraction, underwater absorption or physically simulated hydrology.
