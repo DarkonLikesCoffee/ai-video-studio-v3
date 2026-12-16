@@ -45,7 +45,7 @@ test("catalogue entries contain pinned files, measured bounds, and derived pivot
   for(const file of [...asset.files].sort((a,b)=>a.path.localeCompare(b.path))){
    assert.match(file.sha256,/^[a-f0-9]{64}$/,"invalid file SHA-256: "+id+"/"+file.path);
    assert.ok(file.sizeBytes>0,"invalid file size: "+id+"/"+file.path);
-   aggregate.update(file.path).update("\\0").update(file.sha256).update("\\n");
+   aggregate.update(file.path).update("\0").update(file.sha256).update("\n");
   }
   assert.equal(asset.sha256,aggregate.digest("hex"),"aggregate SHA-256 mismatch: "+id);
   assert.equal(asset.fileSizeBytes,asset.files.reduce((sum,file)=>sum+file.sizeBytes,0),"file size total mismatch: "+id);
