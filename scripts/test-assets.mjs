@@ -1,4 +1,5 @@
 import test from "node:test";
+import {createHash} from "node:crypto";
 import assert from "node:assert/strict";
 import {readFile} from "node:fs/promises";
 import path from "node:path";
@@ -7,6 +8,7 @@ const root=process.cwd();
 const index=JSON.parse(await readFile(path.join(root,"src/shared/assets/catalogue/index.json"),"utf8"));
 const catalogue=JSON.parse(await readFile(path.join(root,"src/shared/assets/catalogue.json"),"utf8"));
 const selection=JSON.parse(await readFile(path.join(root,"src/shared/assets/catalogue/import-selection.json"),"utf8"));
+const cubeWorldPack=JSON.parse(await readFile(path.join(root,"src/shared/assets/catalogue/cube-world.json"),"utf8"));
 const tinyTownManifest=JSON.parse(await readFile(path.join(root,"src/compositions/tiny-town/assets.json"),"utf8"));
 const tinyTownSource=await readFile(path.join(root,"src/compositions/tiny-town/TinyTown.tsx"),"utf8");
 const reviewWorkflow=await readFile(path.join(root,".github/workflows/review.yml"),"utf8");
@@ -19,6 +21,8 @@ const orientationTestManifest=JSON.parse(await readFile(path.join(root,"src/comp
 
 test("generated catalogue entries, import selections, and pack counts stay in sync",()=>{
  assert.equal(Object.keys(catalogue).length,selection.assets.length);
+ assert.equal(new Set(selection.assets.map(item=>item.id)).size,selection.assets.length,"duplicate import selection IDs");
+ assert.deepEqual([...Object.keys(catalogue)].sort(),selection.assets.map(item=>item.id).sort(),"catalogue IDs must exactly match import selections");
  assert.equal(Object.keys(catalogue).length,index.packs.reduce((sum,pack)=>sum+pack.assetCount,0));
  assert.ok(index.packs.length>=2);
 });
@@ -37,6 +41,16 @@ test("catalogue entries contain pinned files, measured bounds, and derived pivot
   assert.ok(asset.files.length>0);
   assert.ok(asset.licenseRef);
   assert.equal(new Set(asset.files.map(file=>file.sha256)).size,asset.files.length,"duplicate file SHA in "+id);
+  const aggregate=createHash("sha256");
+  for(const file of [...asset.files].sort((a,b)=>a.path.localeCompare(b.path))){
+   assert.match(file.sha256,/^[a-f0-9]{64}$/,"invalid file SHA-256: "+id+"/"+file.path);
+   assert.ok(file.sizeBytes>0,"invalid file size: "+id+"/"+file.path);
+   aggregate.update(file.path).update("\\0").update(file.sha256).update("\\n");
+  }
+  assert.equal(asset.sha256,aggregate.digest("hex"),"aggregate SHA-256 mismatch: "+id);
+  assert.equal(asset.fileSizeBytes,asset.files.reduce((sum,file)=>sum+file.sizeBytes,0),"file size total mismatch: "+id);
+  assert.equal(asset.licenseRef,asset.pack,"license reference must match asset pack: "+id);
+  assert.ok(asset.files.some(file=>file.path===asset.modelFile&&file.sourceUrl===asset.sourceUrl),"model source metadata mismatch: "+id);
   assert.ok(asset.files.some(file=>file.path===asset.modelFile),"model file path missing for "+id);
   const b=asset.boundsMeters;
   const expected=[
@@ -106,4 +120,41 @@ test("review rendering is read-only and catalogue import is manual-dispatch only
  assert.doesNotMatch(reviewWorkflow,/git push|prepare-asset-import\.mjs|import-assets\.mjs/);
  assert.match(importWorkflow,/workflow_dispatch:/);
  assert.match(importWorkflow,/contents:\s+write/);
+});
+
+test("Cube World import contains the exact 15 pinned assets and CC0 source metadata",()=>{
+ const expected=[
+  "cube-world/bamboo","cube-world/bamboo-mid","cube-world/bamboo-small",
+  "cube-world/bush","cube-world/grass-big","cube-world/grass-small",
+  "cube-world/plant-2","cube-world/plant-3","cube-world/tree-1",
+  "cube-world/tree-2","cube-world/tree-3","cube-world/rock-1",
+  "cube-world/rock-2","cube-world/flowers-1","cube-world/flowers-2"
+ ].sort();
+ const pack=index.packs.find(item=>item.id==="cube-world");
+ assert.ok(pack,"Cube World pack is missing from index");
+ assert.equal(pack.assetCount,15);
+ assert.equal(pack.sourceDirectory,"Cube World - Aug 2023/Environment/glTF");
+ assert.ok(pack.sourceUrl.includes(index.sourceRevision));
+ assert.equal(pack.license.name,"CC0 1.0 Universal");
+ assert.equal(pack.license.url,"https://creativecommons.org/publicdomain/zero/1.0/");
+ assert.ok(pack.license.verifiedAt);
+ assert.deepEqual(cubeWorldPack.pack,pack);
+ assert.deepEqual(cubeWorldPack.assets.map(asset=>asset.id).sort(),expected);
+ for(const id of expected){
+  const asset=catalogue[id];
+  assert.ok(asset,"Missing Cube World catalogue asset: "+id);
+  assert.equal(asset.pack,"cube-world");
+  assert.equal(asset.licenseRef,"cube-world");
+  assert.equal(asset.sourceRevision,index.sourceRevision);
+  assert.ok(asset.sourceUrl.startsWith("https://raw.githubusercontent.com/DarkonLikesCoffee/FreeModels/"+index.sourceRevision+"/Cube%20World%20-%20Aug%202023/Environment/glTF/"));
+  assert.equal(asset.format,"gltf");
+  assert.equal(asset.files.length,1,"embedded GLTF should have one model file: "+id);
+  assert.equal(asset.files[0].path,asset.modelFile);
+  assert.equal(asset.files[0].sourceUrl,asset.sourceUrl);
+  assert.match(asset.files[0].sha256,/^[a-f0-9]{64}$/);
+  assert.ok(asset.files[0].sizeBytes>0);
+ }
+ assert.equal(catalogue["cube-world/bamboo"].sizeMeters[1],4.4404);
+ assert.equal(catalogue["cube-world/bamboo-mid"].sizeMeters[1],2.6122);
+ assert.equal(catalogue["cube-world/bamboo-small"].sizeMeters[1],1.7241);
 });
