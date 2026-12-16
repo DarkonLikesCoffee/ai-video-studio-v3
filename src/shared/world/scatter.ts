@@ -33,9 +33,7 @@ export type ScatterLayerConfig={
     layer:string;
     probability:number;
     distance:{radiusFactor:number;jitter:number};
-    /** Runtime placements for the named source layer; supplied by the environment adapter. */
-    placements?:readonly ScatterPlacement[];
-  };
+    };
 };
 
 /**
@@ -43,15 +41,16 @@ export type ScatterLayerConfig={
  * The order of random draws and rejection checks is stable: changing it changes
  * existing seeded layouts, so treat it as part of this module's contract.
  */
-export const scatterLayer=(fields:EnvironmentWorldFields,config:ScatterLayerConfig):ScatterPlacement[]=>{
+export const scatterLayer=(
+  fields:EnvironmentWorldFields,
+  config:ScatterLayerConfig,
+  sourceLayers:Readonly<Record<string,readonly ScatterPlacement[]>>={}
+):ScatterPlacement[]=>{
   const bounds=config.bounds??fields.bounds;
   const random=createSeededRandom(config.seed);
   const cells=new SpatialHash2D<ScatterPlacement>(config.cellSize);
   const placements:ScatterPlacement[]=[];
   const dynamicSpacing=typeof config.minimumSpacing!=="number";
-  const maximumRadius=dynamicSpacing
-    ?config.minimumSpacing.base+(1-fields.densityAt(bounds.minX,bounds.minZ))*config.minimumSpacing.densityFactor
-    :config.minimumSpacing;
   const cluster=config.clusterAround;
   const densityRule=config.densityAcceptance;
 
@@ -59,7 +58,7 @@ export const scatterLayer=(fields:EnvironmentWorldFields,config:ScatterLayerConf
     const clustered=cluster?random()<cluster.probability:false;
     let x:number,z:number;
     if(clustered){
-      const candidates=cluster?.placements;
+      const candidates=cluster?sourceLayers[cluster.layer]:undefined;
       if(!candidates||candidates.length===0)break;
       const host=candidates[Math.floor(random()*candidates.length)]!;
       const angle=random()*Math.PI*2;
