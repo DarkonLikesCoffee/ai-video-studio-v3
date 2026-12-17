@@ -175,17 +175,20 @@ const validateTransition=(river:RiverDefinition,geometry:RiverGeneratedGeometry,
       for(let j=1;j<samples.length;j++){
         const previous=samples[j-1]!,current=samples[j]!;
         const delta=(current.j-previous.j)*spatialStep;
-        if(delta<=EPS||Math.max(previous.bankDistance,current.bankDistance)<river.bankWidth-EPS)continue;
+        if(delta<=EPS)continue;
+        sampledAdaptedSlope=Math.max(sampledAdaptedSlope,Math.abs(current.height-previous.height)/delta);
+        if(Math.max(previous.bankDistance,current.bankDistance)<river.bankWidth-EPS)continue;
         sampledTerrainSlope=Math.max(sampledTerrainSlope,Math.abs(current.original-previous.original)/delta);
         sampledSurfaceSlope=Math.max(sampledSurfaceSlope,Math.abs(current.surface-previous.surface)/delta);
-        sampledAdaptedSlope=Math.max(sampledAdaptedSlope,Math.abs(current.height-previous.height)/delta);
       }
       const transition=samples.filter(sample=>sample.bankDistance>=river.bankWidth-EPS);
       if(transition.length){
         const maxSurfaceDelta=Math.max(...transition.map(sample=>Math.abs(sample.original-sample.surface)));
         const conservativeTransitionBound=1.5*maxSurfaceDelta/river.bankTransitionWidth+Math.max(sampledTerrainSlope,sampledSurfaceSlope);
-        if(sampledAdaptedSlope>river.maxBankSlope+1e-4||conservativeTransitionBound>river.maxBankSlope+1e-4)
-          errors.push("river "+river.id+" outer bank transition at station "+i+" cannot satisfy maxBankSlope "+river.maxBankSlope+" (sampled "+sampledAdaptedSlope.toFixed(3)+", conservative bound "+conservativeTransitionBound.toFixed(3)+"); increase bankTransitionWidth, lower the surrounding terrain gradient, or raise maxBankSlope");
+        if(sampledAdaptedSlope>river.maxBankSlope+1e-4)
+          errors.push("river "+river.id+" bank cross-section at station "+i+" exceeds maxBankSlope "+river.maxBankSlope+" (sampled "+sampledAdaptedSlope.toFixed(3)+"); increase bankWidth / bankTransitionWidth or reduce the profile variation");
+        if(conservativeTransitionBound>river.maxBankSlope+1e-4)
+          errors.push("river "+river.id+" outer bank transition at station "+i+" cannot satisfy maxBankSlope "+river.maxBankSlope+" (conservative bound "+conservativeTransitionBound.toFixed(3)+"); increase bankTransitionWidth, lower the surrounding terrain gradient, or raise maxBankSlope");
       }
     }
     const shoulderSlopeBound=1.5*station.bedDepth/river.bankWidth;
