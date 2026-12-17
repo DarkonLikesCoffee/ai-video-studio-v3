@@ -17,8 +17,8 @@ export type RiverControlPoint={
  x:number;z:number;waterSurfaceElevation:number;width:number;bedDepth:number;
 };
 /**
- * River authoring data for the Phase 1 geometry pipeline. Control-point profiles
- * are interpolated using accumulated sampled chord length as an arc-length approximation.
+ * River authoring data for Phase 1. The authored control-point polyline is the
+ * authoritative centreline; profiles use exact authored segment lengths.
  */
 export type RiverDefinition={
  id:string;kind:"river"|"stream";centerline:RiverControlPoint[];
@@ -29,17 +29,17 @@ export type RiverDefinition={
  /** Maximum permitted absolute terrain slope across the bank transition. */
  maxBankSlope:number;
 };
-/** Numerical controls for adaptive sampling and Phase 1 spline-offset geometry. */
+/** Numerical controls for tessellation and bounded polyline corner joins. */
 export type RiverGeometryConfig={
- /** Optional authored minimum radius; never substitutes for final geometry validation. */
+ /** Optional minimum bend radius used for warnings; final geometry validation remains authoritative. */
  minimumBendRadius?:number;
- /** Candidate sampling interval; final sampling is also error/curvature adaptive. */
+ /** Maximum spacing between generated stations along authored straight segments. */
  maxSampleSpacing?:number;
  /** Acceptance threshold for the sampled chord-deviation estimate; not a certified curve-wide error bound. */
  maxApproximationError?:number;
- /** Safety margin added to the conservative initial bend-radius estimate. */
+ /** Safety margin used by the non-authoritative bend-radius warning. */
  bendRadiusSafetyMargin?:number;
- /** Hard upper bound preventing unbounded adaptive subdivision. */
+ /** Hard upper bound on generated centreline stations. */
  maxSamples?:number;
 };
 /**
