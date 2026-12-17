@@ -134,10 +134,19 @@ const intersects=(a:WaterPoint,b:WaterPoint,c:WaterPoint,d:WaterPoint)=>{
  if(((o1>EPS&&o2< -EPS)||(o1< -EPS&&o2>EPS))&&((o3>EPS&&o4< -EPS)||(o3< -EPS&&o4>EPS)))return true;
  return (Math.abs(o1)<=EPS&&onSegment(c,a,b))||(Math.abs(o2)<=EPS&&onSegment(d,a,b))||(Math.abs(o3)<=EPS&&onSegment(a,c,d))||(Math.abs(o4)<=EPS&&onSegment(b,c,d));
 };
-const selfIntersectionErrors=(line:readonly WaterPoint[],name:string)=>{
+const selfIntersectionErrors=(line:readonly WaterPoint[],name:string,closed=false)=>{
  const e:string[]=[];
- for(let i=0;i<line.length-1;i++)for(let j=i+2;j<line.length-1;j++){
-  if(intersects(line[i]!,line[i+1]!,line[j]!,line[j+1]!))e.push(name+" self-intersects between segments "+i+" and "+j);
+ const count=line.length-1;
+ const bounds=(a:WaterPoint,b:WaterPoint)=>({minX:Math.min(a.x,b.x),maxX:Math.max(a.x,b.x),minZ:Math.min(a.z,b.z),maxZ:Math.max(a.z,b.z)});
+ const boxes=Array.from({length:count},(_,i)=>bounds(line[i]!,line[i+1]!));
+ for(let i=0;i<count;i++)for(let j=i+2;j<count;j++){
+  // Adjacent edges share a vertex by construction. For a closed ring, the
+  // first and final edges also share the closing vertex.
+  if(closed&&i===0&&j===count-1)continue;
+  const a=line[i]!,b=line[i+1]!,c=line[j]!,d=line[j+1]!;
+  const A=boxes[i]!,B=boxes[j]!;
+  if(A.maxX<B.minX-EPS||B.maxX<A.minX-EPS||A.maxZ<B.minZ-EPS||B.maxZ<A.minZ-EPS)continue;
+  if(intersects(a,b,c,d))e.push(name+" self-intersects between segments "+i+" and "+j);
  }
  return e;
 };
