@@ -54,8 +54,8 @@ export const validateRiverDefinition=(value:unknown,path="river"):string[]=>{
    const q=p as Partial<RiverControlPoint>,at=path+".centerline["+i+"]";
    if(!q||typeof q!=="object"){e.push(at+" must be an object");return;}
    for(const k of ["x","z","waterSurfaceElevation","width","bedDepth"] as const)if(!finite(q[k] as number))e.push(at+"."+k+" must be finite");
-   if(finite(q.width)&&q.width!<=0)e.push(at+".width must be positive");
-   if(finite(q.bedDepth)&&q.bedDepth!<=0)e.push(at+".bedDepth must be positive");
+   if(finite(q.width as number)&&q.width!<=0)e.push(at+".width must be positive");
+   if(finite(q.bedDepth as number)&&q.bedDepth!<=0)e.push(at+".bedDepth must be positive");
   });
   for(let i=1;i<r.centerline.length;i++){
    const a=r.centerline[i-1]!,b=r.centerline[i]!;
@@ -66,7 +66,7 @@ export const validateRiverDefinition=(value:unknown,path="river"):string[]=>{
   if(!finite(r[k] as number))e.push(path+"."+k+" must be finite");
   else if((r[k] as number)<0)e.push(path+"."+k+" must be non-negative");
  }
- if(finite(r.bankWidth)&&r.bankWidth===0)e.push(path+".bankWidth must be positive");
+ if(finite(r.bankWidth as number)&&r.bankWidth===0)e.push(path+".bankWidth must be positive");
  return [...new Set(e)];
 };
 
