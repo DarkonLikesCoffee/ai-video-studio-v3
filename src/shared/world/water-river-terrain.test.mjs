@@ -222,7 +222,7 @@ test("the profile Lipschitz bound covers changing candidate order, short-segment
     id:"profile-bound-multi-corner",kind:"river",centerline:points,
     bankWidth:4,bankTransitionWidth:12,maxBankSlope:1000,
   };
-  const adapter=makeAdapter(definition,flatTerrain,0,{
+  const adapter=makeAdapter(definition,()=>100,0,{
     geometry:{maxSampleSpacing:.75,maxMiterRatio:2.5},validationGridSpacing:.1,
   });
   const expectedBound=(read)=>{
