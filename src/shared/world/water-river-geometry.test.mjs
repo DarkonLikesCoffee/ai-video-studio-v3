@@ -48,6 +48,7 @@ test("centripetal curve and adaptive sampling follow a winding centreline",()=>{
  assert.ok(g.centerline.every((s,i)=>i===0||s.distanceAlongCenterline>g.centerline[i-1].distanceAlongCenterline));
  assert.ok(g.approximationError>0,"curved centreline must report a measured non-zero chord error");
  assert.ok(g.approximationError<=0.025+1e-8);
+ assert.deepEqual(generateRiverGeometry(r,{maxSampleSpacing:2,maxApproximationError:0.025}),g,"identical river inputs must produce identical geometry");
  assert.ok(validateGeneratedRiverGeometry(g).valid);
  assertBoundaryOrientation(g);
  assert.ok(g.approximationError>0);
@@ -91,6 +92,8 @@ test("geometry configuration rejects invalid limits and sample caps are enforced
  assert.ok(validateRiverGeometryConfig({maxSamples:2}).length>0);
  assert.ok(validateRiverGeometryConfig({maxApproximationError:0}).length>0);
  assert.throws(()=>generateRiverGeometry(straight,{maxSamples:3,maxSampleSpacing:0.1}),/maxSamples/);
+ const curved=river([cp(0,0),cp(10,0),cp(14,9),cp(24,12)]);
+ assert.throws(()=>generateRiverGeometry(curved,{maxApproximationError:1e-12,maxSamples:16}),/maxSamples|maxApproximationError/);
 });
 
 test("water config validation includes river definitions and cross-system duplicate IDs",()=>{
@@ -109,4 +112,6 @@ test("final validator rejects reversed winding and non-finite generated coordina
  assert.ok(validateGeneratedRiverGeometry(nonFinite).errors.some(e=>e.includes("non-finite")));
  const overError={...valid,approximationError:valid.maxApproximationError+1};
  assert.ok(validateGeneratedRiverGeometry(overError).errors.some(e=>e.includes("maxApproximationError")));
+ const crossed={...valid,footprint:[valid.footprint[0],valid.footprint[2],valid.footprint[1],valid.footprint[3]]};
+ assert.ok(validateGeneratedRiverGeometry(crossed).errors.some(e=>e.includes("footprint self-intersects")));
 });
