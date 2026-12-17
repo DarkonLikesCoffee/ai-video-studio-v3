@@ -21,7 +21,7 @@ config.presentation.camera.initialPosition=[-5,34,64];
 config.presentation.camera.views=[
   {name:"LAKE AND FOREST",position:[-5,34,64],target:[-30,-0.5,18],fov:43},
   {name:"LAKE SHORE",position:[-23,13,45],target:[-40,-0.5,25],fov:48},
-  {name:"LAKE EDGE AND BASIN CLOSE-UP",position:[-29,8,34],target:[-40,-1.2,25],fov:42},
+  {name:"LAKE EDGE AND BASIN CLOSE-UP",position:[-17,12,41],target:[-37,-1.2,25],fov:42},
   {name:"PATH AND LAKE CLEARANCE",position:[18,30,62],target:[-12,0,18],fov:43},
 ];
 export const FOREST_LAKE_CONFIG=config;
