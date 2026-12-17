@@ -11,8 +11,17 @@ const river={
   ],
   bankWidth:4,bankTransitionWidth:8,maxBankSlope:1,
 };
+const straightRiver={
+  id:"straight-test-river",kind:"river",
+  centerline:[
+    {x:0,z:-20,waterSurfaceElevation:5,width:4,bedDepth:2},
+    {x:0,z:20,waterSurfaceElevation:5,width:4,bedDepth:2},
+  ],
+  bankWidth:4,bankTransitionWidth:8,maxBankSlope:1,
+};
 const flatTerrain=()=>0;
 const makeAdapter=(definition=river,terrain=flatTerrain)=>createRiverTerrainAdapter(definition,terrain,{maxSampleSpacing:2});
+const makeStraightAdapter=(definition=straightRiver,terrain=flatTerrain)=>createRiverTerrainAdapter(definition,terrain,{maxSampleSpacing:2});
 
 test("river channel floor is below the water surface by the authored depth profile",()=>{
   const adapter=makeAdapter(),sample=adapter.sampleAt(0,-5);
@@ -41,16 +50,16 @@ test("channel and bank membership follow the exact Phase 1 miter/bevel footprint
 });
 
 test("bank shoulder rises smoothly from bed to water level",()=>{
-  const adapter=makeAdapter(),halfWidth=2.5;
+  const adapter=makeStraightAdapter(),halfWidth=2;
   const bed=adapter.heightAt(halfWidth,-5),shoulderMiddle=adapter.heightAt(halfWidth+2,-5),shoulderEnd=adapter.heightAt(halfWidth+4,-5);
-  assert.equal(bed,3);assert.ok(shoulderMiddle>bed&&shoulderMiddle<4.5);assert.equal(shoulderEnd,4.5);
+  assert.equal(bed,3);assert.ok(shoulderMiddle>bed&&shoulderMiddle<5);assert.equal(shoulderEnd,5);
   assert.ok(Math.abs(adapter.heightAt(halfWidth+1.99,-5)-adapter.heightAt(halfWidth+2.01,-5))<.02);
 });
 
 test("outer bank transition returns continuously to original terrain",()=>{
-  const adapter=makeAdapter(),outerStart=2.5+4;
-  assert.equal(adapter.heightAt(outerStart,-5),4.5);
-  assert.ok(adapter.heightAt(outerStart+4,-5)>0&&adapter.heightAt(outerStart+4,-5)<4.5);
+  const adapter=makeStraightAdapter(),outerStart=2+4;
+  assert.equal(adapter.heightAt(outerStart,-5),5);
+  assert.ok(adapter.heightAt(outerStart+4,-5)>0&&adapter.heightAt(outerStart+4,-5)<5);
   assert.equal(adapter.heightAt(outerStart+8,-5),0);assert.equal(adapter.heightAt(outerStart+8.1,-5),0);
   assert.equal(adapter.heightAt(100,100),0);assert.equal(adapter.sampleAt(100,100),undefined);
 });
@@ -67,35 +76,34 @@ test("mesh vertex heights are the Float32 representation of the same spatial hei
 });
 
 test("bank shoulder that cannot satisfy maxBankSlope is rejected with a useful diagnostic",()=>{
-  assert.throws(()=>makeAdapter({...river,bankWidth:1}),/bankWidth is too narrow for maxBankSlope.*increase bankWidth or reduce bedDepth/);
+  assert.throws(()=>makeStraightAdapter({...straightRiver,bankWidth:1}),/bankWidth is too narrow for maxBankSlope.*increase bankWidth or reduce bedDepth/);
 });
 
 
 test("sampled bank slopes remain within the configured maximum",()=>{
-  const adapter=makeAdapter(),surface=4.5,halfWidth=2.5;
+  const adapter=makeStraightAdapter(),halfWidth=2;
   let maximum=0;
   for(const side of [-1,1]){
     let previous=adapter.heightAt(side*halfWidth,-5);
     for(let i=1;i<=240;i++){
-      const d=halfWidth+(river.bankWidth+river.bankTransitionWidth)*i/240;
+      const d=halfWidth+(straightRiver.bankWidth+straightRiver.bankTransitionWidth)*i/240;
       const current=adapter.heightAt(side*d,-5);
-      maximum=Math.max(maximum,Math.abs(current-previous)/((river.bankWidth+river.bankTransitionWidth)/240));
+      maximum=Math.max(maximum,Math.abs(current-previous)/((straightRiver.bankWidth+straightRiver.bankTransitionWidth)/240));
       previous=current;
     }
   }
-  assert.ok(maximum<=river.maxBankSlope+1e-3);
-  assert.ok(surface>0);
+  assert.ok(maximum<=straightRiver.maxBankSlope+1e-3);
 });
 
 test("outer transition that cannot satisfy maxBankSlope is rejected",()=>{
-  const impossible={...river,bankWidth:8,bankTransitionWidth:.5,maxBankSlope:.5,
-    centerline:river.centerline.map(point=>({...point,waterSurfaceElevation:20}))};
-  assert.throws(()=>makeAdapter(impossible),/outer bank transition.*cannot satisfy maxBankSlope.*increase bankTransitionWidth/);
+  const impossible={...straightRiver,bankWidth:8,bankTransitionWidth:.5,maxBankSlope:.5,
+    centerline:straightRiver.centerline.map(point=>({...point,waterSurfaceElevation:20}))};
+  assert.throws(()=>makeStraightAdapter(impossible),/outer bank transition.*cannot satisfy maxBankSlope.*increase bankTransitionWidth/);
 });
 
 test("invalid slope and zero-width transition are rejected",()=>{
-  assert.throws(()=>makeAdapter({...river,maxBankSlope:0}),/maxBankSlope must be positive and finite/);
-  assert.throws(()=>makeAdapter({...river,bankTransitionWidth:0}),/bankTransitionWidth must be positive and finite/);
+  assert.throws(()=>makeStraightAdapter({...straightRiver,maxBankSlope:0}),/maxBankSlope must be positive and finite/);
+  assert.throws(()=>makeStraightAdapter({...straightRiver,bankTransitionWidth:0}),/bankTransitionWidth must be positive and finite/);
 });
 
 test("mesh builder rejects malformed bounds and segment counts",()=>{

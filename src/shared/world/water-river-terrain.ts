@@ -70,16 +70,19 @@ const pointInPolygon=(point:WaterPoint,polygon:readonly WaterPoint[])=>{
   }
   return inside;
 };
-const distanceToSegment=(point:WaterPoint,a:WaterPoint,b:WaterPoint)=>{
-  const dx=b.x-a.x,dz=b.z-a.z,lengthSquared=dx*dx+dz*dz;
-  const t=lengthSquared<=EPS*EPS?0:clamp(((point.x-a.x)*dx+(point.z-a.z)*dz)/lengthSquared,0,1);
-  return Math.hypot(point.x-(a.x+dx*t),point.z-(a.z+dz*t));
-};
-const signedChannelDistance=(geometry:RiverGeneratedGeometry,x:number,z:number)=>{
-  const point={x,z},footprint=geometry.footprint;
-  let distance=Infinity;
-  for(let i=0;i<footprint.length;i++)distance=Math.min(distance,distanceToSegment(point,footprint[i]!,footprint[(i+1)%footprint.length]!));
-  return pointInPolygon(point,footprint)?distance:-distance;
+const nearestBoundaryPoint=(geometry:RiverGeneratedGeometry,x:number,z:number)=>{
+  const point={x,z},polygon=geometry.footprint;
+  let best:{point:WaterPoint;distanceSquared:number}|undefined;
+  for(let i=0;i<polygon.length;i++){
+    const a=polygon[i]!,b=polygon[(i+1)%polygon.length]!,dx=b.x-a.x,dz=b.z-a.z;
+    const lengthSquared=dx*dx+dz*dz;
+    const t=lengthSquared<=EPS*EPS?0:clamp(((x-a.x)*dx+(z-a.z)*dz)/lengthSquared,0,1);
+    const candidate={x:a.x+dx*t,z:a.z+dz*t};
+    const distanceSquared=(x-candidate.x)**2+(z-candidate.z)**2;
+    if(!best||distanceSquared<best.distanceSquared-EPS)best={point:candidate,distanceSquared};
+  }
+  if(!best)return undefined;
+  return{point:best.point,distance:Math.sqrt(best.distanceSquared),inside:pointInPolygon(point,polygon)};
 };
 
 const crossSectionHeight=(profile:ProfileAtPoint,bankDistance:number,originalTerrain:number,river:RiverDefinition)=>{
@@ -92,10 +95,12 @@ const crossSectionHeight=(profile:ProfileAtPoint,bankDistance:number,originalTer
 };
 
 const evaluateTerrain=(river:RiverDefinition,geometry:RiverGeneratedGeometry,terrainHeightAt:(x:number,z:number)=>number,x:number,z:number)=>{
-  const profile=nearestProfile(geometry,x,z);
+  const boundary=nearestBoundaryPoint(geometry,x,z);
+  if(!boundary)return undefined;
+  const signedDistance=boundary.inside?boundary.distance:-boundary.distance;
+  const profile=nearestProfile(geometry,boundary.point.x,boundary.point.z);
   if(!profile)return undefined;
-  const signedDistance=signedChannelDistance(geometry,x,z),bankDistance=Math.max(0,-signedDistance);
-  const transitionEnd=river.bankWidth+river.bankTransitionWidth;
+  const bankDistance=Math.max(0,-signedDistance),transitionEnd=river.bankWidth+river.bankTransitionWidth;
   if(bankDistance>transitionEnd)return undefined;
   const original=terrainHeightAt(x,z);
   if(!finite(original))throw new Error("terrainHeightAt returned a non-finite elevation at ("+x+", "+z+")");
@@ -122,24 +127,19 @@ const validateTransition=(river:RiverDefinition,geometry:RiverGeneratedGeometry,
     errors.push("river "+river.id+" bankWidth is too narrow for maxBankSlope: smooth bank face needs at least "+requiredBankWidth.toFixed(3)+" world units; increase bankWidth or reduce bedDepth / relax maxBankSlope");
   const steps=96,totalBankWidth=river.bankWidth+river.bankTransitionWidth;
   for(let i=0;i<geometry.centerline.length;i++){
-    const station=geometry.centerline[i]!,halfWidth=station.width/2;
-    const profile:ProfileAtPoint={
-      center:{x:station.x,z:station.z},normal:station.normal,
-      distanceAlongCenterline:station.distanceAlongCenterline,
-      waterSurfaceElevation:station.waterSurfaceElevation,
-      bedElevation:station.waterSurfaceElevation-station.bedDepth,
-      width:station.width,bedDepth:station.bedDepth,
-    };
+    const station=geometry.centerline[i]!;
     for(const side of [-1,1]){
-      const samples:{bankDistance:number;original:number;height:number}[]=[];
+      const samples:{bankDistance:number;original:number;height:number;surface:number}[]=[];
       for(let j=0;j<=steps;j++){
-        const d=halfWidth+totalBankWidth*j/steps;
+        const d=station.width/2+totalBankWidth*j/steps;
         const x=station.x+station.normal.x*side*d,z=station.z+station.normal.z*side*d;
-        const signed=signedChannelDistance(geometry,x,z),bankDistance=Math.max(0,-signed);
-        if(bankDistance>totalBankWidth+1e-5)continue;
-        const original=terrainHeightAt(x,z);
-        if(!finite(original)){errors.push("river "+river.id+" terrainHeightAt returned a non-finite value while validating bank station "+i);break;}
-        samples.push({bankDistance,original,height:crossSectionHeight(profile,bankDistance,original,river)});
+        const evaluated=evaluateTerrain(river,geometry,terrainHeightAt,x,z);
+        if(!evaluated)continue;
+        samples.push({
+          bankDistance:Math.max(0,-evaluated.signedChannelDistance),
+          original:evaluated.originalTerrainElevation,height:evaluated.terrainElevation,
+          surface:evaluated.waterSurfaceElevation,
+        });
       }
       samples.sort((a,b)=>a.bankDistance-b.bankDistance);
       const unique=samples.filter((sample,index)=>index===0||sample.bankDistance-samples[index-1]!.bankDistance>1e-5);
@@ -152,7 +152,7 @@ const validateTransition=(river:RiverDefinition,geometry:RiverGeneratedGeometry,
         sampledAdaptedSlope=Math.max(sampledAdaptedSlope,Math.abs(current.height-previous.height)/delta);
       }
       if(transition.length){
-        const maxSurfaceDelta=Math.max(...transition.map(sample=>Math.abs(sample.original-station.waterSurfaceElevation)));
+        const maxSurfaceDelta=Math.max(...transition.map(sample=>Math.abs(sample.original-sample.surface)));
         const conservativeTransitionBound=1.5*maxSurfaceDelta/river.bankTransitionWidth+sampledTerrainSlope;
         if(sampledAdaptedSlope>river.maxBankSlope+1e-4||conservativeTransitionBound>river.maxBankSlope+1e-4)
           errors.push("river "+river.id+" outer bank transition at station "+i+" cannot satisfy maxBankSlope "+river.maxBankSlope+" (sampled "+sampledAdaptedSlope.toFixed(3)+", conservative bound "+conservativeTransitionBound.toFixed(3)+"); increase bankTransitionWidth, lower the surrounding terrain gradient, or raise maxBankSlope");
