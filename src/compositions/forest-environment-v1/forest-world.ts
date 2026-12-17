@@ -29,7 +29,7 @@ export const generateForestWorld=(config:ForestConfig=DEFAULT_FOREST_CONFIG):For
   const understory:WorldPlacement[]=scatterLayer(terrainFields,understoryConfig,{canopy})
     .map(point=>({...point,layer:"understory" as const}));
   return {
-    ...terrainFields,water,baseHeightAt:fields.heightAt,
+    ...terrainFields,...(water?{water}:{}),baseHeightAt:fields.heightAt,
     pathCenterAt:fields.corridorCenterAt,pathHalfWidthAt:fields.corridorHalfWidthAt,
     pathEdgeOffsetAt:fields.corridorEdgeOffsetAt,placements:[...canopy,...understory],
   };
