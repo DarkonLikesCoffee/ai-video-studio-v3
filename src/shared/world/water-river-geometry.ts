@@ -150,6 +150,15 @@ const selfIntersectionErrors=(line:readonly WaterPoint[],name:string,closed=fals
  return e;
 };
 const signedArea=(p:readonly WaterPoint[])=>p.reduce((sum,a,i)=>{const b=p[(i+1)%p.length]!;return sum+a.x*b.z-b.x*a.z;},0)/2;
+const pointInPolygon=(p:WaterPoint,poly:readonly WaterPoint[])=>{
+ let inside=false;
+ for(let i=0,j=poly.length-1;i<poly.length;j=i++){
+  const a=poly[i]!,b=poly[j]!;
+  if(onSegment(p,a,b))return true;
+  if((a.z>p.z)!==(b.z>p.z)&&p.x<(b.x-a.x)*(p.z-a.z)/(b.z-a.z)+a.x)inside=!inside;
+ }
+ return inside;
+};
 export const validateGeneratedRiverGeometry=(g:RiverGeneratedGeometry):RiverGeometryValidation=>{
  const errors:string[]=[],warnings=[...g.warnings],samples=g.centerline;
  if(samples.length<2)errors.push("generated centreline requires at least two samples");

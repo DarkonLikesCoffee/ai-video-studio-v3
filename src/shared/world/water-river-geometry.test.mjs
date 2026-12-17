@@ -64,22 +64,47 @@ test("width and elevation profiles interpolate over sampled arc length",()=>{
  assert.ok(g.centerline.every(s=>s.bedDepth>0));
 });
 
-test("bounded joins use bevel fallback when the miter limit is exceeded",()=>{
+test("the original bevel regression path produces coherent spline offsets",()=>{
  const r=river([cp(0,0,8),cp(10,0,8),cp(10,10,8),cp(20,10,8)]);
  const g=generateRiverGeometry(r,{maxMiterRatio:1,maxSampleSpacing:1});
- const bevels=[...g.leftJoins,...g.rightJoins].filter(j=>j.kind==="bevel");
- assert.ok(bevels.length>0);
- assert.ok([...g.leftJoins,...g.rightJoins].some(j=>j.kind==="trim"),"inside joins must be trimmed at their offset-line intersection");
- const controls=r.centerline;
- assert.ok([...g.leftJoins,...g.rightJoins].filter(j=>j.kind==="miter").every(j=>Math.hypot(j.points[0].x-controls[j.controlPointIndex].x,j.points[0].z-controls[j.controlPointIndex].z)/(controls[j.controlPointIndex].width/2)<=1+1e-8),"all emitted miters must respect maxMiterRatio");
- assert.ok(bevels.every(j=>j.points.length===2&&Math.hypot(j.points[1].x-j.points[0].x,j.points[1].z-j.points[0].z)>1e-8),"bevel entry and exit must be distinct and ordered");
+ assert.ok(g.centerline.length>10);
  assert.ok(validateGeneratedRiverGeometry(g).valid);
+ assert.equal(g.centerline.length,g.leftBoundary.length);
+ assert.equal(g.centerline.length,g.rightBoundary.length);
+ for(let i=0;i<g.centerline.length;i++){
+  const s=g.centerline[i],l=g.leftBoundary[i],rr=g.rightBoundary[i];
+  const width=(l.x-rr.x)*s.normal.x+(l.z-rr.z)*s.normal.z;
+  assert.ok(Math.abs(width-s.width)<1e-5);
+  assert.ok(Math.hypot((l.x+rr.x)/2-s.x,(l.z+rr.z)/2-s.z)<1e-5);
+ }
  assertBoundaryOrientation(g);
 });
 
 test("sharp S bends and tight loops are rejected when final offsets self-intersect",()=>{
  const loop=river([cp(0,0,8),cp(10,10,8),cp(0,10,8),cp(10,0,8)]);
  assert.throws(()=>generateRiverGeometry(loop,{maxSampleSpacing:0.5,maxApproximationError:0.01}),/Invalid generated geometry|unstable|intersect/);
+});
+
+
+test("corresponding cross-sections contain the authoritative centreline and preserve width",()=>{
+ const r=river([cp(0,0,6),cp(10,0,8),cp(14,9,5),cp(24,12,7)]);
+ const g=generateRiverGeometry(r,{maxSampleSpacing:1,maxApproximationError:0.02});
+ assert.equal(g.centerline.length,g.leftBoundary.length);
+ assert.equal(g.centerline.length,g.rightBoundary.length);
+ for(let i=0;i<g.centerline.length;i++){
+  const s=g.centerline[i],l=g.leftBoundary[i],rr=g.rightBoundary[i];
+  const lv={x:l.x-s.x,z:l.z-s.z},rv={x:rr.x-s.x,z:rr.z-s.z};
+  assert.ok(s.tangent.x*lv.z-s.tangent.z*lv.x>0);
+  assert.ok(s.tangent.x*rv.z-s.tangent.z*rv.x<0);
+  assert.ok(Math.abs((l.x-rr.x)*s.normal.x+(l.z-rr.z)*s.normal.z-s.width)<1e-5);
+  assert.ok(Math.hypot((l.x+rr.x)/2-s.x,(l.z+rr.z)/2-s.z)<1e-5);
+ }
+ assert.ok(validateGeneratedRiverGeometry(g).valid);
+});
+
+test("tight offset bends are rejected instead of folding or changing the channel corridor",()=>{
+ const r=river([cp(0,0,12),cp(10,0,12),cp(10,2,12),cp(20,2,12)]);
+ assert.throws(()=>generateRiverGeometry(r,{maxSampleSpacing:0.25}),/Invalid generated geometry|intersect|collapsed|reversed/);
 });
 
 test("invalid authored data reports finite, positive and non-zero constraints",()=>{
