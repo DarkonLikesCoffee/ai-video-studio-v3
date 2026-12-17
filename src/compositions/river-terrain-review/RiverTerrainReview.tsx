@@ -11,14 +11,13 @@ const river:RiverDefinition={
  id:"phase-2-visual-review-river",kind:"river",
  centerline:[
   {x:-24,z:-36,waterSurfaceElevation:6.4,width:6.2,bedDepth:2.0},
-  {x:-22,z:-20,waterSurfaceElevation:6.4,width:6.8,bedDepth:2.1},
-  {x:-10,z:-8,waterSurfaceElevation:6.4,width:7.5,bedDepth:2.3},
-  {x:12,z:-8,waterSurfaceElevation:6.4,width:8.0,bedDepth:2.5},
-  {x:20,z:8,waterSurfaceElevation:6.4,width:7.2,bedDepth:2.6},
-  {x:20,z:25,waterSurfaceElevation:6.4,width:6.4,bedDepth:2.8},
-  {x:8,z:38,waterSurfaceElevation:6.4,width:5.8,bedDepth:2.7},
+  {x:-10,z:-8,waterSurfaceElevation:6.4,width:7.5,bedDepth:2.1},
+  {x:12,z:-8,waterSurfaceElevation:6.4,width:8.0,bedDepth:2.2},
+  {x:20,z:8,waterSurfaceElevation:6.4,width:7.2,bedDepth:2.3},
+  {x:20,z:25,waterSurfaceElevation:6.4,width:6.4,bedDepth:2.2},
+  {x:8,z:38,waterSurfaceElevation:6.4,width:5.8,bedDepth:2.1},
  ],
- bankWidth:7,bankTransitionWidth:18,maxBankSlope:14,
+ bankWidth:7,bankTransitionWidth:18,maxBankSlope:5.5,
 };
 const terrainHeightAt=(x:number,z:number)=>
  10.8+1.7*Math.sin(.032*x+.018*z)+1.05*Math.cos(.021*x-.041*z)+.45*Math.sin(.07*z+.013*x);
