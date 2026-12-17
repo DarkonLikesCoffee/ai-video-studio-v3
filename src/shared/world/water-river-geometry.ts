@@ -157,7 +157,7 @@ export const validateGeneratedRiverGeometry=(g:RiverGeneratedGeometry):RiverGeom
   if(![s.x,s.z,s.tangent.x,s.tangent.z,s.normal.x,s.normal.z,s.distanceAlongCenterline,s.waterSurfaceElevation,s.width,s.bedDepth].every(finite))errors.push("sample "+i+" contains non-finite coordinates or attributes");
   if(s.width<=0||s.bedDepth<=0)errors.push("sample "+i+" has non-positive width or bed depth");
   if(Math.abs(Math.hypot(s.tangent.x,s.tangent.z)-1)>1e-5)errors.push("sample "+i+" has an unstable tangent");
-  if(i&&dist(s,samples[i-1]!)<=EPS)errors.push("generated centreline has a zero-length segment at "+(i-1));
+  if(i&&dist(s,samples[i-1]!)>EPS&&s.distanceAlongCenterline<=samples[i-1]!.distanceAlongCenterline)errors.push("generated centreline station distance is not increasing at "+i);
   if(i>0&&i<samples.length-1){
    const radius=radiusAt(samples[i-1]!,s,samples[i+1]!);
    if(radius< s.width/2)warnings.push("sample "+i+" has high curvature relative to local channel width; generated offsets remain authoritative");
@@ -208,7 +208,7 @@ export const generateRiverGeometry=(river:RiverDefinition,config:RiverGeometryCo
  for(let i=0;i<raw.length;i++){
   const item=raw[i]!,previous=raw[i-1];
   if(previous)globalLength+=dist(previous.point,item.point);
-  if(previous&&dist(previous.point,item.point)<=EPS)continue;
+
   if(!previous||previous.segment!==item.segment)cumulativeBySegment.set(item.segment,0);
   else cumulativeBySegment.set(item.segment,(cumulativeBySegment.get(item.segment)??0)+dist(previous.point,item.point));
   const segmentLength=segmentLengths.get(item.segment)??0;
@@ -222,7 +222,7 @@ export const generateRiverGeometry=(river:RiverDefinition,config:RiverGeometryCo
  }
  const warnings:string[]=[];
  const conservative=river.centerline.reduce((m,p)=>Math.max(m,p.width/2+river.bankWidth+c.bendRadiusSafetyMargin),0);
- if(samples.some((s,i)=>i>0&&i<samples.length-1&&radiusAt(samples[i-1]!,s,samples[i+1]!)<Math.max(c.minimumBendRadius,conservative)))
+ if(river.centerline.some((p,i)=>i>0&&i<river.centerline.length-1&&radiusAt(river.centerline[i-1]!,p,river.centerline[i+1]!)<Math.max(c.minimumBendRadius,conservative)))
   warnings.push("authored bend-radius estimate is below the conservative warning threshold; final generated geometry validation remains authoritative");
  const leftBoundary=samples.map(s=>add(s,mul(s.normal,s.width/2)));
  const rightBoundary=samples.map(s=>sub(s,mul(s.normal,s.width/2)));

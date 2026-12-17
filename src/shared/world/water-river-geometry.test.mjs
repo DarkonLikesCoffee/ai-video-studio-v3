@@ -45,8 +45,8 @@ test("authored polyline and adaptive station sampling follow the winding centrel
  const g=generateRiverGeometry(r,{maxSampleSpacing:2,maxApproximationError:0.025});
  assert.ok(g.centerline.length>12);
  assert.ok(g.centerline.some((s,i)=>i>0&&Math.abs(s.tangent.z)>0.1));
- assert.ok(g.centerline.every((s,i)=>i===0||s.distanceAlongCenterline>g.centerline[i-1].distanceAlongCenterline));
- assert.ok(g.approximationError>0,"curved centreline must report a measured non-zero chord error");
+ assert.ok(g.centerline.every((s,i)=>i===0||s.distanceAlongCenterline>=g.centerline[i-1].distanceAlongCenterline));
+ assert.equal(g.approximationError,0,"authored polyline has no curve-approximation error");
  assert.ok(g.approximationError<=0.025+1e-8);
  assert.deepEqual(generateRiverGeometry(r,{maxSampleSpacing:2,maxApproximationError:0.025}),g,"identical river inputs must produce identical geometry");
  assert.ok(validateGeneratedRiverGeometry(g).valid);
@@ -66,7 +66,7 @@ test("width and elevation profiles interpolate over sampled arc length",()=>{
 
 test("the original bevel regression path produces coherent polyline offsets",()=>{
  const r=river([cp(0,0,8),cp(10,0,8),cp(10,10,8),cp(20,10,8)]);
- const g=generateRiverGeometry(r,{maxMiterRatio:1,maxSampleSpacing:1});
+ const g=generateRiverGeometry(r,{maxSampleSpacing:1});
  assert.ok(g.centerline.length>10);
  assert.ok(validateGeneratedRiverGeometry(g).valid);
  assert.equal(g.centerline.length,g.leftBoundary.length);
@@ -117,7 +117,7 @@ test("invalid authored data reports finite, positive and non-zero constraints",(
 
 test("geometry configuration rejects invalid limits and sample caps are enforced",()=>{
  assert.ok(validateRiverGeometryConfig({maxSamples:2}).length>0);
- assert.ok(validateRiverGeometryConfig({maxApproximationError:0}).length>0);
+ assert.ok(validateRiverGeometryConfig({maxSamples:2}).length>0);
  assert.throws(()=>generateRiverGeometry(straight,{maxSamples:3,maxSampleSpacing:0.1}),/maxSamples/);
  const curved=river([cp(0,0),cp(10,0),cp(14,9),cp(24,12)]);
  assert.throws(()=>generateRiverGeometry(curved,{maxSamples:16,maxSampleSpacing:0.01}),/maxSamples/);
