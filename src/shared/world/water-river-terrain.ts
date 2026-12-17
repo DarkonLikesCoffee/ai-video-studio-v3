@@ -2,13 +2,14 @@ import type {RiverDefinition,RiverGeometryConfig,WaterPoint} from "./water-world
 import {generateRiverGeometry,type RiverGeneratedGeometry} from "./water-river-geometry.ts";
 
 const EPS=1e-8;
+const PROFILE_BLEND_RADIUS=2;
 const finite=(value:unknown):value is number=>typeof value==="number"&&Number.isFinite(value);
 const clamp=(value:number,min:number,max:number)=>Math.max(min,Math.min(max,value));
 const smoothstep=(value:number)=>{const t=clamp(value,0,1);return t*t*(3-2*t);};
 const lerp=(a:number,b:number,t:number)=>a+(b-a)*t;
-const dot=(a:WaterPoint,b:WaterPoint)=>a.x*b.x+a.z*b.z;
 const cross=(a:WaterPoint,b:WaterPoint)=>a.x*b.z-a.z*b.x;
 const subtract=(a:WaterPoint,b:WaterPoint):WaterPoint=>({x:a.x-b.x,z:a.z-b.z});
+const distance=(a:WaterPoint,b:WaterPoint)=>Math.hypot(a.x-b.x,a.z-b.z);
 
 export type RiverTerrainProfile={
   distanceAlongCenterline:number;waterSurfaceElevation:number;bedElevation:number;width:number;bedDepth:number;
@@ -21,20 +22,60 @@ export type RiverTerrainSample=RiverTerrainProfile&{
   /** Positive inside the complete bank/transition envelope, negative beyond it. */
   signedTransitionDistance:number;
 };
-export type RiverTerrainAdapter={
-  river:RiverDefinition;geometry:RiverGeneratedGeometry;
-  /** The sole authoritative terrain model for both mesh generation and spatial queries. */
-  heightAt:(x:number,z:number)=>number;
-  sampleAt:(x:number,z:number)=>RiverTerrainSample|undefined;
+export type RiverTerrainAdapterConfig={
+  geometry?:RiverGeometryConfig;
+  /**
+   * Caller-certified global upper bound for |gradient terrainHeightAt| over
+   * the complete required river bounds, in vertical units per horizontal unit.
+   * A callback without this contract is not accepted for maxBankSlope validation.
+   */
+  terrainGradientBound:number;
+  /** Grid spacing used to bound terrain-to-water elevation difference; smaller is tighter. */
+  validationGridSpacing?:number;
+  /** Hard cap on nodes in the terrain-bound validation grid. */
+  maxValidationSamples?:number;
+};
+export type RiverTerrainSlopeBounds={
+  profileSurfaceGradient:number;
+  profileBedGradient:number;
+  terrainGradient:number;
+  maximumTerrainSurfaceDifference:number;
+  bankShoulderGradient:number;
+  outerTransitionGradient:number;
+  validationCoverRadius:number;
+  sampledTerrainGradient:number;
 };
 export type RiverTerrainMeshBounds={minX:number;maxX:number;minZ:number;maxZ:number};
 export type RiverTerrainMeshConfig={bounds:RiverTerrainMeshBounds;segmentsX:number;segmentsZ:number};
+export type RiverTerrainMeshRequirements={
+  requiredBounds:RiverTerrainMeshBounds;
+  /** Maximum permitted axis-aligned mesh-cell width/height. */
+  maximumGridSpacing:number;
+  minimumChannelWidth:number;
+  maximumGeometryStationSpacing:number;
+};
 export type RiverTerrainMeshData={
   /** Interleaved world-space X/Y/Z positions, stored at Float32 mesh precision. */
-  positions:Float32Array;indices:Uint32Array;segmentsX:number;segmentsZ:number;bounds:RiverTerrainMeshBounds;
+  positions:Float32Array;indices:Uint32Array;segmentsX:number;segmentsZ:number;
+  bounds:RiverTerrainMeshBounds;gridSpacing:{x:number;z:number};
+};
+export type RiverTerrainAdapter={
+  river:RiverDefinition;geometry:RiverGeneratedGeometry;
+  /** One source of truth for both mesh generation and spatial height queries. */
+  heightAt:(x:number,z:number)=>number;
+  sampleAt:(x:number,z:number)=>RiverTerrainSample|undefined;
+  meshRequirements:RiverTerrainMeshRequirements;
+  slopeBounds:RiverTerrainSlopeBounds;
 };
 type ProfileAtPoint=RiverTerrainProfile;
 type ProfileCandidate={distanceSquared:number;profile:ProfileAtPoint};
+type BoundarySample={point:WaterPoint;distance:number;inside:boolean};
+type GridValidation={
+  maximumTerrainSurfaceDifference:number;
+  minimumBedClearance:number;
+  sampledTerrainGradient:number;
+  coverRadius:number;
+};
 
 const nearestProfile=(geometry:RiverGeneratedGeometry,x:number,z:number):ProfileAtPoint|undefined=>{
   const bestBySegment=new Map<number,ProfileCandidate>();
@@ -56,12 +97,12 @@ const nearestProfile=(geometry:RiverGeneratedGeometry,x:number,z:number):Profile
   }
   const candidates=[...bestBySegment.values()].sort((a,b)=>a.distanceSquared-b.distanceSquared);
   if(!candidates.length)return undefined;
-  const nearestDistance=Math.sqrt(candidates[0]!.distanceSquared),blendRadius=2;
+  const nearestDistance=Math.sqrt(candidates[0]!.distanceSquared);
   let totalWeight=0,distanceAlongCenterline=0,waterSurfaceElevation=0,width=0,bedDepth=0;
   for(const candidate of candidates){
-    const distance=Math.sqrt(candidate.distanceSquared),difference=distance-nearestDistance;
-    if(difference>=blendRadius)break;
-    const weight=smoothstep(1-difference/blendRadius),profile=candidate.profile;
+    const difference=Math.sqrt(candidate.distanceSquared)-nearestDistance;
+    if(difference>=PROFILE_BLEND_RADIUS)break;
+    const weight=smoothstep(1-difference/PROFILE_BLEND_RADIUS),profile=candidate.profile;
     totalWeight+=weight;
     distanceAlongCenterline+=profile.distanceAlongCenterline*weight;
     waterSurfaceElevation+=profile.waterSurfaceElevation*weight;
@@ -84,7 +125,7 @@ const pointInPolygon=(point:WaterPoint,polygon:readonly WaterPoint[])=>{
   }
   return inside;
 };
-const nearestBoundaryPoint=(geometry:RiverGeneratedGeometry,x:number,z:number)=>{
+const nearestBoundaryPoint=(geometry:RiverGeneratedGeometry,x:number,z:number):BoundarySample|undefined=>{
   const point={x,z},polygon=geometry.footprint;
   let best:{point:WaterPoint;distanceSquared:number}|undefined;
   for(let i=0;i<polygon.length;i++){
@@ -98,7 +139,6 @@ const nearestBoundaryPoint=(geometry:RiverGeneratedGeometry,x:number,z:number)=>
   if(!best)return undefined;
   return{point:best.point,distance:Math.sqrt(best.distanceSquared),inside:pointInPolygon(point,polygon)};
 };
-
 const crossSectionHeight=(profile:ProfileAtPoint,bankDistance:number,originalTerrain:number,river:RiverDefinition)=>{
   const bed=profile.waterSurfaceElevation-profile.bedDepth;
   if(bankDistance<=0)return bed;
@@ -107,7 +147,6 @@ const crossSectionHeight=(profile:ProfileAtPoint,bankDistance:number,originalTer
     return lerp(profile.waterSurfaceElevation,originalTerrain,smoothstep((bankDistance-river.bankWidth)/river.bankTransitionWidth));
   return originalTerrain;
 };
-
 const evaluateTerrain=(river:RiverDefinition,geometry:RiverGeneratedGeometry,terrainHeightAt:(x:number,z:number)=>number,x:number,z:number)=>{
   const boundary=nearestBoundaryPoint(geometry,x,z);
   if(!boundary)return undefined;
@@ -130,84 +169,182 @@ const evaluateTerrain=(river:RiverDefinition,geometry:RiverGeneratedGeometry,ter
   } satisfies RiverTerrainSample;
 };
 
-const validateTransition=(river:RiverDefinition,geometry:RiverGeneratedGeometry,terrainHeightAt:(x:number,z:number)=>number)=>{
-  const errors:string[]=[];
-  if(!finite(river.maxBankSlope)||river.maxBankSlope<=0)errors.push("river "+river.id+" maxBankSlope must be positive and finite");
-  if(!finite(river.bankWidth)||river.bankWidth<=0)errors.push("river "+river.id+" bankWidth must be positive and finite");
-  if(!finite(river.bankTransitionWidth)||river.bankTransitionWidth<=0)errors.push("river "+river.id+" bankTransitionWidth must be positive and finite for a continuous terrain transition");
-  if(errors.length)return errors;
-  let maximumDepth=0;
-  for(const sample of geometry.centerline)maximumDepth=Math.max(maximumDepth,sample.bedDepth);
-  const requiredBankWidth=1.5*maximumDepth/river.maxBankSlope;
-  if(river.bankWidth+EPS<requiredBankWidth)
-    errors.push("river "+river.id+" bankWidth is too narrow for maxBankSlope: smooth bank face needs at least "+requiredBankWidth.toFixed(3)+" world units; increase bankWidth or reduce bedDepth / relax maxBankSlope");
+const profileGradientBound=(river:RiverDefinition,read:(point:RiverDefinition["centerline"][number])=>number)=>{
+  const values=river.centerline.map(read),minimum=Math.min(...values),maximum=Math.max(...values);
+  let maximumSegmentGradient=0;
+  for(let i=1;i<river.centerline.length;i++){
+    const a=river.centerline[i-1]!,b=river.centerline[i]!;
+    const length=Math.hypot(b.x-a.x,b.z-a.z);
+    maximumSegmentGradient=Math.max(maximumSegmentGradient,Math.abs(values[i]!-values[i-1]!)/length);
+  }
+  // Each authored segment contributes one distance-based candidate. Distance
+  // differences are 2-Lipschitz; smoothstep weights are therefore 3/R-Lipschitz.
+  // Normalization has total weight >= 1, giving this conservative blend bound.
+  const blendBound=river.centerline.length<=2?0:
+    6*(river.centerline.length-2)*(maximum-minimum)/PROFILE_BLEND_RADIUS;
+  return maximumSegmentGradient+blendBound;
+};
+const requiredBoundsFor=(geometry:RiverGeneratedGeometry,margin:number):RiverTerrainMeshBounds=>{
+  const xs=geometry.footprint.map(point=>point.x),zs=geometry.footprint.map(point=>point.z);
+  return{
+    minX:Math.min(...xs)-margin,maxX:Math.max(...xs)+margin,
+    minZ:Math.min(...zs)-margin,maxZ:Math.max(...zs)+margin,
+  };
+};
+const meshRequirementsFor=(river:RiverDefinition,geometry:RiverGeneratedGeometry):RiverTerrainMeshRequirements=>{
+  let minimumChannelWidth=Infinity,maximumGeometryStationSpacing=0;
   for(let i=0;i<geometry.centerline.length;i++){
-    const station=geometry.centerline[i]!,bed=station.waterSurfaceElevation-station.bedDepth;
-    for(let j=0;j<=8;j++){
-      const lateral=(j/8-.5)*station.width;
-      const x=station.x+station.normal.x*lateral,z=station.z+station.normal.z*lateral;
+    minimumChannelWidth=Math.min(minimumChannelWidth,geometry.centerline[i]!.width);
+    if(i>0)maximumGeometryStationSpacing=Math.max(maximumGeometryStationSpacing,distance(geometry.centerline[i-1]!,geometry.centerline[i]!));
+  }
+  const maximumGridSpacing=Math.min(
+    minimumChannelWidth/4,river.bankWidth/4,river.bankTransitionWidth/4,
+    maximumGeometryStationSpacing/2,
+  );
+  return{
+    requiredBounds:requiredBoundsFor(geometry,river.bankWidth+river.bankTransitionWidth),
+    maximumGridSpacing,minimumChannelWidth,maximumGeometryStationSpacing,
+  };
+};
+const validateMeshConfig=(adapter:RiverTerrainAdapter,config:RiverTerrainMeshConfig)=>{
+  const {bounds,segmentsX,segmentsZ}=config,required=adapter.meshRequirements.requiredBounds;
+  if(!bounds||![bounds.minX,bounds.maxX,bounds.minZ,bounds.maxZ].every(finite)||bounds.maxX<=bounds.minX||bounds.maxZ<=bounds.minZ)
+    throw new Error("river terrain mesh bounds must be finite and have positive area");
+  if(bounds.minX>required.minX+EPS||bounds.maxX<required.maxX-EPS||bounds.minZ>required.minZ+EPS||bounds.maxZ<required.maxZ-EPS)
+    throw new Error("river terrain mesh bounds do not cover the complete channel/bank/transition envelope; required bounds are x=["+
+      required.minX.toFixed(3)+", "+required.maxX.toFixed(3)+"] z=["+required.minZ.toFixed(3)+", "+required.maxZ.toFixed(3)+"]");
+  if(!Number.isInteger(segmentsX)||segmentsX<1||!Number.isInteger(segmentsZ)||segmentsZ<1)
+    throw new Error("river terrain mesh segmentsX and segmentsZ must be positive integers");
+  const spacingX=(bounds.maxX-bounds.minX)/segmentsX,spacingZ=(bounds.maxZ-bounds.minZ)/segmentsZ;
+  if(spacingX>adapter.meshRequirements.maximumGridSpacing+EPS||spacingZ>adapter.meshRequirements.maximumGridSpacing+EPS)
+    throw new Error("river terrain mesh is under-resolved: grid spacing ("+spacingX.toFixed(3)+", "+spacingZ.toFixed(3)+") exceeds "+
+      adapter.meshRequirements.maximumGridSpacing.toFixed(3)+"; provide at least four cells across the smallest channel/bank/transition feature and two across the largest geometry station interval");
+  return{spacingX,spacingZ};
+};
+const validateTerrainGrid=(
+  river:RiverDefinition,geometry:RiverGeneratedGeometry,terrainHeightAt:(x:number,z:number)=>number,
+  bounds:RiverTerrainMeshBounds,spacing:number,maxSamples:number,terrainGradientBound:number,
+  profileSurfaceGradient:number,profileBedGradient:number,
+)=>{
+  const width=bounds.maxX-bounds.minX,depth=bounds.maxZ-bounds.minZ;
+  const segmentsX=Math.max(1,Math.ceil(width/spacing)),segmentsZ=Math.max(1,Math.ceil(depth/spacing));
+  const count=(segmentsX+1)*(segmentsZ+1);
+  if(count>maxSamples)throw new Error("river "+river.id+" slope validation needs "+count+" grid samples, above maxValidationSamples "+maxSamples+"; increase validationGridSpacing only when the resulting conservative bound remains acceptable, or raise maxValidationSamples");
+  const dx=width/segmentsX,dz=depth/segmentsZ,coverRadius=Math.hypot(dx,dz)/2;
+  const terrain=new Float64Array(count),surface=new Float64Array(count),bed=new Float64Array(count);
+  let maximumTerrainSurfaceDifference=0,minimumBedClearance=Infinity;
+  for(let iz=0;iz<=segmentsZ;iz++){
+    const z=bounds.minZ+depth*iz/segmentsZ;
+    for(let ix=0;ix<=segmentsX;ix++){
+      const x=bounds.minX+width*ix/segmentsX,index=iz*(segmentsX+1)+ix;
+      const original=terrainHeightAt(x,z),profile=nearestProfile(geometry,x,z);
+      if(!finite(original))throw new Error("river "+river.id+" terrainHeightAt returned a non-finite value during global slope-bound sampling at ("+x+", "+z+")");
+      if(!profile)throw new Error("river "+river.id+" has no profile at terrain validation point ("+x+", "+z+")");
+      terrain[index]=original;surface[index]=profile.waterSurfaceElevation;bed[index]=profile.bedElevation;
+      maximumTerrainSurfaceDifference=Math.max(maximumTerrainSurfaceDifference,Math.abs(original-profile.waterSurfaceElevation));
       const boundary=nearestBoundaryPoint(geometry,x,z);
-      if(!boundary?.inside)continue;
-      const original=terrainHeightAt(x,z);
-      if(!finite(original))errors.push("river "+river.id+" terrainHeightAt returned a non-finite value inside the channel at station "+i);
-      else if(original+EPS<bed)errors.push("river "+river.id+" configured bed elevation "+bed.toFixed(3)+" is above original terrain "+original.toFixed(3)+" at channel station "+i+"; lower the bed elevation or revise the source terrain");
+      const signed=boundary?(boundary.inside?boundary.distance:-boundary.distance):-Infinity;
+      if(signed>=-coverRadius-EPS)minimumBedClearance=Math.min(minimumBedClearance,original-profile.bedElevation);
     }
   }
-  if(errors.length)return [...new Set(errors)];
-  const steps=96,totalBankWidth=river.bankWidth+river.bankTransitionWidth;
+  // Finite differences are diagnostic checks against the caller's declared
+  // Lipschitz bound; the bound itself, not these samples, provides the guarantee.
+  let sampledTerrainGradient=0;
+  const sampleSlope=(a:number,b:number,length:number)=>length>EPS?Math.abs(a-b)/length:0;
+  for(let iz=0;iz<=segmentsZ;iz++)for(let ix=0;ix<=segmentsX;ix++){
+    const index=iz*(segmentsX+1)+ix;
+    const left=iz*(segmentsX+1)+Math.max(0,ix-1),right=iz*(segmentsX+1)+Math.min(segmentsX,ix+1);
+    const down=Math.max(0,iz-1)*(segmentsX+1)+ix,up=Math.min(segmentsZ,iz+1)*(segmentsX+1)+ix;
+    const ddx=(ix===0||ix===segmentsX?1:2)*dx,ddz=(iz===0||iz===segmentsZ?1:2)*dz;
+    const gx=(terrain[right]!-terrain[left]!)/ddx,gz=(terrain[up]!-terrain[down]!)/ddz;
+    sampledTerrainGradient=Math.max(sampledTerrainGradient,Math.hypot(gx,gz));
+    if(ix<segmentsX)sampledTerrainGradient=Math.max(sampledTerrainGradient,sampleSlope(terrain[index]!,terrain[index+1]!,dx));
+    if(iz<segmentsZ)sampledTerrainGradient=Math.max(sampledTerrainGradient,sampleSlope(terrain[index]!,terrain[index+segmentsX+1]!,dz));
+  }
+  if(sampledTerrainGradient>terrainGradientBound+1e-4)
+    throw new Error("river "+river.id+" terrainGradientBound "+terrainGradientBound.toFixed(3)+" is below a sampled terrain gradient "+sampledTerrainGradient.toFixed(3)+"; supply a truthful global bound or revise the terrain function");
+  const bedClearanceBound=minimumBedClearance-(terrainGradientBound+profileBedGradient)*coverRadius;
+  if(bedClearanceBound< -1e-5)
+    throw new Error("river "+river.id+" cannot prove the configured bed remains below source terrain between validation samples (conservative clearance "+bedClearanceBound.toFixed(3)+"); reduce validationGridSpacing, increase source-terrain clearance, or revise the bed profile");
+  const maximumDifferenceBound=maximumTerrainSurfaceDifference+(terrainGradientBound+profileSurfaceGradient)*coverRadius;
+  return{
+    maximumTerrainSurfaceDifference:maximumDifferenceBound,
+    minimumBedClearance:bedClearanceBound,
+    sampledTerrainGradient,coverRadius,
+  } satisfies GridValidation;
+};
+
+const validateSampledBankSlopes=(river:RiverDefinition,geometry:RiverGeneratedGeometry,terrainHeightAt:(x:number,z:number)=>number)=>{
+  const errors:string[]=[],steps=96,total=river.bankWidth+river.bankTransitionWidth;
   for(let i=0;i<geometry.centerline.length;i++){
     const station=geometry.centerline[i]!;
     for(const side of [-1,1]){
-      const samples:{j:number;bankDistance:number;original:number;height:number;surface:number}[]=[];
+      let previous:number|undefined;
       for(let j=0;j<=steps;j++){
-        const d=station.width/2+totalBankWidth*j/steps;
+        const d=station.width/2+total*j/steps;
         const x=station.x+station.normal.x*side*d,z=station.z+station.normal.z*side*d;
-        const evaluated=evaluateTerrain(river,geometry,terrainHeightAt,x,z);
-        if(!evaluated)continue;
-        samples.push({
-          j,bankDistance:Math.max(0,-evaluated.signedChannelDistance),
-          original:evaluated.originalTerrainElevation,height:evaluated.terrainElevation,
-          surface:evaluated.waterSurfaceElevation,
-        });
-      }
-      let sampledTerrainSlope=0,sampledSurfaceSlope=0,sampledAdaptedSlope=0;
-      const spatialStep=totalBankWidth/steps;
-      for(let j=1;j<samples.length;j++){
-        const previous=samples[j-1]!,current=samples[j]!;
-        const delta=(current.j-previous.j)*spatialStep;
-        if(delta<=EPS)continue;
-        sampledAdaptedSlope=Math.max(sampledAdaptedSlope,Math.abs(current.height-previous.height)/delta);
-        if(Math.max(previous.bankDistance,current.bankDistance)<river.bankWidth-EPS)continue;
-        sampledTerrainSlope=Math.max(sampledTerrainSlope,Math.abs(current.original-previous.original)/delta);
-        sampledSurfaceSlope=Math.max(sampledSurfaceSlope,Math.abs(current.surface-previous.surface)/delta);
-      }
-      const transition=samples.filter(sample=>sample.bankDistance>=river.bankWidth-EPS);
-      if(transition.length){
-        const maxSurfaceDelta=Math.max(...transition.map(sample=>Math.abs(sample.original-sample.surface)));
-        const conservativeTransitionBound=1.5*maxSurfaceDelta/river.bankTransitionWidth+Math.max(sampledTerrainSlope,sampledSurfaceSlope);
-        if(sampledAdaptedSlope>river.maxBankSlope+1e-4)
-          errors.push("river "+river.id+" bank cross-section at station "+i+" exceeds maxBankSlope "+river.maxBankSlope+" (sampled "+sampledAdaptedSlope.toFixed(3)+"); increase bankWidth / bankTransitionWidth or reduce the profile variation");
-        if(conservativeTransitionBound>river.maxBankSlope+1e-4)
-          errors.push("river "+river.id+" outer bank transition at station "+i+" cannot satisfy maxBankSlope "+river.maxBankSlope+" (conservative bound "+conservativeTransitionBound.toFixed(3)+"); increase bankTransitionWidth, lower the surrounding terrain gradient, or raise maxBankSlope");
+        const sample=evaluateTerrain(river,geometry,terrainHeightAt,x,z);
+        const height=sample?.terrainElevation??terrainHeightAt(x,z);
+        if(!finite(height)){errors.push("river "+river.id+" has a non-finite sampled bank elevation at station "+i);break;}
+        if(previous!==undefined&&Math.abs(height-previous)/(total/steps)>river.maxBankSlope+1e-4){
+          errors.push("river "+river.id+" sampled bank cross-section at station "+i+" exceeds maxBankSlope "+river.maxBankSlope+"; increase bankWidth / bankTransitionWidth or reduce terrain/profile gradients");
+          break;
+        }
+        previous=height;
       }
     }
-    const shoulderSlopeBound=1.5*station.bedDepth/river.bankWidth;
-    if(shoulderSlopeBound>river.maxBankSlope+1e-6)
-      errors.push("river "+river.id+" bank shoulder at station "+i+" requires slope "+shoulderSlopeBound.toFixed(3)+" above maxBankSlope "+river.maxBankSlope+"; increase bankWidth or reduce bedDepth");
   }
   return [...new Set(errors)];
 };
+
 /**
- * Uses the exact Phase 1 footprint for channel membership. The bed is below
- * water level by bedDepth; a smoothstep shoulder rises across bankWidth, then
- * a second smoothstep returns to original terrain across bankTransitionWidth.
+ * The channel closes at the authored first/last cross-section. Outside either
+ * cap, the signed distance to the closed Phase 1 footprint starts a smooth
+ * terminal bank apron: bed -> water level across bankWidth -> source terrain
+ * across bankTransitionWidth. The clamped endpoint profile is used only for
+ * that finite apron; it never classifies points beyond the cap as channel.
  */
 export const createRiverTerrainAdapter=(
-  river:RiverDefinition,terrainHeightAt:(x:number,z:number)=>number,geometryConfig:RiverGeometryConfig={},
+  river:RiverDefinition,terrainHeightAt:(x:number,z:number)=>number,config:RiverTerrainAdapterConfig,
 ):RiverTerrainAdapter=>{
   if(typeof terrainHeightAt!=="function")throw new Error("river terrain requires a terrainHeightAt function");
-  const geometry=generateRiverGeometry(river,geometryConfig),errors=validateTransition(river,geometry,terrainHeightAt);
-  if(errors.length)throw new Error("Invalid river terrain configuration:\n- "+errors.join("\n- "));
+  if(!config||typeof config!=="object")throw new Error("river terrain adapter config is required");
+  if(!finite(config.terrainGradientBound)||config.terrainGradientBound<0)
+    throw new Error("river terrain requires a finite, non-negative terrainGradientBound certified for the complete affected bounds");
+  const geometry=generateRiverGeometry(river,config.geometry??{});
+  if(!finite(river.maxBankSlope)||river.maxBankSlope<=0)throw new Error("river "+river.id+" maxBankSlope must be positive and finite");
+  if(!finite(river.bankWidth)||river.bankWidth<=0)throw new Error("river "+river.id+" bankWidth must be positive and finite");
+  if(!finite(river.bankTransitionWidth)||river.bankTransitionWidth<=0)throw new Error("river "+river.id+" bankTransitionWidth must be positive and finite");
+  const validationGridSpacing=config.validationGridSpacing??1;
+  const maxValidationSamples=config.maxValidationSamples??250000;
+  if(!finite(validationGridSpacing)||validationGridSpacing<=0)throw new Error("river terrain validationGridSpacing must be positive and finite");
+  if(!Number.isInteger(maxValidationSamples)||maxValidationSamples<9)throw new Error("river terrain maxValidationSamples must be an integer of at least 9");
+
+  const profileSurfaceGradient=profileGradientBound(river,p=>p.waterSurfaceElevation);
+  const profileBedGradient=profileGradientBound(river,p=>p.waterSurfaceElevation-p.bedDepth);
+  const maxBedDepth=Math.max(...river.centerline.map(point=>point.bedDepth));
+  const maximumDepthShoulderGradient=1.5*maxBedDepth/river.bankWidth;
+  const bankShoulderGradient=Math.max(profileSurfaceGradient,profileBedGradient)+maximumDepthShoulderGradient;
+  const meshRequirements=meshRequirementsFor(river,geometry);
+  const grid=validateTerrainGrid(
+    river,geometry,terrainHeightAt,meshRequirements.requiredBounds,validationGridSpacing,maxValidationSamples,
+    config.terrainGradientBound,profileSurfaceGradient,profileBedGradient,
+  );
+  const outerTransitionGradient=Math.max(config.terrainGradientBound,profileSurfaceGradient)+
+    1.5*grid.maximumTerrainSurfaceDifference/river.bankTransitionWidth;
+  const slopeBounds:RiverTerrainSlopeBounds={
+    profileSurfaceGradient,profileBedGradient,terrainGradient:config.terrainGradientBound,
+    maximumTerrainSurfaceDifference:grid.maximumTerrainSurfaceDifference,
+    bankShoulderGradient,outerTransitionGradient,validationCoverRadius:grid.coverRadius,
+    sampledTerrainGradient:grid.sampledTerrainGradient,
+  };
+  if(bankShoulderGradient>river.maxBankSlope+1e-5)
+    throw new Error("river "+river.id+" analytic bank-shoulder gradient bound "+bankShoulderGradient.toFixed(3)+
+      " exceeds maxBankSlope "+river.maxBankSlope+"; increase bankWidth or reduce bed/profile variation");
+  if(outerTransitionGradient>river.maxBankSlope+1e-5)
+    throw new Error("river "+river.id+" analytic outer-transition gradient bound "+outerTransitionGradient.toFixed(3)+
+      " exceeds maxBankSlope "+river.maxBankSlope+"; increase bankTransitionWidth, lower source terrain, reduce terrain/profile gradients, or raise maxBankSlope");
+
   const sampleAt=(x:number,z:number):RiverTerrainSample|undefined=>{
     if(!finite(x)||!finite(z))throw new Error("river terrain query coordinates must be finite");
     return evaluateTerrain(river,geometry,terrainHeightAt,x,z);
@@ -217,17 +354,20 @@ export const createRiverTerrainAdapter=(
     if(!finite(height))throw new Error("terrainHeightAt returned a non-finite elevation at ("+x+", "+z+")");
     return height;
   };
-  return{river,geometry,heightAt,sampleAt};
+  const sampledSlopeErrors=validateSampledBankSlopes(river,geometry,terrainHeightAt);
+  if(sampledSlopeErrors.length)throw new Error("Invalid sampled river bank terrain:\n- "+sampledSlopeErrors.join("\n- "));
+  return{river,geometry,heightAt,sampleAt,meshRequirements,slopeBounds};
 };
 
-/** Builds renderable grid vertices by calling the exact same heightAt used by spatial queries. */
+/**
+ * Builds the actual regular mesh. Bounds must cover the complete expanded
+ * footprint, and both grid spacings must satisfy the adapter's feature-based
+ * resolution requirement. Every Y value calls the authoritative heightAt.
+ */
 export const createRiverTerrainMeshData=(adapter:RiverTerrainAdapter,config:RiverTerrainMeshConfig):RiverTerrainMeshData=>{
-  const {bounds,segmentsX,segmentsZ}=config;
-  if(!bounds||![bounds.minX,bounds.maxX,bounds.minZ,bounds.maxZ].every(finite)||bounds.maxX<=bounds.minX||bounds.maxZ<=bounds.minZ)
-    throw new Error("river terrain mesh bounds must be finite and have positive area");
-  if(!Number.isInteger(segmentsX)||segmentsX<1||!Number.isInteger(segmentsZ)||segmentsZ<1)
-    throw new Error("river terrain mesh segmentsX and segmentsZ must be positive integers");
-  const columns=segmentsX+1,positions=new Float32Array(columns*(segmentsZ+1)*3),indices:number[]=[];
+  const {spacingX,spacingZ}=validateMeshConfig(adapter,config);
+  const {bounds,segmentsX,segmentsZ}=config,columns=segmentsX+1;
+  const positions=new Float32Array(columns*(segmentsZ+1)*3),indices:number[]=[];
   for(let iz=0;iz<=segmentsZ;iz++){
     const meshZ=Math.fround(lerp(bounds.minZ,bounds.maxZ,iz/segmentsZ));
     for(let ix=0;ix<=segmentsX;ix++){
@@ -239,5 +379,5 @@ export const createRiverTerrainMeshData=(adapter:RiverTerrainAdapter,config:Rive
       }
     }
   }
-  return{positions,indices:new Uint32Array(indices),segmentsX,segmentsZ,bounds:{...bounds}};
+  return{positions,indices:new Uint32Array(indices),segmentsX,segmentsZ,bounds:{...bounds},gridSpacing:{x:spacingX,z:spacingZ}};
 };

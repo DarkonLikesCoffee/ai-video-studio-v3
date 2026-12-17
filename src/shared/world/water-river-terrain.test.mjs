@@ -9,7 +9,7 @@ const river={
     {x:0,z:0,waterSurfaceElevation:4.8,width:6,bedDepth:1.8},
     {x:10,z:0,waterSurfaceElevation:4.6,width:8,bedDepth:1.6},
   ],
-  bankWidth:4,bankTransitionWidth:12,maxBankSlope:1,
+  bankWidth:4,bankTransitionWidth:12,maxBankSlope:4,
 };
 const straightRiver={
   id:"straight-test-river",kind:"river",
@@ -19,9 +19,36 @@ const straightRiver={
   ],
   bankWidth:4,bankTransitionWidth:12,maxBankSlope:1,
 };
+const terminalRiver={
+  id:"terminal-test-river",kind:"river",
+  centerline:[
+    {x:0,z:0,waterSurfaceElevation:6,width:4,bedDepth:2},
+    {x:0,z:12,waterSurfaceElevation:6.2,width:5,bedDepth:2.1},
+    {x:12,z:12,waterSurfaceElevation:6.4,width:6,bedDepth:2.2},
+  ],
+  bankWidth:4,bankTransitionWidth:10,maxBankSlope:6,
+};
 const flatTerrain=()=>10;
-const makeAdapter=(definition=river,terrain=flatTerrain)=>createRiverTerrainAdapter(definition,terrain,{maxSampleSpacing:2});
-const makeStraightAdapter=(definition=straightRiver,terrain=flatTerrain)=>createRiverTerrainAdapter(definition,terrain,{maxSampleSpacing:2});
+const options=(terrainGradientBound=0,extra={})=>({
+  terrainGradientBound,validationGridSpacing:1,maxValidationSamples:250000,
+  geometry:{maxSampleSpacing:2},...extra,
+});
+const makeAdapter=(definition=river,terrain=flatTerrain,terrainGradientBound=0,extra={})=>
+  createRiverTerrainAdapter(definition,terrain,options(terrainGradientBound,extra));
+const makeStraightAdapter=(definition=straightRiver,terrain=flatTerrain,terrainGradientBound=0,extra={})=>
+  createRiverTerrainAdapter(definition,terrain,options(terrainGradientBound,extra));
+
+const coveredMeshConfig=(adapter,extraBounds=2)=>{
+  const required=adapter.meshRequirements.requiredBounds,spacing=adapter.meshRequirements.maximumGridSpacing*.8;
+  const bounds={
+    minX:required.minX-extraBounds,maxX:required.maxX+extraBounds,
+    minZ:required.minZ-extraBounds,maxZ:required.maxZ+extraBounds,
+  };
+  return{
+    bounds,segmentsX:Math.ceil((bounds.maxX-bounds.minX)/spacing),
+    segmentsZ:Math.ceil((bounds.maxZ-bounds.minZ)/spacing),
+  };
+};
 
 test("river channel floor is below the water surface by the authored depth profile",()=>{
   const adapter=makeAdapter(),sample=adapter.sampleAt(0,-5);
@@ -40,86 +67,237 @@ test("variable width and bed profiles interpolate along the authored centreline"
   assert.equal(later.bedDepth,1.72);
 });
 
-
 test("channel and bank membership follow the exact Phase 1 miter/bevel footprint",()=>{
   const adapter=makeAdapter();
   const outsideBevel=adapter.sampleAt(-2,2);
-  assert.ok(outsideBevel);
-  assert.equal(outsideBevel.zone,"bank");
+  assert.ok(outsideBevel);assert.equal(outsideBevel.zone,"bank");
   assert.ok(outsideBevel.signedChannelDistance<0);
 });
 
-
-test("profile interpolation remains continuous across the outer corner blend zone",()=>{
-  const adapter=makeAdapter();
-  const before=adapter.heightAt(-2,1.99),after=adapter.heightAt(-2,2.01);
-  assert.ok(Math.abs(after-before)<.1);
+test("river terminates at the authored start cap without extending the full-depth channel",()=>{
+  const adapter=makeAdapter(terminalRiver),bed=terminalRiver.centerline[0].waterSurfaceElevation-terminalRiver.centerline[0].bedDepth;
+  const justInside=adapter.sampleAt(0,.1),atCap=adapter.sampleAt(0,0),justOutside=adapter.sampleAt(0,-.1);
+  assert.ok(justInside);assert.ok(atCap);assert.ok(justOutside);
+  assert.equal(justInside.zone,"channel");assert.equal(atCap.zone,"channel");
+  assert.equal(justInside.width,4);assert.equal(atCap.width,4);
+  assert.ok(Math.abs(atCap.bedElevation-bed)<1e-10);
+  assert.equal(justOutside.zone,"bank");
+  assert.ok(justOutside.signedChannelDistance<0);
+  assert.ok(justOutside.terrainElevation>bed);
+  assert.ok(justOutside.terrainElevation<justOutside.waterSurfaceElevation);
+  assert.ok(adapter.heightAt(0,-4)>=justOutside.waterSurfaceElevation-1e-5);
+  assert.equal(adapter.sampleAt(0,-14.1),undefined);
+  assert.equal(adapter.heightAt(0,-14.1),10);
 });
 
-test("bank shoulder rises smoothly from bed to water level",()=>{
-  const adapter=makeStraightAdapter(),halfWidth=2;
-  const bed=adapter.heightAt(halfWidth,-5),shoulderMiddle=adapter.heightAt(halfWidth+2,-5),shoulderEnd=adapter.heightAt(halfWidth+4,-5);
-  assert.equal(bed,3);assert.ok(shoulderMiddle>bed&&shoulderMiddle<5);assert.equal(shoulderEnd,5);
-  assert.ok(Math.abs(adapter.heightAt(halfWidth+1.99,-5)-adapter.heightAt(halfWidth+2.01,-5))<.02);
+test("river terminates at the authored end cap with its terminal width/depth and a smooth finite apron",()=>{
+  const adapter=makeAdapter(terminalRiver),end=terminalRiver.centerline.at(-1);
+  const bed=end.waterSurfaceElevation-end.bedDepth;
+  const justInside=adapter.sampleAt(11.9,12),atCap=adapter.sampleAt(12,12),justOutside=adapter.sampleAt(12.1,12);
+  assert.ok(justInside);assert.ok(atCap);assert.ok(justOutside);
+  assert.equal(justInside.zone,"channel");assert.equal(atCap.zone,"channel");
+  assert.ok(Math.abs(atCap.width-6)<1e-10);
+  assert.ok(Math.abs(atCap.bedDepth-2.2)<1e-10);
+  assert.ok(Math.abs(atCap.bedElevation-bed)<1e-10);
+  assert.equal(justOutside.zone,"bank");
+  assert.ok(justOutside.signedChannelDistance<0);
+  assert.ok(justOutside.terrainElevation>bed);
+  assert.ok(justOutside.terrainElevation<justOutside.waterSurfaceElevation);
+  assert.equal(adapter.heightAt(12+4+10,12),10);
+  assert.equal(adapter.sampleAt(12+4+10.1,12),undefined);
 });
 
-test("outer bank transition returns continuously to original terrain",()=>{
-  const adapter=makeStraightAdapter(),outerStart=2+4;
-  assert.equal(adapter.heightAt(outerStart,-5),5);
-  assert.ok(adapter.heightAt(outerStart+6,-5)>5&&adapter.heightAt(outerStart+6,-5)<10);
-  assert.equal(adapter.heightAt(outerStart+12,-5),10);assert.equal(adapter.heightAt(outerStart+12.1,-5),10);
-  assert.equal(adapter.heightAt(100,100),10);assert.equal(adapter.sampleAt(100,100),undefined);
+test("terminal cap apron is continuous at start, end, bank shoulder and restored-terrain boundaries",()=>{
+  const adapter=makeAdapter(terminalRiver);
+  for(const [x,z] of [[0,0],[12,12]]){
+    const towardStart=x===0?{inside:[0,.01],outside:[0,-.01]}:{inside:[11.99,12],outside:[12.01,12]};
+    const inside=adapter.heightAt(...towardStart.inside),outside=adapter.heightAt(...towardStart.outside);
+    assert.ok(Math.abs(outside-inside)<.1);
+  }
+  const bankEdge=adapter.heightAt(12+4,12);
+  const afterBank=adapter.heightAt(12+4.01,12);
+  const restored=adapter.heightAt(12+14,12);
+  assert.ok(Math.abs(afterBank-bankEdge)<.02);
+  assert.equal(restored,10);
+});
+
+const cornerRiver=(angleDegrees,id="corner")=>{
+  const angle=angleDegrees*Math.PI/180,length=24;
+  const points=[
+    {x:-length,z:0,waterSurfaceElevation:5,width:4,bedDepth:2},
+    {x:0,z:0,waterSurfaceElevation:5.2,width:4.5,bedDepth:2.1},
+    {x:length*Math.cos(angle),z:length*Math.sin(angle),waterSurfaceElevation:5.4,width:5,bedDepth:2.2},
+  ];
+  return{id,kind:"river",centerline:points,bankWidth:4,bankTransitionWidth:12,maxBankSlope:6};
+};
+
+test("both 90-degree turn directions, acute and obtuse corners preserve coherent inside/outside banks",()=>{
+  for(const angle of [-90,90,-35,35,-120,120]){
+    const definition=cornerRiver(angle,"corner-"+angle),adapter=makeAdapter(definition);
+    const corner={x:0,z:0};
+    let leftBank=0,rightBank=0,channel=0,maximumNeighbourSlope=0;
+    const step=.2,range=8,values=new Map();
+    for(let iz=-range/step;iz<=range/step;iz++){
+      for(let ix=-range/step;ix<=range/step;ix++){
+        const x=corner.x+ix*step,z=corner.z+iz*step,key=ix+","+iz;
+        const sample=adapter.sampleAt(x,z),height=adapter.heightAt(x,z);
+        values.set(key,height);
+        if(!sample)continue;
+        if(sample.zone==="channel"){
+          channel++;
+          assert.ok(Math.abs(height-sample.bedElevation)<1e-6);
+        }else if(sample.zone==="bank"){
+          if(ix<0)leftBank++;else rightBank++;
+          assert.ok(height>=Math.min(sample.bedElevation,sample.waterSurfaceElevation)-1e-5);
+          assert.ok(height<=Math.max(sample.originalTerrainElevation,sample.waterSurfaceElevation)+1e-5);
+        }
+      }
+    }
+    for(let iz=-range/step;iz<=range/step;iz++)for(let ix=-range/step;ix<=range/step;ix++){
+      const here=values.get(ix+","+iz);
+      for(const [dx,dz] of [[1,0],[0,1]]){
+        const next=values.get((ix+dx)+","+(iz+dz));
+        if(next!==undefined&&here!==undefined)
+          maximumNeighbourSlope=Math.max(maximumNeighbourSlope,Math.abs(next-here)/step);
+      }
+    }
+    assert.ok(channel>0,"expected channel samples for "+angle+" degrees");
+    assert.ok(leftBank>0&&rightBank>0,"expected bank samples on both sides for "+angle+" degrees");
+    assert.ok(maximumNeighbourSlope<6,"unexpected elevation spike at "+angle+" degrees: "+maximumNeighbourSlope);
+  }
+});
+
+test("a tight near-limit bend keeps terrain elevations bounded without changing Phase 1 geometry",()=>{
+  const adapter=makeAdapter(cornerRiver(130,"tight-near-limit"),flatTerrain,0,{
+    geometry:{maxSampleSpacing:1,maxMiterRatio:2.5},
+  });
+  assert.equal(adapter.geometry.approximationError,0);
+  const cornerHeights=[];
+  for(let i=0;i<=120;i++){
+    const angle=i/120*Math.PI*2;
+    const x=2.5*Math.cos(angle),z=2.5*Math.sin(angle);
+    const sample=adapter.sampleAt(x,z);
+    if(sample){
+      const height=adapter.heightAt(x,z);
+      assert.ok(height>=Math.min(sample.bedElevation,sample.waterSurfaceElevation)-1e-5);
+      assert.ok(height<=10+1e-5);
+      cornerHeights.push(height);
+    }
+  }
+  assert.ok(cornerHeights.length>80);
+  assert.ok(Math.max(...cornerHeights)-Math.min(...cornerHeights)<8);
+});
+
+test("terrain remains continuous across the complete corner blend region with varying profiles",()=>{
+  const definition=cornerRiver(90,"varying-corner");
+  definition.centerline[0].waterSurfaceElevation=4.8;
+  definition.centerline[0].bedDepth=1.8;
+  definition.centerline[1].waterSurfaceElevation=5.1;
+  definition.centerline[1].bedDepth=2;
+  definition.centerline[2].waterSurfaceElevation=5.3;
+  definition.centerline[2].bedDepth=2.1;
+  definition.centerline[0].width=3.5;
+  definition.centerline[1].width=4.5;
+  definition.centerline[2].width=5.5;
+  const adapter=makeAdapter(definition),step=.1,heights=[];
+  for(let i=0;i<=160;i++){
+    const x=-4+i*step;
+    const previous=adapter.heightAt(x,-.25),current=adapter.heightAt(x,.25);
+    heights.push(previous,current);
+    assert.ok(Math.abs(current-previous)/.5<6);
+  }
+  assert.ok(Math.max(...heights)-Math.min(...heights)<8);
+});
+
+test("the analytic bank shoulder bound rejects an impossible configured slope",()=>{
+  assert.throws(()=>makeStraightAdapter({...straightRiver,bankWidth:1}),/analytic bank-shoulder gradient bound.*exceeds maxBankSlope.*increase bankWidth/);
+});
+
+test("a steep terrain gradient is rejected by the certified global bank-slope bound",()=>{
+  const steepTerrain=(x)=>100+2*x;
+  assert.throws(()=>makeStraightAdapter(straightRiver,steepTerrain,2),/analytic outer-transition gradient bound.*exceeds maxBankSlope/);
+});
+
+test("a sampled terrain gradient cannot exceed the caller-declared global bound",()=>{
+  const steepTerrain=(x)=>100+2*x;
+  assert.throws(()=>makeStraightAdapter(straightRiver,steepTerrain,1),/terrainGradientBound 1.000 is below a sampled terrain gradient/);
+});
+
+test("rapidly varying terrain profiles are rejected using authored-segment gradient bounds",()=>{
+  const rapidlyChanging={
+    ...straightRiver,
+    centerline:[
+      {...straightRiver.centerline[0],waterSurfaceElevation:5,bedDepth:1},
+      {...straightRiver.centerline[1],waterSurfaceElevation:45,bedDepth:1},
+    ],
+  };
+  assert.throws(()=>makeStraightAdapter(rapidlyChanging,()=>100,0),/analytic bank-shoulder gradient bound.*exceeds maxBankSlope/);
+});
+
+test("profile variation between generated stations is bounded from authored control segments",()=>{
+  const rapidlyChanging={
+    ...straightRiver,
+    centerline:[
+      {...straightRiver.centerline[0],waterSurfaceElevation:5,bedDepth:1},
+      {...straightRiver.centerline[1],waterSurfaceElevation:45,bedDepth:1},
+    ],
+  };
+  assert.throws(()=>makeStraightAdapter(rapidlyChanging,()=>100,0,{
+    geometry:{maxSampleSpacing:.25},
+  }),/analytic bank-shoulder gradient bound.*exceeds maxBankSlope/);
+});
+
+test("rapidly varying terrain with a truthful derivative bound is rejected even when grid samples alias",()=>{
+  const highFrequency=(x)=>100+2*Math.sin(20*x);
+  assert.throws(()=>makeStraightAdapter(straightRiver,highFrequency,40),/analytic outer-transition gradient bound.*exceeds maxBankSlope/);
+});
+
+test("a terrain callback without a certified global gradient bound is unsupported",()=>{
+  assert.throws(()=>createRiverTerrainAdapter(straightRiver,flatTerrain,{geometry:{maxSampleSpacing:2}}),
+    /requires a finite, non-negative terrainGradientBound certified/);
+});
+
+test("non-finite terrain samples and insufficient validation budgets fail explicitly",()=>{
+  assert.throws(()=>makeStraightAdapter(straightRiver,(x,z)=>x>0?NaN:10,0),/terrainHeightAt returned a non-finite value/);
+  assert.throws(()=>makeStraightAdapter(straightRiver,flatTerrain,0,{maxValidationSamples:9}),
+    /slope validation needs .* above maxValidationSamples/);
+});
+
+test("a configured bed above the original terrain is rejected instead of raising the channel floor",()=>{
+  assert.throws(()=>makeStraightAdapter(straightRiver,()=>1),/cannot prove the configured bed remains below source terrain|bed elevation .* is above original terrain/);
 });
 
 test("mesh vertex heights are the Float32 representation of the same spatial height query",()=>{
-  const adapter=makeAdapter(),mesh=createRiverTerrainMeshData(adapter,{
-    bounds:{minX:-19.7,maxX:20.3,minZ:-20.2,maxZ:19.8},segmentsX:40,segmentsZ:40,
-  });
-  assert.equal(mesh.positions.length,41*41*3);assert.equal(mesh.indices.length,40*40*6);
+  const adapter=makeAdapter(),config=coveredMeshConfig(adapter),mesh=createRiverTerrainMeshData(adapter,config);
+  assert.equal(mesh.positions.length,(config.segmentsX+1)*(config.segmentsZ+1)*3);
+  assert.equal(mesh.indices.length,config.segmentsX*config.segmentsZ*6);
   for(const [ix,iz] of [[20,15],[22,15],[25,15],[20,20],[24,20],[30,20]]){
-    const index=(iz*41+ix)*3,x=mesh.positions[index],z=mesh.positions[index+2];
+    const index=(iz*(config.segmentsX+1)+ix)*3,x=mesh.positions[index],z=mesh.positions[index+2];
     assert.equal(mesh.positions[index+1],Math.fround(adapter.heightAt(x,z)));
   }
 });
 
-test("bank shoulder that cannot satisfy maxBankSlope is rejected with a useful diagnostic",()=>{
-  assert.throws(()=>makeStraightAdapter({...straightRiver,bankWidth:1}),/bankWidth is too narrow for maxBankSlope.*increase bankWidth or reduce bedDepth/);
+test("mesh bounds must cover the entire channel, bank and transition envelope",()=>{
+  const adapter=makeStraightAdapter(),required=adapter.meshRequirements.requiredBounds;
+  assert.throws(()=>createRiverTerrainMeshData(adapter,{
+    bounds:{minX:required.minX+.1,maxX:required.maxX,minZ:required.minZ,maxZ:required.maxZ},
+    segmentsX:100,segmentsZ:100,
+  }),/mesh bounds do not cover the complete channel\/bank\/transition envelope; required bounds/);
 });
 
-
-test("sampled bank slopes remain within the configured maximum",()=>{
-  const adapter=makeStraightAdapter(),halfWidth=2;
-  let maximum=0;
-  for(const side of [-1,1]){
-    let previous=adapter.heightAt(side*halfWidth,-5);
-    for(let i=1;i<=240;i++){
-      const d=halfWidth+(straightRiver.bankWidth+straightRiver.bankTransitionWidth)*i/240;
-      const current=adapter.heightAt(side*d,-5);
-      maximum=Math.max(maximum,Math.abs(current-previous)/((straightRiver.bankWidth+straightRiver.bankTransitionWidth)/240));
-      previous=current;
-    }
-  }
-  assert.ok(maximum<=straightRiver.maxBankSlope+1e-3);
+test("mesh resolution must provide enough cells across channel, bank, transition and geometry detail",()=>{
+  const adapter=makeStraightAdapter(),required=adapter.meshRequirements.requiredBounds;
+  assert.throws(()=>createRiverTerrainMeshData(adapter,{
+    bounds:required,segmentsX:2,segmentsZ:2,
+  }),/mesh is under-resolved.*four cells across the smallest channel\/bank\/transition feature/);
 });
 
-test("outer transition that cannot satisfy maxBankSlope is rejected",()=>{
-  const impossible={...straightRiver,bankWidth:8,bankTransitionWidth:.5,maxBankSlope:.5,
-    centerline:straightRiver.centerline.map(point=>({...point,waterSurfaceElevation:20}))};
-  assert.throws(()=>makeStraightAdapter(impossible,()=>30),/outer bank transition.*cannot satisfy maxBankSlope.*increase bankTransitionWidth/);
-});
-
-
-test("a configured bed above the original terrain is rejected instead of raising the channel floor",()=>{
-  assert.throws(()=>makeStraightAdapter(straightRiver,()=>1),/bed elevation .* is above original terrain.*lower the bed elevation/);
-});
-
-test("invalid slope and zero-width transition are rejected",()=>{
-  assert.throws(()=>makeStraightAdapter({...straightRiver,maxBankSlope:0}),/maxBankSlope must be positive and finite/);
-  assert.throws(()=>makeStraightAdapter({...straightRiver,bankTransitionWidth:0}),/bankTransitionWidth must be positive and finite/);
-});
-
-test("mesh builder rejects malformed bounds and segment counts",()=>{
-  const adapter=makeAdapter();
-  assert.throws(()=>createRiverTerrainMeshData(adapter,{bounds:{minX:1,maxX:1,minZ:-1,maxZ:1},segmentsX:4,segmentsZ:4}),/bounds must be finite and have positive area/);
-  assert.throws(()=>createRiverTerrainMeshData(adapter,{bounds:{minX:-1,maxX:1,minZ:-1,maxZ:1},segmentsX:0,segmentsZ:4}),/segmentsX and segmentsZ must be positive integers/);
+test("invalid mesh bounds and segment counts are rejected",()=>{
+  const adapter=makeStraightAdapter();
+  assert.throws(()=>createRiverTerrainMeshData(adapter,{
+    bounds:{minX:1,maxX:1,minZ:-1,maxZ:1},segmentsX:4,segmentsZ:4,
+  }),/bounds must be finite and have positive area/);
+  assert.throws(()=>createRiverTerrainMeshData(adapter,{
+    bounds:adapter.meshRequirements.requiredBounds,segmentsX:0,segmentsZ:4,
+  }),/segmentsX and segmentsZ must be positive integers/);
 });
