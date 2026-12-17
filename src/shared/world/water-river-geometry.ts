@@ -67,23 +67,13 @@ export const validateRiverDefinition=(value:unknown,path="river"):string[]=>{
  return [...new Set(e)];
 };
 
-/** Centripetal Catmull-Rom interpolation (alpha = 0.5), evaluated over one control-point interval. */
+/** The authored control-point polyline is the authoritative centreline. */
 const splinePoint=(points:readonly RiverControlPoint[],segment:number,u:number):WaterPoint=>{
- const p1=points[segment]!,p2=points[segment+1]!;
- const p0=segment===0?{x:2*p1.x-p2.x,z:2*p1.z-p2.z}:points[segment-1]!;
- const p3=segment+2>=points.length?{x:2*p2.x-p1.x,z:2*p2.z-p1.z}:points[segment+2]!;
- const xy=(p:WaterPoint)=>p;
- const knot=(a:WaterPoint,b:WaterPoint)=>Math.max(EPS,Math.sqrt(dist(a,b)));
- const t0=0,t1=t0+knot(xy(p0),xy(p1)),t2=t1+knot(xy(p1),xy(p2)),t3=t2+knot(xy(p2),xy(p3)),t=lerp(t1,t2,u);
- const l=(a:WaterPoint,b:WaterPoint,ta:number,tb:number)=>pointLerp(a,b,(t-ta)/(tb-ta));
- const A1=l(p0,p1,t0,t1),A2=l(p1,p2,t1,t2),A3=l(p2,p3,t2,t3);
- const B1=pointLerp(A1,A2,(t-t0)/(t2-t0)),B2=pointLerp(A2,A3,(t-t1)/(t3-t1));
- return pointLerp(B1,B2,(t-t1)/(t2-t1));
+ const a=points[segment]!,b=points[segment+1]!;
+ return{x:lerp(a.x,b.x,u),z:lerp(a.z,b.z,u)};
 };
-const tangentAt=(points:readonly RiverControlPoint[],segment:number,u:number):WaterPoint|undefined=>{
- const h=1e-4,a=splinePoint(points,segment,Math.max(0,u-h)),b=splinePoint(points,segment,Math.min(1,u+h));
- return norm(sub(b,a));
-};
+const tangentAt=(points:readonly RiverControlPoint[],segment:number,_u:number):WaterPoint|undefined=>
+ norm(sub(points[segment+1]!,points[segment]!));
 const pointLineError=(p:WaterPoint,a:WaterPoint,b:WaterPoint)=>{
  const ab=sub(b,a),l=dot(ab,ab);if(l<EPS)return dist(p,a);
  const t=Math.max(0,Math.min(1,dot(sub(p,a),ab)/l));return dist(p,add(a,mul(ab,t)));
@@ -161,7 +151,7 @@ const pointInPolygon=(p:WaterPoint,poly:readonly WaterPoint[])=>{
 export const validateGeneratedRiverGeometry=(g:RiverGeneratedGeometry):RiverGeometryValidation=>{
  const errors:string[]=[],warnings=[...g.warnings],samples=g.centerline;
  if(samples.length<2)errors.push("generated centreline requires at least two samples");
- errors.push(...selfIntersectionErrors(samples,"generated centreline"));
+ const uniqueCentreline=samples.filter((p,i)=>i===0||dist(p,samples[i-1]!)>EPS);\n errors.push(...selfIntersectionErrors(uniqueCentreline,"generated centreline"));
  for(let i=0;i<samples.length;i++){
   const s=samples[i]!;
   if(![s.x,s.z,s.tangent.x,s.tangent.z,s.normal.x,s.normal.z,s.distanceAlongCenterline,s.waterSurfaceElevation,s.width,s.bedDepth].every(finite))errors.push("sample "+i+" contains non-finite coordinates or attributes");
@@ -200,7 +190,7 @@ export const validateGeneratedRiverGeometry=(g:RiverGeneratedGeometry):RiverGeom
  if(g.footprint.length<4||Math.abs(signedArea(g.footprint))<=EPS)errors.push("footprint is degenerate or has zero area");
  else if(signedArea(g.footprint)<0)errors.push("footprint winding is invalid; expected counter-clockwise");
  if(g.centerline.length>g.maxSamples)errors.push("generated geometry exceeds maxSamples");
- if(g.approximationError>g.maxApproximationError+EPS)errors.push("sampled approximation-error estimate exceeds maxApproximationError");
+ if(g.approximationError>g.maxApproximationError+EPS)errors.push("polyline approximation error exceeds maxApproximationError");
  return{valid:errors.length===0,errors:[...new Set(errors)],warnings:[...new Set(warnings)]};
 };
 
@@ -209,7 +199,7 @@ export const generateRiverGeometry=(river:RiverDefinition,config:RiverGeometryCo
  if(inputErrors.length||cfgErrors.length)throw new Error("Invalid river geometry input:\n- "+[...inputErrors,...cfgErrors].join("\n- "));
  const c={...DEFAULTS,...config};
  const {raw,maxError}=sampleCurve(river,c);
- if(maxError>c.maxApproximationError+EPS)throw new Error("River "+river.id+" sampled approximation-error estimate exceeded riverGeometry.maxApproximationError: "+maxError+" > "+c.maxApproximationError);
+ if(maxError>c.maxApproximationError+EPS)throw new Error("River "+river.id+" polyline approximation error exceeded riverGeometry.maxApproximationError: "+maxError+" > "+c.maxApproximationError);
  if(raw.length>c.maxSamples)throw new Error("River "+river.id+" exceeded riverGeometry.maxSamples");
  const segmentLengths=new Map<number,number>();
  for(let i=1;i<raw.length;i++){const a=raw[i-1]!,b=raw[i]!;if(a.segment===b.segment)segmentLengths.set(a.segment,(segmentLengths.get(a.segment)??0)+dist(a.point,b.point));}

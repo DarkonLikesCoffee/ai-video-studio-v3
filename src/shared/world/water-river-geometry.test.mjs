@@ -40,7 +40,7 @@ test("generates deterministic smooth geometry for a straight river",()=>{
  assert.ok(a.centerline.at(-1).distanceAlongCenterline>19.9);
 });
 
-test("centripetal curve and adaptive sampling follow a winding centreline",()=>{
+test("authored polyline and adaptive station sampling follow the winding centreline",()=>{
  const r=river([cp(0,0,6),cp(10,0,8,9),cp(14,9,5,8),cp(24,12,7,7)]);
  const g=generateRiverGeometry(r,{maxSampleSpacing:2,maxApproximationError:0.025});
  assert.ok(g.centerline.length>12);
@@ -64,7 +64,7 @@ test("width and elevation profiles interpolate over sampled arc length",()=>{
  assert.ok(g.centerline.every(s=>s.bedDepth>0));
 });
 
-test("the original bevel regression path produces coherent spline offsets",()=>{
+test("the original bevel regression path produces coherent polyline offsets",()=>{
  const r=river([cp(0,0,8),cp(10,0,8),cp(10,10,8),cp(20,10,8)]);
  const g=generateRiverGeometry(r,{maxMiterRatio:1,maxSampleSpacing:1});
  assert.ok(g.centerline.length>10);
@@ -80,7 +80,7 @@ test("the original bevel regression path produces coherent spline offsets",()=>{
  assertBoundaryOrientation(g);
 });
 
-test("sharp S bends and tight loops are rejected when final offsets self-intersect",()=>{
+test("sharp S bends and tight loops are rejected when final polyline offsets self-intersect",()=>{
  const loop=river([cp(0,0,8),cp(10,10,8),cp(0,10,8),cp(10,0,8)]);
  assert.throws(()=>generateRiverGeometry(loop,{maxSampleSpacing:0.5,maxApproximationError:0.01}),/Invalid generated geometry|unstable|intersect/);
 });
@@ -120,7 +120,7 @@ test("geometry configuration rejects invalid limits and sample caps are enforced
  assert.ok(validateRiverGeometryConfig({maxApproximationError:0}).length>0);
  assert.throws(()=>generateRiverGeometry(straight,{maxSamples:3,maxSampleSpacing:0.1}),/maxSamples/);
  const curved=river([cp(0,0),cp(10,0),cp(14,9),cp(24,12)]);
- assert.throws(()=>generateRiverGeometry(curved,{maxApproximationError:1e-12,maxSamples:16}),/maxSamples|maxApproximationError/);
+ assert.throws(()=>generateRiverGeometry(curved,{maxSamples:16,maxSampleSpacing:0.01}),/maxSamples/);
 });
 
 test("water config validation includes river definitions and cross-system duplicate IDs",()=>{
