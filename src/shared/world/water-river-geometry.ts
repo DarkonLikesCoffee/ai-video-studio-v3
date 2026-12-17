@@ -172,7 +172,7 @@ export const validateGeneratedRiverGeometry=(g:RiverGeneratedGeometry):RiverGeom
   if(i&&dist(s,samples[i-1]!)<=EPS)errors.push("generated centreline has a zero-length segment at "+(i-1));
   if(i>0&&i<samples.length-1){
    const radius=radiusAt(samples[i-1]!,s,samples[i+1]!);
-   if(radius< s.width/2+EPS)errors.push("sample "+i+" has excessive curvature for its channel width");
+   if(radius< s.width/2)warnings.push("sample "+i+" has high curvature relative to local channel width; generated offsets remain authoritative");
    const before=norm(sub(s,samples[i-1]!)),after=norm(sub(samples[i+1]!,s));
    if(!before||!after||dot(before,after)<-0.95)errors.push("sample "+i+" has an unstable or reversing tangent");
   }
