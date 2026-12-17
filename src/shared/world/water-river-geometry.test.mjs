@@ -15,6 +15,8 @@ test("generates deterministic smooth geometry for a straight river",()=>{
  assert.ok(a.footprint.length>=4);
  assert.ok(validateGeneratedRiverGeometry(a).valid);
  assert.ok(a.centerline.every(s=>Number.isFinite(s.distanceAlongCenterline)));
+ assert.deepEqual(a.leftBoundary,b.leftBoundary);
+ assert.deepEqual(a.rightBoundary,b.rightBoundary);
  assert.ok(a.centerline.at(-1).distanceAlongCenterline>19.9);
 });
 
@@ -24,7 +26,10 @@ test("centripetal curve and adaptive sampling follow a winding centreline",()=>{
  assert.ok(g.centerline.length>12);
  assert.ok(g.centerline.some((s,i)=>i>0&&Math.abs(s.tangent.z)>0.1));
  assert.ok(g.centerline.every((s,i)=>i===0||s.distanceAlongCenterline>g.centerline[i-1].distanceAlongCenterline));
+ assert.ok(g.approximationError>0,"curved centreline must report a measured non-zero chord error");
  assert.ok(g.approximationError<=0.025+1e-8);
+ assert.ok(validateGeneratedRiverGeometry(g).valid);
+ assert.ok(g.footprint.reduce((sum,p,i)=>{const n=g.footprint[(i+1)%g.footprint.length];return sum+p.x*n.z-n.x*p.z;},0)>0,"footprint must be counter-clockwise");
 });
 
 test("width and elevation profiles interpolate over sampled arc length",()=>{
@@ -42,6 +47,7 @@ test("bounded joins use bevel fallback when the miter limit is exceeded",()=>{
  const g=generateRiverGeometry(r,{maxMiterRatio:1,maxSampleSpacing:1});
  assert.ok(g.leftJoins.some(j=>j.kind==="bevel")||g.rightJoins.some(j=>j.kind==="bevel"));
  assert.ok(validateGeneratedRiverGeometry(g).valid);
+ assert.ok(g.footprint.reduce((sum,p,i)=>{const n=g.footprint[(i+1)%g.footprint.length];return sum+p.x*n.z-n.x*p.z;},0)>0,"bevelled footprint must be counter-clockwise");
 });
 
 test("sharp S bends and tight loops are rejected when final offsets self-intersect",()=>{
