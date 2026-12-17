@@ -33,29 +33,43 @@ export type RiverTerrainMeshData={
   /** Interleaved world-space X/Y/Z positions, stored at Float32 mesh precision. */
   positions:Float32Array;indices:Uint32Array;segmentsX:number;segmentsZ:number;bounds:RiverTerrainMeshBounds;
 };
-type ProfileAtPoint=RiverTerrainProfile&{center:WaterPoint;normal:WaterPoint};
+type ProfileAtPoint=RiverTerrainProfile;
+type ProfileCandidate={distanceSquared:number;profile:ProfileAtPoint};
 
 const nearestProfile=(geometry:RiverGeneratedGeometry,x:number,z:number):ProfileAtPoint|undefined=>{
-  const samples=geometry.centerline;
-  let best:{distanceSquared:number;profile:ProfileAtPoint}|undefined;
-  for(let i=0;i<samples.length-1;i++){
-    const a=samples[i]!,b=samples[i+1]!;
+  const bestBySegment=new Map<number,ProfileCandidate>();
+  for(let i=0;i<geometry.centerline.length-1;i++){
+    const a=geometry.centerline[i]!,b=geometry.centerline[i+1]!;
     const dx=b.x-a.x,dz=b.z-a.z,lengthSquared=dx*dx+dz*dz;
     if(lengthSquared<=EPS*EPS)continue;
     const t=clamp(((x-a.x)*dx+(z-a.z)*dz)/lengthSquared,0,1);
-    const center={x:a.x+dx*t,z:a.z+dz*t};
-    const distanceSquared=(x-center.x)**2+(z-center.z)**2;
-    if(!best||distanceSquared<best.distanceSquared-EPS){
-      best={distanceSquared,profile:{
-        center,normal:a.normal,
-        distanceAlongCenterline:lerp(a.distanceAlongCenterline,b.distanceAlongCenterline,t),
-        waterSurfaceElevation:lerp(a.waterSurfaceElevation,b.waterSurfaceElevation,t),
-        width:lerp(a.width,b.width,t),bedDepth:lerp(a.bedDepth,b.bedDepth,t),
-        bedElevation:lerp(a.waterSurfaceElevation-a.bedDepth,b.waterSurfaceElevation-b.bedDepth,t),
-      }};
-    }
+    const px=a.x+dx*t,pz=a.z+dz*t,distanceSquared=(x-px)**2+(z-pz)**2;
+    const segmentIndex=a.segmentIndex===b.segmentIndex?a.segmentIndex:b.segmentIndex;
+    const profile:ProfileAtPoint={
+      distanceAlongCenterline:lerp(a.distanceAlongCenterline,b.distanceAlongCenterline,t),
+      waterSurfaceElevation:lerp(a.waterSurfaceElevation,b.waterSurfaceElevation,t),
+      width:lerp(a.width,b.width,t),bedDepth:lerp(a.bedDepth,b.bedDepth,t),
+      bedElevation:lerp(a.waterSurfaceElevation-a.bedDepth,b.waterSurfaceElevation-b.bedDepth,t),
+    };
+    const previous=bestBySegment.get(segmentIndex);
+    if(!previous||distanceSquared<previous.distanceSquared)bestBySegment.set(segmentIndex,{distanceSquared,profile});
   }
-  return best?.profile;
+  const candidates=[...bestBySegment.values()].sort((a,b)=>a.distanceSquared-b.distanceSquared);
+  if(!candidates.length)return undefined;
+  const nearestDistance=Math.sqrt(candidates[0]!.distanceSquared),blendRadius=1;
+  let totalWeight=0,distanceAlongCenterline=0,waterSurfaceElevation=0,width=0,bedDepth=0;
+  for(const candidate of candidates){
+    const distance=Math.sqrt(candidate.distanceSquared),difference=distance-nearestDistance;
+    if(difference>=blendRadius)break;
+    const weight=smoothstep(1-difference/blendRadius),profile=candidate.profile;
+    totalWeight+=weight;
+    distanceAlongCenterline+=profile.distanceAlongCenterline*weight;
+    waterSurfaceElevation+=profile.waterSurfaceElevation*weight;
+    width+=profile.width*weight;bedDepth+=profile.bedDepth*weight;
+  }
+  if(totalWeight<=EPS)return candidates[0]!.profile;
+  waterSurfaceElevation/=totalWeight;bedDepth/=totalWeight;width/=totalWeight;distanceAlongCenterline/=totalWeight;
+  return{distanceAlongCenterline,waterSurfaceElevation,bedDepth,width,bedElevation:waterSurfaceElevation-bedDepth};
 };
 const pointOnSegment=(point:WaterPoint,a:WaterPoint,b:WaterPoint)=>{
   const ab=subtract(b,a),ap=subtract(point,a);
@@ -98,7 +112,7 @@ const evaluateTerrain=(river:RiverDefinition,geometry:RiverGeneratedGeometry,ter
   const boundary=nearestBoundaryPoint(geometry,x,z);
   if(!boundary)return undefined;
   const signedDistance=boundary.inside?boundary.distance:-boundary.distance;
-  const profile=nearestProfile(geometry,boundary.point.x,boundary.point.z);
+  const profile=nearestProfile(geometry,x,z);
   if(!profile)return undefined;
   const bankDistance=Math.max(0,-signedDistance),transitionEnd=river.bankWidth+river.bankTransitionWidth;
   if(bankDistance>transitionEnd)return undefined;
