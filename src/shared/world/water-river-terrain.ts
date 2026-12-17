@@ -104,6 +104,8 @@ const evaluateTerrain=(river:RiverDefinition,geometry:RiverGeneratedGeometry,ter
   if(bankDistance>transitionEnd)return undefined;
   const original=terrainHeightAt(x,z);
   if(!finite(original))throw new Error("terrainHeightAt returned a non-finite elevation at ("+x+", "+z+")");
+  if(signedDistance>=0&&original+EPS<profile.bedElevation)
+    throw new Error("river "+river.id+" bed elevation "+profile.bedElevation.toFixed(3)+" is above original terrain "+original.toFixed(3)+" at ("+x+", "+z+"); lower the bed elevation or revise the source terrain");
   const terrainElevation=crossSectionHeight(profile,bankDistance,original,river);
   const zone=signedDistance>=0?"channel":bankDistance<=river.bankWidth?"bank":"transition";
   return{
@@ -125,6 +127,17 @@ const validateTransition=(river:RiverDefinition,geometry:RiverGeneratedGeometry,
   const requiredBankWidth=1.5*maximumDepth/river.maxBankSlope;
   if(river.bankWidth+EPS<requiredBankWidth)
     errors.push("river "+river.id+" bankWidth is too narrow for maxBankSlope: smooth bank face needs at least "+requiredBankWidth.toFixed(3)+" world units; increase bankWidth or reduce bedDepth / relax maxBankSlope");
+  for(let i=0;i<geometry.centerline.length;i++){
+    const station=geometry.centerline[i]!,bed=station.waterSurfaceElevation-station.bedDepth;
+    for(let j=0;j<=8;j++){
+      const lateral=(j/8-.5)*station.width;
+      const x=station.x+station.normal.x*lateral,z=station.z+station.normal.z*lateral;
+      const original=terrainHeightAt(x,z);
+      if(!finite(original))errors.push("river "+river.id+" terrainHeightAt returned a non-finite value inside the channel at station "+i);
+      else if(original+EPS<bed)errors.push("river "+river.id+" configured bed elevation "+bed.toFixed(3)+" is above original terrain "+original.toFixed(3)+" at channel station "+i+"; lower the bed elevation or revise the source terrain");
+    }
+  }
+  if(errors.length)return [...new Set(errors)];
   const steps=96,totalBankWidth=river.bankWidth+river.bankTransitionWidth;
   for(let i=0;i<geometry.centerline.length;i++){
     const station=geometry.centerline[i]!;

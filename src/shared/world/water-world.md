@@ -143,10 +143,10 @@ Phase 1 stops at channel plan-view geometry. It does not carve terrain, update t
 
 - Original terrain elevation is the value returned by the supplied terrain function.
 - Water-surface elevation and bed depth are interpolated from the exact Phase 1 authored-polyline profile.
-- Riverbed elevation is `waterSurfaceElevation - bedDepth` (absolute world-space Y). It is below the water surface by the authored depth and is the terrain height throughout the wetted channel.
+- Riverbed elevation is `waterSurfaceElevation - bedDepth` (absolute world-space Y). It is below the water surface by the authored depth and is the terrain height throughout the wetted channel. The adapter rejects a bed above the original terrain instead of silently raising the channel floor; this is checked at generated stations and again at runtime queries.
 - The bank shoulder spans `bankWidth` horizontally outward from each wetted channel edge. A cubic smoothstep raises the bed from riverbed elevation to water-surface elevation across this shoulder.
 - The outer bank transition spans `bankTransitionWidth` beyond the shoulder. A second cubic smoothstep blends from water-surface elevation to the original terrain height. At the outer edge, the result is exactly the original terrain; outside the transition envelope, terrain is unchanged.
-- Channel membership and bank offsets are measured from the exact Phase 1 footprint polygon, including its mitered inner corners, bevelled outer corners and terminal cross-sections. The nearest point on that polygon boundary is mapped back to the Phase 1 centreline to interpolate the surface, width and depth profile; no separate capsule or smoothed centreline is substituted.
+- Channel membership and bank offsets are measured from the exact Phase 1 footprint polygon, including its mitered inner corners, bevelled outer corners and terminal cross-sections. The nearest point on that polygon boundary is mapped back to the Phase 1 centreline to interpolate the surface, width and depth profile; this keeps the profile tied to the actual miter/bevel boundary as bank queries move around a bend. No separate capsule or smoothed centreline is substituted.
 
 `sampleAt` reports `channel`, `bank` or `transition`, along with the original terrain elevation, adapted terrain elevation, water surface, bed elevation, bed depth, width and signed distances. It returns `undefined` outside the river's complete transition envelope. `heightAt` always returns a terrain elevation, including the untouched original terrain outside the envelope.
 
@@ -154,7 +154,7 @@ Phase 1 stops at channel plan-view geometry. It does not carve terrain, update t
 
 The bank shoulder uses a cubic smoothstep whose maximum profile derivative is `1.5 * bedDepth / bankWidth`. The adapter rejects a bank width that cannot satisfy `maxBankSlope` and reports the minimum shoulder width required. It also rejects non-positive or non-finite slope/transition settings, non-finite terrain samples, and outer transitions whose sampled slope or conservative smoothstep-plus-terrain-gradient bound exceeds `maxBankSlope`. Diagnostics identify the river and station and recommend widening the relevant bank, reducing bed depth or surrounding terrain gradient, or revising the slope limit.
 
-Outer-transition validation samples both sides of every generated Phase 1 station at 96 lateral intervals. This is a conservative sampled check for the supplied terrain function, not a formal global derivative proof for an arbitrary discontinuous or unbounded terrain function; terrain functions used for production should be continuous and sufficiently resolved by the Phase 1 station spacing.
+Channel-bed validation samples the full wetted width at nine lateral positions per generated station. Outer-transition validation samples both sides of every generated Phase 1 station at 96 lateral intervals. This is a conservative sampled check for the supplied terrain function, not a formal global derivative proof for an arbitrary discontinuous or unbounded terrain function; terrain functions used for production should be continuous and sufficiently resolved by the Phase 1 station spacing.
 
 ### Mesh and spatial-query identity
 
