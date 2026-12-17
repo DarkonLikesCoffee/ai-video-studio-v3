@@ -93,7 +93,7 @@ const radiusAt=(a:WaterPoint,b:WaterPoint,c:WaterPoint)=>{
 type RawSample={point:WaterPoint;segment:number;u:number;};
 const sampleCurve=(r:RiverDefinition,c:Required<RiverGeometryConfig>)=>{
  const raw:RawSample[]=[];let maxError=0;
- const push=(segment:number,u:number)=>{const p=splinePoint(r.centerline,segment,u);if(!raw.length||dist(raw[raw.length-1]!.point,p)>EPS)raw.push({point:p,segment,u});};
+ const push=(segment:number,u:number)=>{const p=splinePoint(r.centerline,segment,u);if(!raw.length||dist(raw[raw.length-1]!.point,p)>EPS||raw[raw.length-1]!.segment!==segment)raw.push({point:p,segment,u});};
  const recurse=(segment:number,u0:number,u1:number,p0:WaterPoint,p1:WaterPoint,depth:number)=>{
   const um=(u0+u1)/2,pm=splinePoint(r.centerline,segment,um);
   const error=pointLineError(pm,p0,p1);
@@ -116,15 +116,17 @@ const sampleCurve=(r:RiverDefinition,c:Required<RiverGeometryConfig>)=>{
  };
  for(let i=0;i<r.centerline.length-1;i++){
   const p0=splinePoint(r.centerline,i,0),p1=splinePoint(r.centerline,i,1);
-  if(!raw.length)push(i,0);
+  push(i,0);
   recurse(i,0,1,p0,p1,0);
  }
  if(raw.length>c.maxSamples)throw new Error("River "+r.id+" exceeded riverGeometry.maxSamples");
  return{raw,maxError};
 };
+const onSegment=(p:WaterPoint,a:WaterPoint,b:WaterPoint)=>Math.abs(cross(sub(b,a),sub(p,a)))<=EPS&&p.x>=Math.min(a.x,b.x)-EPS&&p.x<=Math.max(a.x,b.x)+EPS&&p.z>=Math.min(a.z,b.z)-EPS&&p.z<=Math.max(a.z,b.z)+EPS;
 const intersects=(a:WaterPoint,b:WaterPoint,c:WaterPoint,d:WaterPoint)=>{
  const o1=cross(sub(b,a),sub(c,a)),o2=cross(sub(b,a),sub(d,a)),o3=cross(sub(d,c),sub(a,c)),o4=cross(sub(d,c),sub(b,c));
- return ((o1>EPS&&o2< -EPS)||(o1< -EPS&&o2>EPS))&&((o3>EPS&&o4< -EPS)||(o3< -EPS&&o4>EPS));
+ if(((o1>EPS&&o2< -EPS)||(o1< -EPS&&o2>EPS))&&((o3>EPS&&o4< -EPS)||(o3< -EPS&&o4>EPS)))return true;
+ return (Math.abs(o1)<=EPS&&onSegment(c,a,b))||(Math.abs(o2)<=EPS&&onSegment(d,a,b))||(Math.abs(o3)<=EPS&&onSegment(a,c,d))||(Math.abs(o4)<=EPS&&onSegment(b,c,d));
 };
 const selfIntersectionErrors=(line:readonly WaterPoint[],name:string)=>{
  const e:string[]=[];
@@ -200,6 +202,7 @@ export const generateRiverGeometry=(river:RiverDefinition,config:RiverGeometryCo
  for(let i=0;i<raw.length;i++){
   const item=raw[i]!,previous=raw[i-1];
   if(previous)globalLength+=dist(previous.point,item.point);
+  if(previous&&dist(previous.point,item.point)<=EPS)continue;
   if(!previous||previous.segment!==item.segment)cumulativeBySegment.set(item.segment,0);
   else cumulativeBySegment.set(item.segment,(cumulativeBySegment.get(item.segment)??0)+dist(previous.point,item.point));
   const segmentLength=segmentLengths.get(item.segment)??0;
