@@ -1,28 +1,38 @@
-# River Phase 3 visual review — round 21
+# River Phase 3 visual review — final boundary check (round 23)
 
-Render: [GitHub Actions run 50154257454](https://github.com/DarkonLikesCoffee/ai-video-studio-v3/actions/runs/50153791171)  
-Artifact: [review-RiverPhase3Review-round-21](https://github.com/DarkonLikesCoffee/ai-video-studio-v3/actions/runs/50153791171/artifacts/17162454026)  
-Output: four 1920×1080 PNG stills (frames 0–3).
+## Corrected original render references
 
-## Iterations and defects
+The original round-21 render is [GitHub Actions run 50154257454](https://github.com/DarkonLikesCoffee/ai-video-studio-v3/actions/runs/50154257454), and its artifact is [review-RiverPhase3Review-round-21 (17162454026)](https://github.com/DarkonLikesCoffee/ai-video-studio-v3/actions/runs/50154257454/artifacts/17162454026). The earlier links in this log incorrectly pointed to run 50153791171.
 
-- The first custom ear-clipping implementation produced dark streaks. It was replaced with Three.js's Earcut-backed ShapeUtils triangulation and footprint-area conservation.
-- Redundant collinear boundary samples caused degenerate Earcut faces and a faint internal seam. The final generator removes only collinear points lying between their neighbours before triangulation, rejects any remaining degenerate face, and verifies that triangle area covers the exact Phase 1 footprint.
-- Inserting every generated centreline station into the interior triangulation introduced additional seams, so that strategy was removed. Boundary and refinement vertices still obtain their elevation exclusively from the Phase 2 authoritative profile sampler. The review mesh uses a 0.75-world-unit maximum horizontal triangle edge.
-- Added profile-derived finite-difference vertex normals (0.25-world-unit sample step), plus validation for finite/unit/upward normals, profile-elevation agreement, bed clearance, unique faces, complete footprint area coverage and triangle edge bounds.
-- Increased review terrain tessellation and changed the low oblique camera to look downstream along the river so the longitudinal fall is unmistakable.
+## Final comparison renders
 
-## Final visual inspection
+Render: [GitHub Actions run 50158492764](https://github.com/DarkonLikesCoffee/ai-video-studio-v3/actions/runs/50158492764)  
+Artifact: [review-RiverPhase3Review-round-23 (17163937360)](https://github.com/DarkonLikesCoffee/ai-video-studio-v3/actions/runs/50158492764/artifacts/17163937360)  
+Output: four inspected 1920×1080 PNG stills (frames 0–3).
 
-- Frame 0: elevated overview of the straight descending river, with variable channel width.
-- Frame 1: low downstream oblique view; the upstream-to-outlet elevation fall is clearly visible.
-- Frame 2: elevated curved/S-shaped channel; the water remains within the validated channel outline through the bend.
-- Frame 3: close-up of the water surface, channel edges and variable-width section.
+## Investigation and diagnosis
 
-All four final images were inspected. The previous internal diagonal seam is no longer visible after collinear contour cleanup. No water floating outside the channel, open terminal caps, inverted faces, degenerate triangles, or obvious terrain/water intersections were visible. Automated mesh validation also confirms the generated surface matches the authoritative profile at every Float32 vertex and remains above the Phase 2 bed.
+- The water and terrain mesh generators passed their existing validation: the water mesh covers the exact Phase 1 footprint, uses the Phase 2 profile evaluator, has valid upward faces and normals, and maintains positive bed clearance. The terrain adapter defines the channel bed below the water surface by the authored bed depth; the water and bed are not coplanar at the channel edge.
+- The review scene does not configure any light with `castShadow`. The dark marks therefore are not shadow-map acne.
+- Removing the water material's polygon offset for diagnostic round 22 did not remove or materially change the marks. The original material setting was restored for round 23; no depth-bias workaround remains as a proposed fix.
+- Replacing regular-grid averaged terrain normals with finite-difference normals sampled from the same authoritative `adapter.heightAt` function improved consistency of bank lighting, but the small marks remained at the same grazing-angle shoreline locations.
+- The marks are confined to the projected water-sheet contour in the low downstream oblique view. There is no corresponding interior seam, missing face, invalid winding, or discontinuity in the validated water mesh. The evidence points to screen-space edge-coverage aliasing at the zero-thickness water-sheet silhouette against the lower channel bed, rather than z-fighting, terrain/water intersection, shadow-map acne, or triangulation defects. The current Phase 3 surface has no vertical side-wall geometry, so the contour is an open sheet edge.
 
-## Remaining visual limitation
+## Final image inspection
 
-The review water material is opaque, so the bed itself is occluded beneath the surface; bed clearance is verified numerically against the Phase 2 bed profile, while the adapted terrain and banks remain visible around the water. A cutaway view of the submerged bed is not included in this phase.
+- Frame 0: straight river elevated overview; variable width and both terminal caps remain visible.
+- Frame 1: straight river low downstream oblique; longitudinal fall remains clear. The small dark edge marks are still visible at portions of the silhouette; they have not disappeared.
+- Frame 2: curved river elevated view; the water remains within the channel footprint through the bend and the terminal caps remain closed in plan view.
+- Frame 3: channel-edge close-up; surface remains correctly positioned relative to the channel boundary.
 
-Verdict: Phase 3's sloped water surface is visually demonstrated for straight and curved rivers, with the final four 1920×1080 views free of the earlier triangulation seam.
+The final render completed successfully and all four actual PNGs were inspected. No new interior triangulation seams, water outside the footprint, open plan-view caps, inverted faces, or degenerate triangles were observed. The shoreline specks remain a minor screen-space silhouette artifact; this review does not claim they have been eliminated.
+
+## Files changed in this focused correction
+
+- `src/shared/three/environment/RiverTerrainMesh.tsx`: compute smooth terrain normals from finite differences of the authoritative Phase 2 height adapter instead of grid-triangle averaging. This changes rendering normals only; terrain heights and Phase 2 semantics are unchanged.
+- `.github/review-render-trigger`: request round-23 review frames. No GitHub Actions workflow definition was changed.
+- `review-log/RiverPhase3Review/1/problems.md`: correct the round-21 run/artifact hyperlinks and record this investigation and round-23 inspection.
+
+The water renderer and water-surface geometry generator are unchanged in the final tree. No Phase 1 contracts, Phase 2 terrain/profile behavior, lake renderer, forest preset, or forest-water integration were modified.
+
+Verdict: Phase 3 remains visually valid for straight and curved rivers. The four-view artifact is current and inspected. A true elimination of the remaining low-angle silhouette specks would require a separately designed shoreline/side-wall treatment or a renderer-level edge-coverage strategy; neither is introduced here because it would change the surface-boundary presentation beyond this focused correction.
