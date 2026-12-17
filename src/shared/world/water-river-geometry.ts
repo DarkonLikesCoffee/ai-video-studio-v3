@@ -177,10 +177,19 @@ export const validateGeneratedRiverGeometry=(g:RiverGeneratedGeometry):RiverGeom
   errors.push(...selfIntersectionErrors(line,name));
   for(let i=1;i<line.length;i++)if(dist(line[i-1]!,line[i]!)<=EPS)errors.push(name+" has a zero-length segment at "+(i-1));
  }
- for(let i=0;i<Math.min(g.leftBoundary.length,g.rightBoundary.length);i++){
-  const separation=sub(g.leftBoundary[i]!,g.rightBoundary[i]!);
-  if(dist(g.leftBoundary[i]!,g.rightBoundary[i]!)<=EPS)errors.push("cross-section "+i+" is collapsed");
-  if(i<samples.length&&cross(samples[i]!.tangent,separation)<=EPS)errors.push("cross-section "+i+" is reversed or collapsed");
+ const closest=(p:WaterPoint,line:readonly WaterPoint[])=>{
+  let best:WaterPoint|undefined,bestDistance=Infinity;
+  for(let i=0;i<line.length-1;i++){
+   const a=line[i]!,b=line[i+1]!,ab=sub(b,a),length=dot(ab,ab),t=length<=EPS?0:Math.max(0,Math.min(1,dot(sub(p,a),ab)/length));
+   const q=add(a,mul(ab,t)),d=dist(p,q);if(d<bestDistance){best=q;bestDistance=d;}
+  }
+  return best;
+ };
+ for(let i=0;i<samples.length;i++){
+  const s=samples[i]!,left=closest(s,g.leftBoundary),right=closest(s,g.rightBoundary);
+  if(!left||!right){errors.push("cross-section "+i+" has no boundary support");continue;}
+  const leftSide=cross(s.tangent,sub(left,s)),rightSide=cross(s.tangent,sub(right,s));
+  if(leftSide<=EPS||rightSide>=-EPS||leftSide-rightSide<=EPS)errors.push("cross-section "+i+" is collapsed or reversed");
  }
  for(let i=0;i<g.leftBoundary.length-1;i++)for(let j=0;j<g.rightBoundary.length-1;j++){
   if(intersects(g.leftBoundary[i]!,g.leftBoundary[i+1]!,g.rightBoundary[j]!,g.rightBoundary[j+1]!))errors.push("left and right channel boundaries intersect");
