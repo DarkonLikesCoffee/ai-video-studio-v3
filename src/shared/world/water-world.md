@@ -133,3 +133,35 @@ Because the centreline is piecewise linear and each station is interpolated dire
 The optional bend-radius estimate is a warning only; final joined-boundary and footprint validation is authoritative. The result is deterministic for identical input and settings.
 
 Phase 1 stops at channel plan-view geometry. It does not carve terrain, update terrain meshes, generate a riverbed, create a water surface, render, join lakes, expose runtime river spatial queries, integrate forests or simulate flow. Existing lake functions and rendering paths are unchanged.
+
+
+## River terrain adaptation (Phase 2)
+
+`createRiverTerrainAdapter` in `water-river-terrain.ts` consumes a Phase 1 `RiverDefinition`, the original terrain height function and the Phase 1 geometry settings. It creates one authoritative adapted `heightAt(x, z)` function and a `sampleAt(x, z)` spatial query. The original terrain function is never mutated, and the lake-only `createWaterTerrainHeightAt` adapter remains unchanged and independent.
+
+### Height semantics
+
+- Original terrain elevation is the value returned by the supplied terrain function.
+- Water-surface elevation and bed depth are interpolated from the exact Phase 1 authored-polyline profile.
+- Riverbed elevation is `waterSurfaceElevation - bedDepth` (absolute world-space Y). It is below the water surface by the authored depth and is the terrain height throughout the wetted channel.
+- The bank shoulder spans `bankWidth` horizontally outward from each wetted channel edge. A cubic smoothstep raises the bed from riverbed elevation to water-surface elevation across this shoulder.
+- The outer bank transition spans `bankTransitionWidth` beyond the shoulder. A second cubic smoothstep blends from water-surface elevation to the original terrain height. At the outer edge, the result is exactly the original terrain; outside the transition envelope, terrain is unchanged.
+- At river endpoints, the transition envelope closes with a radial cap. The nearest authored segment supplies the interpolated surface, width and depth profile.
+
+`sampleAt` reports `channel`, `bank` or `transition`, along with the original terrain elevation, adapted terrain elevation, water surface, bed elevation, bed depth, width and signed distances. It returns `undefined` outside the river's complete transition envelope. `heightAt` always returns a terrain elevation, including the untouched original terrain outside the envelope.
+
+### Maximum bank slope and validation
+
+The bank shoulder uses a cubic smoothstep whose maximum profile derivative is `1.5 * bedDepth / bankWidth`. The adapter rejects a bank width that cannot satisfy `maxBankSlope` and reports the minimum shoulder width required. It also rejects non-positive or non-finite slope/transition settings, non-finite terrain samples, and outer transitions whose sampled slope or conservative smoothstep-plus-terrain-gradient bound exceeds `maxBankSlope`. Diagnostics identify the river and station and recommend widening the relevant bank, reducing bed depth or surrounding terrain gradient, or revising the slope limit.
+
+Outer-transition validation samples both sides of every generated Phase 1 station at 64 lateral intervals. This is a conservative sampled check for the supplied terrain function, not a formal global derivative proof for an arbitrary discontinuous or unbounded terrain function; terrain functions used for production should be continuous and sufficiently resolved by the Phase 1 station spacing.
+
+### Mesh and spatial-query identity
+
+`createRiverTerrainMeshData` builds regular-grid world-space vertices by calling the adapter's exact `heightAt` function for every vertex. `RiverTerrainMesh` turns that data into a Three.js `BufferGeometry` with indexed triangles and computed normals/bounds. Runtime point queries call the same `heightAt` function. Mesh Y coordinates are stored as Float32, so they equal the Float32-rounded result of a query at the corresponding mesh X/Z coordinate; no second river-height formula exists in the mesh path.
+
+The mesh grid bounds and segment counts are explicit inputs. A renderer must use `createRiverTerrainMeshData` / `RiverTerrainMesh` for the terrain surface it renders and must use the same adapter for props or spatial height queries. Independently sampling the original terrain function would bypass carving and is not the Phase 2 contract.
+
+### Phase 2 scope
+
+This phase provides reusable river terrain adaptation and renderable mesh construction only. It does not add a river water-surface mesh, water rendering/materials, river-to-lake junctions, forest/scatter integration, flow simulation, or changes to any existing lake composition. Existing lake terrain adaptation and lake regression tests remain unchanged.

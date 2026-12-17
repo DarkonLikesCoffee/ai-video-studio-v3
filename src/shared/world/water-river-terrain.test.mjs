@@ -1,0 +1,79 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {createRiverTerrainAdapter,createRiverTerrainMeshData} from "./water-river-terrain.ts";
+
+const river={
+  id:"test-river",kind:"river",
+  centerline:[
+    {x:0,z:-10,waterSurfaceElevation:5,width:4,bedDepth:2},
+    {x:0,z:0,waterSurfaceElevation:4,width:6,bedDepth:1},
+    {x:10,z:0,waterSurfaceElevation:3,width:8,bedDepth:2},
+  ],
+  bankWidth:4,bankTransitionWidth:8,maxBankSlope:1,
+};
+const flatTerrain=()=>0;
+const makeAdapter=(definition=river,terrain=flatTerrain)=>createRiverTerrainAdapter(definition,terrain,{maxSampleSpacing:2});
+
+test("river channel floor is below the water surface by the authored depth profile",()=>{
+  const adapter=makeAdapter(),sample=adapter.sampleAt(0,-5);
+  assert.ok(sample);assert.equal(sample.zone,"channel");
+  assert.ok(sample.bedElevation<sample.waterSurfaceElevation);
+  assert.ok(Math.abs(sample.waterSurfaceElevation-sample.bedElevation-sample.bedDepth)<1e-10);
+  assert.equal(adapter.heightAt(0,-5),sample.bedElevation);
+});
+
+test("variable width and bed profiles interpolate along the authored centreline",()=>{
+  const adapter=makeAdapter(),middle=adapter.sampleAt(0,-5);
+  assert.ok(middle);assert.equal(middle.width,5);assert.equal(middle.waterSurfaceElevation,4.5);
+  assert.equal(middle.bedDepth,1.5);assert.equal(middle.bedElevation,3);
+  const later=adapter.sampleAt(4,0);
+  assert.ok(later);assert.equal(later.width,6.8);assert.equal(later.waterSurfaceElevation,3.6);
+  assert.equal(later.bedDepth,1.4);
+});
+
+test("bank shoulder rises smoothly from bed to water level",()=>{
+  const adapter=makeAdapter(),halfWidth=2.5;
+  const bed=adapter.heightAt(halfWidth,-5),shoulderMiddle=adapter.heightAt(halfWidth+2,-5),shoulderEnd=adapter.heightAt(halfWidth+4,-5);
+  assert.equal(bed,3);assert.ok(shoulderMiddle>bed&&shoulderMiddle<4.5);assert.equal(shoulderEnd,4.5);
+  assert.ok(Math.abs(adapter.heightAt(halfWidth+1.99,-5)-adapter.heightAt(halfWidth+2.01,-5))<.02);
+});
+
+test("outer bank transition returns continuously to original terrain",()=>{
+  const adapter=makeAdapter(),outerStart=2.5+4;
+  assert.equal(adapter.heightAt(outerStart,-5),4.5);
+  assert.ok(adapter.heightAt(outerStart+4,-5)>0&&adapter.heightAt(outerStart+4,-5)<4.5);
+  assert.equal(adapter.heightAt(outerStart+8,-5),0);assert.equal(adapter.heightAt(outerStart+8.1,-5),0);
+  assert.equal(adapter.heightAt(100,100),0);assert.equal(adapter.sampleAt(100,100),undefined);
+});
+
+test("mesh vertex heights are the Float32 representation of the same spatial height query",()=>{
+  const adapter=makeAdapter(),mesh=createRiverTerrainMeshData(adapter,{
+    bounds:{minX:-20,maxX:20,minZ:-20,maxZ:20},segmentsX:40,segmentsZ:40,
+  });
+  assert.equal(mesh.positions.length,41*41*3);assert.equal(mesh.indices.length,40*40*6);
+  for(const [ix,iz] of [[20,15],[22,15],[25,15],[20,20],[24,20],[30,20]]){
+    const index=(iz*41+ix)*3,x=mesh.positions[index]!,z=mesh.positions[index+2]!;
+    assert.equal(mesh.positions[index+1],Math.fround(adapter.heightAt(x,z)));
+  }
+});
+
+test("bank shoulder that cannot satisfy maxBankSlope is rejected with a useful diagnostic",()=>{
+  assert.throws(()=>makeAdapter({...river,bankWidth:1}),/bankWidth is too narrow for maxBankSlope.*increase bankWidth or reduce bedDepth/);
+});
+
+test("outer transition that cannot satisfy maxBankSlope is rejected",()=>{
+  const impossible={...river,bankWidth:8,bankTransitionWidth:.5,maxBankSlope:.5,
+    centerline:river.centerline.map(point=>({...point,waterSurfaceElevation:20}))};
+  assert.throws(()=>makeAdapter(impossible),/outer bank transition.*cannot satisfy maxBankSlope.*increase bankTransitionWidth/);
+});
+
+test("invalid slope and zero-width transition are rejected",()=>{
+  assert.throws(()=>makeAdapter({...river,maxBankSlope:0}),/maxBankSlope must be positive and finite/);
+  assert.throws(()=>makeAdapter({...river,bankTransitionWidth:0}),/bankTransitionWidth must be positive and finite/);
+});
+
+test("mesh builder rejects malformed bounds and segment counts",()=>{
+  const adapter=makeAdapter();
+  assert.throws(()=>createRiverTerrainMeshData(adapter,{bounds:{minX:1,maxX:1,minZ:-1,maxZ:1},segmentsX:4,segmentsZ:4}),/bounds must be finite and have positive area/);
+  assert.throws(()=>createRiverTerrainMeshData(adapter,{bounds:{minX:-1,maxX:1,minZ:-1,maxZ:1},segmentsX:0,segmentsZ:4}),/segmentsX and segmentsZ must be positive integers/);
+});
