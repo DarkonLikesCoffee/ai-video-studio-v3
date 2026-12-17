@@ -17,10 +17,8 @@ export type RiverGeometrySample={
  x:number;z:number;tangent:WaterPoint;normal:WaterPoint;
  distanceAlongCenterline:number;waterSurfaceElevation:number;width:number;bedDepth:number;
 };
-export type RiverBoundaryJoin={kind:"miter"|"bevel"|"trim";controlPointIndex:number;points:WaterPoint[]};
 export type RiverGeneratedGeometry={
  riverId:string;centerline:RiverGeometrySample[];leftBoundary:WaterPoint[];rightBoundary:WaterPoint[];
- leftJoins:RiverBoundaryJoin[];rightJoins:RiverBoundaryJoin[];
  maxApproximationError:number;maxSamples:number;
  /** Positive signed area for the consistently counter-clockwise channel footprint. */
  footprint:WaterPoint[];approximationError:number;warnings:string[];
@@ -151,34 +149,6 @@ const selfIntersectionErrors=(line:readonly WaterPoint[],name:string,closed=fals
  }
  return e;
 };
-const buildBoundary=(controlPoints:readonly RiverControlPoint[],side:1|-1,maxRatio:number)=>{
- const points:WaterPoint[]=[],joins:RiverBoundaryJoin[]=[];
- for(let i=0;i<controlPoints.length;i++){
-  const p=controlPoints[i]!,prev=controlPoints[Math.max(0,i-1)]!,next=controlPoints[Math.min(controlPoints.length-1,i+1)]!;
-  const incoming=i===0?norm(sub(next,p))!:norm(sub(p,prev))!;
-  const outgoing=i===controlPoints.length-1?incoming:norm(sub(next,p))!;
-  const n0={x:-incoming.z*side,z:incoming.x*side},n1={x:-outgoing.z*side,z:outgoing.x*side};
-  const half=p.width/2,den=1+dot(n0,n1),miter=den>EPS?mul(add(n0,n1),half/den):undefined;
-  const ratio=miter?dist({x:0,z:0},miter)/half:Infinity;
-  if(i===0){points.push(add({x:p.x,z:p.z},mul(n1,half)));continue;}
-  if(i===controlPoints.length-1){points.push(add({x:p.x,z:p.z},mul(n0,half)));continue;}
-  const turn=cross(incoming,outgoing),isInner=side*turn>EPS;
-  // Offset joins belong to authored waypoints, not every adaptive spline
-  // sample. The inside offset lines are trimmed at their intersection;
-  // only the outside miter is subject to the spike limit.
-  if(miter&&(isInner||ratio<=maxRatio+EPS)){
-   const q=add({x:p.x,z:p.z},miter);
-   points.push(q);
-   joins.push({kind:isInner&&ratio>maxRatio+EPS?"trim":"miter",controlPointIndex:i,points:[q]});
-  }else{
-   if(!miter)throw new Error("River boundary has an undefined offset join at control point "+i);
-   const entry=add({x:p.x,z:p.z},mul(n0,half)),exit=add({x:p.x,z:p.z},mul(n1,half));
-   points.push(entry,exit);
-   joins.push({kind:"bevel",controlPointIndex:i,points:[entry,exit]});
-  }
- }
- return{points,joins};
-};
 const signedArea=(p:readonly WaterPoint[])=>p.reduce((sum,a,i)=>{const b=p[(i+1)%p.length]!;return sum+a.x*b.z-b.x*a.z;},0)/2;
 export const validateGeneratedRiverGeometry=(g:RiverGeneratedGeometry):RiverGeometryValidation=>{
  const errors:string[]=[],warnings=[...g.warnings],samples=g.centerline;
@@ -203,19 +173,16 @@ export const validateGeneratedRiverGeometry=(g:RiverGeneratedGeometry):RiverGeom
   errors.push(...selfIntersectionErrors(line,name));
   for(let i=1;i<line.length;i++)if(dist(line[i-1]!,line[i]!)<=EPS)errors.push(name+" has a zero-length segment at "+(i-1));
  }
- const closest=(p:WaterPoint,line:readonly WaterPoint[])=>{
-  let best:WaterPoint|undefined,bestDistance=Infinity;
-  for(let i=0;i<line.length-1;i++){
-   const a=line[i]!,b=line[i+1]!,ab=sub(b,a),length=dot(ab,ab),t=length<=EPS?0:Math.max(0,Math.min(1,dot(sub(p,a),ab)/length));
-   const q=add(a,mul(ab,t)),d=dist(p,q);if(d<bestDistance){best=q;bestDistance=d;}
-  }
-  return best;
- };
+ if(g.leftBoundary.length!==samples.length||g.rightBoundary.length!==samples.length)errors.push("left/right boundaries must have one corresponding vertex per centreline station");
  for(let i=0;i<samples.length;i++){
-  const s=samples[i]!,left=closest(s,g.leftBoundary),right=closest(s,g.rightBoundary);
-  if(!left||!right){errors.push("cross-section "+i+" has no boundary support");continue;}
-  const leftSide=cross(s.tangent,sub(left,s)),rightSide=cross(s.tangent,sub(right,s));
-  if(leftSide<=EPS||rightSide>=-EPS||leftSide-rightSide<=EPS)errors.push("cross-section "+i+" is collapsed or reversed");
+  const s=samples[i]!,left=g.leftBoundary[i],right=g.rightBoundary[i];
+  if(!left||!right){errors.push("cross-section "+i+" has no corresponding boundary pair");continue;}
+  if(![left.x,left.z,right.x,right.z].every(finite)){errors.push("cross-section "+i+" contains non-finite boundary coordinates");continue;}
+  const lv=sub(left,s),rv=sub(right,s),leftSide=cross(s.tangent,lv),rightSide=cross(s.tangent,rv);
+  const width=dot(sub(left,right),s.normal),mid=mul(add(lv,rv),0.5);
+  if(leftSide<=EPS||rightSide>=-EPS||width<=EPS)errors.push("cross-section "+i+" is collapsed or reversed");
+  if(Math.abs(width-s.width)>Math.max(1e-5,s.width*1e-5)||dist(mid,{x:0,z:0})>Math.max(1e-5,s.width*1e-5))errors.push("cross-section "+i+" does not preserve its authored width or centreline station");
+  if(!pointInPolygon(s,g.footprint))errors.push("authoritative centreline station "+i+" lies outside the channel footprint");
  }
  for(let i=0;i<g.leftBoundary.length-1;i++)for(let j=0;j<g.rightBoundary.length-1;j++){
   if(intersects(g.leftBoundary[i]!,g.leftBoundary[i+1]!,g.rightBoundary[j]!,g.rightBoundary[j+1]!))errors.push("left and right channel boundaries intersect");
@@ -225,7 +192,7 @@ export const validateGeneratedRiverGeometry=(g:RiverGeneratedGeometry):RiverGeom
  if(g.footprint.length<4||Math.abs(signedArea(g.footprint))<=EPS)errors.push("footprint is degenerate or has zero area");
  else if(signedArea(g.footprint)<0)errors.push("footprint winding is invalid; expected counter-clockwise");
  if(g.centerline.length>g.maxSamples)errors.push("generated geometry exceeds maxSamples");
- if(g.approximationError>g.maxApproximationError+EPS)errors.push("generated geometry exceeds maxApproximationError");
+ if(g.approximationError>g.maxApproximationError+EPS)errors.push("sampled approximation-error estimate exceeds maxApproximationError");
  return{valid:errors.length===0,errors:[...new Set(errors)],warnings:[...new Set(warnings)]};
 };
 
@@ -234,7 +201,7 @@ export const generateRiverGeometry=(river:RiverDefinition,config:RiverGeometryCo
  if(inputErrors.length||cfgErrors.length)throw new Error("Invalid river geometry input:\n- "+[...inputErrors,...cfgErrors].join("\n- "));
  const c={...DEFAULTS,...config};
  const {raw,maxError}=sampleCurve(river,c);
- if(maxError>c.maxApproximationError+EPS)throw new Error("River "+river.id+" exceeded riverGeometry.maxApproximationError: "+maxError+" > "+c.maxApproximationError);
+ if(maxError>c.maxApproximationError+EPS)throw new Error("River "+river.id+" sampled approximation-error estimate exceeded riverGeometry.maxApproximationError: "+maxError+" > "+c.maxApproximationError);
  if(raw.length>c.maxSamples)throw new Error("River "+river.id+" exceeded riverGeometry.maxSamples");
  const segmentLengths=new Map<number,number>();
  for(let i=1;i<raw.length;i++){const a=raw[i-1]!,b=raw[i]!;if(a.segment===b.segment)segmentLengths.set(a.segment,(segmentLengths.get(a.segment)??0)+dist(a.point,b.point));}
@@ -259,10 +226,10 @@ export const generateRiverGeometry=(river:RiverDefinition,config:RiverGeometryCo
  const conservative=river.centerline.reduce((m,p)=>Math.max(m,p.width/2+river.bankWidth+c.bendRadiusSafetyMargin),0);
  if(samples.some((s,i)=>i>0&&i<samples.length-1&&radiusAt(samples[i-1]!,s,samples[i+1]!)<Math.max(c.minimumBendRadius,conservative)))
   warnings.push("authored bend-radius estimate is below the conservative warning threshold; final generated geometry validation remains authoritative");
- const left=buildBoundary(river.centerline,1,c.maxMiterRatio),right=buildBoundary(river.centerline,-1,c.maxMiterRatio);
- const footprint=[...right.points,...left.points.slice().reverse()];
- const geometry:RiverGeneratedGeometry={riverId:river.id,centerline:samples,leftBoundary:left.points,rightBoundary:right.points,
-  leftJoins:left.joins,rightJoins:right.joins,footprint,approximationError:maxError,maxApproximationError:c.maxApproximationError,maxSamples:c.maxSamples,warnings};
+ const leftBoundary=samples.map(s=>add(s,mul(s.normal,s.width/2)));
+ const rightBoundary=samples.map(s=>sub(s,mul(s.normal,s.width/2)));
+ const footprint=[...rightBoundary,...leftBoundary.slice().reverse()];
+ const geometry:RiverGeneratedGeometry={riverId:river.id,centerline:samples,leftBoundary,rightBoundary,footprint,approximationError:maxError,maxApproximationError:c.maxApproximationError,maxSamples:c.maxSamples,warnings};
  const validation=validateGeneratedRiverGeometry(geometry);
  if(!validation.valid)throw new Error("Invalid generated geometry for river "+river.id+":\n- "+validation.errors.join("\n- "));
  return{...geometry,warnings:validation.warnings};
