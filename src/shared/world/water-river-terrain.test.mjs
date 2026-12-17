@@ -49,6 +49,13 @@ test("channel and bank membership follow the exact Phase 1 miter/bevel footprint
   assert.ok(outsideBevel.signedChannelDistance<0);
 });
 
+
+test("profile interpolation remains continuous across the outer corner blend zone",()=>{
+  const adapter=makeAdapter();
+  const before=adapter.heightAt(-2,1.99),after=adapter.heightAt(-2,2.01);
+  assert.ok(Math.abs(after-before)<.1);
+});
+
 test("bank shoulder rises smoothly from bed to water level",()=>{
   const adapter=makeStraightAdapter(),halfWidth=2;
   const bed=adapter.heightAt(halfWidth,-5),shoulderMiddle=adapter.heightAt(halfWidth+2,-5),shoulderEnd=adapter.heightAt(halfWidth+4,-5);
