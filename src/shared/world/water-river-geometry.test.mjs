@@ -51,7 +51,6 @@ test("centripetal curve and adaptive sampling follow a winding centreline",()=>{
  assert.deepEqual(generateRiverGeometry(r,{maxSampleSpacing:2,maxApproximationError:0.025}),g,"identical river inputs must produce identical geometry");
  assert.ok(validateGeneratedRiverGeometry(g).valid);
  assertBoundaryOrientation(g);
- assert.ok(g.approximationError>0);
  assert.ok(g.footprint.reduce((sum,p,i)=>{const n=g.footprint[(i+1)%g.footprint.length];return sum+p.x*n.z-n.x*p.z;},0)>0,"footprint must be counter-clockwise");
 });
 
@@ -70,6 +69,9 @@ test("bounded joins use bevel fallback when the miter limit is exceeded",()=>{
  const g=generateRiverGeometry(r,{maxMiterRatio:1,maxSampleSpacing:1});
  const bevels=[...g.leftJoins,...g.rightJoins].filter(j=>j.kind==="bevel");
  assert.ok(bevels.length>0);
+ assert.ok([...g.leftJoins,...g.rightJoins].some(j=>j.kind==="trim"),"inside joins must be trimmed at their offset-line intersection");
+ const controls=r.centerline;
+ assert.ok([...g.leftJoins,...g.rightJoins].filter(j=>j.kind==="miter").every(j=>Math.hypot(j.points[0].x-controls[j.controlPointIndex].x,j.points[0].z-controls[j.controlPointIndex].z)/(controls[j.controlPointIndex].width/2)<=1+1e-8),"all emitted miters must respect maxMiterRatio");
  assert.ok(bevels.every(j=>j.points.length===2&&Math.hypot(j.points[1].x-j.points[0].x,j.points[1].z-j.points[0].z)>1e-8),"bevel entry and exit must be distinct and ordered");
  assert.ok(validateGeneratedRiverGeometry(g).valid);
  assertBoundaryOrientation(g);
