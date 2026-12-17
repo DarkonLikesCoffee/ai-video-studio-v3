@@ -1,0 +1,51 @@
+name: Commit reviewed environment stills
+on:
+  push:
+    branches:
+      - "review/**"
+    paths:
+      - ".github/commit-review-trigger"
+
+permissions:
+  actions: read
+  contents: write
+
+jobs:
+  commit-review-stills:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Read explicit artifact selections
+        id: inputs
+        shell: bash
+        run: |
+          get_value() { grep -E "^$1=" .github/commit-review-trigger | tail -1 | cut -d= -f2-; }
+          ROUND2="$(get_value round2_artifact)"
+          ROUND3="$(get_value round3_artifact)"
+          [[ "$ROUND2" =~ ^[0-9]+$ ]]
+          [[ "$ROUND3" =~ ^[0-9]+$ ]]
+          echo "round2=$ROUND2" >> "$GITHUB_OUTPUT"
+          echo "round3=$ROUND3" >> "$GITHUB_OUTPUT"
+      - name: Download selected review artifacts
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          for spec in "2:${{ steps.inputs.outputs.round2 }}" "3:${{ steps.inputs.outputs.round3 }}"; do
+            round="${spec%%:*}"
+            artifact="${spec##*:}"
+            curl -fsSL -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" \
+              "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/$artifact/zip" \
+              -o "/tmp/forest-lake-round-$round.zip"
+            mkdir -p "/tmp/forest-lake-round-$round"
+            unzip -o "/tmp/forest-lake-round-$round.zip" -d "/tmp/forest-lake-round-$round" >/dev/null
+            mkdir -p "review-log/ForestLakeV1/$round"
+            cp "/tmp/forest-lake-round-$round/frames/element-0.png" "review-log/ForestLakeV1/$round/lake-still.png"
+          done
+      - name: Commit reviewed stills
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add review-log/ForestLakeV1/2/lake-still.png review-log/ForestLakeV1/3/lake-still.png
+          git commit -m "docs: commit forest lake review stills"
+          git push origin "HEAD:$GITHUB_REF_NAME"
