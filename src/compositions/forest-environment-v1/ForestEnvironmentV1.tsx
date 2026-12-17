@@ -130,7 +130,7 @@ const ForestScene:React.FC<{config:ForestConfig;prepared:PreparedForest;viewInde
   <Ground config={config} world={prepared.world}/>
   <Path config={config} world={prepared.world}/>
   <Forest config={config} prepared={prepared} hideTrees={Boolean(view.groundFocus)}/>
-  {config.water?.bodies.map(body=><WaterSurface key={body.id} body={body} color="#347c84" roughness={.25} metalness={.1} opacity={1} shorelineSegments={2}/>)}
+  {config.water?.bodies.map(body=><WaterSurface key={body.id} body={body} color="#426f70" roughness={.25} metalness={.1} opacity={1} shorelineSegments={2}/>)}
   <Camera config={config} prepared={prepared} viewIndex={viewIndex}/>
  </ThreeCanvas>;
 };
