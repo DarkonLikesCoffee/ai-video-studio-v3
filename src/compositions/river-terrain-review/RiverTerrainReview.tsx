@@ -10,15 +10,15 @@ import {RiverTerrainMesh} from "../../shared/three/environment/RiverTerrainMesh.
 const river:RiverDefinition={
  id:"phase-2-visual-review-river",kind:"river",
  centerline:[
-  {x:-24,z:-36,waterSurfaceElevation:6.4,width:6.2,bedDepth:2.4},
-  {x:-20,z:-24,waterSurfaceElevation:6.4,width:6.4,bedDepth:2.4},
-  {x:-12,z:-14,waterSurfaceElevation:6.4,width:6.8,bedDepth:2.4},
-  {x:-2,z:-8,waterSurfaceElevation:6.4,width:7.2,bedDepth:2.4},
-  {x:10,z:-8,waterSurfaceElevation:6.4,width:7.6,bedDepth:2.4},
-  {x:20,z:0,waterSurfaceElevation:6.4,width:8.0,bedDepth:2.4},
-  {x:20,z:14,waterSurfaceElevation:6.4,width:7.4,bedDepth:2.4},
-  {x:12,z:26,waterSurfaceElevation:6.4,width:6.8,bedDepth:2.4},
-  {x:0,z:34,waterSurfaceElevation:6.4,width:6.2,bedDepth:2.4},
+  {x:-24,z:-36,waterSurfaceElevation:6.4,width:6.2,bedDepth:3.2},
+  {x:-20,z:-24,waterSurfaceElevation:6.4,width:6.4,bedDepth:3.2},
+  {x:-12,z:-14,waterSurfaceElevation:6.4,width:6.8,bedDepth:3.2},
+  {x:-2,z:-8,waterSurfaceElevation:6.4,width:7.2,bedDepth:3.2},
+  {x:10,z:-8,waterSurfaceElevation:6.4,width:7.6,bedDepth:3.2},
+  {x:20,z:0,waterSurfaceElevation:6.4,width:8.0,bedDepth:3.2},
+  {x:20,z:14,waterSurfaceElevation:6.4,width:7.4,bedDepth:3.2},
+  {x:12,z:26,waterSurfaceElevation:6.4,width:6.8,bedDepth:3.2},
+  {x:0,z:34,waterSurfaceElevation:6.4,width:6.2,bedDepth:3.2},
  ],
  bankWidth:7,bankTransitionWidth:18,maxBankSlope:2.0,
 };
@@ -49,7 +49,7 @@ const waterGeometry=()=>{
 const views=[
  {name:"ELEVATED OVERVIEW",subtitle:"Complete channel crossing the surrounding rolling terrain",from:[80,80,92] as [number,number,number],target:[-2,11,0] as [number,number,number],fov:44},
  {name:"GROUND LEVEL",subtitle:"Water reference surface and both banks in perspective",from:[-37,18,-28] as [number,number,number],target:[-15,10,-13] as [number,number,number],fov:56},
- {name:"BANK / BED CLOSE-UP",subtitle:"Low side angle exposes the bed, bank shoulder and outer transition",from:[34,16,-8] as [number,number,number],target:[12,8,-8] as [number,number,number],fov:40},
+ {name:"BANK / BED CLOSE-UP",subtitle:"Cross-section view of the deeper bed, bank shoulder and outer transition",from:[4,17,-28] as [number,number,number],target:[4,6,-8] as [number,number,number],fov:52},
  {name:"TIGHT BEND",subtitle:"Inner miter and outer bevel through the 90-degree turn",from:[37,26,18] as [number,number,number],target:[19,9,9] as [number,number,number],fov:44},
  {name:"RIVER TERMINAL",subtitle:"Closed channel cap and finite bank / terrain apron",from:[-25,21,-62] as [number,number,number],target:[-24,10,-36] as [number,number,number],fov:48},
 ];
@@ -67,9 +67,18 @@ const Camera:React.FC=()=>{
 
 const RiverWaterReference:React.FC=()=>{
  const geometry=useMemo(waterGeometry,[]);
- return <mesh geometry={geometry} renderOrder={2}>
-  <meshStandardMaterial color="#278caa" roughness={.24} metalness={.08} transparent opacity={.28} depthWrite={false} side={THREE.DoubleSide}/>
- </mesh>;
+ const outline=useMemo(()=>{
+  const points=adapter.geometry.footprint.map(p=>new THREE.Vector3(p.x,6.43,p.z));
+  return new THREE.BufferGeometry().setFromPoints(points);
+ },[]);
+ return <>
+  <mesh geometry={geometry} renderOrder={2}>
+   <meshStandardMaterial color="#278caa" roughness={.24} metalness={.08} transparent opacity={.12} depthWrite={false} side={THREE.DoubleSide}/>
+  </mesh>
+  <lineLoop geometry={outline} renderOrder={3}>
+   <lineBasicMaterial color="#66dce9" transparent opacity={.92}/>
+  </lineLoop>
+ </>;
 };
 
 const Scene:React.FC=()=>{
@@ -101,7 +110,7 @@ export const RiverTerrainReview:React.FC=()=>{
   </div>
   <div style={{position:"absolute",bottom:26,left:34,display:"flex",gap:22,color:"#f5f2e9",font:"600 15px Arial",letterSpacing:1,textShadow:"0 2px 7px #1c3028"}}>
    <span>GREEN: ADAPTER-CARVED TERRAIN</span>
-   <span style={{color:"#8de2ee"}}>BLUE: WATER-LEVEL REFERENCE · Y=6.40M</span>
+   <span style={{color:"#8de2ee"}}>CYAN OUTLINE: WATER LEVEL · Y=6.40M</span>
    <span>1920 × 1080</span>
   </div>
  </AbsoluteFill>;
