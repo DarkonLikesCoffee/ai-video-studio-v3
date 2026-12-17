@@ -39,7 +39,8 @@ test("channel and bank membership follow the exact Phase 1 miter/bevel footprint
   assert.equal(outsideBevel.zone,"bank");
   assert.ok(outsideBevel.signedChannelDistance<0);
 });
-\ntest("bank shoulder rises smoothly from bed to water level",()=>{
+
+test("bank shoulder rises smoothly from bed to water level",()=>{
   const adapter=makeAdapter(),halfWidth=2.5;
   const bed=adapter.heightAt(halfWidth,-5),shoulderMiddle=adapter.heightAt(halfWidth+2,-5),shoulderEnd=adapter.heightAt(halfWidth+4,-5);
   assert.equal(bed,3);assert.ok(shoulderMiddle>bed&&shoulderMiddle<4.5);assert.equal(shoulderEnd,4.5);
@@ -60,7 +61,7 @@ test("mesh vertex heights are the Float32 representation of the same spatial hei
   });
   assert.equal(mesh.positions.length,41*41*3);assert.equal(mesh.indices.length,40*40*6);
   for(const [ix,iz] of [[20,15],[22,15],[25,15],[20,20],[24,20],[30,20]]){
-    const index=(iz*41+ix)*3,x=mesh.positions[index]!,z=mesh.positions[index+2]!;
+    const index=(iz*41+ix)*3,x=mesh.positions[index],z=mesh.positions[index+2];
     assert.equal(mesh.positions[index+1],Math.fround(adapter.heightAt(x,z)));
   }
 });
@@ -85,7 +86,8 @@ test("sampled bank slopes remain within the configured maximum",()=>{
   assert.ok(maximum<=river.maxBankSlope+1e-3);
   assert.ok(surface>0);
 });
-\ntest("outer transition that cannot satisfy maxBankSlope is rejected",()=>{
+
+test("outer transition that cannot satisfy maxBankSlope is rejected",()=>{
   const impossible={...river,bankWidth:8,bankTransitionWidth:.5,maxBankSlope:.5,
     centerline:river.centerline.map(point=>({...point,waterSurfaceElevation:20}))};
   assert.throws(()=>makeAdapter(impossible),/outer bank transition.*cannot satisfy maxBankSlope.*increase bankTransitionWidth/);
