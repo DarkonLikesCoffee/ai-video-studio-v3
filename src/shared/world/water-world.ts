@@ -145,13 +145,13 @@ export const validateWaterSystemConfig=(value:unknown):string[]=>{
  if(!value||typeof value!=="object"||Array.isArray(value))return ["water config must be an object"];
  const config=value as Partial<WaterSystemConfig>;
  if(!Array.isArray(config.bodies))errors.push("water.bodies must be an array");
- const bodies=Array.isArray(config.bodies)?config.bodies:[],ids=new Set<string>();
+ const bodies=Array.isArray(config.bodies)?config.bodies:[],ids=new Set<string>(),bodyIds=new Set<string>();
  const kinds:WaterBodyKind[]=["ocean","sea","lake","pond","river","stream","rapid","wetland","swamp","marsh","estuary","delta"];
  bodies.forEach((b,i)=>{
   const p="water.bodies["+i+"]";
   if(!b||typeof b!=="object"){errors.push(p+" must be an object");return;}
   if(typeof b.id!=="string"||!b.id.trim())errors.push(p+".id must be a non-empty string");
-  else if(ids.has(b.id))errors.push(p+".id must be unique");else ids.add(b.id);
+  else if(ids.has(b.id))errors.push(p+".id must be unique");else {ids.add(b.id);bodyIds.add(b.id);}
   if(!kinds.includes(b.kind))errors.push(p+".kind is unsupported");
   if(!finite(b.surfaceElevation))errors.push(p+".surfaceElevation must be finite");
   if(b.bedElevation!==undefined&&!finite(b.bedElevation))errors.push(p+".bedElevation must be finite");
@@ -178,7 +178,7 @@ export const validateWaterSystemConfig=(value:unknown):string[]=>{
   }
  });
  if(config.riverGeometry!==undefined)errors.push(...validateRiverGeometryConfig(config.riverGeometry));
- for(const b of bodies)if(b?.hydrology?.connections)for(const id of b.hydrology.connections)if(!ids.has(id))errors.push("water body "+b.id+" connects to unknown body "+id);
+ for(const b of bodies)if(b?.hydrology?.connections)for(const id of b.hydrology.connections)if(!bodyIds.has(id))errors.push("water body "+b.id+" connects to unknown body "+id);
  return errors;
 };
 export const assertWaterSystemConfigValid=(config:WaterSystemConfig):void=>{const e=validateWaterSystemConfig(config);if(e.length)throw new Error("Invalid water configuration:\n- "+e.join("\n- "));};
