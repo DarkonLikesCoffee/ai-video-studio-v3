@@ -1,6 +1,10 @@
 import type {EnvironmentCorridorConfig,EnvironmentGaussian,EnvironmentWave} from "../../shared/world/environment-world.ts";
 import type {EnvironmentConfig} from "../../shared/world/environment-config.ts";
 import type {ScatterDensityAcceptance,ScatterLayerConfig} from "../../shared/world/scatter.ts";
+import type {WaterSystemConfig} from "../../shared/world/water-world.ts";
+
+export const FOREST_WATER_SHORELINE_TRANSITION_WIDTH = 4.5;
+export const FOREST_WATER_DRY_MARGIN = 6.5;
 
 export type ForestWave=EnvironmentWave;
 export type ForestGaussian=EnvironmentGaussian;
@@ -49,7 +53,10 @@ type ForestPresentation={
 export type ForestConfig=EnvironmentConfig<{
   canopy:ForestCanopyLayer;
   understory:ForestUnderstoryLayer;
-},ForestAssets,ForestPresentation>;
+},ForestAssets,ForestPresentation>&{
+  /** Optional shared water bodies; omitted water preserves the legacy forest exactly. */
+  water?:WaterSystemConfig;
+};
 
 export const DEFAULT_FOREST_CONFIG: ForestConfig = {
   world: {

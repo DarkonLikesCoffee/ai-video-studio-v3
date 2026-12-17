@@ -106,3 +106,12 @@ test("validation does not mutate valid input configurations",()=>{
   assert.deepEqual(validateForestConfig(DEFAULT_FOREST_CONFIG,options),[]);
   assert.equal(JSON.stringify(DEFAULT_FOREST_CONFIG),before);
 });
+
+
+test("optional forest water configuration is validated, including shoreline-to-path clearance",()=>{
+  const config=copy(DEFAULT_FOREST_CONFIG);
+  config.water={bodies:[{id:"invalid",kind:"lake",surfaceElevation:0,
+    boundary:{kind:"polygon",points:[{x:8,z:-4},{x:12,z:-4},{x:12,z:4},{x:8,z:4}]}}]};
+  const errors=validateForestConfig(config,options);
+  assert.ok(errors.some(error=>error.includes("water shoreline transition overlaps the forest path corridor")));
+});

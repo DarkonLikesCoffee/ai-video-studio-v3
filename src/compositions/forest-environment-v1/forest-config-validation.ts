@@ -1,5 +1,8 @@
 import type {ForestConfig} from "./forest-config.ts";
 import {validateEnvironmentConfig} from "../../shared/world/environment-config-validation.ts";
+import {createEnvironmentWorldFields,type EnvironmentWorldFieldConfig} from "../../shared/world/environment-world.ts";
+import {createWaterWorldFields,validateWaterSystemConfig,type WaterSystemConfig} from "../../shared/world/water-world.ts";
+import {FOREST_WATER_SHORELINE_TRANSITION_WIDTH} from "./forest-config.ts";
 
 export type ForestConfigValidationOptions={
   catalogueIds?:ReadonlySet<string>;
@@ -61,9 +64,47 @@ const validateAssetMembership=(allIds:string[],options:ForestConfigValidationOpt
   }
 };
 
+const validateForestWater=(waterValue:unknown,worldValue:unknown,errors:string[])=>{
+  const waterErrors=validateWaterSystemConfig(waterValue);
+  errors.push(...waterErrors);
+  if(waterErrors.length)return;
+  const waterConfig=waterValue as WaterSystemConfig;
+  if(waterConfig.bodies.length===0){errors.push("water.bodies must contain at least one water body");return;}
+  if(!record(worldValue)||!record(worldValue.bounds)||!record(worldValue.corridor))return;
+  try{
+    const worldConfig=worldValue as unknown as EnvironmentWorldFieldConfig;
+    const fields=createEnvironmentWorldFields(worldConfig);
+    const water=createWaterWorldFields(waterConfig);
+    const bounds=worldConfig.bounds;
+    for(const body of waterConfig.bodies)for(const point of body.boundary.points){
+      if(point.x<bounds.minX+FOREST_WATER_SHORELINE_TRANSITION_WIDTH
+        ||point.x>bounds.maxX-FOREST_WATER_SHORELINE_TRANSITION_WIDTH
+        ||point.z<bounds.minZ+FOREST_WATER_SHORELINE_TRANSITION_WIDTH
+        ||point.z>bounds.maxZ-FOREST_WATER_SHORELINE_TRANSITION_WIDTH){
+        errors.push("water body "+body.id+" shoreline transition must remain inside forest world bounds");
+        break;
+      }
+    }
+    const corridor=worldConfig.corridor;
+    const samples=Math.ceil((corridor.endZ-corridor.startZ)/0.25);
+    for(let i=0;i<=samples;i++){
+      const z=corridor.startZ+(corridor.endZ-corridor.startZ)*i/samples;
+      const centerX=fields.corridorCenterAt(z)+fields.corridorEdgeOffsetAt(z);
+      const pathReach=fields.corridorHalfWidthAt(z)+FOREST_WATER_SHORELINE_TRANSITION_WIDTH;
+      if(water.signedShoreDistanceAt(centerX,z)>=-pathReach){
+        errors.push("water shoreline transition overlaps the forest path corridor near z="+z.toFixed(2));
+        break;
+      }
+    }
+  }catch(error){
+    errors.push("water configuration could not be integrated with forest terrain: "+(error instanceof Error?error.message:String(error)));
+  }
+};
+
 export const validateForestConfig=(value:unknown,options:ForestConfigValidationOptions={}):string[]=>{
   const errors=validateEnvironmentConfig(value);
   if(!record(value))return errors;
+  if(value.water!==undefined)validateForestWater(value.water,value.world,errors);
   const assets=record(value.assets)?value.assets:{};
   integer(assets.seed,"assets.seed",errors);
   const deciduous=ids(assets.deciduousModels,"assets.deciduousModels",errors);

@@ -11,6 +11,7 @@ import {EnvironmentAssetBatch} from "../../shared/three/environment/EnvironmentA
 import catalogueJson from "../../shared/assets/catalogue.json";
 import assetManifest from "./assets.json";
 import {assertForestConfigValid} from "./forest-config-validation";
+import {WaterSurface} from "../../shared/three/environment/WaterSurface.tsx";
 
 type PreparedForest={
   world:ForestWorld;
@@ -110,7 +111,7 @@ const Camera:React.FC<{config:ForestConfig;prepared:PreparedForest;viewIndex:num
  const position:[number,number,number]=view.groundFocus
   ?[prepared.groundFocus[0]+offset[0],prepared.groundFocus[1]+offset[1],prepared.groundFocus[2]+offset[2]]
   :view.position;
- const target=view.groundFocus?prepared.groundFocus:view.target;
+ const target:[number,number,number]=view.groundFocus?prepared.groundFocus:[view.target[0],view.target[1]+(prepared.world.heightAt(view.target[0],view.target[2])-prepared.world.baseHeightAt(view.target[0],view.target[2])),view.target[2]];
  camera.position.set(...position);camera.up.set(0,1,0);if(view.top)camera.up.set(0,0,-1);
  camera.lookAt(...target);if(camera instanceof THREE.PerspectiveCamera){camera.fov=view.fov;camera.updateProjectionMatrix();}
  camera.updateMatrixWorld();return null;
@@ -129,6 +130,7 @@ const ForestScene:React.FC<{config:ForestConfig;prepared:PreparedForest;viewInde
   <Ground config={config} world={prepared.world}/>
   <Path config={config} world={prepared.world}/>
   <Forest config={config} prepared={prepared} hideTrees={Boolean(view.groundFocus)}/>
+  {config.water?.bodies.map(body=><WaterSurface key={body.id} body={body} color="#426f70" roughness={.25} metalness={.1} opacity={1} shorelineSegments={2}/>)}
   <Camera config={config} prepared={prepared} viewIndex={viewIndex}/>
  </ThreeCanvas>;
 };
@@ -137,19 +139,23 @@ const Counts:React.FC<{counts:PreparedForest["counts"]}> = ({counts})=><div styl
  {counts.trees} TREES · {counts.understory} GROUND ASSETS · {counts.grass} GRASS · {counts.rocks} ROCKS / PEBBLES
 </div>;
 
-export const ForestEnvironmentV1:React.FC=()=>{
- const prepared=useMemo(()=>prepareForest(DEFAULT_FOREST_CONFIG),[]);
- const frame=useCurrentFrame(),views=DEFAULT_FOREST_CONFIG.presentation.camera.views;
+export const ForestEnvironmentWithConfig:React.FC<{config:ForestConfig;title:string}> = ({config,title})=>{
+ const prepared=useMemo(()=>prepareForest(config),[config]);
+ const frame=useCurrentFrame(),views=config.presentation.camera.views;
  const viewIndex=Math.min(frame,views.length-1);
- const atmosphere=DEFAULT_FOREST_CONFIG.presentation.atmosphere;
+ const atmosphere=config.presentation.atmosphere;
  return <AbsoluteFill style={{background:atmosphere.background}}>
-  <ForestScene config={DEFAULT_FOREST_CONFIG} prepared={prepared} viewIndex={viewIndex}/>
+  <ForestScene config={config} prepared={prepared} viewIndex={viewIndex}/>
   <div style={{position:"absolute",top:22,left:28,color:"#fff",font:"700 20px Arial",letterSpacing:1.5,textShadow:"0 2px 6px #15251c"}}>
-   FOREST ENVIRONMENT · {views[viewIndex]!.name}
+   {title} · {views[viewIndex]!.name}
   </div>
   <Counts counts={prepared.counts}/>
  </AbsoluteFill>;
 };
+
+export const ForestEnvironmentV1:React.FC=()=>(
+ <ForestEnvironmentWithConfig config={DEFAULT_FOREST_CONFIG} title="FOREST ENVIRONMENT"/>
+);
 
 /** Three-frame A/B/C comparison: one unchanged camera view, three different configs. */
 export const ForestConfigurationShowcase:React.FC=()=>{

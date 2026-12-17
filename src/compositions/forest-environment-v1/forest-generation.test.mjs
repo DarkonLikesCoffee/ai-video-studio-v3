@@ -8,6 +8,9 @@ import {FOREST_CONFIG_PRESETS} from "./forest-presets.ts";
 import {generateForestWorld} from "./forest-world.ts";
 import {buildForestAssetPlacements} from "./forest-asset-placement.ts";
 import {validateForestConfig} from "./forest-config-validation.ts";
+import {createWaterWorldFields} from "../../shared/world/water-world.ts";
+import {FOREST_WATER_DRY_MARGIN,FOREST_WATER_SHORELINE_TRANSITION_WIDTH} from "./forest-config.ts";
+import {FOREST_LAKE_CONFIG} from "../forest-lake-v1/forest-lake-config.ts";
 
 const catalogue=JSON.parse(await readFile(new URL("../../shared/assets/catalogue.json",import.meta.url),"utf8"));
 const manifest=JSON.parse(await readFile(new URL("./assets.json",import.meta.url),"utf8"));
@@ -245,4 +248,72 @@ test("changing the asset seed does not alter model-independent world coordinates
 
   assert.deepEqual(after,before,"asset selection must not mutate world placements");
   assert.notDeepEqual(batchesB,batchesA,"a changed asset seed should change model selection or transforms");
+});
+
+
+test("omitting water preserves every forest terrain sample and placement exactly",()=>{
+  const config=structuredClone(FOREST_CONFIG_PRESETS[0].config);
+  const baseFields=createEnvironmentWorldFields(config.world);
+  const world=generateForestWorld(config);
+  for(let ix=0;ix<=40;ix++)for(let iz=0;iz<=40;iz++){
+    const x=config.world.bounds.minX+(config.world.bounds.maxX-config.world.bounds.minX)*ix/40;
+    const z=config.world.bounds.minZ+(config.world.bounds.maxZ-config.world.bounds.minZ)*iz/40;
+    assert.equal(world.heightAt(x,z),baseFields.heightAt(x,z),"no-water terrain height must be bit-identical");
+  }
+  assert.deepEqual(world.placements,legacyForestPlacements(config),"no-water placements must be bit-identical");
+});
+
+test("one lake creates a basin and keeps every canopy and understory placement off water and bank",()=>{
+  const config=structuredClone(FOREST_LAKE_CONFIG);
+  const baseFields=createEnvironmentWorldFields(config.world);
+  const water=createWaterWorldFields(config.water);
+  const body=config.water.bodies[0];
+  const world=generateForestWorld(config);
+  const center=body.boundary.points.reduce((sum,p)=>({x:sum.x+p.x/body.boundary.points.length,z:sum.z+p.z/body.boundary.points.length}),{x:0,z:0});
+  assert.ok(world.heightAt(center.x,center.z)<baseFields.heightAt(center.x,center.z)-1,"lake centre must be cut into a basin");
+  assert.ok(world.heightAt(center.x,center.z)<body.surfaceElevation,"water surface must sit above the basin bed");
+  const shore=body.boundary.points[0];
+  assert.ok(Math.abs(world.heightAt(shore.x,shore.z)-body.surfaceElevation)<1e-8,"terrain meets water level at shoreline");
+  for(const point of world.placements){
+    assert.ok(water.signedShoreDistanceAt(point.x,point.z)<=-FOREST_WATER_DRY_MARGIN+1e-8,
+      point.layer+" must remain beyond the dry bank margin");
+    assert.equal(point.y,world.heightAt(point.x,point.z)+(point.layer==="understory"?config.scatterLayers.understory.heightOffset:0),
+      "all placements use the shared water-adjusted height");
+  }
+  // The full rendered path corridor, including its half-width and lake transition,
+  // must remain separated at a finer interval than config validation's sampling.
+  for(let i=0;i<=1560;i++){
+    const z=config.world.corridor.startZ+(config.world.corridor.endZ-config.world.corridor.startZ)*i/1560;
+    const centerX=world.pathCenterAt(z)+world.pathEdgeOffsetAt(z);
+    const required=world.pathHalfWidthAt(z)+FOREST_WATER_SHORELINE_TRANSITION_WIDTH;
+    assert.ok(water.signedShoreDistanceAt(centerX,z)<-required,
+      "path corridor must remain outside the lake shoreline transition at z="+z.toFixed(2));
+  }
+  // The final catalogue instances preserve the shared terrain Y used by their
+  // source placement; canopy retains its pre-existing grounding offset.
+  const instanceByXZ=new Map();
+  for(const batch of buildForestAssetPlacements(world,config))for(const instance of batch.instances)
+    instanceByXZ.set(instance.position[0]+","+instance.position[2],instance.position[1]);
+  for(const point of world.placements){
+    const y=instanceByXZ.get(point.x+","+point.z);
+    assert.ok(Number.isFinite(y),"every water-adjusted placement must create an asset instance");
+    assert.equal(y,point.y-(point.layer==="canopy"?.045:0),
+      "asset instance must use the same water-adjusted terrain height");
+  }
+  assert.ok(FOREST_WATER_DRY_MARGIN>FOREST_WATER_SHORELINE_TRANSITION_WIDTH);
+});
+
+test("water validation rejects a lake whose shoreline transition reaches the forest path",()=>{
+  const config=structuredClone(FOREST_LAKE_CONFIG);
+  config.water.bodies[0].boundary.points=[{x:8,z:-4},{x:12,z:-4},{x:12,z:4},{x:8,z:4}];
+  const errors=validateForestConfig(config,{catalogueIds,compositionAssetIds:manifestIds});
+  assert.ok(errors.some(error=>error.includes("water shoreline transition overlaps the forest path corridor")),
+    "the bank/transition must be checked, not only polygon membership");
+});
+
+test("invalid water polygons fail forest environment validation",()=>{
+  const config=structuredClone(FOREST_LAKE_CONFIG);
+  config.water.bodies[0].boundary.points[1]={...config.water.bodies[0].boundary.points[0]};
+  const errors=validateForestConfig(config,{catalogueIds,compositionAssetIds:manifestIds});
+  assert.ok(errors.some(error=>error.includes("water.bodies[0].boundary must not repeat vertices")));
 });
