@@ -3,8 +3,8 @@
 ## Provenance
 
 - Composition files restored exactly from commit `715e75a3edc41223aaf986196049bece66f720e6`.
-- Shared infrastructure remains at the PR head immediately before this commit.
-- Existing generated files under `out/review/` are removed from the PR branch; rendered output belongs in workflow artifacts, not version control.
+- Shared infrastructure remains at the PR head immediately before this restore.
+- Generated review renders are not committed wholesale from `out/review/`. The selected still used for review and its inspection notes are kept under `review-log/` so the reviewed visual result remains traceable.
 
 ## Previous round-8 observations
 
@@ -28,4 +28,3 @@
 - Environment validation, environment-validation tests, forest tests (including water and scatter regressions), TypeScript, recipe tests, caption tests, asset tests and the ThreeSmoke render all passed on the same head commit.
 - Dedicated Lakeside review validation, TypeScript and frame rendering passed.
 - This is a static still, so subject travel direction/motion review is not applicable.
-
