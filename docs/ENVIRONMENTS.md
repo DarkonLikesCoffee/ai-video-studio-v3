@@ -287,3 +287,10 @@ There is a separate architectural question if the project later wants **every** 
 10. Only introduce a new placement algorithm when the requirements do not fit the existing sampler (village lots are the current example). Document the mismatch and keep the algorithm local.
 
 Do not change existing forest/desert presets as part of creating a different environment. Do not create a second rejection-sampling loop when `scatterLayer` already expresses the required behavior.
+
+
+## Optional forest water integration
+
+The forest config may include an optional shared `water` (`WaterSystemConfig`). When omitted, forest terrain heights and scatter placements remain identical to the legacy generator. When present, `generateForestWorld` adapts the shared terrain `heightAt` through `createWaterTerrainHeightAt`; ground, path, scatter placements, asset instances and camera targets consume that same adjusted height field. The composition renders each configured body with the shared `WaterSurface`.
+
+Forest water uses a 4.5 m shoreline terrain transition and a 6.5 m dry placement margin. Canopy and understory continue to use `scatterLayer`, with its `excludeAt` predicate rejecting the water and immediate bank. Validation samples the rendered path corridor and rejects any body whose shoreline transition reaches the path, including a lake that is outside the path polygon but whose bank would reach it. The forest-with-lake example is a separate composition and does not change the existing forest preset.
