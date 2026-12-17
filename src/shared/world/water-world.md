@@ -211,3 +211,34 @@ The mesh grid bounds and segment counts are explicit inputs. A renderer must use
 ### Phase 2 scope
 
 This phase provides reusable river terrain adaptation and renderable mesh construction only. It does not add a river water-surface mesh, water rendering/materials, river-to-lake junctions, forest/scatter integration, flow simulation, or changes to any existing lake composition. Existing lake terrain adaptation and lake regression tests remain unchanged.
+
+
+## River water-surface geometry (Phase 3)
+
+`createRiverWaterSurfaceGeometry(geometry, maxTriangleEdge?)` in `water-river-surface.ts` creates a dedicated, indexed water mesh from the validated Phase 1 `RiverGeneratedGeometry`. It does not derive a second centreline, width, offset curve or channel polygon. The closed Phase 1 `footprint` is the exact plan-view boundary of the water surface, including its joined left/right paths and the two terminal cross-section caps.
+
+### Authoritative longitudinal elevation
+
+Every initial boundary vertex and every refinement vertex obtains its Y elevation from `sampleRiverLongitudinalProfile` in `water-river-terrain.ts`. That exported function delegates directly to the same private `nearestProfile` evaluator used by `createRiverTerrainAdapter`; it is not a second interpolation implementation.
+
+The evaluator projects onto each authored straight centreline segment, calculates exact cumulative distance along that segment, interpolates the authored surface/bed/width profile by segment fraction, and applies the existing two-world-unit smooth spatial blend between nearby segment candidates around bends. Thus the water mesh and Phase 2 terrain/spatial queries share segment identity, distance semantics, endpoint projection and corner blending. No renderer-side flattening, clamping or fallback profile is applied. Missing or invalid profile values reject mesh generation.
+
+### Width, boundaries and terminal caps
+
+The water polygon comes from the Phase 1 generated footprint. Its left/right boundary paths already encode the full wetted width at each station, variable width interpolation, inner miter trims, outer bevel joins and the terminal cross-sections. Phase 3 does not reconstruct these offsets. Polygon triangulation covers the closed footprint, so the water surface terminates at the same start/end caps as the channel and does not extend into the bank shoulder or outer transition.
+
+### Triangulation and numerical validation
+
+The simple counter-clockwise footprint is first reduced only by removing redundant collinear boundary samples that lie between their neighbours; this preserves the exact polygon boundary. The cleaned contour is triangulated with Three.js's Earcut-backed `ShapeUtils`. Any degenerate face after cleanup is rejected, and the sum of triangle areas must match the validated footprint area within a small numeric tolerance. Each triangle is uniformly subdivided until its horizontal edges meet the requested `maxTriangleEdge` (default 2 world units). Every new vertex is sampled through the authoritative Phase 2 profile evaluator. Triangle indices are reversed for upward-facing Three.js faces. Vertex normals are calculated from centred finite differences of the same authoritative water-elevation evaluator (0.25 world-unit sample step), then normalized with positive Y; this avoids facet seams from triangle-local normal averaging while following the actual longitudinal slope.
+
+Generation rejects invalid Phase 1 geometry, non-finite or missing profile samples, non-positive bed depth, non-positive water-to-bed clearance, degenerate/inverted triangles, invalid normals, and triangles exceeding the refinement bound. It does not discard bad sections or alter authored elevations to make a mesh appear valid. `validateRiverWaterSurfaceGeometry` exposes the numerical checks for tests and downstream consumers.
+
+The authored profile evaluator has positive water-to-bed clearance everywhere in its domain because it blends positive authored bed depths with non-negative normalized weights. The generated mesh checks this clearance at every Float32 vertex. The triangulated surface is a piecewise-planar approximation between those vertices; its accuracy is controlled by `maxTriangleEdge`, not an analytic curvature/error bound. Triangle area, winding, finite normals and horizontal edge length are checked numerically. These checks do not constitute a formal proof of global geometric non-intersection at arbitrary floating-point precision.
+
+### Rendering and reuse
+
+`RiverWaterSurface` in `src/shared/three/environment/RiverWaterSurface.tsx` is the shared renderer. It accepts Phase 1 geometry and a separate reusable material configuration. It owns and disposes its Three.js geometry on replacement and unmount. The existing polygon-based `WaterSurface` and lake path are unchanged.
+
+Any environment can later render a river by passing the same validated `RiverGeneratedGeometry` used by its Phase 2 `RiverTerrainAdapter` to `RiverWaterSurface`. The environment must continue to use that adapter for its carved terrain mesh and spatial queries. Phase 3 does not add lake junctions, forest river placement, flow animation, foam, waterfalls or rapids.
+
+The dedicated `RiverPhase3Review` composition contains a straight sloped river and a curved sloped river, both with variable widths and visible Phase 2 terrain/bed geometry. Its four still frames provide elevated, low-oblique, curved-channel and channel-edge close-up views.
