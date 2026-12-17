@@ -17,7 +17,7 @@ export type RiverGeometrySample={
  x:number;z:number;tangent:WaterPoint;normal:WaterPoint;
  distanceAlongCenterline:number;waterSurfaceElevation:number;width:number;bedDepth:number;
 };
-export type RiverBoundaryJoin={kind:"miter"|"bevel"|"trim";sampleIndex:number;points:WaterPoint[]};
+export type RiverBoundaryJoin={kind:"miter"|"bevel"|"trim";controlPointIndex:number;points:WaterPoint[]};
 export type RiverGeneratedGeometry={
  riverId:string;centerline:RiverGeometrySample[];leftBoundary:WaterPoint[];rightBoundary:WaterPoint[];
  leftJoins:RiverBoundaryJoin[];rightJoins:RiverBoundaryJoin[];
@@ -151,33 +151,30 @@ const selfIntersectionErrors=(line:readonly WaterPoint[],name:string,closed=fals
  }
  return e;
 };
-const buildBoundary=(samples:RiverGeometrySample[],side:1|-1,maxRatio:number)=>{
+const buildBoundary=(controlPoints:readonly RiverControlPoint[],side:1|-1,maxRatio:number)=>{
  const points:WaterPoint[]=[],joins:RiverBoundaryJoin[]=[];
- for(let i=0;i<samples.length;i++){
-  const s=samples[i]!,prev=samples[Math.max(0,i-1)]!,next=samples[Math.min(samples.length-1,i+1)]!;
-  const incoming=i===0?s.tangent:norm(sub(s,prev))??s.tangent;
-  const outgoing=i===samples.length-1?s.tangent:norm(sub(next,s))??s.tangent;
+ for(let i=0;i<controlPoints.length;i++){
+  const p=controlPoints[i]!,prev=controlPoints[Math.max(0,i-1)]!,next=controlPoints[Math.min(controlPoints.length-1,i+1)]!;
+  const incoming=i===0?norm(sub(next,p))!:norm(sub(p,prev))!;
+  const outgoing=i===controlPoints.length-1?incoming:norm(sub(next,p))!;
   const n0={x:-incoming.z*side,z:incoming.x*side},n1={x:-outgoing.z*side,z:outgoing.x*side};
-  const half=s.width/2,den=1+dot(n0,n1),miter=den>EPS?mul(add(n0,n1),half/den):undefined;
+  const half=p.width/2,den=1+dot(n0,n1),miter=den>EPS?mul(add(n0,n1),half/den):undefined;
   const ratio=miter?dist({x:0,z:0},miter)/half:Infinity;
-  if(i===0){points.push(add({x:s.x,z:s.z},mul(n1,half)));continue;}
-  if(i===samples.length-1){points.push(add({x:s.x,z:s.z},mul(n0,half)));continue;}
-  const turn=cross(incoming,outgoing);
-  // On the inside of a turn, the two offset segments converge. Trim them at
-  // their intersection rather than beveling across the channel's inner corner.
-  // On the outside, a long miter is a spike, so use a bounded bevel instead.
-  const isInner=side*turn>EPS;
+  if(i===0){points.push(add({x:p.x,z:p.z},mul(n1,half)));continue;}
+  if(i===controlPoints.length-1){points.push(add({x:p.x,z:p.z},mul(n0,half)));continue;}
+  const turn=cross(incoming,outgoing),isInner=side*turn>EPS;
+  // Offset joins belong to authored waypoints, not every adaptive spline
+  // sample. The inside offset lines are trimmed at their intersection;
+  // only the outside miter is subject to the spike limit.
   if(miter&&(isInner||ratio<=maxRatio+EPS)){
-   const p=add({x:s.x,z:s.z},miter);
-   points.push(p);
-   joins.push({kind:isInner&&ratio>maxRatio+EPS?"trim":"miter",sampleIndex:i,points:[p]});
+   const q=add({x:p.x,z:p.z},miter);
+   points.push(q);
+   joins.push({kind:isInner&&ratio>maxRatio+EPS?"trim":"miter",controlPointIndex:i,points:[q]});
   }else{
-   if(!miter)throw new Error("River boundary has an undefined offset join at sample "+i);
-   const a=add({x:s.x,z:s.z},mul(n0,half)),b=add({x:s.x,z:s.z},mul(n1,half));
-   // The order is incoming offset then outgoing offset; this is the outer
-   // bevel's boundary traversal order and cannot fold across the inner side.
-   points.push(a,b);
-   joins.push({kind:"bevel",sampleIndex:i,points:[a,b]});
+   if(!miter)throw new Error("River boundary has an undefined offset join at control point "+i);
+   const entry=add({x:p.x,z:p.z},mul(n0,half)),exit=add({x:p.x,z:p.z},mul(n1,half));
+   points.push(entry,exit);
+   joins.push({kind:"bevel",controlPointIndex:i,points:[entry,exit]});
   }
  }
  return{points,joins};
@@ -261,7 +258,7 @@ export const generateRiverGeometry=(river:RiverDefinition,config:RiverGeometryCo
  const conservative=river.centerline.reduce((m,p)=>Math.max(m,p.width/2+river.bankWidth+c.bendRadiusSafetyMargin),0);
  if(samples.some((s,i)=>i>0&&i<samples.length-1&&radiusAt(samples[i-1]!,s,samples[i+1]!)<Math.max(c.minimumBendRadius,conservative)))
   warnings.push("authored bend-radius estimate is below the conservative warning threshold; final generated geometry validation remains authoritative");
- const left=buildBoundary(samples,1,c.maxMiterRatio),right=buildBoundary(samples,-1,c.maxMiterRatio);
+ const left=buildBoundary(river.centerline,1,c.maxMiterRatio),right=buildBoundary(river.centerline,-1,c.maxMiterRatio);
  const footprint=[...right.points,...left.points.slice().reverse()];
  const geometry:RiverGeneratedGeometry={riverId:river.id,centerline:samples,leftBoundary:left.points,rightBoundary:right.points,
   leftJoins:left.joins,rightJoins:right.joins,footprint,approximationError:maxError,maxApproximationError:c.maxApproximationError,maxSamples:c.maxSamples,warnings};
