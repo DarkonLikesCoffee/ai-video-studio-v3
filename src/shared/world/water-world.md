@@ -69,7 +69,7 @@ The existing `WaterWorldFields` remains the lake/still-water query contract. Fut
 - Elevations in samples are absolute world-space Y values. `terrainElevation` means adapted terrain after carving/blending, not the untouched source terrain.
 - All consumers (terrain mesh generation, spatial queries, scatter/placement and renderers) must use the same spatial model. No consumer may independently approximate a second river footprint or elevation profile.
 
-These are Phase 0 TypeScript contracts only. No river query implementation or geometry is introduced in this phase.
+These are Phase 0 TypeScript contracts only. The existing runtime validator and query implementation continue to validate/handle lake bodies only; river runtime validation will be introduced with Phase 1 before any river geometry is generated. No river query implementation or geometry is introduced in this phase.
 
 ## River-lake connection contracts
 
