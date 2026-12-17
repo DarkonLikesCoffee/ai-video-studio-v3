@@ -142,28 +142,28 @@ const validateTransition=(river:RiverDefinition,geometry:RiverGeneratedGeometry,
   for(let i=0;i<geometry.centerline.length;i++){
     const station=geometry.centerline[i]!;
     for(const side of [-1,1]){
-      const samples:{bankDistance:number;original:number;height:number;surface:number}[]=[];
+      const samples:{j:number;bankDistance:number;original:number;height:number;surface:number}[]=[];
       for(let j=0;j<=steps;j++){
         const d=station.width/2+totalBankWidth*j/steps;
         const x=station.x+station.normal.x*side*d,z=station.z+station.normal.z*side*d;
         const evaluated=evaluateTerrain(river,geometry,terrainHeightAt,x,z);
         if(!evaluated)continue;
         samples.push({
-          bankDistance:Math.max(0,-evaluated.signedChannelDistance),
+          j,bankDistance:Math.max(0,-evaluated.signedChannelDistance),
           original:evaluated.originalTerrainElevation,height:evaluated.terrainElevation,
           surface:evaluated.waterSurfaceElevation,
         });
       }
-      samples.sort((a,b)=>a.bankDistance-b.bankDistance);
-      const unique=samples.filter((sample,index)=>index===0||sample.bankDistance-samples[index-1]!.bankDistance>1e-5);
-      const transition=unique.filter(sample=>sample.bankDistance>=river.bankWidth-1e-5);
       let sampledTerrainSlope=0,sampledAdaptedSlope=0;
-      for(let j=1;j<transition.length;j++){
-        const previous=transition[j-1]!,current=transition[j]!,delta=current.bankDistance-previous.bankDistance;
-        if(delta<=EPS)continue;
+      const spatialStep=totalBankWidth/steps;
+      for(let j=1;j<samples.length;j++){
+        const previous=samples[j-1]!,current=samples[j]!;
+        const delta=(current.j-previous.j)*spatialStep;
+        if(delta<=EPS||Math.max(previous.bankDistance,current.bankDistance)<river.bankWidth-EPS)continue;
         sampledTerrainSlope=Math.max(sampledTerrainSlope,Math.abs(current.original-previous.original)/delta);
         sampledAdaptedSlope=Math.max(sampledAdaptedSlope,Math.abs(current.height-previous.height)/delta);
       }
+      const transition=samples.filter(sample=>sample.bankDistance>=river.bankWidth-EPS);
       if(transition.length){
         const maxSurfaceDelta=Math.max(...transition.map(sample=>Math.abs(sample.original-sample.surface)));
         const conservativeTransitionBound=1.5*maxSurfaceDelta/river.bankTransitionWidth+sampledTerrainSlope;
