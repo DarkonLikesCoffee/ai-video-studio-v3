@@ -17,7 +17,7 @@ export type RiverGeometrySample={
  x:number;z:number;tangent:WaterPoint;normal:WaterPoint;
  distanceAlongCenterline:number;waterSurfaceElevation:number;width:number;bedDepth:number;
 };
-export type RiverBoundaryJoin={kind:"miter"|"bevel";sampleIndex:number;points:WaterPoint[]};
+export type RiverBoundaryJoin={kind:"miter"|"bevel"|"trim";sampleIndex:number;points:WaterPoint[]};
 export type RiverGeneratedGeometry={
  riverId:string;centerline:RiverGeometrySample[];leftBoundary:WaterPoint[];rightBoundary:WaterPoint[];
  leftJoins:RiverBoundaryJoin[];rightJoins:RiverBoundaryJoin[];
@@ -170,7 +170,7 @@ const buildBoundary=(samples:RiverGeometrySample[],side:1|-1,maxRatio:number)=>{
   if(miter&&(isInner||ratio<=maxRatio+EPS)){
    const p=add({x:s.x,z:s.z},miter);
    points.push(p);
-   joins.push({kind:"miter",sampleIndex:i,points:[p]});
+   joins.push({kind:isInner&&ratio>maxRatio+EPS?"trim":"miter",sampleIndex:i,points:[p]});
   }else{
    if(!miter)throw new Error("River boundary has an undefined offset join at sample "+i);
    const a=add({x:s.x,z:s.z},mul(n0,half)),b=add({x:s.x,z:s.z},mul(n1,half));
