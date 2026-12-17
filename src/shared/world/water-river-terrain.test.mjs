@@ -6,8 +6,8 @@ const river={
   id:"test-river",kind:"river",
   centerline:[
     {x:0,z:-10,waterSurfaceElevation:5,width:4,bedDepth:2},
-    {x:0,z:0,waterSurfaceElevation:4,width:6,bedDepth:1},
-    {x:10,z:0,waterSurfaceElevation:3,width:8,bedDepth:2},
+    {x:0,z:0,waterSurfaceElevation:4.8,width:6,bedDepth:1.8},
+    {x:10,z:0,waterSurfaceElevation:4.6,width:8,bedDepth:1.6},
   ],
   bankWidth:4,bankTransitionWidth:12,maxBankSlope:1,
 };
@@ -33,11 +33,11 @@ test("river channel floor is below the water surface by the authored depth profi
 
 test("variable width and bed profiles interpolate along the authored centreline",()=>{
   const adapter=makeAdapter(),middle=adapter.sampleAt(0,-5);
-  assert.ok(middle);assert.equal(middle.width,5);assert.equal(middle.waterSurfaceElevation,4.5);
-  assert.equal(middle.bedDepth,1.5);assert.equal(middle.bedElevation,3);
+  assert.ok(middle);assert.equal(middle.width,5);assert.equal(middle.waterSurfaceElevation,4.9);
+  assert.equal(middle.bedDepth,1.9);assert.equal(middle.bedElevation,3);
   const later=adapter.sampleAt(4,0);
-  assert.ok(later);assert.equal(later.width,6.8);assert.equal(later.waterSurfaceElevation,3.6);
-  assert.equal(later.bedDepth,1.4);
+  assert.ok(later);assert.equal(later.width,6.8);assert.equal(later.waterSurfaceElevation,4.72);
+  assert.equal(later.bedDepth,1.72);
 });
 
 

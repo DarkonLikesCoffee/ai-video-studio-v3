@@ -56,7 +56,7 @@ const nearestProfile=(geometry:RiverGeneratedGeometry,x:number,z:number):Profile
   }
   const candidates=[...bestBySegment.values()].sort((a,b)=>a.distanceSquared-b.distanceSquared);
   if(!candidates.length)return undefined;
-  const nearestDistance=Math.sqrt(candidates[0]!.distanceSquared),blendRadius=1;
+  const nearestDistance=Math.sqrt(candidates[0]!.distanceSquared),blendRadius=2;
   let totalWeight=0,distanceAlongCenterline=0,waterSurfaceElevation=0,width=0,bedDepth=0;
   for(const candidate of candidates){
     const distance=Math.sqrt(candidate.distanceSquared),difference=distance-nearestDistance;
