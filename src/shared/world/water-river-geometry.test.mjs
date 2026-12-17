@@ -153,6 +153,13 @@ test("validator safely rejects malformed objects and out-of-order station distan
  assert.ok(validateGeneratedRiverGeometry(outOfOrder).errors.some(e=>e.includes("inconsistent order")));
 });
 
+test("validator rejects a boundary path that diverges from its paired cross-sections",()=>{
+ const valid=generateRiverGeometry(river([cp(0,0),cp(10,0),cp(10,10)]));
+ const shifted=valid.leftBoundaryPath.map(p=>({x:p.x,z:p.z+1}));
+ const altered={...valid,leftBoundaryPath:shifted,footprint:[...valid.rightBoundaryPath,...shifted.slice().reverse()]};
+ assert.ok(validateGeneratedRiverGeometry(altered).errors.some(e=>e.includes("joined boundary paths do not match")));
+});
+
 test("validator rejects a crossed left/right boundary and a mismatched footprint",()=>{
  const valid=generateRiverGeometry(straight);
  const crossed={...valid,leftBoundaryPath:valid.rightBoundaryPath,rightBoundaryPath:valid.leftBoundaryPath};

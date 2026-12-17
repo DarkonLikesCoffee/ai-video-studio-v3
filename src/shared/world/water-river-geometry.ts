@@ -14,8 +14,8 @@ const DEFAULTS:Required<RiverGeometryConfig>={maxSampleSpacing:4,maxMiterRatio:2
 
 export type RiverGeometrySample={
  x:number;z:number;tangent:WaterPoint;normal:WaterPoint;
- distanceAlongCenterline:number;waterSurfaceElevation:number;width:number;bedDepth:number;
- segmentIndex:number;segmentFraction:number;
+ distanceAlongCenterline:number;segmentStartDistance:number;segmentLength:number;
+ waterSurfaceElevation:number;width:number;bedDepth:number;segmentIndex:number;segmentFraction:number;
 };
 export type RiverGeneratedGeometry={
  riverId:string;centerline:RiverGeometrySample[];
@@ -95,7 +95,7 @@ const samplePolyline=(r:RiverDefinition,c:Required<RiverGeometryConfig>)=>{
    if(samples.length>=c.maxSamples)throw new Error("River "+r.id+" exceeded riverGeometry.maxSamples while tessellating authored segments");
    samples.push({
     x:lerp(a.x,b.x,u),z:lerp(a.z,b.z,u),tangent,normal,
-    distanceAlongCenterline:cumulative+length*u,
+    distanceAlongCenterline:cumulative+length*u,segmentStartDistance:cumulative,segmentLength:length,
     waterSurfaceElevation:lerp(a.waterSurfaceElevation,b.waterSurfaceElevation,u),
     width:lerp(a.width,b.width,u),bedDepth:lerp(a.bedDepth,b.bedDepth,u),
     segmentIndex:segment,segmentFraction:u
@@ -146,7 +146,7 @@ const lineIntersection=(p:WaterPoint,r:WaterPoint,q:WaterPoint,s:WaterPoint):Wat
  return add(p,mul(r,t));
 };
 const samePoint=(a:WaterPoint,b:WaterPoint)=>dist(a,b)<=EPS;
-const buildBoundaryPaths=(river:RiverDefinition,samples:RiverGeometrySample[],left:WaterPoint[],right:WaterPoint[],maxMiterRatio:number)=>{
+const buildBoundaryPaths=(samples:RiverGeometrySample[],left:WaterPoint[],right:WaterPoint[],maxMiterRatio:number)=>{
  const leftPath:WaterPoint[]=[left[0]!],rightPath:WaterPoint[]=[right[0]!];
  let skipLeft:{segment:number;point:WaterPoint;tangent:WaterPoint}|undefined;
  let skipRight:{segment:number;point:WaterPoint;tangent:WaterPoint}|undefined;
@@ -162,8 +162,8 @@ const buildBoundaryPaths=(river:RiverDefinition,samples:RiverGeometrySample[],le
    if(!miter)throw new Error("River "+river.id+" has parallel offset lines at corner "+previous.segmentIndex);
    const ratio=dist(miter,corner)/halfWidth;
    if(!finite(ratio)||ratio>maxMiterRatio+1e-7)throw new Error("River "+river.id+" corner "+previous.segmentIndex+" exceeds maxMiterRatio ("+ratio.toFixed(3)+" > "+maxMiterRatio+")");
-   const incomingLength=dist(river.centerline[previous.segmentIndex]!,corner);
-   const outgoingLength=dist(corner,river.centerline[current.segmentIndex+1]!);
+   const incomingLength=previous.segmentLength;
+   const outgoingLength=current.segmentLength;
    const incomingProjection=dot(sub(miter,corner),previous.tangent);
    const outgoingProjection=dot(sub(miter,corner),current.tangent);
    if(incomingLength+incomingProjection<=EPS||outgoingLength-outgoingProjection<=EPS)
@@ -205,9 +205,10 @@ export const validateGeneratedRiverGeometry=(value:unknown):RiverGeometryValidat
  for(let i=0;i<samples.length;i++){
   const s=samples[i] as RiverGeometrySample;
   if(!s||typeof s!=="object"||!validPoint(s)||!validPoint(s.tangent)||!validPoint(s.normal)){errors.push("station "+i+" contains malformed or non-finite coordinates");continue;}
-  if(![s.distanceAlongCenterline,s.waterSurfaceElevation,s.width,s.bedDepth,s.segmentIndex,s.segmentFraction].every(finite))errors.push("station "+i+" contains non-finite attributes");
+  if(![s.distanceAlongCenterline,s.segmentStartDistance,s.segmentLength,s.waterSurfaceElevation,s.width,s.bedDepth,s.segmentIndex,s.segmentFraction].every(finite))errors.push("station "+i+" contains non-finite attributes");
   if(s.width<=0||s.bedDepth<=0)errors.push("station "+i+" has non-positive width or bed depth");
-  if(!Number.isInteger(s.segmentIndex)||s.segmentIndex<0||s.segmentFraction< -EPS||s.segmentFraction>1+EPS)errors.push("station "+i+" has invalid authored-segment coordinates");
+  if(!Number.isInteger(s.segmentIndex)||s.segmentIndex<0||s.segmentFraction< -EPS||s.segmentFraction>1+EPS||s.segmentLength<=EPS)errors.push("station "+i+" has invalid authored-segment coordinates");
+  if(Math.abs(s.distanceAlongCenterline-(s.segmentStartDistance+s.segmentLength*s.segmentFraction))>Math.max(1e-5,s.segmentLength*1e-5))errors.push("station "+i+" distance does not match its exact authored-segment parameter");
   if(Math.abs(Math.hypot(s.tangent.x,s.tangent.z)-1)>1e-5||Math.abs(Math.hypot(s.normal.x,s.normal.z)-1)>1e-5||Math.abs(dot(s.tangent,s.normal))>1e-5||dist(s.normal,{x:-s.tangent.z,z:s.tangent.x})>1e-5)errors.push("station "+i+" has an invalid tangent/normal frame");
   if(i){
    const prev=samples[i-1] as RiverGeometrySample;
@@ -237,6 +238,13 @@ export const validateGeneratedRiverGeometry=(value:unknown):RiverGeometryValidat
  for(let i=0;i<leftPath.length-1;i++)for(let j=0;j<rightPath.length-1;j++){
   if(validPoint(leftPath[i])&&validPoint(leftPath[i+1])&&validPoint(rightPath[j])&&validPoint(rightPath[j+1])&&intersects(leftPath[i]!,leftPath[i+1]!,rightPath[j]!,rightPath[j+1]!))errors.push("left and right channel boundary paths intersect");
  }
+ if(samples.every(p=>validPoint(p))&&left.length===samples.length&&right.length===samples.length&&left.every(validPoint)&&right.every(validPoint)&&finite(g.maxMiterRatio)&&g.maxMiterRatio!>=1){
+  try{
+   const canonical=buildBoundaryPaths(samples,left,right,g.maxMiterRatio!);
+   const samePath=(actual:WaterPoint[],expected:WaterPoint[])=>actual.length===expected.length&&actual.every((p,i)=>validPoint(p)&&expected[i]&&samePoint(p,expected[i]!));
+   if(!samePath(leftPath,canonical.leftPath)||!samePath(rightPath,canonical.rightPath))errors.push("joined boundary paths do not match the paired cross-sections and authored corner-join contract");
+  }catch(error){errors.push("boundary join validation failed: "+(error instanceof Error?error.message:String(error)));}
+ }
  const expected=[...rightPath,...leftPath.slice().reverse()];
  if(footprint.length!==expected.length||footprint.some((p,i)=>!validPoint(p)||!expected[i]||!validPoint(expected[i])||!samePoint(p,expected[i]!)))errors.push("footprint does not match the joined left/right boundary paths");
  for(let i=0;i<footprint.length;i++)if(!validPoint(footprint[i]))errors.push("footprint contains non-finite or malformed point "+i);
@@ -262,7 +270,7 @@ export const generateRiverGeometry=(river:RiverDefinition,config:RiverGeometryCo
  const c={...DEFAULTS,...config},centerline=samplePolyline(river,c);
  const leftBoundary=centerline.map(s=>add(s,mul(s.normal,s.width/2)));
  const rightBoundary=centerline.map(s=>sub(s,mul(s.normal,s.width/2)));
- const {leftPath:leftBoundaryPath,rightPath:rightBoundaryPath}=buildBoundaryPaths(river,centerline,leftBoundary,rightBoundary,c.maxMiterRatio);
+ const {leftPath:leftBoundaryPath,rightPath:rightBoundaryPath}=buildBoundaryPaths(centerline,leftBoundary,rightBoundary,c.maxMiterRatio);
  const footprint=[...rightBoundaryPath,...leftBoundaryPath.slice().reverse()];
  const warnings:string[]=[];
  const conservative=river.centerline.reduce((m,p)=>Math.max(m,p.width/2+river.bankWidth+c.bendRadiusSafetyMargin),0);
