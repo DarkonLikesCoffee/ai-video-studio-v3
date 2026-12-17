@@ -161,8 +161,9 @@ export const createRiverTerrainMeshData=(adapter:RiverTerrainAdapter,config:Rive
   for(let iz=0;iz<=segmentsZ;iz++){
     const z=lerp(bounds.minZ,bounds.maxZ,iz/segmentsZ);
     for(let ix=0;ix<=segmentsX;ix++){
-      const x=lerp(bounds.minX,bounds.maxX,ix/segmentsX),index=(iz*columns+ix)*3;
-      positions[index]=x;positions[index+1]=adapter.heightAt(x,z);positions[index+2]=z;
+      const x=Math.fround(lerp(bounds.minX,bounds.maxX,ix/segmentsX));
+      const meshZ=Math.fround(z),index=(iz*columns+ix)*3;
+      positions[index]=x;positions[index+1]=adapter.heightAt(x,meshZ);positions[index+2]=meshZ;
       if(ix<segmentsX&&iz<segmentsZ){
         const a=iz*columns+ix,b=a+1,c=a+columns,d=c+1;
         indices.push(a,c,b,b,c,d);

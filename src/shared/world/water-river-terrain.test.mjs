@@ -48,7 +48,7 @@ test("outer bank transition returns continuously to original terrain",()=>{
 
 test("mesh vertex heights are the Float32 representation of the same spatial height query",()=>{
   const adapter=makeAdapter(),mesh=createRiverTerrainMeshData(adapter,{
-    bounds:{minX:-20,maxX:20,minZ:-20,maxZ:20},segmentsX:40,segmentsZ:40,
+    bounds:{minX:-19.7,maxX:20.3,minZ:-20.2,maxZ:19.8},segmentsX:40,segmentsZ:40,
   });
   assert.equal(mesh.positions.length,41*41*3);assert.equal(mesh.indices.length,40*40*6);
   for(const [ix,iz] of [[20,15],[22,15],[25,15],[20,20],[24,20],[30,20]]){
@@ -61,7 +61,23 @@ test("bank shoulder that cannot satisfy maxBankSlope is rejected with a useful d
   assert.throws(()=>makeAdapter({...river,bankWidth:1}),/bankWidth is too narrow for maxBankSlope.*increase bankWidth or reduce bedDepth/);
 });
 
-test("outer transition that cannot satisfy maxBankSlope is rejected",()=>{
+
+test("sampled bank slopes remain within the configured maximum",()=>{
+  const adapter=makeAdapter(),surface=4.5,halfWidth=2.5;
+  let maximum=0;
+  for(const side of [-1,1]){
+    let previous=adapter.heightAt(side*halfWidth,-5);
+    for(let i=1;i<=240;i++){
+      const d=halfWidth+(river.bankWidth+river.bankTransitionWidth)*i/240;
+      const current=adapter.heightAt(side*d,-5);
+      maximum=Math.max(maximum,Math.abs(current-previous)/((river.bankWidth+river.bankTransitionWidth)/240));
+      previous=current;
+    }
+  }
+  assert.ok(maximum<=river.maxBankSlope+1e-3);
+  assert.ok(surface>0);
+});
+\ntest("outer transition that cannot satisfy maxBankSlope is rejected",()=>{
   const impossible={...river,bankWidth:8,bankTransitionWidth:.5,maxBankSlope:.5,
     centerline:river.centerline.map(point=>({...point,waterSurfaceElevation:20}))};
   assert.throws(()=>makeAdapter(impossible),/outer bank transition.*cannot satisfy maxBankSlope.*increase bankTransitionWidth/);
