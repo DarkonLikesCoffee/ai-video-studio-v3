@@ -26,7 +26,7 @@ export type RiverDefinition={
  bankWidth:number;
  /** Horizontal transition from the outer bank to untouched terrain. */
  bankTransitionWidth:number;
- /** Maximum permitted absolute terrain slope across the bank transition. */
+ /** Maximum permitted horizontal terrain-gradient magnitude across the bank shoulder and outer bank transition (not the longitudinal channel-bed grade). */
  maxBankSlope:number;
 };
 /** Numerical controls for polyline tessellation and bounded corner joins. */

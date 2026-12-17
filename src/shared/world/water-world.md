@@ -133,3 +133,81 @@ Because the centreline is piecewise linear and each station is interpolated dire
 The optional bend-radius estimate is a warning only; final joined-boundary and footprint validation is authoritative. The result is deterministic for identical input and settings.
 
 Phase 1 stops at channel plan-view geometry. It does not carve terrain, update terrain meshes, generate a riverbed, create a water surface, render, join lakes, expose runtime river spatial queries, integrate forests or simulate flow. Existing lake functions and rendering paths are unchanged.
+
+
+## River terrain adaptation (Phase 2)
+
+`createRiverTerrainAdapter` in `water-river-terrain.ts` consumes a Phase 1 `RiverDefinition`, the original terrain height function and the Phase 1 geometry settings. It creates one authoritative adapted `heightAt(x, z)` function and a `sampleAt(x, z)` spatial query. The original terrain function is never mutated, and the lake-only `createWaterTerrainHeightAt` adapter remains unchanged and independent.
+
+### Height semantics
+
+- Original terrain elevation is the value returned by the supplied terrain function.
+- Water-surface elevation and bed depth are interpolated from the exact Phase 1 authored-polyline profile.
+- Riverbed elevation is `waterSurfaceElevation - bedDepth` (absolute world-space Y). It is below the water surface by the authored depth and is the terrain height throughout the wetted channel. The adapter rejects a bed above the original terrain instead of silently raising the channel floor; this is checked at generated stations and again at runtime queries.
+- The bank shoulder spans `bankWidth` horizontally outward from each wetted channel edge. A cubic smoothstep raises the bed from riverbed elevation to water-surface elevation across this shoulder.
+- The outer bank transition spans `bankTransitionWidth` beyond the shoulder. A second cubic smoothstep blends from water-surface elevation to the original terrain height. At the outer edge, the result is exactly the original terrain; outside the transition envelope, terrain is unchanged.
+- Channel membership and bank offsets are measured from the exact Phase 1 footprint polygon, including its mitered inner corners, bevelled outer corners and terminal cross-sections. The nearest point on that polygon boundary determines the signed bank offset. The local profile is interpolated from the nearest authored centreline segment; when adjacent segments are within two world units of equal distance, their profile values are smoothly blended to avoid a discontinuity across the corner's medial region. This blends only the spatial profile selection, not the authored centreline or channel footprint. No separate capsule or smoothed centreline is substituted.
+
+`sampleAt` reports `channel`, `bank` or `transition`, along with the original terrain elevation, adapted terrain elevation, water surface, bed elevation, bed depth, width and signed distances. It returns `undefined` outside the river's complete transition envelope. `heightAt` always returns a terrain elevation, including the untouched original terrain outside the envelope.
+
+### Terminal cross-sections
+
+The Phase 1 footprint is a closed polygon whose first and last edges are the authored terminal cross-sections. The channel exists only on or inside this footprint: the exact endpoint belongs to the channel boundary, while any point beyond the cap is outside the channel. Each candidate segment projection clamps to its authored segment endpoints. The ordinary two-world-unit profile blend still applies wherever another segment candidate is within that distance-difference radius; therefore a short first or last segment can blend its endpoint profile with the adjacent segment even at the cap. This does not move the cap or extend the channel: signed distance from the closed cap still drives only the finite bed-to-water shoulder over `bankWidth`, followed by the outer transition over `bankTransitionWidth`, and original terrain is restored at the apron edge. The profile-gradient bound below applies unchanged throughout both terminal aprons.
+
+### Maximum bank slope and validation
+
+`maxBankSlope` is the maximum permitted magnitude of the horizontal terrain gradient in the bank shoulder and outer bank transition. It does not constrain the longitudinal grade of the riverbed inside the channel.
+
+The shoulder's analytic upper bound is `max(profileBedGradient, profileSurfaceGradient) + 1.5 * maxBedDepth / bankWidth`. The outer transition's analytic upper bound is `max(terrainGradientBound, profileSurfaceGradient) + 1.5 * maxAbsTerrainSurfaceDifference / bankTransitionWidth`. The derivation is as follows.
+
+#### Analytic profile-gradient bound
+
+Let `N` be the number of authored control points and `C=N-1` the number of authored straight segments. The implementation's `bestBySegment` map retains one candidate for each authored `segmentIndex`, not one candidate per tessellation interval. The generated subsegments partition each authored straight segment. Their minimum distance is exactly the distance to the whole closed segment, and the selected subsegment profile agrees with the authored linear profile at that closest point (including shared tessellation endpoints). Thus the candidate count is exactly `C`, independent of geometry sampling density.
+
+For candidate `i`, let `d_i(p)` be the distance from query point `p` to its closed authored segment, and let `d_min(p)=min_i d_i(p)`. Distance to a closed segment is 1-Lipschitz, and a finite minimum of 1-Lipschitz functions is 1-Lipschitz. Hence `delta_i=d_i-d_min` is 2-Lipschitz over the entire plane, including closest-point projection transitions at segment endpoints and changes in nearest-candidate identity.
+
+The actual implementation gives every candidate satisfying `delta_i < R` the weight `w_i=smoothstep(1-delta_i/R)`, with `R=2` world units; all other weights are zero. Cubic smoothstep has maximum derivative `1.5`, so every weight is `3/R`-Lipschitz. Both cutoffs are continuous, with zero smoothstep derivative at normalized inputs 0 and 1.
+
+**The active set is not limited to the nearest two candidates.** All `C-1` non-nearest candidates can be active simultaneously, and the bound below includes all of them. At least one nearest candidate always has `delta_i=0` and weight 1, so `W=sum_i(w_i)>=1`. At any point where the weights are differentiable, every tied nearest candidate also has zero weight derivative: its smoothstep input is exactly 1, where smoothstep's derivative is zero. Therefore at most `C-1` candidate weight gradients can be nonzero. Each is bounded by `3/R`, giving:
+
+`S = sum_i(|grad w_i|) <= 3(C-1)/R`.
+
+For the normalized weights `alpha_i=w_i/W`, the quotient rule gives:
+
+`sum_i(|grad alpha_i|) <= S/W + |grad W|/W <= 2S/W <= 6(C-1)/R`,
+
+because `|grad W| <= sum_i(|grad w_i|)=S` and `W>=1`. This calculation includes the full active candidate set, even when every non-nearest candidate contributes. At nearest-candidate ties, multiple candidates can have weight 1, but their weight derivatives are zero at the tie because smoothstep is flat at 1. Candidate ordering therefore causes no jump or omitted derivative term. The weights and their normalization are globally Lipschitz; the almost-everywhere gradient bound extends to the global Lipschitz bound by absolute continuity along any line segment. The zero-weight cutoff is handled the same way because smoothstep is flat at 0.
+
+Each candidate scalar profile is the authored linear profile composed with projection onto its closed segment. Projection onto a closed convex segment is non-expansive, including when the closest point transitions onto or off either endpoint. Its profile gradient is therefore bounded by the maximum authored-segment slope `M`. The bed profile is also linear on each authored segment because it interpolates the authored endpoint values `waterSurfaceElevation-bedDepth`.
+
+The returned profile is `P=sum_i(alpha_i*f_i)`. Since the normalized weights sum to one, `sum_i(grad alpha_i)=0`. Subtracting the minimum authored profile value `f_min` from every candidate profile leaves the blend unchanged and gives `0<=f_i-f_min<=Delta`, where `Delta` is the maximum-minus-minimum authored profile range. Therefore:
+
+`|grad P| <= M + Delta*sum_i(|grad alpha_i|) <= M + 6(C-1)*Delta/R`.
+
+With `C=N-1`, this is the implementation's existing formula:
+
+`profileGradientBound = M + 6*(N-2)*Delta/R`.
+
+This derivation applies separately to water-surface elevation and bed elevation. It covers the entire plane: channel interior, all segment-transition and multi-candidate blend regions, candidate-order/tie boundaries, closest-point projection transitions, and both terminal aprons. The first and last candidates are ordinary closed-segment projections; clamping at their endpoints preserves non-expansiveness. Variable width does not enter this vertical-profile bound; it changes the validated footprint, whose signed distance remains 1-Lipschitz for the shoulder/transition formulas. Tight bends that pass Phase 1 footprint validation do not change the candidate-distance or profile argument.
+
+The shoulder's analytic upper bound is `max(profileBedGradient, profileSurfaceGradient) + 1.5*maxBedDepth/bankWidth`. The outer transition's analytic upper bound is `max(terrainGradientBound, profileSurfaceGradient) + 1.5*maxAbsTerrainSurfaceDifference/bankTransitionWidth`. These follow from the same smoothstep derivative bound and the 1-Lipschitz signed distance to the closed footprint.
+
+A plain `terrainHeightAt(x, z)` callback provides no derivative guarantee. Adapter creation therefore requires `terrainGradientBound`: a caller-certified global upper bound for the magnitude of the source terrain's horizontal gradient over the complete affected bounds. Missing or non-finite bounds are rejected. A regular validation grid samples the complete expanded bounds, checks observed finite-difference gradients against the declaration, and computes a bound on the maximum terrain-to-water elevation difference by adding the terrain/profile Lipschitz constant times the grid's covering radius. The resulting analytic shoulder and transition bounds are compared with `maxBankSlope`; configurations that cannot satisfy the limit are rejected. The bed-clearance check uses the same covering-radius method and rejects cases where the source terrain cannot be proven to remain above the configured bed.
+
+The global guarantee is conditional on the caller's `terrainGradientBound` being a true bound for the supplied terrain function throughout the affected region. Grid finite differences and the additional 96-sample lateral cross-section checks are diagnostics that can detect a false declaration at sampled locations; they are not, by themselves, proofs of a global derivative bound. Terrain generators that cannot provide a reliable global bound are unsupported and must not be passed to this adapter. Errors identify the failed bound and recommend a wider bank/transition, a lower bed or profile variation, a tighter validation grid, or a corrected source-terrain bound.
+
+### Mesh bounds and resolution
+
+The adapter exposes `meshRequirements.requiredBounds` and `meshRequirements.maximumGridSpacing`. Required bounds are the axis-aligned bounds of the Phase 1 footprint expanded on every side by `bankWidth + bankTransitionWidth`; mesh bounds must cover this entire area, including both terminal aprons. The maximum permitted grid spacing is the minimum of one quarter of the minimum channel width, one quarter of `bankWidth`, one quarter of `bankTransitionWidth`, and half the largest generated Phase 1 station interval. Both X and Z grid spacings must be no greater than this value. This provides at least four cells across each smallest width feature and at least two cells per largest geometry station interval. `createRiverTerrainMeshData` rejects insufficient bounds and under-resolved grids rather than silently creating a mesh that cannot represent the envelope.
+
+Callers should obtain the bounds and spacing from `adapter.meshRequirements`, expand those bounds if desired, and choose segment counts so the resulting X/Z cell sizes meet the stated limit. These are explicit sampling requirements, not a guarantee that every arbitrary procedural shape is visually converged at any camera distance; use a finer grid where additional visual detail is required.
+
+### Mesh and spatial-query identity
+
+`createRiverTerrainMeshData` validates complete envelope coverage and feature-based resolution, then builds regular-grid world-space vertices by calling the adapter's exact `heightAt` function for every vertex. `RiverTerrainMesh` turns that data into a Three.js `BufferGeometry` with indexed triangles and computed normals/bounds. Runtime point queries call the same `heightAt` function. Mesh Y coordinates are stored as Float32, so they equal the Float32-rounded result of a query at the corresponding mesh X/Z coordinate; no second river-height formula exists in the mesh path.
+
+The mesh grid bounds and segment counts are explicit inputs. A renderer must use `createRiverTerrainMeshData` / `RiverTerrainMesh` for the terrain surface it renders and must use the same adapter for props or spatial height queries. Independently sampling the original terrain function would bypass carving and is not the Phase 2 contract.
+
+### Phase 2 scope
+
+This phase provides reusable river terrain adaptation and renderable mesh construction only. It does not add a river water-surface mesh, water rendering/materials, river-to-lake junctions, forest/scatter integration, flow simulation, or changes to any existing lake composition. Existing lake terrain adaptation and lake regression tests remain unchanged.

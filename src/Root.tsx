@@ -22,6 +22,7 @@ import {CaptionTest, CAPTION_TEST_DURATION, CAPTION_TEST_FPS} from "./compositio
 import {TinyTown, TINY_TOWN_DURATION} from "./compositions/tiny-town/TinyTown";
 import {AssetOrientationTest, ASSET_ORIENTATION_TEST_DURATION} from "./compositions/asset-orientation-test/AssetOrientationTest";
 import {LakesideWaterV1} from "./compositions/lakeside-water-v1/LakesideWaterV1";
+import {RiverTerrainReview} from "./compositions/river-terrain-review/RiverTerrainReview";
 
 export const RemotionRoot = () => (
  <>
@@ -52,5 +53,6 @@ export const RemotionRoot = () => (
   <Composition id="TinyTownElevatedView" component={TinyTown} defaultProps={{cameraAngle:"elevated"}} durationInFrames={TINY_TOWN_DURATION} fps={30} width={1920} height={1080}/>
   <Composition id="AssetOrientationTest" component={AssetOrientationTest} durationInFrames={ASSET_ORIENTATION_TEST_DURATION} fps={30} width={1920} height={1080}/>
   <Composition id="LakesideWaterV1" component={LakesideWaterV1} durationInFrames={4} fps={30} width={1920} height={1080}/>
+  <Composition id="RiverTerrainReview" component={RiverTerrainReview} durationInFrames={5} fps={30} width={1920} height={1080}/>
  </>
 );
