@@ -47,7 +47,7 @@ Elevation meanings are intentionally separate:
 
 ### Bend-radius and generated-geometry validation
 
-The initial conservative bend-radius estimate is:
+An optional `minimumBendRadius` may also express an authored lower bound. The initial conservative bend-radius estimate is:
 
 `R_min >= localWidth / 2 + bankWidth + bendRadiusSafetyMargin`
 
@@ -65,7 +65,9 @@ The existing `WaterWorldFields` remains the lake/still-water query contract. Fut
 
 - `signedWaterDistance` is positive inside the wetted channel, zero on its edge and negative outside.
 - `signedRiverCorridorDistance` is positive within the wetted channel plus bank/transition corridor and negative outside it.
-- `sampleAt` returns no sample outside the river corridor; water-only surface/bed queries return no value outside the wetted channel.
+- `riverAt` and water-only surface/bed queries are defined only inside the wetted channel.
+- `sampleAt` returns no sample outside the river corridor and classifies channel versus bank.
+- Inside the channel, the adapted terrain mesh surface must coincide with the riverbed elevation within the agreed mesh/query tolerance; `waterDepth` is water-surface elevation minus local bed elevation.
 - Elevations in samples are absolute world-space Y values. `terrainElevation` means adapted terrain after carving/blending, not the untouched source terrain.
 - All consumers (terrain mesh generation, spatial queries, scatter/placement and renderers) must use the same spatial model. No consumer may independently approximate a second river footprint or elevation profile.
 
@@ -73,7 +75,7 @@ These are Phase 0 TypeScript contracts only. The existing runtime validator and 
 
 ## River-lake connection contracts
 
-A `RiverLakeConnection` explicitly names a river ID, lake body ID, river endpoint (`start` or `end`) and a point on the lake boundary. A polygon overlap or nearby endpoint does not implicitly establish a connection. The referenced lake must exist and be a lake body; the selected river endpoint must meet its boundary within a configured geometric tolerance.
+A `RiverLakeConnection` explicitly names a river ID, lake body ID, river endpoint (`start` or `end`), a point on the lake boundary and a positive `positionTolerance` in world units. A polygon overlap or nearby endpoint does not implicitly establish a connection. The referenced lake must exist and be a lake body; the selected river endpoint must meet its boundary within that connection's configured `positionTolerance`.
 
 The river and lake retain ownership of their respective body surfaces. The shared water-system junction generator owns the transition patch and shared terminal boundary. It must use exactly matching boundary vertices/subdivision on both sides, avoid duplicate coplanar faces, gaps, T-junctions and z-fighting, and preserve continuous terrain/bed and water-surface elevations. The river outlet profile must meet the lake surface smoothly; unsupported elevation drops or mismatched profiles fail validation. Initial scope is one river inlet per explicit connection; branching, multiple mouths, outlets from lakes and waterfalls are later work.
 
