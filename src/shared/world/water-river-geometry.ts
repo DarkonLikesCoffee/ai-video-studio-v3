@@ -221,6 +221,7 @@ export const validateGeneratedRiverGeometry=(g:RiverGeneratedGeometry):RiverGeom
   if(intersects(g.leftBoundary[i]!,g.leftBoundary[i+1]!,g.rightBoundary[j]!,g.rightBoundary[j+1]!))errors.push("left and right channel boundaries intersect");
  }
  if(g.footprint.some(p=>!finite(p.x)||!finite(p.z)))errors.push("footprint contains non-finite coordinates");
+ if(g.footprint.length>=3)errors.push(...selfIntersectionErrors([...g.footprint,g.footprint[0]!],"footprint",true));
  if(g.footprint.length<4||Math.abs(signedArea(g.footprint))<=EPS)errors.push("footprint is degenerate or has zero area");
  else if(signedArea(g.footprint)<0)errors.push("footprint winding is invalid; expected counter-clockwise");
  if(g.centerline.length>g.maxSamples)errors.push("generated geometry exceeds maxSamples");
