@@ -56,28 +56,33 @@ export type RiverLakeConnection={
 };
 /** Spatial query result contract; elevations are absolute world-space Y values. */
 export type RiverPointSample={
- riverId:string;kind:"river"|"stream";zone:"channel"|"bank";
+ riverId:string;kind:"river"|"stream";zone:"channel"|"bank"|"transition";
  distanceAlongCenterline:number;waterSurfaceElevation:number;bedElevation:number;
  terrainElevation:number;waterDepth:number;width:number;
- /** Positive in the wetted channel, zero on its water edge, negative outside. */
+ /** Positive inside the wetted channel, zero at the water edge, negative outside. */
  signedWaterDistance:number;
- /** Positive in the channel plus bank shoulder/transition corridor. */
- signedRiverCorridorDistance:number;
+ /** Positive on the channel side of the outer bank, zero at the outer bank, negative beyond it. */
+ signedOuterBankDistance:number;
+ /** Positive inside the complete terrain-transition envelope, zero at its outer end, negative beyond it. */
+ signedTransitionEndDistance:number;
 };
 /**
- * Future shared query surface. sampleAt returns undefined outside the river
- * corridor; water-only elevation queries return undefined outside the channel.
+ * Future shared query surface. sampleAt returns undefined outside the complete
+ * channel + bank + transition envelope. Water-only elevation queries return
+ * undefined outside the wetted channel.
  */
 export type RiverWorldFields={
  rivers:readonly RiverDefinition[];
  riverAt:(x:number,z:number)=>RiverDefinition|undefined;
  sampleAt:(x:number,z:number,terrainHeightAt:(x:number,z:number)=>number)=>RiverPointSample|undefined;
  isWaterAt:(x:number,z:number)=>boolean;
- isRiverCorridorAt:(x:number,z:number)=>boolean;
+ isRiverBankAt:(x:number,z:number)=>boolean;
+ isRiverTransitionAt:(x:number,z:number)=>boolean;
  surfaceElevationAt:(x:number,z:number)=>number|undefined;
  bedElevationAt:(x:number,z:number)=>number|undefined;
  signedWaterDistanceAt:(x:number,z:number)=>number;
- signedRiverCorridorDistanceAt:(x:number,z:number)=>number;
+ signedOuterBankDistanceAt:(x:number,z:number)=>number;
+ signedTransitionEndDistanceAt:(x:number,z:number)=>number;
 };
 export type WaterSystemConfig={
  bodies:WaterBodyDefinition[];
