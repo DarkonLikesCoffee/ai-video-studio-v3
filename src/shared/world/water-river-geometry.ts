@@ -37,7 +37,7 @@ const validateConfig=(c:RiverGeometryConfig):string[]=>{
  if(c.maxSamples!==undefined&&(!Number.isInteger(c.maxSamples)||c.maxSamples<3||c.maxSamples>100000))errors.push("riverGeometry.maxSamples must be an integer from 3 to 100000");
  return errors;
 };
-export const validateRiverDefinition=(value:unknown,path="river"):string[]=>{
+export const validateRiverGeometryConfig=(value:unknown):string[]=>{\n if(!value||typeof value!=="object"||Array.isArray(value))return ["riverGeometry must be an object"];\n return validateConfig(value as RiverGeometryConfig);\n};\nexport const validateRiverDefinition=(value:unknown,path="river"):string[]=>{
  const e:string[]=[];
  if(!value||typeof value!=="object"||Array.isArray(value))return [path+" must be an object"];
  const r=value as Partial<RiverDefinition>;
@@ -96,7 +96,7 @@ const sampleCurve=(r:RiverDefinition,c:Required<RiverGeometryConfig>)=>{
  const push=(segment:number,u:number)=>{const p=splinePoint(r.centerline,segment,u);if(!raw.length||dist(raw[raw.length-1]!.point,p)>EPS)raw.push({point:p,segment,u});};
  const recurse=(segment:number,u0:number,u1:number,p0:WaterPoint,p1:WaterPoint,depth:number)=>{
   const um=(u0+u1)/2,pm=splinePoint(r.centerline,segment,um);
-  const error=pointLineError(pm,p0,p1);maxError=Math.max(maxError,error);
+  const error=pointLineError(pm,p0,p1);
   const t0=tangentAt(r.centerline,segment,u0),t1=tangentAt(r.centerline,segment,u1);
   const tangentAngle=t0&&t1?Math.acos(Math.max(-1,Math.min(1,dot(t0,t1)))):Math.PI;
   const chord=dist(p0,p1),r0=radiusAt(p0,pm,p1);
@@ -143,7 +143,7 @@ const buildBoundary=(samples:RiverGeometrySample[],side:1|-1,maxRatio:number)=>{
   const half=s.width/2,den=1+dot(n0,n1),miter=den>EPS?mul(add(n0,n1),half/den):undefined;
   const ratio=miter?dist({x:0,z:0},miter)/half:Infinity;
   if(i===0||i===samples.length-1){points.push(add({x:s.x,z:s.z},mul(i===0?n1:n0,half)));continue;}
-  if(miter&&ratio<=maxRatio+EPS){points.push(add({x:s.x,z:s.z},miter));joins.push({kind:"miter",sampleIndex:i,points:[points[points.length-1]!]});}
+  if(miter&&ratio<=maxRatio+EPS){const miterPoint=add({x:s.x,z:s.z},miter);points.push(miterPoint);joins.push({kind:"miter",sampleIndex:i,points:[miterPoint]});}
   else{
    const a=add({x:s.x,z:s.z},mul(n0,half)),b=add({x:s.x,z:s.z},mul(n1,half));
    points.push(a,b);joins.push({kind:"bevel",sampleIndex:i,points:[a,b]});
