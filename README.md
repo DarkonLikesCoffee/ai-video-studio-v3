@@ -198,6 +198,17 @@ The generated WAV is ignored by Git; the final rendered MP4 contains the audio.
 When a composition has audio, final review renders are mastered to -16 LUFS / -1.5 dBTP
 and inspected. Silent compositions are allowed and skip audio mastering.
 
+## Water system review
+
+The `LakesideWaterV1` review composition is a four-frame, same-camera comparison of the shared water surface material settings:
+
+1. Crystal-clear: pale cyan tint, low roughness, partial opacity.
+2. Deep lake: dark blue tint, low roughness and a more reflective finish.
+3. Swamp: muted olive tint, high roughness and an almost opaque surface.
+4. Ocean: saturated blue-teal tint with a moderately smooth finish.
+
+This is a material study using the current still-water renderer. It does not yet simulate waves, foam, currents, refraction, underwater absorption, or physically based shallow/deep colour transitions. The water body geometry, shoreline, camera and environment remain fixed so the four surface looks can be compared directly.
+
 ## Three.js development
 
 The project-specific Three.js implementation rules and version notes are in [`docs/THREEJS_GUIDE.md`](docs/THREEJS_GUIDE.md). The guide adapts the MIT-licensed [CloudAI-X/threejs-skills](https://github.com/CloudAI-X/threejs-skills) reference set to the current pinned stack (Three.js r180, React Three Fiber 9.8, Remotion 4). The upstream skills target Three.js r186, so examples must be checked for compatibility before use. Current compositions render with WebGL through Remotion; do not copy WebGPU/TSL-only examples into this runtime.

@@ -52,3 +52,11 @@ test("scatterLayer respects both target count and attempt limits",()=>{
   const limited=scatterLayer({...fields,isInsideCorridor:()=>false},{...base,count:100,attempts:3});
   assert.ok(limited.length<=3);
 });
+
+test("scatterLayer can exclude domain-specific regions such as water and shoreline buffers",()=>{
+  const excluded=scatterLayer({...fields,isInsideCorridor:()=>false},{
+    ...base,count:80,attempts:8000,excludeAt:(x,z)=>Math.hypot(x,z)<4,
+  });
+  assert.ok(excluded.length>0);
+  assert.ok(excluded.every(point=>Math.hypot(point.x,point.z)>=4));
+});

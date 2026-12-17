@@ -28,6 +28,8 @@ export type ScatterLayerConfig={
   heightOffset:number;
   /** Fixed footprint radius. Density-scaled spacing uses its calculated radius instead. */
   placementRadius?:number;
+  /** Optional world-domain exclusion; evaluated after candidate coordinates are chosen. */
+  excludeAt?:(x:number,z:number)=>boolean;
   clusterAround?:{
     /** Name of the source layer in the environment config. */
     layer:string;
@@ -75,7 +77,8 @@ export const scatterLayer=(
     }
 
     if(x<bounds.minX||x>bounds.maxX||z<bounds.minZ||z>bounds.maxZ
-      ||fields.isInsideCorridor(x,z,config.corridorClearance))continue;
+      ||fields.isInsideCorridor(x,z,config.corridorClearance)
+      ||config.excludeAt?.(x,z))continue;
 
     const localDensity=fields.densityAt(x,z);
     if(densityRule.mode==="fixed"){
