@@ -1,7 +1,7 @@
 import type {RiverControlPoint,RiverDefinition,RiverGeometryConfig,WaterPoint} from "./water-world.ts";
 
 const EPS=1e-8;
-const finite=(v:number)=>typeof v==="number"&&Number.isFinite(v);
+const finite=(v:unknown):v is number=>typeof v==="number"&&Number.isFinite(v);
 const dist=(a:WaterPoint,b:WaterPoint)=>Math.hypot(b.x-a.x,b.z-a.z);
 const add=(a:WaterPoint,b:WaterPoint):WaterPoint=>({x:a.x+b.x,z:a.z+b.z});
 const sub=(a:WaterPoint,b:WaterPoint):WaterPoint=>({x:a.x-b.x,z:a.z-b.z});
