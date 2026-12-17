@@ -20,7 +20,6 @@ export const RiverWaterSurface:React.FC<RiverWaterSurfaceProps>=({
  useEffect(()=>()=>meshGeometry.dispose(),[meshGeometry]);
  return <mesh geometry={meshGeometry} renderOrder={2}>
   <meshStandardMaterial color={color} roughness={roughness} metalness={metalness}
-   transparent={opacity<1} opacity={opacity} side={THREE.DoubleSide}
-   polygonOffset polygonOffsetFactor={-1} polygonOffsetUnits={-1}/>
+   transparent={opacity<1} opacity={opacity} side={THREE.DoubleSide}/>
  </mesh>;
 };
