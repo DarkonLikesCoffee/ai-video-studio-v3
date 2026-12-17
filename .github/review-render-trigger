@@ -2,3 +2,4 @@ composition=ForestLakeV1
 frames=0
 round=3
 final=false
+note=rerender-after-restoring-readonly-review-workflow
