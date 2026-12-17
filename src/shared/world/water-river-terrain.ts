@@ -112,6 +112,16 @@ const nearestProfile=(geometry:RiverGeneratedGeometry,x:number,z:number):Profile
   waterSurfaceElevation/=totalWeight;bedDepth/=totalWeight;width/=totalWeight;distanceAlongCenterline/=totalWeight;
   return{distanceAlongCenterline,waterSurfaceElevation,bedDepth,width,bedElevation:waterSurfaceElevation-bedDepth};
 };
+
+/**
+ * Evaluate the exact longitudinal profile used by Phase 2 terrain adaptation.
+ * Water-surface geometry must call this instead of reimplementing segment
+ * projection, distance semantics, or the two-world-unit corner blend.
+ */
+export const sampleRiverLongitudinalProfile=(
+  geometry:RiverGeneratedGeometry,x:number,z:number,
+):RiverTerrainProfile|undefined=>nearestProfile(geometry,x,z);
+
 const pointOnSegment=(point:WaterPoint,a:WaterPoint,b:WaterPoint)=>{
   const ab=subtract(b,a),ap=subtract(point,a);
   return Math.abs(cross(ab,ap))<=EPS&&point.x>=Math.min(a.x,b.x)-EPS&&point.x<=Math.max(a.x,b.x)+EPS&&point.z>=Math.min(a.z,b.z)-EPS&&point.z<=Math.max(a.z,b.z)+EPS;
