@@ -19,14 +19,16 @@ const config:WaterSystemConfig={
 const sample:RiverPointSample={
  riverId:"river-main",kind:"river",zone:"channel",distanceAlongCenterline:12,
  waterSurfaceElevation:11,bedElevation:9,terrainElevation:9,waterDepth:2,width:7,
- signedWaterDistance:1,signedRiverCorridorDistance:3
+ signedWaterDistance:1,signedOuterBankDistance:3,signedTransitionEndDistance:6
 };
+const bankSample:RiverPointSample={...sample,zone:"bank",signedWaterDistance:-1,signedOuterBankDistance:2,signedTransitionEndDistance:5};
+const transitionSample:RiverPointSample={...sample,zone:"transition",signedWaterDistance:-4,signedOuterBankDistance:-2,signedTransitionEndDistance:2};
 const fields:RiverWorldFields={
- rivers:[river],riverAt:()=>river,sampleAt:()=>sample,isWaterAt:()=>true,isRiverCorridorAt:()=>true,
+ rivers:[river],riverAt:()=>river,sampleAt:()=>sample,isWaterAt:()=>true,isRiverBankAt:()=>false,isRiverTransitionAt:()=>false,
  surfaceElevationAt:()=>11,bedElevationAt:()=>9,signedWaterDistanceAt:()=>1,
- signedRiverCorridorDistanceAt:()=>3
+ signedOuterBankDistanceAt:()=>3,signedTransitionEndDistanceAt:()=>6
 };
-void config;void fields;
+void config;void fields;void bankSample;void transitionSample;
 
 // @ts-expect-error river width must be numeric
 const invalidWidth:RiverDefinition={...river,centerline:[{x:0,z:0,waterSurfaceElevation:1,width:"wide",bedDepth:1}]};
