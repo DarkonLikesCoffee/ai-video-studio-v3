@@ -7,7 +7,92 @@ export type WaterBoundary={kind:"polygon";points:WaterPoint[]};
 export type WaterHydrology={regime:WaterFlowRegime;flowDirection?:[number,number];sourceElevation?:number;outletElevation?:number;connections?:string[]};
 /** bedElevation is an absolute world-space elevation, not a depth or terrain offset. */
 export type WaterBodyDefinition={id:string;kind:WaterBodyKind;boundary:WaterBoundary;surfaceElevation:number;bedElevation?:number;depthOffset?:number;hydrology?:WaterHydrology};
-export type WaterSystemConfig={bodies:WaterBodyDefinition[];shorelineBand?:number};
+/**
+ * A river control point in world-space X/Z coordinates.
+ * width is the wetted water-surface width (not the full bank-to-bank corridor).
+ * bedDepth is a positive vertical distance below waterSurfaceElevation.
+ */
+export type RiverControlPoint={
+ x:number;z:number;waterSurfaceElevation:number;width:number;bedDepth:number;
+};
+/**
+ * Declarative river input only. Geometry generation is intentionally not part
+ * of this contract phase. Control-point values are interpolated by arc length.
+ */
+export type RiverDefinition={
+ id:string;kind:"river"|"stream";centerline:RiverControlPoint[];
+ /** Horizontal bank shoulder width on each side of the wetted channel. */
+ bankWidth:number;
+ /** Horizontal transition from the outer bank to untouched terrain. */
+ bankTransitionWidth:number;
+ /** Maximum permitted absolute terrain slope across the bank transition. */
+ maxBankSlope:number;
+};
+/** Numerical controls for the future sampled-centreline and offset pipeline. */
+export type RiverGeometryConfig={
+ /** Optional authored minimum radius; never substitutes for final geometry validation. */
+ minimumBendRadius?:number;
+ /** Candidate sampling interval; final sampling is also error/curvature adaptive. */
+ maxSampleSpacing?:number;
+ /** Maximum permitted world-space approximation error for generated geometry. */
+ maxApproximationError?:number;
+ /** Maximum miter length as a multiple of local half-width. */
+ maxMiterRatio?:number;
+ /** Safety margin added to the conservative initial bend-radius estimate. */
+ bendRadiusSafetyMargin?:number;
+ /** Hard upper bound preventing unbounded adaptive subdivision. */
+ maxSamples?:number;
+};
+/**
+ * A single river entering a lake. The selected river endpoint must meet the
+ * named lake boundary at lakeBoundaryPoint; the junction generator owns the
+ * shared transition patch and exact shared boundary vertices.
+ */
+export type RiverLakeConnection={
+ id:string;riverId:string;lakeBodyId:string;
+ riverEndpoint:"start"|"end";lakeBoundaryPoint:WaterPoint;
+ /** Maximum permitted endpoint-to-shoreline positional mismatch in world units. */
+ positionTolerance:number;
+};
+/** Spatial query result contract; elevations are absolute world-space Y values. */
+export type RiverPointSample={
+ riverId:string;kind:"river"|"stream";zone:"channel"|"bank"|"transition";
+ distanceAlongCenterline:number;waterSurfaceElevation:number;bedElevation:number;
+ terrainElevation:number;waterDepth:number;width:number;
+ /** Positive inside the wetted channel, zero at the water edge, negative outside. */
+ signedWaterDistance:number;
+ /** Positive on the channel side of the outer bank, zero at the outer bank, negative beyond it. */
+ signedOuterBankDistance:number;
+ /** Positive inside the complete terrain-transition envelope, zero at its outer end, negative beyond it. */
+ signedTransitionEndDistance:number;
+};
+/**
+ * Future shared query surface. sampleAt returns undefined outside the complete
+ * channel + bank + transition envelope. Water-only elevation queries return
+ * undefined outside the wetted channel.
+ */
+export type RiverWorldFields={
+ rivers:readonly RiverDefinition[];
+ riverAt:(x:number,z:number)=>RiverDefinition|undefined;
+ sampleAt:(x:number,z:number,terrainHeightAt:(x:number,z:number)=>number)=>RiverPointSample|undefined;
+ isWaterAt:(x:number,z:number)=>boolean;
+ isRiverBankAt:(x:number,z:number)=>boolean;
+ isRiverTransitionAt:(x:number,z:number)=>boolean;
+ surfaceElevationAt:(x:number,z:number)=>number|undefined;
+ bedElevationAt:(x:number,z:number)=>number|undefined;
+ signedWaterDistanceAt:(x:number,z:number)=>number;
+ signedOuterBankDistanceAt:(x:number,z:number)=>number;
+ signedTransitionEndDistanceAt:(x:number,z:number)=>number;
+};
+export type WaterSystemConfig={
+ bodies:WaterBodyDefinition[];
+ shorelineBand?:number;
+ /** Optional river declarations; omitted legacy configs retain existing semantics. */
+ rivers?:RiverDefinition[];
+ /** Explicit river-to-lake topology; no implicit polygon overlap is a connection. */
+ riverLakeConnections?:RiverLakeConnection[];
+ riverGeometry?:RiverGeometryConfig;
+};
 export type WaterPointSample={
  bodyId:string;kind:WaterBodyKind;surfaceElevation:number;terrainElevation:number;
  configuredBedElevation:number|undefined;effectiveBedElevation:number;waterDepth:number;
