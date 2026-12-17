@@ -26,8 +26,8 @@ const adapter=createRiverTerrainAdapter(river,terrainHeightAt,{
  geometry:{maxSampleSpacing:2,maxMiterRatio:2.5},
 });
 const meshConfig={
- bounds:{minX:-58,maxX:50,minZ:-72,maxZ:62},
- segmentsX:110,segmentsZ:134,
+ bounds:{minX:-58,maxX:50,minZ:-72,maxZ:68},
+ segmentsX:110,segmentsZ:140,
 };
 
 const waterGeometry=()=>{
