@@ -146,7 +146,7 @@ const lineIntersection=(p:WaterPoint,r:WaterPoint,q:WaterPoint,s:WaterPoint):Wat
  return add(p,mul(r,t));
 };
 const samePoint=(a:WaterPoint,b:WaterPoint)=>dist(a,b)<=EPS;
-const buildBoundaryPaths=(samples:RiverGeometrySample[],left:WaterPoint[],right:WaterPoint[],maxMiterRatio:number)=>{
+const buildBoundaryPaths=(riverId:string,samples:RiverGeometrySample[],left:WaterPoint[],right:WaterPoint[],maxMiterRatio:number)=>{
  const leftPath:WaterPoint[]=[left[0]!],rightPath:WaterPoint[]=[right[0]!];
  let skipLeft:{segment:number;point:WaterPoint;tangent:WaterPoint}|undefined;
  let skipRight:{segment:number;point:WaterPoint;tangent:WaterPoint}|undefined;
@@ -154,23 +154,23 @@ const buildBoundaryPaths=(samples:RiverGeometrySample[],left:WaterPoint[],right:
   const previous=samples[i-1]!,current=samples[i]!;
   if(samePoint(previous,current)){
    const turn=cross(previous.tangent,current.tangent);
-   if(Math.abs(turn)<=EPS)throw new Error("River "+river.id+" has an unsupported duplicate collinear corner station");
+   if(Math.abs(turn)<=EPS)throw new Error("River "+riverId+" has an unsupported duplicate collinear corner station");
    const corner={x:current.x,z:current.z},halfWidth=current.width/2;
    const leftInner=turn>0;
    const innerIn=leftInner?left[i-1]!:right[i-1]!,innerOut=leftInner?left[i]!:right[i]!;
    const miter=lineIntersection(innerIn,previous.tangent,innerOut,current.tangent);
-   if(!miter)throw new Error("River "+river.id+" has parallel offset lines at corner "+previous.segmentIndex);
+   if(!miter)throw new Error("River "+riverId+" has parallel offset lines at corner "+previous.segmentIndex);
    const ratio=dist(miter,corner)/halfWidth;
-   if(!finite(ratio)||ratio>maxMiterRatio+1e-7)throw new Error("River "+river.id+" corner "+previous.segmentIndex+" exceeds maxMiterRatio ("+ratio.toFixed(3)+" > "+maxMiterRatio+")");
+   if(!finite(ratio)||ratio>maxMiterRatio+1e-7)throw new Error("River "+riverId+" corner "+previous.segmentIndex+" exceeds maxMiterRatio ("+ratio.toFixed(3)+" > "+maxMiterRatio+")");
    const incomingLength=previous.segmentLength;
    const outgoingLength=current.segmentLength;
    const incomingProjection=dot(sub(miter,corner),previous.tangent);
    const outgoingProjection=dot(sub(miter,corner),current.tangent);
    if(incomingLength+incomingProjection<=EPS||outgoingLength-outgoingProjection<=EPS)
-    throw new Error("River "+river.id+" corner "+previous.segmentIndex+" miter consumes an adjacent segment; segment is too short for the channel width");
+    throw new Error("River "+riverId+" corner "+previous.segmentIndex+" miter consumes an adjacent segment; segment is too short for the channel width");
    const innerPath=leftInner?leftPath:rightPath;
    while(innerPath.length&&dot(sub(innerPath[innerPath.length-1]!,miter),previous.tangent)>EPS)innerPath.pop();
-   if(!innerPath.length)throw new Error("River "+river.id+" corner "+previous.segmentIndex+" has no incoming boundary left after trimming");
+   if(!innerPath.length)throw new Error("River "+riverId+" corner "+previous.segmentIndex+" has no incoming boundary left after trimming");
    if(!samePoint(innerPath[innerPath.length-1]!,miter))innerPath.push(miter);
    if(leftInner){
     rightPath.push(right[i]!);
@@ -240,7 +240,7 @@ export const validateGeneratedRiverGeometry=(value:unknown):RiverGeometryValidat
  }
  if(samples.every(p=>validPoint(p))&&left.length===samples.length&&right.length===samples.length&&left.every(validPoint)&&right.every(validPoint)&&finite(g.maxMiterRatio)&&g.maxMiterRatio!>=1){
   try{
-   const canonical=buildBoundaryPaths(samples,left,right,g.maxMiterRatio!);
+   const canonical=buildBoundaryPaths(g.riverId!,samples,left,right,g.maxMiterRatio!);
    const samePath=(actual:WaterPoint[],expected:WaterPoint[])=>actual.length===expected.length&&actual.every((p,i)=>validPoint(p)&&expected[i]&&samePoint(p,expected[i]!));
    if(!samePath(leftPath,canonical.leftPath)||!samePath(rightPath,canonical.rightPath))errors.push("joined boundary paths do not match the paired cross-sections and authored corner-join contract");
   }catch(error){errors.push("boundary join validation failed: "+(error instanceof Error?error.message:String(error)));}
@@ -270,7 +270,7 @@ export const generateRiverGeometry=(river:RiverDefinition,config:RiverGeometryCo
  const c={...DEFAULTS,...config},centerline=samplePolyline(river,c);
  const leftBoundary=centerline.map(s=>add(s,mul(s.normal,s.width/2)));
  const rightBoundary=centerline.map(s=>sub(s,mul(s.normal,s.width/2)));
- const {leftPath:leftBoundaryPath,rightPath:rightBoundaryPath}=buildBoundaryPaths(centerline,leftBoundary,rightBoundary,c.maxMiterRatio);
+ const {leftPath:leftBoundaryPath,rightPath:rightBoundaryPath}=buildBoundaryPaths(river.id,centerline,leftBoundary,rightBoundary,c.maxMiterRatio);
  const footprint=[...rightBoundaryPath,...leftBoundaryPath.slice().reverse()];
  const warnings:string[]=[];
  const conservative=river.centerline.reduce((m,p)=>Math.max(m,p.width/2+river.bankWidth+c.bendRadiusSafetyMargin),0);
