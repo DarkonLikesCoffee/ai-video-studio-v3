@@ -115,7 +115,7 @@ const sampleCurve=(r:RiverDefinition,c:Required<RiverGeometryConfig>)=>{
    Math.abs(elev1-elev0)>Math.max(0.05,chord*0.02)||
    (finite(r0)&&r0<Math.max(width0,width1)*0.75);
   if(split){
-   if(depth>=24)throw new Error("River "+r.id+" adaptive sampling did not converge");
+   if(depth>=24)throw new Error("River "+r.id+" adaptive sampling did not converge within riverGeometry.maxApproximationError="+c.maxApproximationError);
    if(raw.length>=c.maxSamples-1)throw new Error("River "+r.id+" exceeded riverGeometry.maxSamples before meeting approximation constraints");
    recurse(segment,u0,um,p0,pm,depth+1);recurse(segment,um,u1,pm,p1,depth+1);
   }else{maxError=Math.max(maxError,error);push(segment,u1);}
