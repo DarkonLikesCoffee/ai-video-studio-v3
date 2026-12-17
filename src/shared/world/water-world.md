@@ -61,12 +61,21 @@ Invalid authoring configuration or generated geometry fails explicitly with a de
 
 ## Shared spatial-query contracts
 
-The existing `WaterWorldFields` remains the lake/still-water query contract. Future `RiverWorldFields` is a separate additive contract and must expose river membership, channel/bank classification, water surface and bed elevations, water depth, signed water-edge distance and signed full-corridor distance.
+The existing `WaterWorldFields` remains the lake/still-water query contract. Future `RiverWorldFields` is a separate additive contract. Its `zone` classification is exactly one of `channel`, `bank` or `transition`, and its three signed distances are measured from three nested boundaries:
 
-- `signedWaterDistance` is positive inside the wetted channel, zero on its edge and negative outside.
-- `signedRiverCorridorDistance` is positive within the wetted channel plus bank/transition corridor and negative outside it.
-- `riverAt` and water-only surface/bed queries are defined only inside the wetted channel.
-- `sampleAt` returns no sample outside the river corridor and classifies channel versus bank.
+1. **Water edge — `signedWaterDistance`:** positive inside the wetted channel, zero at the water edge and negative outside it.
+2. **Outer bank — `signedOuterBankDistance`:** positive on the channel-facing side of the outer bank (therefore positive throughout channel and bank), zero at the outer bank and negative beyond it.
+3. **End of terrain transition — `signedTransitionEndDistance`:** positive inside the complete channel + bank + transition envelope, zero where the transition ends and original terrain is fully restored, and negative beyond it.
+
+The zone is derived from these nested distances:
+- `channel`: `signedWaterDistance >= 0`.
+- `bank`: `signedWaterDistance < 0` and `signedOuterBankDistance >= 0`.
+- `transition`: `signedOuterBankDistance < 0` and `signedTransitionEndDistance >= 0`.
+- Outside the transition envelope, no `RiverPointSample` is returned.
+
+This makes the authored widths unambiguous: `bankWidth` is the horizontal distance from the water edge to the outer bank; `bankTransitionWidth` is the additional distance from the outer bank to the end of the terrain transition. The complete affected envelope therefore extends `bankWidth + bankTransitionWidth` beyond each water edge, subject to the actual generated geometry.
+
+`sampleAt` returns a sample anywhere in the complete affected envelope and identifies its zone. `riverAt` and water-only surface/bed elevation queries are defined only inside the wetted channel. The predicates `isWaterAt`, `isRiverBankAt` and `isRiverTransitionAt` identify their respective regions. All signed distances are horizontal world-space distances; their signs and zero boundaries are authoritative, including at the boundary itself.
 - Inside the channel, the adapted terrain mesh surface must coincide with the riverbed elevation within the agreed mesh/query tolerance; `waterDepth` is water-surface elevation minus local bed elevation.
 - Elevations in samples are absolute world-space Y values. `terrainElevation` means adapted terrain after carving/blending, not the untouched source terrain.
 - All consumers (terrain mesh generation, spatial queries, scatter/placement and renderers) must use the same spatial model. No consumer may independently approximate a second river footprint or elevation profile.
