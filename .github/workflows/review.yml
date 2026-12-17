@@ -8,7 +8,7 @@ on:
       - ".github/review-render-trigger"
 
 permissions:
-  contents: read
+  contents: write
 
 concurrency:
   group: review-${{ github.ref }}
@@ -168,6 +168,15 @@ jobs:
           mkdir -p out/review-artifacts
           cp -R "out/review/${{ steps.inputs.outputs.composition }}/${{ steps.inputs.outputs.round }}" out/review-artifacts/frames
           cp -R "out/review/${{ steps.inputs.outputs.composition }}/contact-sheet" out/review-artifacts/contact-sheet
+      - name: Commit inspected Lakeside round-24 still
+        if: steps.inputs.outputs.composition == 'LakesideWaterV1' && steps.inputs.outputs.round == '24'
+        run: |
+          install -D out/review-artifacts/frames/element-0.png review-log/LakesideWaterV1/24/lake-still.png
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add review-log/LakesideWaterV1/24/lake-still.png
+          git commit -m "Add inspected LakesideWaterV1 round 24 still"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
       - uses: actions/upload-artifact@v4
         with:
           name: review-${{ steps.inputs.outputs.composition }}-round-${{ steps.inputs.outputs.round }}
