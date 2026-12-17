@@ -30,6 +30,8 @@ export type RiverDefinition={
 };
 /** Numerical controls for the future sampled-centreline and offset pipeline. */
 export type RiverGeometryConfig={
+ /** Optional authored minimum radius; never substitutes for final geometry validation. */
+ minimumBendRadius?:number;
  /** Candidate sampling interval; final sampling is also error/curvature adaptive. */
  maxSampleSpacing?:number;
  /** Maximum permitted world-space approximation error for generated geometry. */
@@ -49,6 +51,8 @@ export type RiverGeometryConfig={
 export type RiverLakeConnection={
  id:string;riverId:string;lakeBodyId:string;
  riverEndpoint:"start"|"end";lakeBoundaryPoint:WaterPoint;
+ /** Maximum permitted endpoint-to-shoreline positional mismatch in world units. */
+ positionTolerance:number;
 };
 /** Spatial query result contract; elevations are absolute world-space Y values. */
 export type RiverPointSample={
