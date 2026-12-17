@@ -38,7 +38,11 @@ const validateConfig=(c:RiverGeometryConfig):string[]=>{
  if(c.maxSamples!==undefined&&(!Number.isInteger(c.maxSamples)||c.maxSamples<3||c.maxSamples>100000))errors.push("riverGeometry.maxSamples must be an integer from 3 to 100000");
  return errors;
 };
-export const validateRiverGeometryConfig=(value:unknown):string[]=>{\n if(!value||typeof value!=="object"||Array.isArray(value))return ["riverGeometry must be an object"];\n return validateConfig(value as RiverGeometryConfig);\n};\nexport const validateRiverDefinition=(value:unknown,path="river"):string[]=>{
+export const validateRiverGeometryConfig=(value:unknown):string[]=>{
+ if(!value||typeof value!=="object"||Array.isArray(value))return ["riverGeometry must be an object"];
+ return validateConfig(value as RiverGeometryConfig);
+};
+export const validateRiverDefinition=(value:unknown,path="river"):string[]=>{
  const e:string[]=[];
  if(!value||typeof value!=="object"||Array.isArray(value))return [path+" must be an object"];
  const r=value as Partial<RiverDefinition>;
