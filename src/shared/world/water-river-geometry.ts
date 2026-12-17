@@ -54,7 +54,7 @@ export const validateRiverGeometryConfig=(value:unknown):string[]=>{\n if(!value
   });
   for(let i=1;i<r.centerline.length;i++){
    const a=r.centerline[i-1]!,b=r.centerline[i]!;
-   if(finite(a.x)&&finite(a.z)&&finite(b.x)&&finite(b.z)&&dist(a,b)<=EPS)e.push(path+".centerline has a duplicate or zero-length segment at "+(i-1));
+   if(a&&b&&finite(a.x)&&finite(a.z)&&finite(b.x)&&finite(b.z)&&dist(a,b)<=EPS)e.push(path+".centerline has a duplicate or zero-length segment at "+(i-1));
   }
  }
  for(const k of ["bankWidth","bankTransitionWidth","maxBankSlope"] as const){
