@@ -236,6 +236,7 @@ export const generateRiverGeometry=(river:RiverDefinition,config:RiverGeometryCo
  if(inputErrors.length||cfgErrors.length)throw new Error("Invalid river geometry input:\n- "+[...inputErrors,...cfgErrors].join("\n- "));
  const c={...DEFAULTS,...config};
  const {raw,maxError}=sampleCurve(river,c);
+ if(maxError>c.maxApproximationError+EPS)throw new Error("River "+river.id+" exceeded riverGeometry.maxApproximationError: "+maxError+" > "+c.maxApproximationError);
  if(raw.length>c.maxSamples)throw new Error("River "+river.id+" exceeded riverGeometry.maxSamples");
  const segmentLengths=new Map<number,number>();
  for(let i=1;i<raw.length;i++){const a=raw[i-1]!,b=raw[i]!;if(a.segment===b.segment)segmentLengths.set(a.segment,(segmentLengths.get(a.segment)??0)+dist(a.point,b.point));}
