@@ -32,9 +32,11 @@ jobs:
           test -n "$frame"
           cp "$frame" out/ci-artifacts/ThreeSmoke-frame-30.png
       - name: Commit reviewed Lakeside round-24 PNG
+        env:
+          REVIEW_ROUND: "24"
         run: |
           npm run still -- LakesideWaterV1 0
-          frame="$(find out/review/LakesideWaterV1/0 -type f -name '*.png' -print -quit)"
+          frame="$(find out/review/LakesideWaterV1/24 -type f -name '*.png' -print -quit)"
           test -n "$frame"
           install -D "$frame" review-log/LakesideWaterV1/24/lake-still.png
           git config user.name "github-actions[bot]"
