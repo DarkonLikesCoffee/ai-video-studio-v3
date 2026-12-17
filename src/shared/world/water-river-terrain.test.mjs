@@ -298,6 +298,86 @@ test("the profile Lipschitz bound covers changing candidate order, short-segment
   }
 });
 
+
+test("all segment profiles may be active together and nearest-candidate ties switch without breaking the analytic bound",()=>{
+  const radius=1.5,angles=[-120,-80,-40,0,40,80,120];
+  const elevations=[4,8,2,9,3,7,5],depths=[1,1.4,.8,1.7,1.1,1.5,.9];
+  const points=angles.map((degrees,i)=>{
+    const angle=degrees*Math.PI/180;
+    return{
+      x:radius*Math.cos(angle),z:radius*Math.sin(angle),
+      waterSurfaceElevation:elevations[i],width:.2,bedDepth:depths[i],
+    };
+  });
+  const definition={
+    id:"all-active-profile-candidates",kind:"river",centerline:points,
+    bankWidth:.3,bankTransitionWidth:2.5,maxBankSlope:1000,
+  };
+  const adapter=makeAdapter(definition,()=>100,0,{
+    geometry:{maxSampleSpacing:.2,maxMiterRatio:2.5},validationGridSpacing:.1,
+  });
+
+  // Reconstruct the actual candidate set from generated subsegments, grouped
+  // exactly as nearestProfile groups them by authored segmentIndex.
+  const candidateDistances=(x,z)=>{
+    const distances=new Map(),line=adapter.geometry.centerline;
+    for(let i=0;i<line.length-1;i++){
+      const a=line[i],b=line[i+1],dx=b.x-a.x,dz=b.z-a.z;
+      const lengthSquared=dx*dx+dz*dz;
+      if(lengthSquared<=1e-16)continue;
+      const t=Math.max(0,Math.min(1,((x-a.x)*dx+(z-a.z)*dz)/lengthSquared));
+      const px=a.x+dx*t,pz=a.z+dz*t;
+      const candidateDistance=Math.hypot(x-px,z-pz);
+      const segmentIndex=a.segmentIndex===b.segmentIndex?a.segmentIndex:b.segmentIndex;
+      if(!distances.has(segmentIndex)||candidateDistance<distances.get(segmentIndex))
+        distances.set(segmentIndex,candidateDistance);
+    }
+    return distances;
+  };
+  const activeAt=(x,z)=>{
+    const values=[...candidateDistances(x,z).entries()];
+    const nearest=Math.min(...values.map(([,d])=>d));
+    return{
+      all:values,nearest,
+      active:values.filter(([,d])=>d-nearest<2).map(([index])=>index),
+      nearestIndices:values.filter(([,d])=>Math.abs(d-nearest)<1e-6).map(([index])=>index),
+    };
+  };
+
+  const atTie=activeAt(0,0),left=activeAt(-.03,0),right=activeAt(.03,0);
+  assert.equal(atTie.all.length,points.length-1);
+  assert.equal(atTie.active.length,points.length-1,"every authored segment must contribute inside the full blend region");
+  assert.equal(atTie.nearestIndices.length,points.length-1,"the symmetric query must exercise a multi-candidate nearest tie");
+  assert.equal(left.active.length,points.length-1);
+  assert.equal(right.active.length,points.length-1);
+  assert.notDeepEqual(left.nearestIndices,right.nearestIndices,"nearest-candidate identity must change across the tie");
+
+  const profileRange=(read)=>{
+    const values=points.map(read),minimum=Math.min(...values),maximum=Math.max(...values);
+    let segmentGradient=0;
+    for(let i=1;i<points.length;i++){
+      const length=Math.hypot(points[i].x-points[i-1].x,points[i].z-points[i-1].z);
+      segmentGradient=Math.max(segmentGradient,Math.abs(values[i]-values[i-1])/length);
+    }
+    return segmentGradient+6*(points.length-2)*(maximum-minimum)/2;
+  };
+  const surfaceBound=profileRange(point=>point.waterSurfaceElevation);
+  const bedBound=profileRange(point=>point.waterSurfaceElevation-point.bedDepth);
+  assert.ok(Math.abs(adapter.slopeBounds.profileSurfaceGradient-surfaceBound)<1e-9);
+  assert.ok(Math.abs(adapter.slopeBounds.profileBedGradient-bedBound)<1e-9);
+
+  // The finite differences are regression diagnostics only. The global
+  // guarantee comes from the analytic Lipschitz/quotient derivation.
+  const samples=[-.0301,-.03,-.0299,-.0001,0,.0001,.0299,.03,.0301]
+    .map(x=>({x,sample:adapter.sampleAt(x,0)}));
+  assert.ok(samples.every(item=>item.sample),"the test points must lie within the generated river envelope");
+  for(let i=1;i<samples.length;i++){
+    const a=samples[i-1],b=samples[i],dx=b.x-a.x;
+    assert.ok(Math.abs(b.sample.waterSurfaceElevation-a.sample.waterSurfaceElevation)/dx<=surfaceBound+1e-3);
+    assert.ok(Math.abs(b.sample.bedElevation-a.sample.bedElevation)/dx<=bedBound+1e-3);
+  }
+});
+
 test("the analytic bank shoulder bound rejects an impossible configured slope",()=>{
   assert.throws(()=>makeStraightAdapter({...straightRiver,bankWidth:1}),/analytic bank-shoulder gradient bound.*exceeds maxBankSlope.*increase bankWidth/);
 });

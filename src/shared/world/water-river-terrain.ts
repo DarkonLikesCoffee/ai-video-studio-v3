@@ -177,27 +177,37 @@ const profileGradientBound=(river:RiverDefinition,read:(point:RiverDefinition["c
     const length=Math.hypot(b.x-a.x,b.z-a.z);
     maximumSegmentGradient=Math.max(maximumSegmentGradient,Math.abs(values[i]!-values[i-1]!)/length);
   }
-  // There are C = N - 1 candidates, one for each authored straight segment.
-  // Projection onto a closed segment is non-expansive, so each candidate
-  // distance d_i is 1-Lipschitz. The nearest distance min(d_i) is also
-  // 1-Lipschitz; therefore delta_i = d_i - min(d_i) is 2-Lipschitz.
-  // smoothstep has maximum derivative 1.5, making each weight
-  // w_i = smoothstep(1 - delta_i / R) at most 3/R-Lipschitz.
+  // nearestProfile groups tessellated subsegments by authored segmentIndex.
+  // Those subsegments partition the authored straight segment; their minimum
+  // distance and selected profile equal the distance/profile at projection
+  // onto the whole closed authored segment. Thus there are C = N - 1
+  // candidates, independent of tessellation density.
   //
-  // The nearest candidate has weight 1, hence W = sum(w_i) >= 1. For the
-  // normalized weights alpha_i = w_i/W, the quotient rule gives
-  // sum(|grad alpha_i|) <= 2 * sum(|grad w_i|) / W. Away from the
-  // measure-zero nearest-candidate tie set, the nearest weight is locally
-  // constant and only C - 1 other weights contribute: this is bounded by
-  // 6 * (C - 1) / R. The weights remain continuous at ties and at the
-  // zero-weight cutoff, so the a.e. bound extends to the global Lipschitz
-  // bound. Sorting candidates changes iteration order only, not the weights.
+  // Each closed-segment distance d_i is 1-Lipschitz, as is d_min = min(d_i).
+  // Therefore delta_i = d_i - d_min is 2-Lipschitz. Cubic smoothstep has
+  // maximum derivative 1.5, so every weight w_i = smoothstep(1-delta_i/R)
+  // is 3/R-Lipschitz, including its continuous zero-weight cutoff.
   //
-  // Each per-segment profile is linear along its authored segment, with
-  // gradient bounded by maximumSegmentGradient. Since the normalized blend
-  // is a convex combination, its additional gradient is bounded by the
-  // authored value range times the normalized-weight variation above.
-  // N = centerline.length and C = N - 1, so C - 1 = N - 2.
+  // All C - 1 non-nearest candidates may be active simultaneously; this
+  // bound does not assume blending only the nearest two. The nearest
+  // candidate has delta=0 and w=1, so W=sum(w_i)>=1. At every point where
+  // the weights are differentiable, each tied nearest candidate also has
+  // zero weight derivative because smoothstep'(1)=0. Thus at most C - 1
+  // weight gradients can be nonzero, and S=sum(|grad w_i|)<=3(C-1)/R.
+  //
+  // For alpha_i=w_i/W, the quotient rule and |grad W|<=S give
+  // sum(|grad alpha_i|)<=S/W+|grad W|/W<=2S/W<=6(C-1)/R.
+  // The weights and W are globally Lipschitz with W>=1; this a.e. gradient
+  // bound therefore extends globally by absolute continuity along line
+  // segments, including nearest-candidate ties/order changes and cutoffs.
+  //
+  // Each candidate profile is the authored linear profile composed with
+  // projection onto its closed segment. That projection is non-expansive,
+  // including when the closest point moves onto/off either endpoint, so its
+  // gradient is bounded by maximumSegmentGradient. The normalized profile
+  // is a convex blend; subtracting the minimum authored value and using
+  // sum(grad alpha_i)=0 bounds its blend term by Delta*sum(|grad alpha_i|).
+  // With C=N-1, C-1=N-2.
   const otherCandidateCount=Math.max(0,river.centerline.length-2);
   const blendBound=6*otherCandidateCount*(maximum-minimum)/PROFILE_BLEND_RADIUS;
   return maximumSegmentGradient+blendBound;
