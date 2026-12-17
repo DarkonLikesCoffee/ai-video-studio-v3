@@ -118,7 +118,7 @@ const sampleCurve=(r:RiverDefinition,c:Required<RiverGeometryConfig>)=>{
    if(depth>=24)throw new Error("River "+r.id+" adaptive sampling did not converge");
    if(raw.length>=c.maxSamples-1)throw new Error("River "+r.id+" exceeded riverGeometry.maxSamples before meeting approximation constraints");
    recurse(segment,u0,um,p0,pm,depth+1);recurse(segment,um,u1,pm,p1,depth+1);
-  }else push(segment,u1);
+  }else{maxError=Math.max(maxError,error);push(segment,u1);}
  };
  for(let i=0;i<r.centerline.length-1;i++){
   const p0=splinePoint(r.centerline,i,0),p1=splinePoint(r.centerline,i,1);
@@ -140,13 +140,14 @@ const selfIntersectionErrors=(line:readonly WaterPoint[],name:string,closed=fals
  const bounds=(a:WaterPoint,b:WaterPoint)=>({minX:Math.min(a.x,b.x),maxX:Math.max(a.x,b.x),minZ:Math.min(a.z,b.z),maxZ:Math.max(a.z,b.z)});
  const boxes=Array.from({length:count},(_,i)=>bounds(line[i]!,line[i+1]!));
  for(let i=0;i<count;i++)for(let j=i+2;j<count;j++){
-  // Adjacent edges share a vertex by construction. For a closed ring, the
-  // first and final edges also share the closing vertex.
   if(closed&&i===0&&j===count-1)continue;
   const a=line[i]!,b=line[i+1]!,c=line[j]!,d=line[j+1]!;
   const A=boxes[i]!,B=boxes[j]!;
   if(A.maxX<B.minX-EPS||B.maxX<A.minX-EPS||A.maxZ<B.minZ-EPS||B.maxZ<A.minZ-EPS)continue;
-  if(intersects(a,b,c,d))e.push(name+" self-intersects between segments "+i+" and "+j);
+  if(intersects(a,b,c,d)){
+   const fmt=(p:WaterPoint)=>"("+p.x.toFixed(5)+","+p.z.toFixed(5)+")";
+   e.push(name+" self-intersects between segments "+i+" "+fmt(a)+"->"+fmt(b)+" and "+j+" "+fmt(c)+"->"+fmt(d));
+  }
  }
  return e;
 };
@@ -154,16 +155,29 @@ const buildBoundary=(samples:RiverGeometrySample[],side:1|-1,maxRatio:number)=>{
  const points:WaterPoint[]=[],joins:RiverBoundaryJoin[]=[];
  for(let i=0;i<samples.length;i++){
   const s=samples[i]!,prev=samples[Math.max(0,i-1)]!,next=samples[Math.min(samples.length-1,i+1)]!;
-  const t0=i===0?s.tangent:norm(sub(s,prev))??s.tangent;
-  const t1=i===samples.length-1?s.tangent:norm(sub(next,s))??s.tangent;
-  const n0={x:-t0.z*side,z:t0.x*side},n1={x:-t1.z*side,z:t1.x*side};
+  const incoming=i===0?s.tangent:norm(sub(s,prev))??s.tangent;
+  const outgoing=i===samples.length-1?s.tangent:norm(sub(next,s))??s.tangent;
+  const n0={x:-incoming.z*side,z:incoming.x*side},n1={x:-outgoing.z*side,z:outgoing.x*side};
   const half=s.width/2,den=1+dot(n0,n1),miter=den>EPS?mul(add(n0,n1),half/den):undefined;
   const ratio=miter?dist({x:0,z:0},miter)/half:Infinity;
-  if(i===0||i===samples.length-1){points.push(add({x:s.x,z:s.z},mul(i===0?n1:n0,half)));continue;}
-  if(miter&&ratio<=maxRatio+EPS){const miterPoint=add({x:s.x,z:s.z},miter);points.push(miterPoint);joins.push({kind:"miter",sampleIndex:i,points:[miterPoint]});}
-  else{
+  if(i===0){points.push(add({x:s.x,z:s.z},mul(n1,half)));continue;}
+  if(i===samples.length-1){points.push(add({x:s.x,z:s.z},mul(n0,half)));continue;}
+  const turn=cross(incoming,outgoing);
+  // On the inside of a turn, the two offset segments converge. Trim them at
+  // their intersection rather than beveling across the channel's inner corner.
+  // On the outside, a long miter is a spike, so use a bounded bevel instead.
+  const isInner=side*turn>EPS;
+  if(miter&&(isInner||ratio<=maxRatio+EPS)){
+   const p=add({x:s.x,z:s.z},miter);
+   points.push(p);
+   joins.push({kind:"miter",sampleIndex:i,points:[p]});
+  }else{
+   if(!miter)throw new Error("River boundary has an undefined offset join at sample "+i);
    const a=add({x:s.x,z:s.z},mul(n0,half)),b=add({x:s.x,z:s.z},mul(n1,half));
-   points.push(a,b);joins.push({kind:"bevel",sampleIndex:i,points:[a,b]});
+   // The order is incoming offset then outgoing offset; this is the outer
+   // bevel's boundary traversal order and cannot fold across the inner side.
+   points.push(a,b);
+   joins.push({kind:"bevel",sampleIndex:i,points:[a,b]});
   }
  }
  return{points,joins};
