@@ -1,4 +1,4 @@
-import React,{useMemo} from "react";
+import React,{useEffect,useMemo} from "react";
 import * as THREE from "three";
 import {createRiverTerrainMeshData,type RiverTerrainAdapter,type RiverTerrainMeshConfig} from "../../world/water-river-terrain.ts";
 
@@ -22,5 +22,8 @@ export const RiverTerrainMesh:React.FC<RiverTerrainMeshProps>=({
     mesh.computeBoundingSphere();
     return mesh;
   },[adapter,config]);
+  // This component owns this memoized geometry. Release the previous instance
+  // after replacement, and the active instance when the mesh unmounts.
+  useEffect(()=>()=>geometry.dispose(),[geometry]);
   return <mesh geometry={geometry} receiveShadow><meshStandardMaterial color={color} roughness={roughness} metalness={metalness}/></mesh>;
 };

@@ -209,6 +209,95 @@ test("terrain remains continuous across the complete corner blend region with va
   assert.ok(Math.max(...heights)-Math.min(...heights)<8);
 });
 
+
+test("the profile Lipschitz bound covers changing candidate order, short-segment terminal aprons and variable profiles",()=>{
+  const points=[
+    {x:0,z:0,waterSurfaceElevation:4,width:2.4,bedDepth:1},
+    {x:1.8,z:0,waterSurfaceElevation:10,width:3,bedDepth:2.1},
+    {x:7,z:5,waterSurfaceElevation:3,width:4.2,bedDepth:1.4},
+    {x:13,z:0,waterSurfaceElevation:9,width:3.6,bedDepth:3},
+    {x:14.8,z:0,waterSurfaceElevation:5,width:2.8,bedDepth:1.2},
+  ];
+  const definition={
+    id:"profile-bound-multi-corner",kind:"river",centerline:points,
+    bankWidth:4,bankTransitionWidth:12,maxBankSlope:1000,
+  };
+  const adapter=makeAdapter(definition,flatTerrain,0,{
+    geometry:{maxSampleSpacing:.75,maxMiterRatio:2.5},
+  });
+  const expectedBound=(read)=>{
+    const values=points.map(read),minimum=Math.min(...values),maximum=Math.max(...values);
+    let segmentGradient=0;
+    for(let i=1;i<points.length;i++){
+      const a=points[i-1],b=points[i],length=Math.hypot(b.x-a.x,b.z-a.z);
+      segmentGradient=Math.max(segmentGradient,Math.abs(values[i]-values[i-1])/length);
+    }
+    return segmentGradient+6*(points.length-2)*(maximum-minimum)/2;
+  };
+  const expectedSurface=expectedBound(point=>point.waterSurfaceElevation);
+  const expectedBed=expectedBound(point=>point.waterSurfaceElevation-point.bedDepth);
+  assert.ok(Math.abs(adapter.slopeBounds.profileSurfaceGradient-expectedSurface)<1e-9);
+  assert.ok(Math.abs(adapter.slopeBounds.profileBedGradient-expectedBed)<1e-9);
+
+  const distanceToSegment=(point,a,b)=>{
+    const dx=b.x-a.x,dz=b.z-a.z,lengthSquared=dx*dx+dz*dz;
+    const t=Math.max(0,Math.min(1,((point.x-a.x)*dx+(point.z-a.z)*dz)/lengthSquared));
+    return Math.hypot(point.x-a.x-dx*t,point.z-a.z-dz*t);
+  };
+  const beforeCorner={x:points[1].x-.5,z:points[1].z-.5};
+  const afterCorner={x:points[1].x+.5,z:points[1].z+.5};
+  assert.ok(distanceToSegment(beforeCorner,points[0],points[1])<
+    distanceToSegment(beforeCorner,points[1],points[2]),"incoming segment should be nearest before the corner bisector");
+  assert.ok(distanceToSegment(afterCorner,points[0],points[1])>
+    distanceToSegment(afterCorner,points[1],points[2]),"outgoing segment should be nearest after the corner bisector");
+  assert.ok(adapter.sampleAt(beforeCorner.x,beforeCorner.z));
+  assert.ok(adapter.sampleAt(afterCorner.x,afterCorner.z));
+
+  // Because the first and last authored segments are shorter than the
+  // two-unit blend radius, the adjacent candidate also contributes at each
+  // terminal cap and in its finite exterior apron. These samples exercise
+  // endpoint-clamped projection together with the ordinary corner blending.
+  const startCap=adapter.sampleAt(points[0].x,points[0].z);
+  const startApron=adapter.sampleAt(points[0].x-.1,points[0].z);
+  const endCap=adapter.sampleAt(points.at(-1).x,points.at(-1).z);
+  const endApron=adapter.sampleAt(points.at(-1).x+.1,points.at(-1).z);
+  assert.ok(startCap&&startApron&&endCap&&endApron);
+  assert.equal(startCap.zone,"channel");assert.equal(startApron.zone,"bank");
+  assert.equal(endCap.zone,"channel");assert.equal(endApron.zone,"bank");
+  assert.ok(startApron.waterSurfaceElevation>points[0].waterSurfaceElevation);
+  assert.ok(endApron.waterSurfaceElevation>points.at(-1).waterSurfaceElevation);
+  assert.equal(adapter.sampleAt(points[0].x-16.1,points[0].z),undefined);
+  assert.equal(adapter.heightAt(points[0].x-16.1,points[0].z),100);
+  assert.equal(adapter.sampleAt(points.at(-1).x+16.1,points.at(-1).z),undefined);
+  assert.equal(adapter.heightAt(points.at(-1).x+16.1,points.at(-1).z),100);
+
+  // Finite differences across the full two-unit neighborhoods around both
+  // terminal caps and every supported corner are diagnostics; the analytic
+  // formula above is the guarantee.
+  const directions=[[1,0],[0,1],[1,1],[-1,1]],step=.1;
+  for(const center of points){
+    const samples=new Map();
+    for(let iz=-20;iz<=20;iz++)for(let ix=-20;ix<=20;ix++){
+      const x=center.x+ix*step,z=center.z+iz*step;
+      const sample=adapter.sampleAt(x,z);
+      if(sample)samples.set(ix+","+iz,sample);
+    }
+    for(let iz=-20;iz<=20;iz++)for(let ix=-20;ix<=20;ix++){
+      const here=samples.get(ix+","+iz);
+      if(!here)continue;
+      for(const [dx,dz] of directions){
+        const next=samples.get((ix+dx)+","+(iz+dz));
+        if(!next)continue;
+        const length=Math.hypot(dx*step,dz*step);
+        assert.ok(Math.abs(next.waterSurfaceElevation-here.waterSurfaceElevation)/length<=
+          adapter.slopeBounds.profileSurfaceGradient+1e-3);
+        assert.ok(Math.abs(next.bedElevation-here.bedElevation)/length<=
+          adapter.slopeBounds.profileBedGradient+1e-3);
+      }
+    }
+  }
+});
+
 test("the analytic bank shoulder bound rejects an impossible configured slope",()=>{
   assert.throws(()=>makeStraightAdapter({...straightRiver,bankWidth:1}),/analytic bank-shoulder gradient bound.*exceeds maxBankSlope.*increase bankWidth/);
 });
