@@ -10,19 +10,22 @@ import {RiverTerrainMesh} from "../../shared/three/environment/RiverTerrainMesh.
 const river:RiverDefinition={
  id:"phase-2-visual-review-river",kind:"river",
  centerline:[
-  {x:-24,z:-36,waterSurfaceElevation:6.4,width:6.2,bedDepth:2.0},
-  {x:-10,z:-8,waterSurfaceElevation:6.4,width:7.5,bedDepth:2.1},
-  {x:12,z:-8,waterSurfaceElevation:6.4,width:8.0,bedDepth:2.2},
-  {x:20,z:8,waterSurfaceElevation:6.4,width:7.2,bedDepth:2.3},
-  {x:20,z:25,waterSurfaceElevation:6.4,width:6.4,bedDepth:2.2},
-  {x:8,z:38,waterSurfaceElevation:6.4,width:5.8,bedDepth:2.1},
+  {x:-24,z:-36,waterSurfaceElevation:6.4,width:6.2,bedDepth:2.4},
+  {x:-20,z:-24,waterSurfaceElevation:6.4,width:6.4,bedDepth:2.4},
+  {x:-12,z:-14,waterSurfaceElevation:6.4,width:6.8,bedDepth:2.4},
+  {x:-2,z:-8,waterSurfaceElevation:6.4,width:7.2,bedDepth:2.4},
+  {x:10,z:-8,waterSurfaceElevation:6.4,width:7.6,bedDepth:2.4},
+  {x:20,z:0,waterSurfaceElevation:6.4,width:8.0,bedDepth:2.4},
+  {x:20,z:14,waterSurfaceElevation:6.4,width:7.4,bedDepth:2.4},
+  {x:12,z:26,waterSurfaceElevation:6.4,width:6.8,bedDepth:2.4},
+  {x:0,z:34,waterSurfaceElevation:6.4,width:6.2,bedDepth:2.4},
  ],
- bankWidth:7,bankTransitionWidth:18,maxBankSlope:5.5,
+ bankWidth:7,bankTransitionWidth:18,maxBankSlope:2.0,
 };
 const terrainHeightAt=(x:number,z:number)=>
- 10.8+1.7*Math.sin(.032*x+.018*z)+1.05*Math.cos(.021*x-.041*z)+.45*Math.sin(.07*z+.013*x);
+ 14.5+3.0*Math.sin(.032*x+.018*z)+2.0*Math.cos(.021*x-.041*z)+.9*Math.sin(.07*z+.013*x);
 const adapter=createRiverTerrainAdapter(river,terrainHeightAt,{
- terrainGradientBound:.15,validationGridSpacing:1,maxValidationSamples:250000,
+ terrainGradientBound:.27,validationGridSpacing:1,maxValidationSamples:250000,
  geometry:{maxSampleSpacing:2,maxMiterRatio:2.5},
 });
 const meshConfig={
@@ -44,11 +47,11 @@ const waterGeometry=()=>{
 };
 
 const views=[
- {name:"ELEVATED OVERVIEW",subtitle:"Complete channel crossing the surrounding rolling terrain",from:[79,78,91] as [number,number,number],target:[-3,5,1] as [number,number,number],fov:43},
- {name:"GROUND LEVEL",subtitle:"Water reference surface and both banks in perspective",from:[-36,10,-27] as [number,number,number],target:[-15,5,-12] as [number,number,number],fov:58},
- {name:"BANK / BED CLOSE-UP",subtitle:"Transparent water reference reveals the carved bed and shoulder",from:[24,14,-1] as [number,number,number],target:[11,5,-8] as [number,number,number],fov:48},
- {name:"TIGHT BEND",subtitle:"Inner miter and outer bevel through the 90-degree turn",from:[36,21,22] as [number,number,number],target:[18,5,10] as [number,number,number],fov:49},
- {name:"RIVER TERMINAL",subtitle:"Closed channel cap and finite bank / terrain apron",from:[-25,14,-61] as [number,number,number],target:[-24,5,-36] as [number,number,number],fov:52},
+ {name:"ELEVATED OVERVIEW",subtitle:"Complete channel crossing the surrounding rolling terrain",from:[80,80,92] as [number,number,number],target:[-2,11,0] as [number,number,number],fov:44},
+ {name:"GROUND LEVEL",subtitle:"Water reference surface and both banks in perspective",from:[-37,18,-28] as [number,number,number],target:[-15,10,-13] as [number,number,number],fov:56},
+ {name:"BANK / BED CLOSE-UP",subtitle:"Low side angle exposes the bed, bank shoulder and outer transition",from:[34,16,-8] as [number,number,number],target:[12,8,-8] as [number,number,number],fov:40},
+ {name:"TIGHT BEND",subtitle:"Inner miter and outer bevel through the 90-degree turn",from:[37,26,18] as [number,number,number],target:[19,9,9] as [number,number,number],fov:44},
+ {name:"RIVER TERMINAL",subtitle:"Closed channel cap and finite bank / terrain apron",from:[-25,21,-62] as [number,number,number],target:[-24,10,-36] as [number,number,number],fov:48},
 ];
 
 const Camera:React.FC=()=>{
@@ -65,7 +68,7 @@ const Camera:React.FC=()=>{
 const RiverWaterReference:React.FC=()=>{
  const geometry=useMemo(waterGeometry,[]);
  return <mesh geometry={geometry} renderOrder={2}>
-  <meshStandardMaterial color="#278caa" roughness={.24} metalness={.08} transparent opacity={.62} depthWrite={false} side={THREE.DoubleSide}/>
+  <meshStandardMaterial color="#278caa" roughness={.24} metalness={.08} transparent opacity={.28} depthWrite={false} side={THREE.DoubleSide}/>
  </mesh>;
 };
 
