@@ -49,6 +49,8 @@ test("centripetal curve and adaptive sampling follow a winding centreline",()=>{
  assert.ok(g.approximationError>0,"curved centreline must report a measured non-zero chord error");
  assert.ok(g.approximationError<=0.025+1e-8);
  assert.ok(validateGeneratedRiverGeometry(g).valid);
+ assertBoundaryOrientation(g);
+ assert.ok(g.approximationError>0);
  assert.ok(g.footprint.reduce((sum,p,i)=>{const n=g.footprint[(i+1)%g.footprint.length];return sum+p.x*n.z-n.x*p.z;},0)>0,"footprint must be counter-clockwise");
 });
 
@@ -65,7 +67,9 @@ test("width and elevation profiles interpolate over sampled arc length",()=>{
 test("bounded joins use bevel fallback when the miter limit is exceeded",()=>{
  const r=river([cp(0,0,8),cp(10,0,8),cp(10,10,8),cp(20,10,8)]);
  const g=generateRiverGeometry(r,{maxMiterRatio:1,maxSampleSpacing:1});
- assert.ok(g.leftJoins.some(j=>j.kind==="bevel")||g.rightJoins.some(j=>j.kind==="bevel"));
+ const bevels=[...g.leftJoins,...g.rightJoins].filter(j=>j.kind==="bevel");
+ assert.ok(bevels.length>0);
+ assert.ok(bevels.every(j=>j.points.length===2&&Math.hypot(j.points[1].x-j.points[0].x,j.points[1].z-j.points[0].z)>1e-8),"bevel entry and exit must be distinct and ordered");
  assert.ok(validateGeneratedRiverGeometry(g).valid);
  assertBoundaryOrientation(g);
 });
