@@ -1,3 +1,4 @@
+import {validateRiverDefinition,validateRiverGeometryConfig} from "./water-river-geometry.ts";
 import type {EnvironmentBounds} from "./environment-world.ts";
 
 export type WaterBodyKind="ocean"|"sea"|"lake"|"pond"|"river"|"stream"|"rapid"|"wetland"|"swamp"|"marsh"|"estuary"|"delta";
@@ -16,8 +17,8 @@ export type RiverControlPoint={
  x:number;z:number;waterSurfaceElevation:number;width:number;bedDepth:number;
 };
 /**
- * Declarative river input only. Geometry generation is intentionally not part
- * of this contract phase. Control-point values are interpolated by arc length.
+ * River authoring data for Phase 1. The authored control-point polyline is the
+ * authoritative centreline; profiles use exact authored segment lengths.
  */
 export type RiverDefinition={
  id:string;kind:"river"|"stream";centerline:RiverControlPoint[];
@@ -28,19 +29,17 @@ export type RiverDefinition={
  /** Maximum permitted absolute terrain slope across the bank transition. */
  maxBankSlope:number;
 };
-/** Numerical controls for the future sampled-centreline and offset pipeline. */
+/** Numerical controls for polyline tessellation and bounded corner joins. */
 export type RiverGeometryConfig={
- /** Optional authored minimum radius; never substitutes for final geometry validation. */
+ /** Optional minimum bend radius used for warnings; final geometry validation remains authoritative. */
  minimumBendRadius?:number;
- /** Candidate sampling interval; final sampling is also error/curvature adaptive. */
+ /** Maximum spacing between generated stations along authored straight segments. */
  maxSampleSpacing?:number;
- /** Maximum permitted world-space approximation error for generated geometry. */
- maxApproximationError?:number;
- /** Maximum miter length as a multiple of local half-width. */
- maxMiterRatio?:number;
- /** Safety margin added to the conservative initial bend-radius estimate. */
+ /** Safety margin used by the non-authoritative bend-radius warning. */
  bendRadiusSafetyMargin?:number;
- /** Hard upper bound preventing unbounded adaptive subdivision. */
+ /** Maximum inner-corner miter length as a multiple of local half-width. */
+ maxMiterRatio?:number;
+ /** Hard upper bound on generated centreline stations. */
  maxSamples?:number;
 };
 /**
@@ -144,13 +143,13 @@ export const validateWaterSystemConfig=(value:unknown):string[]=>{
  if(!value||typeof value!=="object"||Array.isArray(value))return ["water config must be an object"];
  const config=value as Partial<WaterSystemConfig>;
  if(!Array.isArray(config.bodies))errors.push("water.bodies must be an array");
- const bodies=Array.isArray(config.bodies)?config.bodies:[],ids=new Set<string>();
+ const bodies=Array.isArray(config.bodies)?config.bodies:[],ids=new Set<string>(),bodyIds=new Set<string>();
  const kinds:WaterBodyKind[]=["ocean","sea","lake","pond","river","stream","rapid","wetland","swamp","marsh","estuary","delta"];
  bodies.forEach((b,i)=>{
   const p="water.bodies["+i+"]";
   if(!b||typeof b!=="object"){errors.push(p+" must be an object");return;}
   if(typeof b.id!=="string"||!b.id.trim())errors.push(p+".id must be a non-empty string");
-  else if(ids.has(b.id))errors.push(p+".id must be unique");else ids.add(b.id);
+  else if(ids.has(b.id))errors.push(p+".id must be unique");else {ids.add(b.id);bodyIds.add(b.id);}
   if(!kinds.includes(b.kind))errors.push(p+".kind is unsupported");
   if(!finite(b.surfaceElevation))errors.push(p+".surfaceElevation must be finite");
   if(b.bedElevation!==undefined&&!finite(b.bedElevation))errors.push(p+".bedElevation must be finite");
@@ -167,7 +166,17 @@ export const validateWaterSystemConfig=(value:unknown):string[]=>{
   }
  });
  if(config.shorelineBand!==undefined&&(!finite(config.shorelineBand)||config.shorelineBand<0))errors.push("water.shorelineBand must be finite and non-negative");
- for(const b of bodies)if(b?.hydrology?.connections)for(const id of b.hydrology.connections)if(!ids.has(id))errors.push("water body "+b.id+" connects to unknown body "+id);
+ if(config.rivers!==undefined&&!Array.isArray(config.rivers))errors.push("water.rivers must be an array");
+ const rivers=Array.isArray(config.rivers)?config.rivers:[];
+ rivers.forEach((river,i)=>{
+  errors.push(...validateRiverDefinition(river,"water.rivers["+i+"]"));
+  if(river&&typeof river==="object"&&typeof river.id==="string"&&river.id.trim()){
+   if(ids.has(river.id))errors.push("water.rivers["+i+"].id must be unique across water bodies and rivers");
+   else ids.add(river.id);
+  }
+ });
+ if(config.riverGeometry!==undefined)errors.push(...validateRiverGeometryConfig(config.riverGeometry));
+ for(const b of bodies)if(b?.hydrology?.connections)for(const id of b.hydrology.connections)if(!bodyIds.has(id))errors.push("water body "+b.id+" connects to unknown body "+id);
  return errors;
 };
 export const assertWaterSystemConfigValid=(config:WaterSystemConfig):void=>{const e=validateWaterSystemConfig(config);if(e.length)throw new Error("Invalid water configuration:\n- "+e.join("\n- "));};

@@ -29,7 +29,7 @@ Each `RiverControlPoint` defines:
 - `width`: full wetted water-surface width at that point, measured perpendicular to the local centreline tangent. It excludes both banks.
 - `bedDepth`: positive vertical distance from the local water surface down to the bed. The derived bed elevation is `waterSurfaceElevation - bedDepth`.
 
-Control-point attributes are interpolated by centreline arc length, not by control-point index. Width and bed depth must remain positive; the water surface must remain above the bed. The centreline is ordered from `start` to `end`; these endpoints are meaningful to connection declarations. A first version accepts one simple, unbranched centreline per river. Multiple tributaries, deltas and branching networks are out of scope.
+Control-point attributes and distanceAlongCenterline use exact Euclidean lengths of the authored straight segments. Profile values are linearly interpolated by the exact fraction along each segment. Width and bed depth must remain positive; the water surface must remain above the bed. The centreline is ordered from `start` to `end`; these endpoints are meaningful to connection declarations. A first version accepts one simple, unbranched centreline per river. Multiple tributaries, deltas and branching networks are out of scope.
 
 ### Banks and terrain
 
@@ -51,9 +51,9 @@ An optional `minimumBendRadius` may also express an authored lower bound. The in
 
 `R_min >= localWidth / 2 + bankWidth + bendRadiusSafetyMargin`
 
-This is a candidate design constraint, not a universal geometric guarantee. It may be used to flag risky authored bends or guide adaptive sampling, but it does not prove that offsets or the final mesh are valid. The actual generated centreline samples, left/right boundaries, junctions and triangulated geometry remain authoritative and must be validated after generation.
+This is a candidate design constraint, not a universal geometric guarantee. It is used only to flag risky authored bends; it does not guide tessellation or prove that offsets or the final mesh are valid. The actual generated centreline samples, left/right boundaries, junctions and triangulated geometry remain authoritative and must be validated after generation.
 
-Validation must cover finite values, duplicate/zero-length path segments, curvature and tangent stability, local width changes, collapsed or reversed cross-sections, left/right boundary self-intersections, boundary-to-boundary intersections, invalid winding, zero-area regions, degenerate triangles, non-finite vertices and invalid junction topology. Adaptive sampling must have explicit error and maximum-sample bounds. Offset construction must use bounded joins; excessive miters require a bevel/round fallback or rejection. A candidate that still produces invalid geometry must fail.
+Validation must cover finite values, duplicate/zero-length path segments, curvature and tangent stability, local width changes, collapsed or reversed cross-sections, left/right boundary self-intersections, boundary-to-boundary intersections, invalid winding, zero-area regions, degenerate triangles, non-finite vertices and invalid junction topology. Polyline tessellation must have an explicit maximum station count and spacing bound. The authored polyline is the authoritative centreline. Phase 1 samples each straight segment at maxSampleSpacing; no Catmull–Rom or other smoothed centreline is generated. Each station has exactly one paired left/right cross-section point. At corners, the inner offset is trimmed to the intersection of its two offset lines, subject to maxMiterRatio and adjacent-segment clearance; the outer offset uses a bevel join. The joined boundary paths and complete closed footprint must pass strict intersection, edge, area and winding validation.
 
 ### Failure policy
 
@@ -116,3 +116,20 @@ The `LakesideWaterV1` example uses this adapter for its ground mesh. The same wa
 ## Phase boundaries
 
 Phase 0 defines declarations, semantics, contracts, validation policy and compatibility tests only. It does not implement centreline sampling, offset/bank geometry, riverbed geometry, terrain carving, mesh updates, river rendering, lake junction meshes or forest integration. Those belong to later approved phases.
+
+
+## River centreline and channel geometry (Phase 1)
+
+The runtime geometry pipeline is exposed by `generateRiverGeometry(river, config)` in `water-river-geometry.ts`. It uses **Option B: the authored control-point polyline is the authoritative channel centreline**. It passes through every authored control point. No smoothed Catmull–Rom centreline is generated or implied.
+
+Each straight authored segment is tessellated so no station interval exceeds `maxSampleSpacing`. This setting controls tessellation only; it does not smooth or alter the path. Each station has exactly one corresponding left and right cross-section endpoint, computed from its segment tangent and the authored half-width. At a non-collinear corner, the waypoint is represented by two one-sided stations at the same position and cumulative distance, one for each adjacent segment direction. Collinear waypoints are coalesced to avoid duplicate edges.
+
+The boundary paths are distinct from the per-station cross-section arrays. At each corner, the inside boundary is trimmed to the intersection of the incoming and outgoing offset lines. The outside boundary connects the two one-sided offset points with a bevel. The inside miter is accepted only when its length is within `maxMiterRatio` times the local half-width and it leaves positive clearance on both adjacent authored segments. A corner that exceeds this limit or consumes an adjacent segment is rejected with a diagnostic. The footprint is the closed polygon formed from the joined right boundary path followed by the reversed joined left boundary path.
+
+Validation checks one-to-one station cross-sections, tangent/normal frames, station ordering and exact distance increments, cross-section orientation/midpoint/width, centreline containment, zero-length edges, adjacent-edge overlap, non-adjacent self-intersections, left/right boundary intersections, exact footprint construction, simple-polygon validity, positive area and counter-clockwise winding. It does not suppress genuine intersections. Tight, self-crossing or too-short corridors fail rather than being silently altered.
+
+Because the centreline is piecewise linear and each station is interpolated directly on its authored segment, plan-view `approximationError` is exactly zero for this representation. Profile values and `distanceAlongCenterline` use exact Euclidean segment lengths and linear interpolation within each authored segment. This is exact for the authored polyline, not for any smoothed path.
+
+The optional bend-radius estimate is a warning only; final joined-boundary and footprint validation is authoritative. The result is deterministic for identical input and settings.
+
+Phase 1 stops at channel plan-view geometry. It does not carve terrain, update terrain meshes, generate a riverbed, create a water surface, render, join lakes, expose runtime river spatial queries, integrate forests or simulate flow. Existing lake functions and rendering paths are unchanged.
