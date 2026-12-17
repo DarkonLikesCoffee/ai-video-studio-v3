@@ -58,7 +58,8 @@ test("left and right 90-degree turns use inner miter trims and outer bevel joins
  ]){
   const g=generateRiverGeometry(river(points),{maxSampleSpacing:2});
   assert.ok(g.leftBoundaryPath.length>0&&g.rightBoundaryPath.length>0);
-  assert.ok(g.leftBoundaryPath.length<g.leftBoundary.length+2||g.rightBoundaryPath.length<g.rightBoundary.length+2);
+  assert.ok(g.leftBoundaryPath.length<g.leftBoundary.length||g.rightBoundaryPath.length<g.rightBoundary.length,"inner boundary must be trimmed at the corner");
+  assert.ok(g.leftBoundaryPath.length===g.leftBoundary.length||g.rightBoundaryPath.length===g.rightBoundary.length,"outer boundary retains the bevel endpoints");
   assertSections(g);
  }
 });
@@ -130,6 +131,26 @@ test("validator rejects malformed generated station and boundary arrays",()=>{
  assert.ok(validateGeneratedRiverGeometry(zeroEdge).errors.some(e=>e.includes("zero-length edge")));
  const outside={...valid,centerline:valid.centerline.map((s,i)=>i===2?{...s,x:1000}:s)};
  assert.ok(validateGeneratedRiverGeometry(outside).errors.some(e=>e.includes("outside the channel footprint")));
+});
+
+test("validator rejects self-intersecting boundary paths and left/right boundary crossings",()=>{
+ const valid=generateRiverGeometry(straight);
+ const bowTie=[{x:0,z:3},{x:20,z:-3},{x:0,z:-3},{x:20,z:3}];
+ const badBoundary={...valid,leftBoundaryPath:bowTie,footprint:[...valid.rightBoundaryPath,...bowTie.slice().reverse()]};
+ assert.ok(validateGeneratedRiverGeometry(badBoundary).errors.some(e=>e.includes("left boundary path self-intersects")));
+ const crossing=[{x:0,z:3},{x:10,z:-3},{x:20,z:3}];
+ const crossingGeometry={...valid,leftBoundaryPath:crossing,footprint:[...valid.rightBoundaryPath,...crossing.slice().reverse()]};
+ assert.ok(validateGeneratedRiverGeometry(crossingGeometry).errors.some(e=>e.includes("boundary paths intersect")));
+});
+
+test("validator safely rejects malformed objects and out-of-order station distances",()=>{
+ assert.equal(validateGeneratedRiverGeometry(null).valid,false);
+ const valid=generateRiverGeometry(straight);
+ const malformed={...valid,centerline:[null],leftBoundary:[null],rightBoundary:[null],leftBoundaryPath:[null],rightBoundaryPath:[null],footprint:[null]};
+ assert.doesNotThrow(()=>validateGeneratedRiverGeometry(malformed));
+ assert.equal(validateGeneratedRiverGeometry(malformed).valid,false);
+ const outOfOrder={...valid,centerline:valid.centerline.map((s,i)=>i===2?{...s,distanceAlongCenterline:-5}:s)};
+ assert.ok(validateGeneratedRiverGeometry(outOfOrder).errors.some(e=>e.includes("inconsistent order")));
 });
 
 test("validator rejects a crossed left/right boundary and a mismatched footprint",()=>{
