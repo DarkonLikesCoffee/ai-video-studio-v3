@@ -146,7 +146,7 @@ Phase 1 stops at channel plan-view geometry. It does not carve terrain, update t
 - Riverbed elevation is `waterSurfaceElevation - bedDepth` (absolute world-space Y). It is below the water surface by the authored depth and is the terrain height throughout the wetted channel.
 - The bank shoulder spans `bankWidth` horizontally outward from each wetted channel edge. A cubic smoothstep raises the bed from riverbed elevation to water-surface elevation across this shoulder.
 - The outer bank transition spans `bankTransitionWidth` beyond the shoulder. A second cubic smoothstep blends from water-surface elevation to the original terrain height. At the outer edge, the result is exactly the original terrain; outside the transition envelope, terrain is unchanged.
-- At river endpoints, the transition envelope closes with a radial cap. The nearest authored segment supplies the interpolated surface, width and depth profile.
+- Channel membership and bank offsets are measured from the exact Phase 1 footprint polygon, including its mitered inner corners, bevelled outer corners and terminal cross-sections. The nearest authored segment supplies the interpolated surface, width and depth profile; no separate capsule or smoothed centreline is substituted.
 
 `sampleAt` reports `channel`, `bank` or `transition`, along with the original terrain elevation, adapted terrain elevation, water surface, bed elevation, bed depth, width and signed distances. It returns `undefined` outside the river's complete transition envelope. `heightAt` always returns a terrain elevation, including the untouched original terrain outside the envelope.
 

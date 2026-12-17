@@ -31,7 +31,15 @@ test("variable width and bed profiles interpolate along the authored centreline"
   assert.equal(later.bedDepth,1.4);
 });
 
-test("bank shoulder rises smoothly from bed to water level",()=>{
+
+test("channel and bank membership follow the exact Phase 1 miter/bevel footprint",()=>{
+  const adapter=makeAdapter();
+  const outsideBevel=adapter.sampleAt(-2,2);
+  assert.ok(outsideBevel);
+  assert.equal(outsideBevel.zone,"bank");
+  assert.ok(outsideBevel.signedChannelDistance<0);
+});
+\ntest("bank shoulder rises smoothly from bed to water level",()=>{
   const adapter=makeAdapter(),halfWidth=2.5;
   const bed=adapter.heightAt(halfWidth,-5),shoulderMiddle=adapter.heightAt(halfWidth+2,-5),shoulderEnd=adapter.heightAt(halfWidth+4,-5);
   assert.equal(bed,3);assert.ok(shoulderMiddle>bed&&shoulderMiddle<4.5);assert.equal(shoulderEnd,4.5);
