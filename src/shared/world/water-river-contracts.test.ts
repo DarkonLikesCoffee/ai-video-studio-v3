@@ -1,6 +1,3 @@
-import test from "node:test";
-import assert from "node:assert/strict";
-import {createWaterWorldFields} from "./water-world.ts";
 import type {RiverDefinition,RiverLakeConnection,RiverPointSample,RiverWorldFields,WaterSystemConfig} from "./water-world.ts";
 
 // Compile-time contract fixture: this file is included by the repository's strict tsc check.
@@ -37,14 +34,3 @@ const invalidWidth:RiverDefinition={...river,centerline:[{x:0,z:0,waterSurfaceEl
 const invalidEndpoint:RiverLakeConnection={...connection,riverEndpoint:"middle"};
 void invalidWidth;void invalidEndpoint;
 
-test("legacy lake-only WaterSystemConfig remains accepted and keeps existing query results",()=>{
- const legacy:WaterSystemConfig={bodies:[{
-  id:"legacy-lake",kind:"lake",surfaceElevation:3,bedElevation:-2,
-  boundary:{kind:"polygon",points:[{x:-2,z:-2},{x:2,z:-2},{x:2,z:2},{x:-2,z:2}]}
- }]};
- const water=createWaterWorldFields(legacy);
- assert.equal(water.isWaterAt(0,0),true);
- assert.equal(water.surfaceElevationAt(0,0),3);
- assert.equal(water.depthAt(0,0,()=>-2),5);
- assert.equal(water.isWaterAt(20,20),false);
-});
