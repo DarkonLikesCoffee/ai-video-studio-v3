@@ -1,3 +1,4 @@
+import {validateRiverDefinition,validateRiverGeometryConfig} from "./water-river-geometry.ts";
 import type {EnvironmentBounds} from "./environment-world.ts";
 
 export type WaterBodyKind="ocean"|"sea"|"lake"|"pond"|"river"|"stream"|"rapid"|"wetland"|"swamp"|"marsh"|"estuary"|"delta";
@@ -7,7 +8,90 @@ export type WaterBoundary={kind:"polygon";points:WaterPoint[]};
 export type WaterHydrology={regime:WaterFlowRegime;flowDirection?:[number,number];sourceElevation?:number;outletElevation?:number;connections?:string[]};
 /** bedElevation is an absolute world-space elevation, not a depth or terrain offset. */
 export type WaterBodyDefinition={id:string;kind:WaterBodyKind;boundary:WaterBoundary;surfaceElevation:number;bedElevation?:number;depthOffset?:number;hydrology?:WaterHydrology};
-export type WaterSystemConfig={bodies:WaterBodyDefinition[];shorelineBand?:number};
+/**
+ * A river control point in world-space X/Z coordinates.
+ * width is the wetted water-surface width (not the full bank-to-bank corridor).
+ * bedDepth is a positive vertical distance below waterSurfaceElevation.
+ */
+export type RiverControlPoint={
+ x:number;z:number;waterSurfaceElevation:number;width:number;bedDepth:number;
+};
+/**
+ * River authoring data for Phase 1. The authored control-point polyline is the
+ * authoritative centreline; profiles use exact authored segment lengths.
+ */
+export type RiverDefinition={
+ id:string;kind:"river"|"stream";centerline:RiverControlPoint[];
+ /** Horizontal bank shoulder width on each side of the wetted channel. */
+ bankWidth:number;
+ /** Horizontal transition from the outer bank to untouched terrain. */
+ bankTransitionWidth:number;
+ /** Maximum permitted horizontal terrain-gradient magnitude across the bank shoulder and outer bank transition (not the longitudinal channel-bed grade). */
+ maxBankSlope:number;
+};
+/** Numerical controls for polyline tessellation and bounded corner joins. */
+export type RiverGeometryConfig={
+ /** Optional minimum bend radius used for warnings; final geometry validation remains authoritative. */
+ minimumBendRadius?:number;
+ /** Maximum spacing between generated stations along authored straight segments. */
+ maxSampleSpacing?:number;
+ /** Safety margin used by the non-authoritative bend-radius warning. */
+ bendRadiusSafetyMargin?:number;
+ /** Maximum inner-corner miter length as a multiple of local half-width. */
+ maxMiterRatio?:number;
+ /** Hard upper bound on generated centreline stations. */
+ maxSamples?:number;
+};
+/**
+ * A single river entering a lake. The selected river endpoint must meet the
+ * named lake boundary at lakeBoundaryPoint; the junction generator owns the
+ * shared transition patch and exact shared boundary vertices.
+ */
+export type RiverLakeConnection={
+ id:string;riverId:string;lakeBodyId:string;
+ riverEndpoint:"start"|"end";lakeBoundaryPoint:WaterPoint;
+ /** Maximum permitted endpoint-to-shoreline positional mismatch in world units. */
+ positionTolerance:number;
+};
+/** Spatial query result contract; elevations are absolute world-space Y values. */
+export type RiverPointSample={
+ riverId:string;kind:"river"|"stream";zone:"channel"|"bank"|"transition";
+ distanceAlongCenterline:number;waterSurfaceElevation:number;bedElevation:number;
+ terrainElevation:number;waterDepth:number;width:number;
+ /** Positive inside the wetted channel, zero at the water edge, negative outside. */
+ signedWaterDistance:number;
+ /** Positive on the channel side of the outer bank, zero at the outer bank, negative beyond it. */
+ signedOuterBankDistance:number;
+ /** Positive inside the complete terrain-transition envelope, zero at its outer end, negative beyond it. */
+ signedTransitionEndDistance:number;
+};
+/**
+ * Future shared query surface. sampleAt returns undefined outside the complete
+ * channel + bank + transition envelope. Water-only elevation queries return
+ * undefined outside the wetted channel.
+ */
+export type RiverWorldFields={
+ rivers:readonly RiverDefinition[];
+ riverAt:(x:number,z:number)=>RiverDefinition|undefined;
+ sampleAt:(x:number,z:number,terrainHeightAt:(x:number,z:number)=>number)=>RiverPointSample|undefined;
+ isWaterAt:(x:number,z:number)=>boolean;
+ isRiverBankAt:(x:number,z:number)=>boolean;
+ isRiverTransitionAt:(x:number,z:number)=>boolean;
+ surfaceElevationAt:(x:number,z:number)=>number|undefined;
+ bedElevationAt:(x:number,z:number)=>number|undefined;
+ signedWaterDistanceAt:(x:number,z:number)=>number;
+ signedOuterBankDistanceAt:(x:number,z:number)=>number;
+ signedTransitionEndDistanceAt:(x:number,z:number)=>number;
+};
+export type WaterSystemConfig={
+ bodies:WaterBodyDefinition[];
+ shorelineBand?:number;
+ /** Optional river declarations; omitted legacy configs retain existing semantics. */
+ rivers?:RiverDefinition[];
+ /** Explicit river-to-lake topology; no implicit polygon overlap is a connection. */
+ riverLakeConnections?:RiverLakeConnection[];
+ riverGeometry?:RiverGeometryConfig;
+};
 export type WaterPointSample={
  bodyId:string;kind:WaterBodyKind;surfaceElevation:number;terrainElevation:number;
  configuredBedElevation:number|undefined;effectiveBedElevation:number;waterDepth:number;
@@ -59,13 +143,13 @@ export const validateWaterSystemConfig=(value:unknown):string[]=>{
  if(!value||typeof value!=="object"||Array.isArray(value))return ["water config must be an object"];
  const config=value as Partial<WaterSystemConfig>;
  if(!Array.isArray(config.bodies))errors.push("water.bodies must be an array");
- const bodies=Array.isArray(config.bodies)?config.bodies:[],ids=new Set<string>();
+ const bodies=Array.isArray(config.bodies)?config.bodies:[],ids=new Set<string>(),bodyIds=new Set<string>();
  const kinds:WaterBodyKind[]=["ocean","sea","lake","pond","river","stream","rapid","wetland","swamp","marsh","estuary","delta"];
  bodies.forEach((b,i)=>{
   const p="water.bodies["+i+"]";
   if(!b||typeof b!=="object"){errors.push(p+" must be an object");return;}
   if(typeof b.id!=="string"||!b.id.trim())errors.push(p+".id must be a non-empty string");
-  else if(ids.has(b.id))errors.push(p+".id must be unique");else ids.add(b.id);
+  else if(ids.has(b.id))errors.push(p+".id must be unique");else {ids.add(b.id);bodyIds.add(b.id);}
   if(!kinds.includes(b.kind))errors.push(p+".kind is unsupported");
   if(!finite(b.surfaceElevation))errors.push(p+".surfaceElevation must be finite");
   if(b.bedElevation!==undefined&&!finite(b.bedElevation))errors.push(p+".bedElevation must be finite");
@@ -82,7 +166,17 @@ export const validateWaterSystemConfig=(value:unknown):string[]=>{
   }
  });
  if(config.shorelineBand!==undefined&&(!finite(config.shorelineBand)||config.shorelineBand<0))errors.push("water.shorelineBand must be finite and non-negative");
- for(const b of bodies)if(b?.hydrology?.connections)for(const id of b.hydrology.connections)if(!ids.has(id))errors.push("water body "+b.id+" connects to unknown body "+id);
+ if(config.rivers!==undefined&&!Array.isArray(config.rivers))errors.push("water.rivers must be an array");
+ const rivers=Array.isArray(config.rivers)?config.rivers:[];
+ rivers.forEach((river,i)=>{
+  errors.push(...validateRiverDefinition(river,"water.rivers["+i+"]"));
+  if(river&&typeof river==="object"&&typeof river.id==="string"&&river.id.trim()){
+   if(ids.has(river.id))errors.push("water.rivers["+i+"].id must be unique across water bodies and rivers");
+   else ids.add(river.id);
+  }
+ });
+ if(config.riverGeometry!==undefined)errors.push(...validateRiverGeometryConfig(config.riverGeometry));
+ for(const b of bodies)if(b?.hydrology?.connections)for(const id of b.hydrology.connections)if(!bodyIds.has(id))errors.push("water body "+b.id+" connects to unknown body "+id);
  return errors;
 };
 export const assertWaterSystemConfigValid=(config:WaterSystemConfig):void=>{const e=validateWaterSystemConfig(config);if(e.length)throw new Error("Invalid water configuration:\n- "+e.join("\n- "));};

@@ -22,5 +22,6 @@ config.presentation.camera.views=[
   {name:"LAKE AND FOREST",position:[-5,34,64],target:[-30,-0.5,18],fov:43},
   {name:"LAKE SHORE",position:[-23,13,45],target:[-40,-0.5,25],fov:48},
   {name:"AERIAL LAKE",position:[-30,85,32],target:[-40,-0.5,25],fov:39,top:true},
+  {name:"PATH AND LAKE CLEARANCE",position:[18,30,62],target:[-12,0,18],fov:43},
 ];
 export const FOREST_LAKE_CONFIG=config;
