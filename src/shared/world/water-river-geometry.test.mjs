@@ -6,6 +6,26 @@ import {validateWaterSystemConfig} from "./water-world.ts";
 const river=(centerline,extra={})=>({id:"test-river",kind:"river",centerline,bankWidth:2,bankTransitionWidth:3,maxBankSlope:0.5,...extra});
 const cp=(x,z,width=6,elevation=10,bedDepth=2)=>({x,z,width,waterSurfaceElevation:elevation,bedDepth});
 const straight=river([cp(0,0),cp(20,0)]);
+const closestPoint=(p,line)=>{
+ let best,dist=Infinity;
+ for(let i=0;i<line.length-1;i++){
+  const a=line[i],b=line[i+1],dx=b.x-a.x,dz=b.z-a.z,l=dx*dx+dz*dz;
+  const u=l===0?0:Math.max(0,Math.min(1,((p.x-a.x)*dx+(p.z-a.z)*dz)/l));
+  const q={x:a.x+u*dx,z:a.z+u*dz},d=Math.hypot(p.x-q.x,p.z-q.z);
+  if(d<dist){best=q;dist=d;}
+ }
+ return best;
+};
+const cross=(a,b)=>a.x*b.z-a.z*b.x;
+const assertBoundaryOrientation=g=>{
+ for(const s of g.centerline){
+  const left=closestPoint(s,g.leftBoundary),right=closestPoint(s,g.rightBoundary);
+  assert.ok(cross(s.tangent,{x:left.x-s.x,z:left.z-s.z})>0,"left boundary must remain on the left");
+  assert.ok(cross(s.tangent,{x:right.x-s.x,z:right.z-s.z})<0,"right boundary must remain on the right");
+ }
+ const area=g.footprint.reduce((sum,p,i)=>{const n=g.footprint[(i+1)%g.footprint.length];return sum+p.x*n.z-n.x*p.z;},0);
+ assert.ok(area>0,"footprint must be counter-clockwise");
+};
 
 test("generates deterministic smooth geometry for a straight river",()=>{
  const a=generateRiverGeometry(straight),b=generateRiverGeometry(straight);
@@ -47,7 +67,7 @@ test("bounded joins use bevel fallback when the miter limit is exceeded",()=>{
  const g=generateRiverGeometry(r,{maxMiterRatio:1,maxSampleSpacing:1});
  assert.ok(g.leftJoins.some(j=>j.kind==="bevel")||g.rightJoins.some(j=>j.kind==="bevel"));
  assert.ok(validateGeneratedRiverGeometry(g).valid);
- assert.ok(g.footprint.reduce((sum,p,i)=>{const n=g.footprint[(i+1)%g.footprint.length];return sum+p.x*n.z-n.x*p.z;},0)>0,"bevelled footprint must be counter-clockwise");
+ assertBoundaryOrientation(g);
 });
 
 test("sharp S bends and tight loops are rejected when final offsets self-intersect",()=>{
