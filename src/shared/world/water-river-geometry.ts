@@ -231,7 +231,7 @@ export const validateGeneratedRiverGeometry=(value:unknown):RiverGeometryValidat
   if(line.length<2)errors.push(name+" requires at least two points");
   for(let i=0;i<line.length;i++)if(!validPoint(line[i]))errors.push(name+" contains non-finite or malformed point "+i);
   for(let i=1;i<line.length;i++)if(validPoint(line[i-1])&&validPoint(line[i])&&dist(line[i-1]!,line[i]!)<=EPS)errors.push(name+" has a zero-length edge at "+(i-1));
-  errors.push(...selfIntersectionErrors(line,name));
+  if(line.every(validPoint))errors.push(...selfIntersectionErrors(line,name));
  };
  validateLine(leftPath,"left boundary path");validateLine(rightPath,"right boundary path");
  for(let i=0;i<leftPath.length-1;i++)for(let j=0;j<rightPath.length-1;j++){
