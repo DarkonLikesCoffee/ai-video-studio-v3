@@ -1,7 +1,7 @@
 # River Phase 3 visual review — round 21
 
-Render: [GitHub Actions run 50153791171](https://github.com/DarkonLikesCoffee/ai-video-studio-v3/actions/runs/50153791171)  
-Artifact: [review-RiverPhase3Review-round-21](https://github.com/DarkonLikesCoffee/ai-video-studio-v3/actions/runs/50153791171/artifacts/17162146855)  
+Render: [GitHub Actions run 50154257454](https://github.com/DarkonLikesCoffee/ai-video-studio-v3/actions/runs/50153791171)  
+Artifact: [review-RiverPhase3Review-round-21](https://github.com/DarkonLikesCoffee/ai-video-studio-v3/actions/runs/50153791171/artifacts/17162454026)  
 Output: four 1920×1080 PNG stills (frames 0–3).
 
 ## Iterations and defects
