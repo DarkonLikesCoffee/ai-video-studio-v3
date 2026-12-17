@@ -11,7 +11,7 @@ const cross=(a:WaterPoint,b:WaterPoint)=>a.x*b.z-a.z*b.x;
 const norm=(a:WaterPoint)=>{const l=Math.hypot(a.x,a.z);return l>EPS?{x:a.x/l,z:a.z/l}:undefined;};
 const lerp=(a:number,b:number,t:number)=>a+(b-a)*t;
 const pointLerp=(a:WaterPoint,b:WaterPoint,t:number):WaterPoint=>({x:lerp(a.x,b.x,t),z:lerp(a.z,b.z,t)});
-const DEFAULTS:Required<RiverGeometryConfig>={maxSampleSpacing:4,maxApproximationError:0.05,maxMiterRatio:2,bendRadiusSafetyMargin:1,maxSamples:4096,minimumBendRadius:0};
+const DEFAULTS:Required<RiverGeometryConfig>={maxSampleSpacing:4,maxApproximationError:0.05,bendRadiusSafetyMargin:1,maxSamples:4096,minimumBendRadius:0};
 
 export type RiverGeometrySample={
  x:number;z:number;tangent:WaterPoint;normal:WaterPoint;
@@ -27,12 +27,11 @@ export type RiverGeometryValidation={valid:boolean;errors:string[];warnings:stri
 
 const validateConfig=(c:RiverGeometryConfig):string[]=>{
  const errors:string[]=[];
- for(const key of ["minimumBendRadius","maxSampleSpacing","maxApproximationError","maxMiterRatio","bendRadiusSafetyMargin"] as const){
+ for(const key of ["minimumBendRadius","maxSampleSpacing","maxApproximationError","bendRadiusSafetyMargin"] as const){
   const v=c[key];if(v!==undefined&&(!finite(v)||v<0))errors.push("riverGeometry."+key+" must be finite and non-negative");
  }
  if(c.maxSampleSpacing!==undefined&&c.maxSampleSpacing<=0)errors.push("riverGeometry.maxSampleSpacing must be positive");
  if(c.maxApproximationError!==undefined&&c.maxApproximationError<=0)errors.push("riverGeometry.maxApproximationError must be positive");
- if(c.maxMiterRatio!==undefined&&c.maxMiterRatio<1)errors.push("riverGeometry.maxMiterRatio must be at least 1");
  if(c.maxSamples!==undefined&&(!Number.isInteger(c.maxSamples)||c.maxSamples<3||c.maxSamples>100000))errors.push("riverGeometry.maxSamples must be an integer from 3 to 100000");
  return errors;
 };

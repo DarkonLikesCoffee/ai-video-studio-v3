@@ -53,7 +53,7 @@ An optional `minimumBendRadius` may also express an authored lower bound. The in
 
 This is a candidate design constraint, not a universal geometric guarantee. It may be used to flag risky authored bends or guide adaptive sampling, but it does not prove that offsets or the final mesh are valid. The actual generated centreline samples, left/right boundaries, junctions and triangulated geometry remain authoritative and must be validated after generation.
 
-Validation must cover finite values, duplicate/zero-length path segments, curvature and tangent stability, local width changes, collapsed or reversed cross-sections, left/right boundary self-intersections, boundary-to-boundary intersections, invalid winding, zero-area regions, degenerate triangles, non-finite vertices and invalid junction topology. Adaptive sampling must have explicit error and maximum-sample bounds. Offset construction must use bounded joins; excessive miters require a bevel/round fallback or rejection. A candidate that still produces invalid geometry must fail.
+Validation must cover finite values, duplicate/zero-length path segments, curvature and tangent stability, local width changes, collapsed or reversed cross-sections, left/right boundary self-intersections, boundary-to-boundary intersections, invalid winding, zero-area regions, degenerate triangles, non-finite vertices and invalid junction topology. Adaptive sampling must have explicit error and maximum-sample bounds. Offset construction must remain tied to the authoritative centreline, preserve corresponding cross-sections and reject folds or intersections. A candidate that still produces invalid geometry must fail.
 
 ### Failure policy
 
