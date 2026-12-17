@@ -8,8 +8,7 @@ on:
       - ".github/review-render-trigger"
 
 permissions:
-  actions: read
-  contents: write
+  contents: read
 
 concurrency:
   group: review-${{ github.ref }}
@@ -169,44 +168,6 @@ jobs:
           mkdir -p out/review-artifacts
           cp -R "out/review/${{ steps.inputs.outputs.composition }}/${{ steps.inputs.outputs.round }}" out/review-artifacts/frames
           cp -R "out/review/${{ steps.inputs.outputs.composition }}/contact-sheet" out/review-artifacts/contact-sheet
-      - name: Commit ForestLakeV1 round-2 and round-3 review stills
-        if: steps.inputs.outputs.composition == 'ForestLakeV1' && steps.inputs.outputs.round == '3'
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          set -euo pipefail
-          curl -fsSL -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" \
-            "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/17119192235/zip" \
-            -o /tmp/forest-lake-round-2.zip
-          mkdir -p /tmp/forest-lake-round-2 review-log/ForestLakeV1/2 review-log/ForestLakeV1/3
-          unzip -o /tmp/forest-lake-round-2.zip -d /tmp/forest-lake-round-2 >/dev/null
-          cp /tmp/forest-lake-round-2/frames/element-0.png review-log/ForestLakeV1/2/lake-still.png
-          cp "out/review/ForestLakeV1/3/element-0.png" review-log/ForestLakeV1/3/lake-still.png
-          cat > review-log/ForestLakeV1/2/problems.md <<'EOF'
-          # ForestLakeV1 review round 2
-
-          ## Aesthetic problems, ranked
-
-          1. The water reads as a single saturated teal fill; the surface is too visually uniform against the autumn forest palette.
-          2. The lake perimeter reads as a smooth oval. The outline needs slightly stronger natural irregularity while retaining a valid simple polygon.
-          3. The deliberately dry bank leaves a broad open margin around the water. Keep this margin; it is required to prevent trees and understory from appearing on the immediate bank.
-
-          ## Technical issues
-
-          - None observed in the rendered still.
-          - The shoreline meets the basin without a raised rim or visibly floating surface.
-          - The path remains separated from the lake and its terrain transition.
-          - No trees or understory appear on the water or within the dry bank.
-
-          ## Motion check
-
-          This composition is a still environment review; no moving subjects are present in the sampled frame.
-          EOF
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add review-log/ForestLakeV1/2/lake-still.png review-log/ForestLakeV1/2/problems.md review-log/ForestLakeV1/3/lake-still.png
-          git commit -m "docs: record forest lake visual review stills"
-          git push origin "HEAD:$GITHUB_REF_NAME"
       - uses: actions/upload-artifact@v4
         with:
           name: review-${{ steps.inputs.outputs.composition }}-round-${{ steps.inputs.outputs.round }}
