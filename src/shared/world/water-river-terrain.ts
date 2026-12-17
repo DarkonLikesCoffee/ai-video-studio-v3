@@ -146,6 +146,8 @@ const validateTransition=(river:RiverDefinition,geometry:RiverGeneratedGeometry,
     for(let j=0;j<=8;j++){
       const lateral=(j/8-.5)*station.width;
       const x=station.x+station.normal.x*lateral,z=station.z+station.normal.z*lateral;
+      const boundary=nearestBoundaryPoint(geometry,x,z);
+      if(!boundary?.inside)continue;
       const original=terrainHeightAt(x,z);
       if(!finite(original))errors.push("river "+river.id+" terrainHeightAt returned a non-finite value inside the channel at station "+i);
       else if(original+EPS<bed)errors.push("river "+river.id+" configured bed elevation "+bed.toFixed(3)+" is above original terrain "+original.toFixed(3)+" at channel station "+i+"; lower the bed elevation or revise the source terrain");
@@ -168,19 +170,20 @@ const validateTransition=(river:RiverDefinition,geometry:RiverGeneratedGeometry,
           surface:evaluated.waterSurfaceElevation,
         });
       }
-      let sampledTerrainSlope=0,sampledAdaptedSlope=0;
+      let sampledTerrainSlope=0,sampledSurfaceSlope=0,sampledAdaptedSlope=0;
       const spatialStep=totalBankWidth/steps;
       for(let j=1;j<samples.length;j++){
         const previous=samples[j-1]!,current=samples[j]!;
         const delta=(current.j-previous.j)*spatialStep;
         if(delta<=EPS||Math.max(previous.bankDistance,current.bankDistance)<river.bankWidth-EPS)continue;
         sampledTerrainSlope=Math.max(sampledTerrainSlope,Math.abs(current.original-previous.original)/delta);
+        sampledSurfaceSlope=Math.max(sampledSurfaceSlope,Math.abs(current.surface-previous.surface)/delta);
         sampledAdaptedSlope=Math.max(sampledAdaptedSlope,Math.abs(current.height-previous.height)/delta);
       }
       const transition=samples.filter(sample=>sample.bankDistance>=river.bankWidth-EPS);
       if(transition.length){
         const maxSurfaceDelta=Math.max(...transition.map(sample=>Math.abs(sample.original-sample.surface)));
-        const conservativeTransitionBound=1.5*maxSurfaceDelta/river.bankTransitionWidth+sampledTerrainSlope;
+        const conservativeTransitionBound=1.5*maxSurfaceDelta/river.bankTransitionWidth+Math.max(sampledTerrainSlope,sampledSurfaceSlope);
         if(sampledAdaptedSlope>river.maxBankSlope+1e-4||conservativeTransitionBound>river.maxBankSlope+1e-4)
           errors.push("river "+river.id+" outer bank transition at station "+i+" cannot satisfy maxBankSlope "+river.maxBankSlope+" (sampled "+sampledAdaptedSlope.toFixed(3)+", conservative bound "+conservativeTransitionBound.toFixed(3)+"); increase bankTransitionWidth, lower the surrounding terrain gradient, or raise maxBankSlope");
       }
