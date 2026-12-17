@@ -35,10 +35,10 @@ export type RiverGeometryConfig={
  minimumBendRadius?:number;
  /** Maximum spacing between generated stations along authored straight segments. */
  maxSampleSpacing?:number;
- /** Acceptance threshold for the sampled chord-deviation estimate; not a certified curve-wide error bound. */
- maxApproximationError?:number;
  /** Safety margin used by the non-authoritative bend-radius warning. */
  bendRadiusSafetyMargin?:number;
+ /** Maximum inner-corner miter length as a multiple of local half-width. */
+ maxMiterRatio?:number;
  /** Hard upper bound on generated centreline stations. */
  maxSamples?:number;
 };
