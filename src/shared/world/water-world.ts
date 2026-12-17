@@ -1,3 +1,4 @@
+import {validateRiverDefinition,validateRiverGeometryConfig} from "./water-river-geometry.ts";
 import type {EnvironmentBounds} from "./environment-world.ts";
 
 export type WaterBodyKind="ocean"|"sea"|"lake"|"pond"|"river"|"stream"|"rapid"|"wetland"|"swamp"|"marsh"|"estuary"|"delta";
@@ -167,6 +168,16 @@ export const validateWaterSystemConfig=(value:unknown):string[]=>{
   }
  });
  if(config.shorelineBand!==undefined&&(!finite(config.shorelineBand)||config.shorelineBand<0))errors.push("water.shorelineBand must be finite and non-negative");
+ if(config.rivers!==undefined&&!Array.isArray(config.rivers))errors.push("water.rivers must be an array");
+ const rivers=Array.isArray(config.rivers)?config.rivers:[];
+ rivers.forEach((river,i)=>{
+  errors.push(...validateRiverDefinition(river,"water.rivers["+i+"]"));
+  if(river&&typeof river==="object"&&typeof river.id==="string"&&river.id.trim()){
+   if(ids.has(river.id))errors.push("water.rivers["+i+"].id must be unique across water bodies and rivers");
+   else ids.add(river.id);
+  }
+ });
+ if(config.riverGeometry!==undefined)errors.push(...validateRiverGeometryConfig(config.riverGeometry));
  for(const b of bodies)if(b?.hydrology?.connections)for(const id of b.hydrology.connections)if(!ids.has(id))errors.push("water body "+b.id+" connects to unknown body "+id);
  return errors;
 };
