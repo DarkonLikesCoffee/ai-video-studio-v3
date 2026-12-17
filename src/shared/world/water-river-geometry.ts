@@ -100,10 +100,11 @@ const sampleCurve=(r:RiverDefinition,c:Required<RiverGeometryConfig>)=>{
  const raw:RawSample[]=[];let maxError=0;
  const push=(segment:number,u:number)=>{const p=splinePoint(r.centerline,segment,u);if(!raw.length||dist(raw[raw.length-1]!.point,p)>EPS||raw[raw.length-1]!.segment!==segment)raw.push({point:p,segment,u});};
  const recurse=(segment:number,u0:number,u1:number,p0:WaterPoint,p1:WaterPoint,depth:number)=>{
-  const um=(u0+u1)/2,pm=splinePoint(r.centerline,segment,um);
-  const error=pointLineError(pm,p0,p1);
-  const t0=tangentAt(r.centerline,segment,u0),t1=tangentAt(r.centerline,segment,u1);
-  const tangentAngle=t0&&t1?Math.acos(Math.max(-1,Math.min(1,dot(t0,t1)))):Math.PI;
+  const um=(u0+u1)/2,uq1=(u0+um)/2,uq3=(um+u1)/2,pm=splinePoint(r.centerline,segment,um),pq1=splinePoint(r.centerline,segment,uq1),pq3=splinePoint(r.centerline,segment,uq3);
+  const error=Math.max(pointLineError(pm,p0,p1),pointLineError(pq1,p0,p1),pointLineError(pq3,p0,p1));
+  const t0=tangentAt(r.centerline,segment,u0),tm=tangentAt(r.centerline,segment,um),t1=tangentAt(r.centerline,segment,u1);
+  const angle=(a:WaterPoint|undefined,b:WaterPoint|undefined)=>a&&b?Math.acos(Math.max(-1,Math.min(1,dot(a,b)))):Math.PI;
+  const tangentAngle=Math.max(angle(t0,tm),angle(tm,t1));
   const chord=dist(p0,p1),r0=radiusAt(p0,pm,p1);
   const width0=lerp(r.centerline[segment]!.width,r.centerline[segment+1]!.width,u0);
   const width1=lerp(r.centerline[segment]!.width,r.centerline[segment+1]!.width,u1);
@@ -162,6 +163,7 @@ const signedArea=(p:readonly WaterPoint[])=>p.reduce((sum,a,i)=>{const b=p[(i+1)
 export const validateGeneratedRiverGeometry=(g:RiverGeneratedGeometry):RiverGeometryValidation=>{
  const errors:string[]=[],warnings=[...g.warnings],samples=g.centerline;
  if(samples.length<2)errors.push("generated centreline requires at least two samples");
+ errors.push(...selfIntersectionErrors(samples,"generated centreline"));
  for(let i=0;i<samples.length;i++){
   const s=samples[i]!;
   if(![s.x,s.z,s.tangent.x,s.tangent.z,s.normal.x,s.normal.z,s.distanceAlongCenterline,s.waterSurfaceElevation,s.width,s.bedDepth].every(finite))errors.push("sample "+i+" contains non-finite coordinates or attributes");
@@ -232,11 +234,9 @@ export const generateRiverGeometry=(river:RiverDefinition,config:RiverGeometryCo
    width:lerp(a.width,b.width,local),bedDepth:lerp(a.bedDepth,b.bedDepth,local)});
  }
  const warnings:string[]=[];
- if(c.minimumBendRadius>0){
-  const conservative=river.centerline.reduce((m,p)=>Math.max(m,p.width/2+river.bankWidth+c.bendRadiusSafetyMargin),0);
-  if(samples.some((s,i)=>i>0&&i<samples.length-1&&radiusAt(samples[i-1]!,s,samples[i+1]!)<Math.max(c.minimumBendRadius,conservative)))
-   warnings.push("authored bend-radius estimate is below the conservative warning threshold; final generated geometry validation remains authoritative");
- }
+ const conservative=river.centerline.reduce((m,p)=>Math.max(m,p.width/2+river.bankWidth+c.bendRadiusSafetyMargin),0);
+ if(samples.some((s,i)=>i>0&&i<samples.length-1&&radiusAt(samples[i-1]!,s,samples[i+1]!)<Math.max(c.minimumBendRadius,conservative)))
+  warnings.push("authored bend-radius estimate is below the conservative warning threshold; final generated geometry validation remains authoritative");
  const left=buildBoundary(samples,1,c.maxMiterRatio),right=buildBoundary(samples,-1,c.maxMiterRatio);
  const footprint=[...right.points,...left.points.slice().reverse()];
  const geometry:RiverGeneratedGeometry={riverId:river.id,centerline:samples,leftBoundary:left.points,rightBoundary:right.points,
