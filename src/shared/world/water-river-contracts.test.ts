@@ -10,11 +10,11 @@ const river:RiverDefinition={
 };
 const connection:RiverLakeConnection={
  id:"river-main-to-lake",riverId:"river-main",lakeBodyId:"lake-main",
- riverEndpoint:"end",lakeBoundaryPoint:{x:10,z:20}
+ riverEndpoint:"end",lakeBoundaryPoint:{x:10,z:20},positionTolerance:0.01
 };
 const config:WaterSystemConfig={
  bodies:[],rivers:[river],riverLakeConnections:[connection],
- riverGeometry:{bendRadiusSafetyMargin:1,maxMiterRatio:2,maxSamples:4096}
+ riverGeometry:{minimumBendRadius:5,bendRadiusSafetyMargin:1,maxMiterRatio:2,maxSamples:4096}
 };
 const sample:RiverPointSample={
  riverId:"river-main",kind:"river",zone:"channel",distanceAlongCenterline:12,
