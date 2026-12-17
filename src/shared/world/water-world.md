@@ -116,3 +116,22 @@ The `LakesideWaterV1` example uses this adapter for its ground mesh. The same wa
 ## Phase boundaries
 
 Phase 0 defines declarations, semantics, contracts, validation policy and compatibility tests only. It does not implement centreline sampling, offset/bank geometry, riverbed geometry, terrain carving, mesh updates, river rendering, lake junction meshes or forest integration. Those belong to later approved phases.
+
+
+## River centreline and channel geometry (Phase 1)
+
+The first runtime geometry pipeline is exposed by `generateRiverGeometry(river, config)` in `water-river-geometry.ts`. It is deliberately separate from the still-water polygon implementation. `validateWaterSystemConfig` now validates optional river declarations and numerical river geometry settings before the water configuration is accepted. River IDs must be unique across lake bodies and river declarations; existing lake hydrology connection references continue to resolve only against water-body IDs.
+
+The pipeline:
+
+1. Validates finite control-point coordinates/profile values, positive wetted width and bed depth, non-zero consecutive path segments, positive bank width, non-negative transition width/slope, and all geometry limits.
+2. Evaluates each control-point interval with centripetal Catmull–Rom (`alpha = 0.5`) and recursively subdivides until chord error, sample spacing, tangent change, width change and surface-elevation change satisfy the configured tolerances. The hard sample cap and recursion-depth guard fail explicitly if convergence is not achieved.
+3. Computes each control-point profile by the accumulated sampled arc length within its interval, then accumulates global centreline distance.
+4. Constructs left/right channel boundaries from local tangents and normals. Offset joins use a bounded miter; joins beyond `maxMiterRatio` use a bevel with two offset points.
+5. Validates the actual generated centreline, boundaries and footprint. The optional bend-radius estimate is only an early warning; it never overrides final geometry validation.
+
+The generated result is deterministic for identical input values and settings. It includes sampled centreline/profile values, both channel boundaries, per-side join decisions, a consistently counter-clockwise footprint, approximation error and warnings. Invalid geometry throws an error naming the river and failed validation conditions.
+
+Final validation covers non-finite samples/vertices, zero-length generated segments, unstable or reversing tangents, excessive curvature relative to local channel width, collapsed/reversed cross-sections, boundary self-intersections and left/right boundary intersections, footprint area/winding, approximation error and sample count.
+
+Phase 1 intentionally stops at the channel plan-view geometry. It does not carve terrain, update terrain meshes, generate a riverbed, create a water surface, render, join lakes, expose runtime river spatial queries, integrate forests or simulate flow. Existing lake functions and rendering paths are unchanged.
