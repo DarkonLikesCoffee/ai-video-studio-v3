@@ -70,3 +70,13 @@ test("water config validation includes river definitions and cross-system duplic
  assert.ok(validateWaterSystemConfig(bad).some(e=>e.includes("unique")));
  assert.ok(validateWaterSystemConfig({bodies:[],rivers:[{...straight,bankWidth:NaN}]}).some(e=>e.includes("bankWidth must be finite")));
 });
+
+test("final validator rejects reversed winding and non-finite generated coordinates",()=>{
+ const valid=generateRiverGeometry(straight);
+ const reversed={...valid,footprint:[...valid.footprint].reverse()};
+ assert.ok(validateGeneratedRiverGeometry(reversed).errors.some(e=>e.includes("winding")));
+ const nonFinite={...valid,leftBoundary:valid.leftBoundary.map((p,i)=>i===0?{x:Infinity,z:p.z}:p)};
+ assert.ok(validateGeneratedRiverGeometry(nonFinite).errors.some(e=>e.includes("non-finite")));
+ const overError={...valid,approximationError:valid.maxApproximationError+1};
+ assert.ok(validateGeneratedRiverGeometry(overError).errors.some(e=>e.includes("maxApproximationError")));
+});
