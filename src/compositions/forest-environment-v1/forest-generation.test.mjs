@@ -280,6 +280,26 @@ test("one lake creates a basin and keeps every canopy and understory placement o
     assert.equal(point.y,world.heightAt(point.x,point.z)+(point.layer==="understory"?config.scatterLayers.understory.heightOffset:0),
       "all placements use the shared water-adjusted height");
   }
+  // The full rendered path corridor, including its half-width and lake transition,
+  // must remain separated at a finer interval than config validation's sampling.
+  for(let i=0;i<=1560;i++){
+    const z=config.world.corridor.startZ+(config.world.corridor.endZ-config.world.corridor.startZ)*i/1560;
+    const centerX=world.pathCenterAt(z)+world.pathEdgeOffsetAt(z);
+    const required=world.pathHalfWidthAt(z)+FOREST_WATER_SHORELINE_TRANSITION_WIDTH;
+    assert.ok(water.signedShoreDistanceAt(centerX,z)<-required,
+      "path corridor must remain outside the lake shoreline transition at z="+z.toFixed(2));
+  }
+  // The final catalogue instances preserve the shared terrain Y used by their
+  // source placement; canopy retains its pre-existing grounding offset.
+  const instanceByXZ=new Map();
+  for(const batch of buildForestAssetPlacements(world,config))for(const instance of batch.instances)
+    instanceByXZ.set(instance.position[0]+","+instance.position[2],instance.position[1]);
+  for(const point of world.placements){
+    const y=instanceByXZ.get(point.x+","+point.z);
+    assert.ok(Number.isFinite(y),"every water-adjusted placement must create an asset instance");
+    assert.equal(y,point.y-(point.layer==="canopy"?.045:0),
+      "asset instance must use the same water-adjusted terrain height");
+  }
   assert.ok(FOREST_WATER_DRY_MARGIN>FOREST_WATER_SHORELINE_TRANSITION_WIDTH);
 });
 
