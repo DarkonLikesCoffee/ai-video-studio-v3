@@ -64,3 +64,15 @@ test("validation rejects duplicate IDs, invalid bed levels and dangling connecti
  const invalidBed=rect("bad",0,2);invalidBed.bedElevation=3;
  assert.ok(validateWaterSystemConfig({bodies:[invalidBed]}).some(x=>x.includes("bedElevation must be below")));
 });
+
+test("legacy lake-only WaterSystemConfig remains accepted and keeps existing query results",()=>{
+ const legacy={bodies:[{
+  id:"legacy-lake",kind:"lake",surfaceElevation:3,bedElevation:-2,
+  boundary:{kind:"polygon",points:[{x:-2,z:-2},{x:2,z:-2},{x:2,z:2},{x:-2,z:2}]}
+ }]};
+ const water=createWaterWorldFields(legacy);
+ assert.equal(water.isWaterAt(0,0),true);
+ assert.equal(water.surfaceElevationAt(0,0),3);
+ assert.equal(water.depthAt(0,0,()=>-2),5);
+ assert.equal(water.isWaterAt(20,20),false);
+});
