@@ -29,7 +29,7 @@ export type RiverDefinition={
  /** Maximum permitted absolute terrain slope across the bank transition. */
  maxBankSlope:number;
 };
-/** Numerical controls for tessellation and bounded polyline corner joins. */
+/** Numerical controls for polyline tessellation and bounded corner joins. */
 export type RiverGeometryConfig={
  /** Optional minimum bend radius used for warnings; final geometry validation remains authoritative. */
  minimumBendRadius?:number;
