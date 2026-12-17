@@ -248,7 +248,7 @@ export const validateGeneratedRiverGeometry=(value:unknown):RiverGeometryValidat
  const expected=[...rightPath,...leftPath.slice().reverse()];
  if(footprint.length!==expected.length||footprint.some((p,i)=>!validPoint(p)||!expected[i]||!validPoint(expected[i])||!samePoint(p,expected[i]!)))errors.push("footprint does not match the joined left/right boundary paths");
  for(let i=0;i<footprint.length;i++)if(!validPoint(footprint[i]))errors.push("footprint contains non-finite or malformed point "+i);
- if(footprint.length>=3){
+ if(footprint.length>=3&&footprint.every(validPoint)){
   const closed=[...footprint,footprint[0]!];
   for(let i=0;i<footprint.length;i++)if(validPoint(footprint[i])&&validPoint(footprint[(i+1)%footprint.length])&&dist(footprint[i]!,footprint[(i+1)%footprint.length]!)<=EPS)errors.push("footprint has a zero-length closed edge at "+i);
   errors.push(...selfIntersectionErrors(closed,"footprint",true));

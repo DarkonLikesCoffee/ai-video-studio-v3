@@ -149,6 +149,9 @@ test("validator safely rejects malformed objects and out-of-order station distan
  const malformed={...valid,centerline:[null],leftBoundary:[null],rightBoundary:[null],leftBoundaryPath:[null],rightBoundaryPath:[null],footprint:[null]};
  assert.doesNotThrow(()=>validateGeneratedRiverGeometry(malformed));
  assert.equal(validateGeneratedRiverGeometry(malformed).valid,false);
+ const brokenFootprint={...valid,footprint:[null,...valid.footprint.slice(1)]};
+ assert.doesNotThrow(()=>validateGeneratedRiverGeometry(brokenFootprint));
+ assert.equal(validateGeneratedRiverGeometry(brokenFootprint).valid,false);
  const outOfOrder={...valid,centerline:valid.centerline.map((s,i)=>i===2?{...s,distanceAlongCenterline:-5}:s)};
  assert.ok(validateGeneratedRiverGeometry(outOfOrder).errors.some(e=>e.includes("inconsistent order")));
 });
