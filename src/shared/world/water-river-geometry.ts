@@ -151,7 +151,8 @@ const pointInPolygon=(p:WaterPoint,poly:readonly WaterPoint[])=>{
 export const validateGeneratedRiverGeometry=(g:RiverGeneratedGeometry):RiverGeometryValidation=>{
  const errors:string[]=[],warnings=[...g.warnings],samples=g.centerline;
  if(samples.length<2)errors.push("generated centreline requires at least two samples");
- const uniqueCentreline=samples.filter((p,i)=>i===0||dist(p,samples[i-1]!)>EPS);\n errors.push(...selfIntersectionErrors(uniqueCentreline,"generated centreline"));
+ const uniqueCentreline=samples.filter((p,i)=>i===0||dist(p,samples[i-1]!)>EPS);
+ errors.push(...selfIntersectionErrors(uniqueCentreline,"generated centreline"));
  for(let i=0;i<samples.length;i++){
   const s=samples[i]!;
   if(![s.x,s.z,s.tangent.x,s.tangent.z,s.normal.x,s.normal.z,s.distanceAlongCenterline,s.waterSurfaceElevation,s.width,s.bedDepth].every(finite))errors.push("sample "+i+" contains non-finite coordinates or attributes");
