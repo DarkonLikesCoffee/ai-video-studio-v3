@@ -230,8 +230,10 @@ const validateRiverLakeConnections=(config:Partial<WaterSystemConfig>,bodies:Wat
   if(intersection.hits.length!==2){
    errors.push(p+" terminal cross-section must meet the lake shoreline at exactly two unique points (found "+intersection.hits.length+")");continue;
   }
-  const tangent=station.tangent,intoRiver={x:center.x+(atStart?tangent.x:-tangent.x)*0.01,z:center.z+(atStart?tangent.z:-tangent.z)*0.01};
-  const intoLake={x:center.x+(atStart?-tangent.x:tangent.x)*0.01,z:center.z+(atStart?-tangent.z:tangent.z)*0.01};
+  const tangent=station.tangent,shoreCenter={x:(intersection.hits[0]!.point.x+intersection.hits[1]!.point.x)/2,z:(intersection.hits[0]!.point.z+intersection.hits[1]!.point.z)/2};
+  const probe=Math.min(0.01,Math.max(1e-6,c.positionTolerance*0.1));
+  const intoRiver={x:shoreCenter.x+(atStart?tangent.x:-tangent.x)*probe,z:shoreCenter.z+(atStart?tangent.z:-tangent.z)*probe};
+  const intoLake={x:shoreCenter.x+(atStart?-tangent.x:tangent.x)*probe,z:shoreCenter.z+(atStart?-tangent.z:tangent.z)*probe};
   if(pointInPolygon(intoRiver,lake.boundary.points)||!pointInPolygon(intoLake,lake.boundary.points)){
    errors.push(p+" has ambiguous shoreline orientation: river interior must be outside the lake and the opposite side must be inside");continue;
   }
