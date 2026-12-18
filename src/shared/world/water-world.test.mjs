@@ -126,7 +126,7 @@ test("Phase 4.1 rejects missing references and non-lake bodies",()=>{
  assert.ok(validateWaterSystemConfig(connected({riverId:"missing"})).some(x=>x.includes("missing river")));
  assert.ok(validateWaterSystemConfig(connected({lakeBodyId:"missing"})).some(x=>x.includes("missing water body")));
  const pond=rect("lake-main",0,10,-5,5,{kind:"pond"});
- assert.ok(validateWaterSystemConfig(connected({},river(),pond)).some(x=>x.includes("kind must be lake")));
+ assert.ok(validateWaterSystemConfig(connected({},river(),pond)).some(x=>x.includes("whose kind is lake")));
 });
 test("Phase 4.1 rejects duplicate connection IDs, reused endpoints and multiple inlets",()=>{
  const base=connected();
