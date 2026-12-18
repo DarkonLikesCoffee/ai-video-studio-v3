@@ -17,7 +17,7 @@ test("Phase 4.2 visual review renders four 1920x1080 PNGs and stages them for th
  const artifactDir=path.join("out","ci-artifacts");
  await mkdir(artifactDir,{recursive:true});
  for(let i=0;i<files.length;i++){
-  const source=path.join(output,files[i]!),bytes=await readFile(source),info=await stat(source);
+  const source=path.join(output,files[i]),bytes=await readFile(source),info=await stat(source);
   assert.ok(info.size>1000,files[i]+" must not be empty");
   assert.equal(bytes.toString("ascii",1,4),"PNG",files[i]+" must be a PNG");
   assert.equal(bytes.readUInt32BE(16),1920,files[i]+" width must be 1920");
