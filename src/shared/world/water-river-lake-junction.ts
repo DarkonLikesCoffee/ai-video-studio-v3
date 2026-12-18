@@ -11,7 +11,7 @@ const same=(a:WaterPoint,b:WaterPoint)=>a.x===b.x&&a.z===b.z;
 const onSegment=(p:WaterPoint,a:WaterPoint,b:WaterPoint,eps=EPS)=>{
  const length=distance(a,b);
  const projection=dot(a,p,b),lengthSquared=length*length;
- return length>EPS&&Math.abs(cross(a,b,p))<=eps*Math.max(1,length)&&projection>=-eps&&projection<=lengthSquared+eps;
+ return length>EPS&&Math.abs(cross(a,b,p))<=eps*length&&projection>=-eps*length&&projection<=lengthSquared+eps*length;
 };
 const pointInPolygon=(p:WaterPoint,poly:readonly WaterPoint[])=>{
  let inside=false;
@@ -82,7 +82,7 @@ const edgeIntervals=(a:WaterPoint,b:WaterPoint,poly:readonly WaterPoint[])=>{
  if(len2<=EPS*EPS)return intervals;
  for(let i=0;i<poly.length;i++){
   const c=poly[i]!,d=poly[(i+1)%poly.length]!;
-  if(Math.abs(cross(a,b,c))>EPS*Math.max(1,Math.sqrt(len2))||Math.abs(cross(a,b,d))>EPS*Math.max(1,Math.sqrt(len2)))continue;
+  if(Math.abs(cross(a,b,c))>EPS*Math.sqrt(len2)||Math.abs(cross(a,b,d))>EPS*Math.sqrt(len2))continue;
   const tc=((c.x-a.x)*dx+(c.z-a.z)*dz)/len2,td=((d.x-a.x)*dx+(d.z-a.z)*dz)/len2;
   const lo=Math.max(0,Math.min(tc,td)),hi=Math.min(1,Math.max(tc,td));
   if(hi-lo>EPS)intervals.push({edge:i,lo,hi});
@@ -206,11 +206,19 @@ export const createRiverLakeJunctionGeometry=(input:CreateRiverLakeJunctionGeome
  if(!finite(length)||length<=EPS)throw new Error("shared seam is degenerate or too short");
  const count=Math.ceil(length/maxSeamSegmentLength);
  if(count>100000)throw new Error("shared seam subdivision exceeds 100000 segments");
- const params=[...chain.map(p=>p.t)];
- for(let i=1;i<count;i++)params.push(i/count);
- params.sort((a,b)=>a-b);
- const unique=params.filter((t,i)=>i===0||Math.abs(t-params[i-1]!)>1e-10);
- const vertices=unique.map(t=>({x:actualA.x+dx*t,y:d.waterSurfaceElevation,z:actualA.z+dz*t,seamT:t}));
+ const candidates:{t:number;sourcePoint?:WaterPoint}[]=[...chain.map(p=>({t:p.t,sourcePoint:p.point}))];
+ for(let i=1;i<count;i++)candidates.push({t:i/count,sourcePoint:undefined});
+ candidates.sort((a,b)=>a.t-b.t);
+ const unique:{t:number;sourcePoint?:WaterPoint}[]=[];
+ for(const candidate of candidates){
+  const previous=unique[unique.length-1];
+  if(previous&&Math.abs(candidate.t-previous.t)<=1e-10){
+   if(candidate.sourcePoint)previous.sourcePoint=candidate.sourcePoint;
+  }else unique.push(candidate);
+ }
+ const vertices=unique.map(({t,sourcePoint})=>({
+  x:sourcePoint?.x??actualA.x+dx*t,y:d.waterSurfaceElevation,z:sourcePoint?.z??actualA.z+dz*t,seamT:t
+ }));
  const seam={vertices,elevation:d.waterSurfaceElevation,length,maxSegmentLength:maxSeamSegmentLength};
  const provisional={
   connectionId:d.connectionId,riverId:d.riverId,lakeBodyId:d.lakeBodyId,riverEndpoint:d.riverEndpoint,
