@@ -102,9 +102,38 @@ The numerical limits are exported as `RIVER_LAKE_SURFACE_ELEVATION_TOLERANCE`, `
 
 Unconnected lakes and rivers remain valid. Omitting `riverLakeConnections` retains legacy lake-only behavior; declaring rivers without connections retains the existing river-only Phase 1–3 behavior. The validator does not change `createWaterWorldFields`, river geometry, terrain adapters, water surfaces, forest presets or forest-water integration.
 
-### Planned junction generation (Phase 4.2 and later)
+### Implemented shared junction geometry (Phase 4.2)
 
-The river and lake will retain ownership of their respective body surfaces. The shared water-system junction generator is planned to own the transition patch and shared terminal boundary. It must use exactly matching boundary vertices/subdivision on both sides, avoid duplicate coplanar faces, gaps, T-junctions and z-fighting, and preserve continuous terrain/bed and water-surface elevations. Phase 4.1 produces validation data only: it does not create water meshes, terrain patches, renderers or modified terrain. Multiple inlets, branching, multiple mouths, outlets from lakes and waterfalls remain out of scope.
+`src/shared/world/water-river-lake-junction.ts` exports `createRiverLakeJunctionGeometry(input)` and `validateRiverLakeJunctionGeometry(input, result)`. The input contains the existing Phase 4.1 `RiverLakeJunctionDescriptor`, the authoritative Phase 1 `RiverGeneratedGeometry`, and the existing lake `WaterBodyDefinition`. It does not create a second connection contract or repeat river/lake ID lookup, endpoint selection, topology, or shoreline intersection discovery.
+
+The descriptor is checked against the supplied source geometry exactly: river/lake IDs, selected endpoint, Phase 1 terminal left/right points, river interior direction, Phase 4.1 shoreline intersections, lake surface elevation, and the declared shoreline edge indices must agree. No endpoint, anchor, boundary or profile is moved or snapped.
+
+#### Seam construction and ordering
+
+The shared seam is the straight terminal cross-section, ordered from Phase 1 `leftBoundary` to `rightBoundary` (the same order as `riverTerminalCrossSection` and `shorelineIntersections`). Its X/Z endpoints are copied directly from the validated descriptor/source cross-section; every vertex Y is exactly `descriptor.waterSurfaceElevation`, which Phase 4.1 already matched to the lake surface elevation. `seamT` increases monotonically from 0 to 1 in that left-to-right order.
+
+`maxSeamSegmentLength` defaults to 1 world unit and must be positive and finite. The generator inserts deterministic, uniformly parameterized subdivisions so no segment exceeds that length. Existing lake polygon vertices lying along the seam are always retained, even when they are not on the uniform subdivision schedule. The union is sorted by `seamT`, and duplicate consecutive vertices are rejected. The exact same `sharedSeam.vertices` array is referenced by both `riverSide.vertices` and `lakeSide.vertices`; consumers must not independently copy, round, subdivide or reconstruct it.
+
+#### Geometry ownership and constraints
+
+- The river owns its existing Phase 1/3 water footprint up to its terminal cap. `riverSide` identifies that terminal cap and carries the seam plus the river-interior direction.
+- The lake owns its existing polygon surface inward from the shoreline. `lakeSide` identifies the shoreline span and carries the same seam array plus the opposite interior direction.
+- The shared edge itself owns no faces. `surfacePartition` explicitly records river ownership, lake ownership, and that no shared-edge or overlapping junction faces are generated.
+- Phase 4.2 returns boundary constraints and validation metadata, not triangles or a junction patch. It does not alter either existing surface generator or renderer. Later surface integration must inject this exact shared seam into both triangulations while preserving single ownership of faces.
+
+The seam must be an actual straight, collinear span of the lake polygon boundary and must exactly equal the Phase 1 terminal cross-section endpoints. Multiple consecutive collinear lake polygon edges are supported; all intermediate authored shoreline vertices are preserved. Reversed lake polygon winding is supported. Concave lake polygons are supported when the inlet lies on a valid straight boundary span and the two surface interiors remain disjoint. Curved river approaches and variable widths are supported because only the terminal cross-section is shared.
+
+Non-collinear or curved shoreline spans are deliberately rejected. A straight Phase 1 terminal cross-section cannot be identical edge-to-edge with a curved/polyline shoreline span without changing the Phase 1 terminal-boundary contract or introducing a curved terminal cap. Phase 4.1 currently provides a straight terminal cross-section and its shoreline edge indices, which are sufficient for the supported collinear-span case. Supporting curved shoreline mouths would require a separately approved additive descriptor/terminal-boundary extension; this implementation does not silently approximate it.
+
+#### Geometric validation
+
+Generation rejects malformed descriptors, mismatched source IDs or endpoint data, invalid river geometry, invalid/self-intersecting lake polygons, stale shoreline edge indices, missing/incomplete/non-collinear shoreline coverage, non-identical seam endpoints, non-finite elevations/coordinates, non-positive seam length, duplicate/zero-length seam segments, incorrect vertex ordering or interpolation, excessive subdivision length, and overlapping river/lake surface interiors or boundary crossings away from the seam. The exported validator can re-run source, ownership, seam identity and deterministic regeneration checks on a result. No triangles are generated in this phase, so triangle degeneracy and face winding are not applicable here.
+
+The dedicated `RiverLakeJunctionReview` composition uses the actual Phase 4.2 generator and diagnostic river/lake surface footprints. It provides top-down, elevated straight-inlet, curved-inlet and seam close-up views. Its diagnostic colors and seam markers are review-only and do not alter production materials or renderers.
+
+### Planned terrain and rendering work (Phases 4.3–4.4)
+
+Phase 4.3 will define the unified terrain/bed adapter and transition. It is not implemented here. Phase 4.4 will integrate the exact Phase 4.2 seam constraints into lake and river surface triangulation/rendering. Existing renderers do not consume the new constraints yet; Phase 4.2 is an additive geometry/API stage only.
 
 ## Existing lake spatial queries and boundaries
 
