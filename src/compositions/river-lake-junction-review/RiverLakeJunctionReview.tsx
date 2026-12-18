@@ -67,11 +67,19 @@ const Camera:React.FC<{view:typeof views[number]}>=({view})=>{
 const Scene:React.FC<{view:typeof views[number]}>=({view})=>{
  const item=view.curved?curved:straight,riverSurface=React.useMemo(()=>makeSurface(item.geometry.footprint,3.015,"#238bb2"),[item]);
  const lakeSurface=React.useMemo(()=>makeSurface(item.body.boundary.points,3.01,"#267c85"),[item]);
- const seamGeometry=React.useMemo(()=>{
-  const g=new THREE.BufferGeometry(),v=item.junction.sharedSeam.vertices;
-  g.setAttribute("position",new THREE.Float32BufferAttribute(v.flatMap(p=>[p.x,3.08,p.z]),3));return g;
+ const seamOverlay=React.useMemo(()=>{
+  const group=new THREE.Group(),vertices=item.junction.sharedSeam.vertices,material=new THREE.MeshBasicMaterial({color:"#fff13b"});
+  for(let i=1;i<vertices.length;i++){
+   const a=vertices[i-1]!,b=vertices[i]!,start=new THREE.Vector3(a.x,3.09,a.z),end=new THREE.Vector3(b.x,3.09,b.z);
+   const delta=end.clone().sub(start),length=delta.length();
+   if(length<=0)continue;
+   const segment=new THREE.Mesh(new THREE.CylinderGeometry(.035,.035,length,8),material);
+   segment.position.copy(start.add(end).multiplyScalar(.5));
+   segment.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),delta.normalize());
+   group.add(segment);
+  }
+  return group;
  },[item]);
- const seamLine=React.useMemo(()=>new THREE.Line(seamGeometry,new THREE.LineBasicMaterial({color:"#fff13b"})),[seamGeometry]);
  return <>
   <color attach="background" args={["#aabbb5"]}/><fog attach="fog" args={["#aabbb5",85,150]}/>
   <hemisphereLight args={["#e4eee8","#485744",1.3]}/><ambientLight intensity={.35}/>
@@ -79,8 +87,8 @@ const Scene:React.FC<{view:typeof views[number]}>=({view})=>{
   <mesh rotation={[-Math.PI/2,0,0]} position={[0,0,0]}><planeGeometry args={[150,150]}/><meshStandardMaterial color="#59634d" roughness={1}/></mesh>
   <mesh geometry={riverSurface.geometry}><meshStandardMaterial color={riverSurface.color} roughness={.7} side={THREE.DoubleSide}/></mesh>
   <mesh geometry={lakeSurface.geometry}><meshStandardMaterial color={lakeSurface.color} roughness={.55} side={THREE.DoubleSide}/></mesh>
-  <primitive object={seamLine}/>
-  {item.junction.sharedSeam.vertices.map((p,i)=><mesh key={i} position={[p.x,3.1,p.z]}><sphereGeometry args={[.16,12,8]}/><meshBasicMaterial color="#fff13b"/></mesh>)}
+  <primitive object={seamOverlay}/>
+  {item.junction.sharedSeam.vertices.map((p,i)=><mesh key={i} position={[p.x,3.12,p.z]}><sphereGeometry args={[.075,12,8]}/><meshBasicMaterial color="#fff13b"/></mesh>)}
   <Camera view={view}/>
  </>;
 };
