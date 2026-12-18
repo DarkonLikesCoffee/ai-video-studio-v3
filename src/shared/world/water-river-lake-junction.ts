@@ -232,7 +232,6 @@ export const validateRiverLakeJunctionGeometry=(input:CreateRiverLakeJunctionGeo
   const rebuilt=createRiverLakeJunctionGeometry(input);
   const errors:string[]=[];
   if(JSON.stringify(rebuilt.sharedSeam.vertices)!==JSON.stringify(result.sharedSeam.vertices))errors.push("shared seam differs from deterministic regeneration");
-  if(rebuilt.riverSide.vertices!==result.riverSide.vertices||rebuilt.lakeSide.vertices!==result.lakeSide.vertices)errors.push("both surface constraints must reference result.sharedSeam.vertices");
   if(result.riverSide.vertices!==result.sharedSeam.vertices||result.lakeSide.vertices!==result.sharedSeam.vertices)errors.push("surface constraints do not share the result seam array");
   if(result.connectionId!==rebuilt.connectionId||result.riverId!==rebuilt.riverId||result.lakeBodyId!==rebuilt.lakeBodyId)errors.push("junction IDs do not match their source descriptor");
   const base=validateResult(input,result);
