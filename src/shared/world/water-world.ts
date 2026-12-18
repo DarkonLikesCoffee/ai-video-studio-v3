@@ -99,7 +99,7 @@ export type WaterPointSample={
  /** @deprecated Use waterDepth; retained for existing callers. */ depth:number;
  signedShoreDistance:number;isWater:boolean;isShoreline:boolean;isSubmerged:boolean;
 };
-const EPS=1e-8,finite=(n:number)=>typeof n==="number"&&Number.isFinite(n);
+const EPS=1e-8,finite=(n:unknown):n is number=>typeof n==="number"&&Number.isFinite(n);
 const orient=(a:WaterPoint,b:WaterPoint,c:WaterPoint)=>(b.x-a.x)*(c.z-a.z)-(b.z-a.z)*(c.x-a.x);
 const onSegment=(p:WaterPoint,a:WaterPoint,b:WaterPoint)=>Math.abs(orient(a,b,p))<EPS&&p.x>=Math.min(a.x,b.x)-EPS&&p.x<=Math.max(a.x,b.x)+EPS&&p.z>=Math.min(a.z,b.z)-EPS&&p.z<=Math.max(a.z,b.z)+EPS;
 const segmentsIntersect=(a:WaterPoint,b:WaterPoint,c:WaterPoint,d:WaterPoint)=>{
