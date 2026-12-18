@@ -1,4 +1,5 @@
-import {validateRiverDefinition,validateRiverGeometryConfig} from "./water-river-geometry.ts";
+import {generateRiverGeometry,validateRiverDefinition,validateRiverGeometryConfig} from "./water-river-geometry.ts";
+import {sampleRiverLongitudinalProfile} from "./water-river-terrain.ts";
 import type {EnvironmentBounds} from "./environment-world.ts";
 
 export type WaterBodyKind="ocean"|"sea"|"lake"|"pond"|"river"|"stream"|"rapid"|"wetland"|"swamp"|"marsh"|"estuary"|"delta";
@@ -98,7 +99,7 @@ export type WaterPointSample={
  /** @deprecated Use waterDepth; retained for existing callers. */ depth:number;
  signedShoreDistance:number;isWater:boolean;isShoreline:boolean;isSubmerged:boolean;
 };
-const EPS=1e-8,finite=(n:number)=>typeof n==="number"&&Number.isFinite(n);
+const EPS=1e-8,finite=(n:unknown):n is number=>typeof n==="number"&&Number.isFinite(n);
 const orient=(a:WaterPoint,b:WaterPoint,c:WaterPoint)=>(b.x-a.x)*(c.z-a.z)-(b.z-a.z)*(c.x-a.x);
 const onSegment=(p:WaterPoint,a:WaterPoint,b:WaterPoint)=>Math.abs(orient(a,b,p))<EPS&&p.x>=Math.min(a.x,b.x)-EPS&&p.x<=Math.max(a.x,b.x)+EPS&&p.z>=Math.min(a.z,b.z)-EPS&&p.z<=Math.max(a.z,b.z)+EPS;
 const segmentsIntersect=(a:WaterPoint,b:WaterPoint,c:WaterPoint,d:WaterPoint)=>{
@@ -138,6 +139,139 @@ const polygonErrors=(pts:WaterPoint[],path:string)=>{
  if(Math.abs(polygonArea(pts))<EPS)errors.push(path+" must have non-zero area");
  return [...new Set(errors)];
 };
+/** Deterministic Phase 4.1 output; geometry/rendering stages may consume this without re-solving topology. */
+export type RiverLakeJunctionDescriptor={
+ connectionId:string;riverId:string;lakeBodyId:string;riverEndpoint:"start"|"end";
+ riverTerminalCenter:WaterPoint;riverTerminalCrossSection:[WaterPoint,WaterPoint];riverInteriorDirection:WaterPoint;
+ shorelineIntersections:[WaterPoint,WaterPoint];shorelineBoundaryEdgeIndices:number[];shorelineAnchor:WaterPoint;
+ waterSurfaceElevation:number;lakeSurfaceElevation:number;surfaceElevationError:number;
+ riverBedElevation:number;lakeBedElevation:number;bedElevationDifference:number;
+ approachGrade:number;positionTolerance:number;
+};
+export const RIVER_LAKE_SURFACE_ELEVATION_TOLERANCE=1e-4;
+export const RIVER_LAKE_MAX_APPROACH_GRADE=0.01;
+export const RIVER_LAKE_MAX_BED_TRANSITION_GRADE=0.25;
+const JUNCTION_POINT_EPS=1e-7;
+const cross2=(a:WaterPoint,b:WaterPoint)=>a.x*b.z-a.z*b.x;
+const subtract2=(a:WaterPoint,b:WaterPoint):WaterPoint=>({x:a.x-b.x,z:a.z-b.z});
+const length2=(a:WaterPoint,b:WaterPoint)=>Math.hypot(a.x-b.x,a.z-b.z);
+const terminalShoreIntersections=(a:WaterPoint,b:WaterPoint,polygon:readonly WaterPoint[])=>{
+ const r=subtract2(b,a),hits:{point:WaterPoint;t:number}[]=[],edgeIndices=new Set<number>();
+ const addHit=(t:number,edgeIndex:number)=>{
+  edgeIndices.add(edgeIndex);
+  const clamped=Math.max(0,Math.min(1,t)),point={x:a.x+r.x*clamped,z:a.z+r.z*clamped};
+  if(!hits.some(hit=>length2(hit.point,point)<=JUNCTION_POINT_EPS))hits.push({point,t:clamped});
+ };
+ const lengthSquared=r.x*r.x+r.z*r.z;
+ for(let i=0;i<polygon.length;i++){
+  const c=polygon[i]!,d=polygon[(i+1)%polygon.length]!,edge=subtract2(d,c),den=cross2(r,edge),ca=subtract2(c,a);
+  if(Math.abs(den)<=EPS){
+   if(Math.abs(cross2(ca,r))<=EPS&&lengthSquared>EPS*EPS){
+    const tc=(ca.x*r.x+ca.z*r.z)/lengthSquared,dc=subtract2(d,a),td=(dc.x*r.x+dc.z*r.z)/lengthSquared;
+    const lo=Math.max(0,Math.min(tc,td)),hi=Math.min(1,Math.max(tc,td));
+    if(hi>=lo-JUNCTION_POINT_EPS){addHit(lo,i);addHit(hi,i);}
+   }
+   continue;
+  }
+  const t=cross2(ca,edge)/den,u=cross2(ca,r)/den;
+  if(t>=-JUNCTION_POINT_EPS&&t<=1+JUNCTION_POINT_EPS&&u>=-JUNCTION_POINT_EPS&&u<=1+JUNCTION_POINT_EPS)addHit(t,i);
+ }
+ hits.sort((x,y)=>x.t-y.t);
+ return{hits,edgeIndices:[...edgeIndices].sort((x,y)=>x-y)};
+};
+type ConnectionValidation={errors:string[];descriptors:RiverLakeJunctionDescriptor[]};
+const validateRiverLakeConnections=(config:Partial<WaterSystemConfig>,bodies:WaterBodyDefinition[],rivers:RiverDefinition[]):ConnectionValidation=>{
+ const errors:string[]=[],descriptors:RiverLakeJunctionDescriptor[]=[];
+ if(config.riverLakeConnections===undefined)return{errors,descriptors};
+ if(!Array.isArray(config.riverLakeConnections))return{errors:["water.riverLakeConnections must be an array"],descriptors};
+ const connectionIds=new Set<string>(),usedEndpoints=new Set<string>(),usedLakes=new Set<string>();
+ const bodyById=new Map(bodies.filter(b=>b&&typeof b.id==="string").map(b=>[b.id,b] as const));
+ const riverById=new Map(rivers.filter(r=>r&&typeof r.id==="string").map(r=>[r.id,r] as const));
+ const validRiverIds=new Set(rivers.filter(r=>r&&typeof r.id==="string"&&validateRiverDefinition(r).length===0).map(r=>r.id));
+ for(let i=0;i<config.riverLakeConnections.length;i++){
+  const c=config.riverLakeConnections[i] as RiverLakeConnection,p="water.riverLakeConnections["+i+"]";
+  if(!c||typeof c!=="object"||Array.isArray(c)){errors.push(p+" must be an object");continue;}
+  let canBuild=true;
+  if(typeof c.id!=="string"||!c.id.trim()){errors.push(p+".id must be a non-empty string");canBuild=false;}
+  else if(connectionIds.has(c.id)){errors.push(p+".id must be unique");canBuild=false;}else connectionIds.add(c.id);
+  const river=typeof c.riverId==="string"?riverById.get(c.riverId):undefined;
+  if(!river){errors.push(p+".riverId references missing river "+String(c.riverId));canBuild=false;}
+  else if(!validRiverIds.has(river.id)){errors.push(p+".riverId references an invalid river definition");canBuild=false;}
+  const lake=typeof c.lakeBodyId==="string"?bodyById.get(c.lakeBodyId):undefined;
+  if(!lake){errors.push(p+".lakeBodyId references missing water body "+String(c.lakeBodyId));canBuild=false;}
+  else if(lake.kind!=="lake"){errors.push(p+".lakeBodyId must reference a body whose kind is lake");canBuild=false;}
+  if(c.riverEndpoint!=="start"&&c.riverEndpoint!=="end"){errors.push(p+".riverEndpoint must be start or end");canBuild=false;}
+  if(!c.lakeBoundaryPoint||!finite(c.lakeBoundaryPoint.x)||!finite(c.lakeBoundaryPoint.z)){errors.push(p+".lakeBoundaryPoint must contain finite x and z");canBuild=false;}
+  if(!finite(c.positionTolerance)||c.positionTolerance<=0){errors.push(p+".positionTolerance must be positive and finite");canBuild=false;}
+  if(river&&(c.riverEndpoint==="start"||c.riverEndpoint==="end")){
+   const endpointKey=river.id+":"+c.riverEndpoint;
+   if(usedEndpoints.has(endpointKey)){errors.push(p+" reuses river endpoint "+endpointKey);canBuild=false;}else usedEndpoints.add(endpointKey);
+  }
+  if(lake){
+   if(usedLakes.has(lake.id)){errors.push(p+" violates the one-river-inlet-per-lake topology restriction for "+lake.id);canBuild=false;}
+   else usedLakes.add(lake.id);
+  }
+  if(!canBuild||!river||!lake)continue;
+  if(lake.boundary?.kind!=="polygon"||!Array.isArray(lake.boundary.points)||polygonErrors(lake.boundary.points,p+".lake boundary").length){errors.push(p+" cannot resolve an invalid lake boundary");continue;}
+  const anchorDistance=distanceToBoundary(c.lakeBoundaryPoint,lake.boundary.points);
+  if(anchorDistance>c.positionTolerance+JUNCTION_POINT_EPS){errors.push(p+".lakeBoundaryPoint is "+anchorDistance.toFixed(6)+" units from lake boundary, beyond positionTolerance "+c.positionTolerance);continue;}
+  if(!finite(lake.surfaceElevation)){errors.push(p+" cannot connect to a lake with non-finite surfaceElevation");continue;}
+  if(!finite(lake.bedElevation)){errors.push(p+" requires an explicit finite lake bedElevation to prove a continuous bed transition");continue;}
+  let geometry:ReturnType<typeof generateRiverGeometry>;
+  try{geometry=generateRiverGeometry(river,config.riverGeometry);}
+  catch(error){errors.push(p+" cannot generate terminal cross-section: "+(error instanceof Error?error.message:String(error)));continue;}
+  const atStart=c.riverEndpoint==="start",index=atStart?0:geometry.centerline.length-1;
+  const station=geometry.centerline[index]!,crossA=geometry.leftBoundary[index]!,crossB=geometry.rightBoundary[index]!;
+  const center={x:station.x,z:station.z};
+  const endpointBoundaryDistance=distanceToBoundary(center,lake.boundary.points);
+  const anchorToEndpoint=length2(c.lakeBoundaryPoint,center);
+  if(endpointBoundaryDistance>c.positionTolerance+JUNCTION_POINT_EPS||anchorToEndpoint>c.positionTolerance+JUNCTION_POINT_EPS){errors.push(p+" selected river endpoint and lakeBoundaryPoint must identify the same shoreline location within positionTolerance");continue;}
+  const intersection=terminalShoreIntersections(crossA,crossB,lake.boundary.points);
+  if(intersection.hits.length!==2){
+   errors.push(p+" terminal cross-section must meet the lake shoreline at exactly two unique points (found "+intersection.hits.length+")");continue;
+  }
+  const tangent=station.tangent,shoreCenter={x:(intersection.hits[0]!.point.x+intersection.hits[1]!.point.x)/2,z:(intersection.hits[0]!.point.z+intersection.hits[1]!.point.z)/2};
+  const probe=Math.min(0.01,Math.max(1e-6,c.positionTolerance*0.1));
+  const intoRiver={x:shoreCenter.x+(atStart?tangent.x:-tangent.x)*probe,z:shoreCenter.z+(atStart?tangent.z:-tangent.z)*probe};
+  const intoLake={x:shoreCenter.x+(atStart?-tangent.x:tangent.x)*probe,z:shoreCenter.z+(atStart?-tangent.z:tangent.z)*probe};
+  if(pointInPolygon(intoRiver,lake.boundary.points)||!pointInPolygon(intoLake,lake.boundary.points)){
+   errors.push(p+" has ambiguous shoreline orientation: river interior must be outside the lake and the opposite side must be inside");continue;
+  }
+  const profile=sampleRiverLongitudinalProfile(geometry,center.x,center.z);
+  if(!profile||!finite(profile.waterSurfaceElevation)||!finite(profile.bedElevation)||!finite(profile.width)){
+   errors.push(p+" has no finite authoritative river profile at its mouth");continue;
+  }
+  const surfaceError=Math.abs(profile.waterSurfaceElevation-lake.surfaceElevation);
+  if(surfaceError>RIVER_LAKE_SURFACE_ELEVATION_TOLERANCE){
+   errors.push(p+" river mouth water elevation differs from lake surfaceElevation by "+surfaceError.toFixed(6)+" (maximum "+RIVER_LAKE_SURFACE_ELEVATION_TOLERANCE+")");continue;
+  }
+  const controls=river.centerline,first=atStart?controls[0]!:controls[controls.length-1]!,adjacent=atStart?controls[1]!:controls[controls.length-2]!;
+  const approachLength=length2(first,adjacent),approachGrade=Math.abs(first.waterSurfaceElevation-adjacent.waterSurfaceElevation)/approachLength;
+  if(!finite(approachGrade)||approachGrade>RIVER_LAKE_MAX_APPROACH_GRADE+EPS){
+   errors.push(p+" final river approach grade "+approachGrade.toFixed(6)+" exceeds "+RIVER_LAKE_MAX_APPROACH_GRADE+" (1% maximum)");continue;
+  }
+  const bedDifference=Math.abs(profile.bedElevation-lake.bedElevation),bedGrade=bedDifference/(profile.width/2);
+  if(!finite(bedGrade)||bedGrade>RIVER_LAKE_MAX_BED_TRANSITION_GRADE+EPS){
+   errors.push(p+" river-to-lake bed transition grade "+bedGrade.toFixed(6)+" exceeds "+RIVER_LAKE_MAX_BED_TRANSITION_GRADE+" (25% maximum across half the wetted width)");continue;
+  }
+  descriptors.push({
+   connectionId:c.id,riverId:river.id,lakeBodyId:lake.id,riverEndpoint:c.riverEndpoint,
+   riverTerminalCenter:center,riverTerminalCrossSection:[crossA,crossB],riverInteriorDirection:{x:atStart?tangent.x:-tangent.x,z:atStart?tangent.z:-tangent.z},
+   shorelineIntersections:[intersection.hits[0]!.point,intersection.hits[1]!.point],shorelineBoundaryEdgeIndices:intersection.edgeIndices,shorelineAnchor:{x:c.lakeBoundaryPoint.x,z:c.lakeBoundaryPoint.z},
+   waterSurfaceElevation:profile.waterSurfaceElevation,lakeSurfaceElevation:lake.surfaceElevation,surfaceElevationError:surfaceError,
+   riverBedElevation:profile.bedElevation,lakeBedElevation:lake.bedElevation,bedElevationDifference:bedDifference,
+   approachGrade,positionTolerance:c.positionTolerance
+  });
+ }
+ descriptors.sort((a,b)=>a.connectionId.localeCompare(b.connectionId));
+ return{errors,descriptors};
+};
+export const createRiverLakeJunctionDescriptors=(config:WaterSystemConfig):RiverLakeJunctionDescriptor[]=>{
+ const errors=validateWaterSystemConfig(config);
+ if(errors.length)throw new Error("Invalid water configuration:\n- "+errors.join("\n- "));
+ return validateRiverLakeConnections(config,config.bodies,config.rivers??[]).descriptors;
+};
+
 export const validateWaterSystemConfig=(value:unknown):string[]=>{
  const errors:string[]=[];
  if(!value||typeof value!=="object"||Array.isArray(value))return ["water config must be an object"];
@@ -177,6 +311,7 @@ export const validateWaterSystemConfig=(value:unknown):string[]=>{
  });
  if(config.riverGeometry!==undefined)errors.push(...validateRiverGeometryConfig(config.riverGeometry));
  for(const b of bodies)if(b?.hydrology?.connections)for(const id of b.hydrology.connections)if(!bodyIds.has(id))errors.push("water body "+b.id+" connects to unknown body "+id);
+ errors.push(...validateRiverLakeConnections(config,bodies,rivers).errors);
  return errors;
 };
 export const assertWaterSystemConfigValid=(config:WaterSystemConfig):void=>{const e=validateWaterSystemConfig(config);if(e.length)throw new Error("Invalid water configuration:\n- "+e.join("\n- "));};
