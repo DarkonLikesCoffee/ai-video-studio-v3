@@ -110,7 +110,7 @@ test("Phase 4.1 builds deterministic descriptors for both river endpoints",()=>{
 test("Phase 4.1 validates shoreline anchors and exact positional tolerance boundary",()=>{
  const atBoundary=connected({lakeBoundaryPoint:{x:0,z:0.1},positionTolerance:0.1});
  assert.deepEqual(validateWaterSystemConfig(atBoundary),[]);
- const outside=connected({lakeBoundaryPoint:{x:0,z:0.1001},positionTolerance:0.1});
+ const outside=connected({lakeBoundaryPoint:{x:0.1001,z:0},positionTolerance:0.1});
  assert.ok(validateWaterSystemConfig(outside).some(x=>x.includes("lakeBoundaryPoint is")));
  const wrongEndpoint=connected({lakeBoundaryPoint:{x:0,z:1},positionTolerance:0.1});
  assert.ok(validateWaterSystemConfig(wrongEndpoint).some(x=>x.includes("same shoreline location")));
