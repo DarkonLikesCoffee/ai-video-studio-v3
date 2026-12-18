@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import {createWaterWorldFields,createWaterSurfaceGeometry,createWaterTerrainHeightAt,validateWaterSystemConfig} from "./water-world.ts";
+import {createRiverLakeJunctionDescriptors,createWaterWorldFields,createWaterSurfaceGeometry,createWaterTerrainHeightAt,validateWaterSystemConfig} from "./water-world.ts";
 const rect=(id,minX,maxX,minZ=-2,maxZ=2,extra={})=>({id,kind:"lake",surfaceElevation:3,bedElevation:-2,boundary:{kind:"polygon",points:[{x:minX,z:minZ},{x:maxX,z:minZ},{x:maxX,z:maxZ},{x:minX,z:maxZ}]},hydrology:{regime:"still",connections:[]},...extra});
 const body=rect("lake-main",-5,5,-4,4);
 const config={bodies:[body],shorelineBand:2};
@@ -75,4 +75,92 @@ test("legacy lake-only WaterSystemConfig remains accepted and keeps existing que
  assert.equal(water.surfaceElevationAt(0,0),3);
  assert.equal(water.depthAt(0,0,()=>-2),5);
  assert.equal(water.isWaterAt(20,20),false);
+});
+
+const river=(id="river-main",endpoint="end",extra={})=>({
+ id,kind:"river",centerline:endpoint==="end"?[
+  {x:-10,z:0,waterSurfaceElevation:3,width:4,bedDepth:2},
+  {x:0,z:0,waterSurfaceElevation:3,width:4,bedDepth:2}
+ ]:[
+  {x:0,z:0,waterSurfaceElevation:3,width:4,bedDepth:2},
+  {x:-10,z:0,waterSurfaceElevation:3,width:4,bedDepth:2}
+ ],bankWidth:1,bankTransitionWidth:2,maxBankSlope:1,...extra
+});
+const connected=(connectionExtra={},riverValue=river(),lakeValue=rect("lake-main",0,10,-5,5,{bedElevation:1}))=>({
+ bodies:[lakeValue],rivers:[riverValue],riverLakeConnections:[{
+  id:"connection-main",riverId:riverValue.id,lakeBodyId:lakeValue.id,riverEndpoint:"end",
+  lakeBoundaryPoint:{x:0,z:0},positionTolerance:0.1,...connectionExtra
+ }]
+});
+test("Phase 4.1 builds deterministic descriptors for both river endpoints",()=>{
+ for(const endpoint of ["start","end"]){
+  const cfg=connected({},river("river-main",endpoint));
+  cfg.riverLakeConnections[0].riverEndpoint=endpoint;
+  const descriptor=createRiverLakeJunctionDescriptors(cfg)[0];
+  assert.equal(descriptor.riverEndpoint,endpoint);
+  assert.deepEqual([...descriptor.shorelineIntersections].sort((a,b)=>a.z-b.z),[{x:0,z:-2},{x:0,z:2}]);
+  assert.equal(descriptor.waterSurfaceElevation,3);
+  assert.equal(descriptor.lakeSurfaceElevation,3);
+  assert.equal(descriptor.approachGrade,0);
+  assert.deepEqual(descriptor.shorelineBoundaryEdgeIndices,[3]);
+  assert.ok(Number.isFinite(descriptor.riverInteriorDirection.x));
+  assert.deepEqual(createRiverLakeJunctionDescriptors(cfg),createRiverLakeJunctionDescriptors(cfg));
+ });
+});
+test("Phase 4.1 validates shoreline anchors and exact positional tolerance boundary",()=>{
+ const atBoundary=connected({lakeBoundaryPoint:{x:0,z:0.1},positionTolerance:0.1});
+ assert.deepEqual(validateWaterSystemConfig(atBoundary),[]);
+ const outside=connected({lakeBoundaryPoint:{x:0,z:0.1001},positionTolerance:0.1});
+ assert.ok(validateWaterSystemConfig(outside).some(x=>x.includes("lakeBoundaryPoint is")));
+ const wrongEndpoint=connected({lakeBoundaryPoint:{x:0,z:1},positionTolerance:0.1});
+ assert.ok(validateWaterSystemConfig(wrongEndpoint).some(x=>x.includes("same shoreline location")));
+});
+test("Phase 4.1 rejects invalid endpoint and positional tolerance values",()=>{
+ assert.ok(validateWaterSystemConfig(connected({positionTolerance:0})).some(x=>x.includes("positionTolerance must be positive and finite")));
+ assert.ok(validateWaterSystemConfig(connected({positionTolerance:Number.POSITIVE_INFINITY})).some(x=>x.includes("positionTolerance must be positive and finite")));
+ assert.ok(validateWaterSystemConfig(connected({riverEndpoint:"middle"})).some(x=>x.includes("riverEndpoint must be start or end")));
+ const badLake=rect("lake-main",0,10,-5,5,{bedElevation:1,surfaceElevation:Number.NaN});
+ assert.ok(validateWaterSystemConfig(connected({},river(),badLake)).some(x=>x.includes("surfaceElevation must be finite")));
+});
+test("Phase 4.1 rejects missing references and non-lake bodies",()=>{
+ assert.ok(validateWaterSystemConfig(connected({riverId:"missing"})).some(x=>x.includes("missing river")));
+ assert.ok(validateWaterSystemConfig(connected({lakeBodyId:"missing"})).some(x=>x.includes("missing water body")));
+ const pond=rect("lake-main",0,10,-5,5,{kind:"pond"});
+ assert.ok(validateWaterSystemConfig(connected({},river(),pond)).some(x=>x.includes("kind must be lake")));
+});
+test("Phase 4.1 rejects duplicate connection IDs, reused endpoints and multiple inlets",()=>{
+ const base=connected();
+ const duplicateId={...base,riverLakeConnections:[...base.riverLakeConnections,{...base.riverLakeConnections[0],riverId:"river-two"}],rivers:[...base.rivers,river("river-two")]};
+ assert.ok(validateWaterSystemConfig(duplicateId).some(x=>x.includes("id must be unique")));
+ const duplicateEndpoint={...base,riverLakeConnections:[...base.riverLakeConnections,{...base.riverLakeConnections[0],id:"connection-two"}]};
+ assert.ok(validateWaterSystemConfig(duplicateEndpoint).some(x=>x.includes("reuses river endpoint")));
+ const multipleInlets={...base,rivers:[...base.rivers,river("river-two")],riverLakeConnections:[...base.riverLakeConnections,{...base.riverLakeConnections[0],id:"connection-two",riverId:"river-two"}]};
+ assert.ok(validateWaterSystemConfig(multipleInlets).some(x=>x.includes("one-river-inlet-per-lake")));
+});
+test("Phase 4.1 rejects invalid surface elevation, excessive approach grade and impossible bed transition",()=>{
+ const invalidSurface=river();invalidSurface.centerline[1].waterSurfaceElevation=Number.NaN;
+ assert.ok(validateWaterSystemConfig(connected({},invalidSurface)).some(x=>x.includes("waterSurfaceElevation must be finite")));
+ const mismatch=river();mismatch.centerline[1].waterSurfaceElevation=3.001;
+ assert.ok(validateWaterSystemConfig(connected({},mismatch)).some(x=>x.includes("differs from lake surfaceElevation")));
+ const steep=river();steep.centerline[0].waterSurfaceElevation=3.2;
+ assert.ok(validateWaterSystemConfig(connected({},steep)).some(x=>x.includes("approach grade")));
+ const badBed=river();badBed.centerline.forEach(p=>p.bedDepth=3);
+ assert.ok(validateWaterSystemConfig(connected({},badBed)).some(x=>x.includes("bed transition grade")));
+ const noLakeBed=rect("lake-main",0,10,-5,5,{bedElevation:undefined});
+ assert.ok(validateWaterSystemConfig(connected({},river(),noLakeBed)).some(x=>x.includes("explicit finite lake bedElevation")));
+});
+test("Phase 4.1 rejects a cap that does not cross the shoreline twice or has reversed orientation",()=>{
+ const multipleCrossings=rect("lake-main",0,10,-5,5,{bedElevation:1});
+ multipleCrossings.boundary.points=[{x:0,z:-5},{x:10,z:-5},{x:10,z:5},{x:0,z:5},{x:0,z:2},{x:-1,z:1.5},{x:0,z:1},{x:-1,z:0.5},{x:0,z:0},{x:-1,z:-0.5},{x:0,z:-1},{x:-1,z:-1.5},{x:0,z:-2}];
+ assert.ok(validateWaterSystemConfig(connected({},river(),multipleCrossings)).some(x=>x.includes("exactly two unique points")));
+ const reversed=river("river-main","end");
+ reversed.centerline[0].x=10;
+ assert.ok(validateWaterSystemConfig(connected({},reversed)).some(x=>x.includes("ambiguous shoreline orientation")||x.includes("exactly two unique points")));
+});
+test("lake-only and river-only configurations remain valid without inferred connections",()=>{
+ const lakeOnly={bodies:[body]};
+ assert.deepEqual(validateWaterSystemConfig(lakeOnly),[]);
+ const riverOnly={bodies:[],rivers:[river()]};
+ assert.deepEqual(validateWaterSystemConfig(riverOnly),[]);
+ assert.deepEqual(createRiverLakeJunctionDescriptors(lakeOnly),[]);
 });
