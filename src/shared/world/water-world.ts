@@ -156,28 +156,41 @@ const cross2=(a:WaterPoint,b:WaterPoint)=>a.x*b.z-a.z*b.x;
 const subtract2=(a:WaterPoint,b:WaterPoint):WaterPoint=>({x:a.x-b.x,z:a.z-b.z});
 const length2=(a:WaterPoint,b:WaterPoint)=>Math.hypot(a.x-b.x,a.z-b.z);
 const terminalShoreIntersections=(a:WaterPoint,b:WaterPoint,polygon:readonly WaterPoint[])=>{
- const r=subtract2(b,a),hits:{point:WaterPoint;t:number}[]=[],edgeIndices=new Set<number>();
- const addHit=(t:number,edgeIndex:number)=>{
-  edgeIndices.add(edgeIndex);
-  const clamped=Math.max(0,Math.min(1,t)),point={x:a.x+r.x*clamped,z:a.z+r.z*clamped};
-  if(!hits.some(hit=>length2(hit.point,point)<=JUNCTION_POINT_EPS))hits.push({point,t:clamped});
- };
- const lengthSquared=r.x*r.x+r.z*r.z;
+ const r=subtract2(b,a),lengthSquared=r.x*r.x+r.z*r.z;
+ const overlaps:{lo:number;hi:number;edge:number}[]=[],crossings:{point:WaterPoint;t:number}[]=[];
+ if(lengthSquared<=EPS*EPS)return{hits:[] as {point:WaterPoint;t:number}[],edgeIndices:[] as number[]};
  for(let i=0;i<polygon.length;i++){
   const c=polygon[i]!,d=polygon[(i+1)%polygon.length]!,edge=subtract2(d,c),den=cross2(r,edge),ca=subtract2(c,a);
   if(Math.abs(den)<=EPS){
-   if(Math.abs(cross2(ca,r))<=EPS&&lengthSquared>EPS*EPS){
+   if(Math.abs(cross2(ca,r))<=EPS){
     const tc=(ca.x*r.x+ca.z*r.z)/lengthSquared,dc=subtract2(d,a),td=(dc.x*r.x+dc.z*r.z)/lengthSquared;
     const lo=Math.max(0,Math.min(tc,td)),hi=Math.min(1,Math.max(tc,td));
-    if(hi>=lo-JUNCTION_POINT_EPS){addHit(lo,i);addHit(hi,i);}
+    if(hi-lo>JUNCTION_POINT_EPS)overlaps.push({lo,hi,edge:i});
    }
    continue;
   }
   const t=cross2(ca,edge)/den,u=cross2(ca,r)/den;
-  if(t>=-JUNCTION_POINT_EPS&&t<=1+JUNCTION_POINT_EPS&&u>=-JUNCTION_POINT_EPS&&u<=1+JUNCTION_POINT_EPS)addHit(t,i);
+  if(t>=-JUNCTION_POINT_EPS&&t<=1+JUNCTION_POINT_EPS&&u>=-JUNCTION_POINT_EPS&&u<=1+JUNCTION_POINT_EPS){
+   const clamped=Math.max(0,Math.min(1,t));
+   crossings.push({t:clamped,point:{x:a.x+r.x*clamped,z:a.z+r.z*clamped}});
+  }
  }
+ overlaps.sort((x,y)=>x.lo-y.lo||x.hi-y.hi);
+ const merged:{lo:number;hi:number}[]=[];
+ for(const span of overlaps){
+  const last=merged[merged.length-1];
+  if(last&&span.lo<=last.hi+JUNCTION_POINT_EPS)last.hi=Math.max(last.hi,span.hi);
+  else merged.push({lo:span.lo,hi:span.hi});
+ }
+ const hits:{point:WaterPoint;t:number}[]=[];
+ const addHit=(t:number)=>{
+  const clamped=Math.max(0,Math.min(1,t)),point={x:a.x+r.x*clamped,z:a.z+r.z*clamped};
+  if(!hits.some(hit=>length2(hit.point,point)<=JUNCTION_POINT_EPS))hits.push({point,t:clamped});
+ };
+ for(const span of merged){addHit(span.lo);addHit(span.hi);}
+ for(const hit of crossings)if(!merged.some(span=>hit.t>=span.lo-JUNCTION_POINT_EPS&&hit.t<=span.hi+JUNCTION_POINT_EPS))addHit(hit.t);
  hits.sort((x,y)=>x.t-y.t);
- return{hits,edgeIndices:[...edgeIndices].sort((x,y)=>x-y)};
+ return{hits,edgeIndices:[...new Set(overlaps.map(span=>span.edge))].sort((x,y)=>x-y)};
 };
 type ConnectionValidation={errors:string[];descriptors:RiverLakeJunctionDescriptor[]};
 const validateRiverLakeConnections=(config:Partial<WaterSystemConfig>,bodies:WaterBodyDefinition[],rivers:RiverDefinition[]):ConnectionValidation=>{

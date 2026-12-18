@@ -24,6 +24,7 @@ import {AssetOrientationTest, ASSET_ORIENTATION_TEST_DURATION} from "./compositi
 import {LakesideWaterV1} from "./compositions/lakeside-water-v1/LakesideWaterV1";
 import {RiverTerrainReview} from "./compositions/river-terrain-review/RiverTerrainReview";
 import {RiverPhase3Review} from "./compositions/river-terrain-review/RiverPhase3Review";
+import {RiverLakeJunctionReview} from "./compositions/river-lake-junction-review/RiverLakeJunctionReview";
 import {ForestLakeV1} from "./compositions/forest-lake-v1/ForestLakeV1";
 
 export const RemotionRoot = () => (
@@ -57,6 +58,7 @@ export const RemotionRoot = () => (
   <Composition id="LakesideWaterV1" component={LakesideWaterV1} durationInFrames={4} fps={30} width={1920} height={1080}/>
   <Composition id="RiverTerrainReview" component={RiverTerrainReview} durationInFrames={5} fps={30} width={1920} height={1080}/>
   <Composition id="RiverPhase3Review" component={RiverPhase3Review} durationInFrames={4} fps={30} width={1920} height={1080}/>
+  <Composition id="RiverLakeJunctionReview" component={RiverLakeJunctionReview} durationInFrames={4} fps={30} width={1920} height={1080}/>
   <Composition id="ForestLakeV1" component={ForestLakeV1} durationInFrames={4} fps={30} width={1920} height={1080}/>
  </>
 );
