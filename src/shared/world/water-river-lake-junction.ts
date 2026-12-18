@@ -207,7 +207,7 @@ export const createRiverLakeJunctionGeometry=(input:CreateRiverLakeJunctionGeome
  const count=Math.ceil(length/maxSeamSegmentLength);
  if(count>100000)throw new Error("shared seam subdivision exceeds 100000 segments");
  const candidates:{t:number;sourcePoint?:WaterPoint}[]=[...chain.map(p=>({t:p.t,sourcePoint:p.point}))];
- for(let i=1;i<count;i++)candidates.push({t:i/count,sourcePoint:undefined});
+ for(let i=1;i<count;i++)candidates.push({t:i/count});
  candidates.sort((a,b)=>a.t-b.t);
  const unique:{t:number;sourcePoint?:WaterPoint}[]=[];
  for(const candidate of candidates){
