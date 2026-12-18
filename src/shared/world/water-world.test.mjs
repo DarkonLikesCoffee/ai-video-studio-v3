@@ -105,7 +105,7 @@ test("Phase 4.1 builds deterministic descriptors for both river endpoints",()=>{
   assert.deepEqual(descriptor.shorelineBoundaryEdgeIndices,[3]);
   assert.ok(Number.isFinite(descriptor.riverInteriorDirection.x));
   assert.deepEqual(createRiverLakeJunctionDescriptors(cfg),createRiverLakeJunctionDescriptors(cfg));
- });
+ }
 });
 test("Phase 4.1 validates shoreline anchors and exact positional tolerance boundary",()=>{
  const atBoundary=connected({lakeBoundaryPoint:{x:0,z:0.1},positionTolerance:0.1});
