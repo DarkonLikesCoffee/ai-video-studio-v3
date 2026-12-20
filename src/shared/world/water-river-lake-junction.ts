@@ -203,6 +203,9 @@ const validateNoSurfaceOverlap=(river:readonly WaterPoint[],lake:readonly WaterP
 const validateResult=(input:CreateRiverLakeJunctionGeometryInput,result:RiverLakeJunctionGeometry):RiverLakeJunctionGeometryValidation=>{
  const errors:string[]=[],d=input.descriptor,g=input.riverGeometry,poly=input.lakeBody.boundary.points,seam=result.sharedSeam.vertices;
  if(seam.length<2)errors.push("shared seam requires at least two distinct vertices");
+ if(!finite(result.sharedSeam.length)||result.sharedSeam.length<=EPS)errors.push("shared seam length must be positive and finite");
+ if(!finite(result.sharedSeam.maxSegmentLength)||result.sharedSeam.maxSegmentLength<=0)errors.push("shared seam maximum segment length must be positive and finite");
+ if(seam.length>=2&&result.sharedSeam.length!==distance(d.riverTerminalCrossSection[0],d.riverTerminalCrossSection[1]))errors.push("shared seam length differs from its authoritative terminal cross-section");
  for(let i=0;i<seam.length;i++){
   const v=seam[i]!;
   if(![v.x,v.y,v.z,v.seamT].every(finite))errors.push("shared seam vertex "+i+" contains non-finite coordinates");
@@ -216,6 +219,7 @@ const validateResult=(input:CreateRiverLakeJunctionGeometryInput,result:RiverLak
   }
  }
  if(seam.length>=2){
+  if(seam[0]!.seamT!==0||seam[seam.length-1]!.seamT!==1)errors.push("shared seam parameter must start at 0 and end at 1");
   if(!same(seam[0]!,d.shorelineIntersections[0])||!same(seam[seam.length-1]!,d.shorelineIntersections[1]))errors.push("shared seam endpoints do not exactly match Phase 4.1 shoreline intersections");
   if(!same(seam[0]!,d.riverTerminalCrossSection[0])||!same(seam[seam.length-1]!,d.riverTerminalCrossSection[1]))errors.push("shared seam endpoints do not exactly match the Phase 1 terminal cross-section");
  }
@@ -225,7 +229,7 @@ const validateResult=(input:CreateRiverLakeJunctionGeometryInput,result:RiverLak
  if(result.lakeSide?.owner!=="lake"||result.lakeSide?.edge!=="lake-shoreline")errors.push("lake-side boundary ownership metadata is invalid");
  if(result.riverSide.interiorDirection.x!==d.riverInteriorDirection.x||result.riverSide.interiorDirection.z!==d.riverInteriorDirection.z)errors.push("river-side orientation differs from the Phase 4.1 descriptor");
  if(result.lakeSide.interiorDirection.x!==-d.riverInteriorDirection.x||result.lakeSide.interiorDirection.z!==-d.riverInteriorDirection.z)errors.push("lake-side orientation must oppose river-side orientation");
- if(result.surfacePartition.sharedEdgeOwner!=="neither"||result.surfacePartition.overlappingFacesGenerated!==false)errors.push("shared seam must not own faces or generate overlapping surfaces");
+ if(result.surfacePartition?.riverOwner!=="river"||result.surfacePartition?.lakeOwner!=="lake"||result.surfacePartition?.sharedEdgeOwner!=="neither"||result.surfacePartition?.overlappingFacesGenerated!==false)errors.push("surface partition ownership metadata is invalid");
  return{valid:errors.length===0,errors:[...new Set(errors)],vertexCount:seam.length,segmentCount:Math.max(0,seam.length-1),maxObservedSegmentLength:seam.slice(1).reduce((m,v,i)=>Math.max(m,distance(seam[i]!,v)),0)};
 };
 
@@ -303,6 +307,9 @@ export const validateRiverLakeJunctionGeometry=(input:CreateRiverLakeJunctionGeo
   const rebuilt=createRiverLakeJunctionGeometry(input);
   const errors:string[]=[];
   if(JSON.stringify(rebuilt.sharedSeam.vertices)!==JSON.stringify(result.sharedSeam.vertices))errors.push("shared seam differs from deterministic regeneration");
+  if(result.sharedSeam.length!==rebuilt.sharedSeam.length)errors.push("shared seam length differs from deterministic regeneration");
+  if(result.sharedSeam.maxSegmentLength!==rebuilt.sharedSeam.maxSegmentLength)errors.push("shared seam subdivision limit differs from the requested configuration");
+  if(result.sharedSeam.elevation!==rebuilt.sharedSeam.elevation)errors.push("shared seam elevation differs from deterministic regeneration");
   if(result.riverSide.vertices!==result.sharedSeam.vertices||result.lakeSide.vertices!==result.sharedSeam.vertices)errors.push("surface constraints do not share the result seam array");
   if(result.connectionId!==rebuilt.connectionId||result.riverId!==rebuilt.riverId||result.lakeBodyId!==rebuilt.lakeBodyId)errors.push("junction IDs do not match their source descriptor");
   const base=validateResult(input,result);
