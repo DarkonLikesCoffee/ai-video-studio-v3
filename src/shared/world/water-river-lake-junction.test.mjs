@@ -129,6 +129,9 @@ test("concave surface overlap is detected even when all vertices and vertex aver
  const concaveLake={...args.lakeBody,boundary:{kind:"polygon",points}};
  const descriptor={...args.descriptor,shorelineBoundaryEdgeIndices:[0]};
  assert.throws(()=>createRiverLakeJunctionGeometry({...args,lakeBody:concaveLake,descriptor}),/interiors overlap/);
+ const reversedLake={...args.lakeBody,boundary:{kind:"polygon",points:points.slice().reverse()}};
+ const reversedDescriptor={...args.descriptor,shorelineBoundaryEdgeIndices:[points.length-2]};
+ assert.throws(()=>createRiverLakeJunctionGeometry({...args,lakeBody:reversedLake,descriptor:reversedDescriptor}),/interiors overlap/);
 });
 
 test("result validator safely rejects missing or malformed geometry structures",()=>{
