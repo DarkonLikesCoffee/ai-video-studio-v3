@@ -148,13 +148,27 @@ test("result validator safely rejects missing or malformed geometry structures",
  }
 });
 
-test("result validator checks seam metrics, endpoint parameters and ownership metadata",()=>{
+test("result validator checks seam metrics, endpoint parameters, ownership and result metadata",()=>{
  const {args,result}=build();
  const malformed=[
   {...result,sharedSeam:{...result.sharedSeam,length:result.sharedSeam.length+1}},
   {...result,sharedSeam:{...result.sharedSeam,maxSegmentLength:Infinity}},
   {...result,sharedSeam:{...result.sharedSeam,vertices:result.sharedSeam.vertices.map((v,i)=>i===0?{...v,seamT:.01}:v)}},
-  {...result,surfacePartition:{...result.surfacePartition,riverOwner:"lake"}}
+  {...result,surfacePartition:{...result.surfacePartition,riverOwner:"lake"}},
+  {...result,riverEndpoint:"start"},
+  {...result,validation:{...result.validation,valid:false}},
+  {...result,validation:{...result.validation,segmentCount:result.validation.segmentCount+1}},
+  {...result,validation:null}
  ];
  for(const value of malformed)assert.equal(validateRiverLakeJunctionGeometry(args,value).valid,false);
 });
+
+test("malformed lake polygons with adjacent reversed edges are rejected",()=>{
+ const {args}=build();
+ const points=[
+  {x:0,z:2},{x:0,z:-2},{x:10,z:-2},{x:5,z:-2},{x:20,z:2}
+ ];
+ const lakeBody={...args.lakeBody,boundary:{kind:"polygon",points}};
+ assert.throws(()=>createRiverLakeJunctionGeometry({...args,lakeBody}),/overlapping adjacent edges/);
+});
+
