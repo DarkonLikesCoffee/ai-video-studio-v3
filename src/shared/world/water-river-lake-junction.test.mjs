@@ -147,3 +147,14 @@ test("result validator safely rejects missing or malformed geometry structures",
   assert.equal(validateRiverLakeJunctionGeometry(args,value).valid,false);
  }
 });
+
+test("result validator checks seam metrics, endpoint parameters and ownership metadata",()=>{
+ const {args,result}=build();
+ const malformed=[
+  {...result,sharedSeam:{...result.sharedSeam,length:result.sharedSeam.length+1}},
+  {...result,sharedSeam:{...result.sharedSeam,maxSegmentLength:Infinity}},
+  {...result,sharedSeam:{...result.sharedSeam,vertices:result.sharedSeam.vertices.map((v,i)=>i===0?{...v,seamT:.01}:v)}},
+  {...result,surfacePartition:{...result.surfacePartition,riverOwner:"lake"}}
+ ];
+ for(const value of malformed)assert.equal(validateRiverLakeJunctionGeometry(args,value).valid,false);
+});
