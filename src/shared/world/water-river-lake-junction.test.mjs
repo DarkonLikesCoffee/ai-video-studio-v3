@@ -119,3 +119,14 @@ test("subdivision rejects an excessive request and output validation detects sea
  const changed={...result,sharedSeam:{...result.sharedSeam,vertices:result.sharedSeam.vertices.map((v,i)=>i===2?{...v,y:4}:v)}};
  assert.equal(validateRiverLakeJunctionGeometry(args,changed).valid,false);
 });
+
+test("concave surface overlap is detected even when all vertices and vertex averages miss it",()=>{
+ const {args}=build();
+ const points=[
+  {x:0,z:2},{x:0,z:-2},{x:-1,z:-3},{x:-1,z:30},
+  {x:-.7,z:30},{x:-.7,z:3},{x:-.3,z:3},{x:-.3,z:30},{x:0,z:30}
+ ];
+ const concaveLake={...args.lakeBody,boundary:{kind:"polygon",points}};
+ const descriptor={...args.descriptor,shorelineBoundaryEdgeIndices:[0]};
+ assert.throws(()=>createRiverLakeJunctionGeometry({...args,lakeBody:concaveLake,descriptor}),/interiors overlap/);
+});
