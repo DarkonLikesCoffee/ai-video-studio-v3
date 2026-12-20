@@ -255,6 +255,10 @@ export const createRiverLakeJunctionGeometry=(input:CreateRiverLakeJunctionGeome
  for(let i=0;i<polygon.length;i++){
   const a=polygon[i]!,b=polygon[(i+1)%polygon.length]!;
   if(distance(a,b)<=EPS)throw new Error("lake boundary contains a zero-length edge");
+  const previous=polygon[(i+polygon.length-1)%polygon.length]!;
+  const incomingX=a.x-previous.x,incomingZ=a.z-previous.z,outgoingX=b.x-a.x,outgoingZ=b.z-a.z;
+  const turn=incomingX*outgoingZ-incomingZ*outgoingX,directionDot=incomingX*outgoingX+incomingZ*outgoingZ;
+  if(Math.abs(turn)<=EPS&&directionDot< -EPS)throw new Error("lake boundary contains overlapping adjacent edges at vertex "+i);
   for(let j=i+1;j<polygon.length;j++){
    if(j===i||(j+1)%polygon.length===i||(i+1)%polygon.length===j)continue;
    if(segmentsIntersect(a,b,polygon[j]!,polygon[(j+1)%polygon.length]!))throw new Error("lake boundary self-intersects");
@@ -312,8 +316,19 @@ export const validateRiverLakeJunctionGeometry=(input:CreateRiverLakeJunctionGeo
   if(result.sharedSeam.elevation!==rebuilt.sharedSeam.elevation)errors.push("shared seam elevation differs from deterministic regeneration");
   if(result.riverSide.vertices!==result.sharedSeam.vertices||result.lakeSide.vertices!==result.sharedSeam.vertices)errors.push("surface constraints do not share the result seam array");
   if(result.connectionId!==rebuilt.connectionId||result.riverId!==rebuilt.riverId||result.lakeBodyId!==rebuilt.lakeBodyId)errors.push("junction IDs do not match their source descriptor");
+  if(result.riverEndpoint!==rebuilt.riverEndpoint)errors.push("junction riverEndpoint does not match its source descriptor");
   const base=validateResult(input,result);
   errors.push(...base.errors);
+  const reported=result.validation;
+  if(!reported||typeof reported!=="object"||Array.isArray(reported)){
+   errors.push("junction validation metadata must be an object");
+  }else{
+   if(reported.valid!==true)errors.push("junction validation metadata must report valid=true");
+   if(!Array.isArray(reported.errors)||reported.errors.length!==0)errors.push("junction validation metadata must contain an empty errors array");
+   if(reported.vertexCount!==base.vertexCount)errors.push("junction validation vertexCount does not match the seam");
+   if(reported.segmentCount!==base.segmentCount)errors.push("junction validation segmentCount does not match the seam");
+   if(reported.maxObservedSegmentLength!==base.maxObservedSegmentLength)errors.push("junction validation maxObservedSegmentLength does not match the seam");
+  }
   return{...base,valid:errors.length===0,errors:[...new Set(errors)]};
  }catch(error){return{valid:false,errors:[error instanceof Error?error.message:String(error)],vertexCount:result?.sharedSeam?.vertices?.length??0,segmentCount:Math.max(0,(result?.sharedSeam?.vertices?.length??0)-1),maxObservedSegmentLength:0};}
 };
