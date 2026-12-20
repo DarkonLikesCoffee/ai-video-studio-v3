@@ -13,21 +13,83 @@ const onSegment=(p:WaterPoint,a:WaterPoint,b:WaterPoint,eps=EPS)=>{
  const projection=dot(a,p,b),lengthSquared=length*length;
  return length>EPS&&Math.abs(cross(a,b,p))<=eps*length&&projection>=-eps*length&&projection<=lengthSquared+eps*length;
 };
-const pointInPolygon=(p:WaterPoint,poly:readonly WaterPoint[])=>{
- let inside=false;
- for(let i=0,j=poly.length-1;i<poly.length;j=i++){
-  const a=poly[j]!,b=poly[i]!;
-  if(onSegment(p,a,b))return 0;
-  if((a.z>p.z)!==(b.z>p.z)&&p.x<(b.x-a.x)*(p.z-a.z)/(b.z-a.z)+a.x)inside=!inside;
- }
- return inside?1:-1;
-};
 const segmentsIntersect=(a:WaterPoint,b:WaterPoint,c:WaterPoint,d:WaterPoint)=>{
  const ab1=cross(a,b,c),ab2=cross(a,b,d),cd1=cross(c,d,a),cd2=cross(c,d,b);
  if(((ab1>EPS&&ab2< -EPS)||(ab1< -EPS&&ab2>EPS))&&((cd1>EPS&&cd2< -EPS)||(cd1< -EPS&&cd2>EPS)))return true;
  return (Math.abs(ab1)<=EPS&&onSegment(c,a,b))||(Math.abs(ab2)<=EPS&&onSegment(d,a,b))||(Math.abs(cd1)<=EPS&&onSegment(a,c,d))||(Math.abs(cd2)<=EPS&&onSegment(b,c,d));
 };
 const polygonArea=(points:readonly WaterPoint[])=>points.reduce((sum,p,i)=>{const n=points[(i+1)%points.length]!;return sum+p.x*n.z-n.x*p.z;},0)/2;
+
+/** Ear-clip a validated simple polygon into non-overlapping triangles. */
+const triangulatePolygon=(points:readonly WaterPoint[]):WaterPoint[][]=>{
+ const vertices=points.slice();
+ let changed=true;
+ while(changed&&vertices.length>3){
+  changed=false;
+  for(let i=0;i<vertices.length;i++){
+   const prev=vertices[(i+vertices.length-1)%vertices.length]!,current=vertices[i]!,next=vertices[(i+1)%vertices.length]!;
+   if(Math.abs(cross(prev,current,next))<=EPS&&onSegment(current,prev,next)){
+    vertices.splice(i,1);changed=true;break;
+   }
+  }
+ }
+ const orientation=Math.sign(polygonArea(vertices));
+ if(vertices.length<3||orientation===0)throw new Error("cannot triangulate a degenerate polygon");
+ const insideTriangle=(p:WaterPoint,a:WaterPoint,b:WaterPoint,c:WaterPoint)=>{
+  return orientation*cross(a,b,p)>=-EPS&&orientation*cross(b,c,p)>=-EPS&&orientation*cross(c,a,p)>=-EPS;
+ };
+ const indices=vertices.map((_,i)=>i),triangles:WaterPoint[][]=[];
+ let guard=indices.length*indices.length;
+ while(indices.length>3&&guard-->0){
+  let clipped=false;
+  for(let i=0;i<indices.length;i++){
+   const ia=indices[(i+indices.length-1)%indices.length]!,ib=indices[i]!,ic=indices[(i+1)%indices.length]!;
+   const a=vertices[ia]!,b=vertices[ib]!,c=vertices[ic]!;
+   if(orientation*cross(a,b,c)<=EPS)continue;
+   let containsVertex=false;
+   for(const candidate of indices){
+    if(candidate===ia||candidate===ib||candidate===ic)continue;
+    if(insideTriangle(vertices[candidate]!,a,b,c)){containsVertex=true;break;}
+   }
+   if(containsVertex)continue;
+   triangles.push([a,b,c]);indices.splice(i,1);clipped=true;break;
+  }
+  if(!clipped)throw new Error("could not triangulate a simple polygon for overlap validation");
+ }
+ if(indices.length===3)triangles.push(indices.map(i=>vertices[i]!));
+ return triangles;
+};
+const clipAgainstTriangle=(subject:WaterPoint[],triangle:WaterPoint[]):WaterPoint[]=>{
+ let output=subject;
+ const orientation=Math.sign(cross(triangle[0]!,triangle[1]!,triangle[2]!));
+ for(let edge=0;edge<3&&output.length;edge++){
+  const a=triangle[edge]!,b=triangle[(edge+1)%3]!,input=output;output=[];
+  const side=(p:WaterPoint)=>orientation*cross(a,b,p);
+  for(let i=0;i<input.length;i++){
+   const current=input[i]!,previous=input[(i+input.length-1)%input.length]!;
+   const currentSide=side(current),previousSide=side(previous);
+   const currentInside=currentSide>=-EPS,previousInside=previousSide>=-EPS;
+   if(currentInside!==previousInside){
+    const denominator=previousSide-currentSide;
+    if(Math.abs(denominator)>EPS){
+     const t=previousSide/denominator;
+     output.push({x:previous.x+(current.x-previous.x)*t,z:previous.z+(current.z-previous.z)*t});
+    }
+   }
+   if(currentInside)output.push(current);
+  }
+ }
+ return output;
+};
+const polygonIntersectionArea=(a:readonly WaterPoint[],b:readonly WaterPoint[])=>{
+ const trianglesA=triangulatePolygon(a),trianglesB=triangulatePolygon(b);
+ let area=0;
+ for(const ta of trianglesA)for(const tb of trianglesB){
+  const clipped=clipAgainstTriangle(ta,tb);
+  if(clipped.length>=3)area+=Math.abs(polygonArea(clipped));
+ }
+ return area;
+};
 const boundaryDistance=(p:WaterPoint,points:readonly WaterPoint[])=>{
  let best=Infinity;
  for(let i=0;i<points.length;i++){
@@ -130,11 +192,12 @@ const validateNoSurfaceOverlap=(river:readonly WaterPoint[],lake:readonly WaterP
    if(!sharedSeamEdge&&(!endpointTouch||proper))errors.push("river and lake boundaries intersect away from the authoritative shared seam");
   }
  }
- for(const p of river)if(pointInPolygon(p,lake)===1)errors.push("river footprint enters the lake interior; surface ownership would overlap");
- for(const p of lake)if(pointInPolygon(p,river)===1)errors.push("lake boundary enters the river footprint; surface ownership would overlap");
- const rCenter=river.reduce((s,p)=>({x:s.x+p.x/river.length,z:s.z+p.z/river.length}),{x:0,z:0});
- const lCenter=lake.reduce((s,p)=>({x:s.x+p.x/lake.length,z:s.z+p.z/lake.length}),{x:0,z:0});
- if(pointInPolygon(rCenter,lake)===1||pointInPolygon(lCenter,river)===1)errors.push("river and lake polygon interiors overlap");
+ // Vertex probes and polygon vertex averages are not reliable for concave shapes.
+ // Compare actual interiors by triangulating each polygon and summing pairwise
+ // convex-triangle intersection areas. The intended shared seam has zero area.
+ const overlapArea=polygonIntersectionArea(river,lake);
+ const areaTolerance=Math.max(1,Math.min(Math.abs(polygonArea(river)),Math.abs(polygonArea(lake))))*1e-10;
+ if(overlapArea>areaTolerance)errors.push("river and lake polygon interiors overlap (intersection area "+overlapArea+")");
  return errors;
 };
 const validateResult=(input:CreateRiverLakeJunctionGeometryInput,result:RiverLakeJunctionGeometry):RiverLakeJunctionGeometryValidation=>{
