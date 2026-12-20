@@ -253,12 +253,14 @@ export const createRiverLakeJunctionGeometry=(input:CreateRiverLakeJunctionGeome
  if(polygon.some(p=>!p||!finite(p.x)||!finite(p.z))||Math.abs(polygonArea(polygon))<=EPS)throw new Error("lake boundary contains invalid or degenerate polygon coordinates");
  if(new Set(polygon.map(p=>p.x+","+p.z)).size!==polygon.length)throw new Error("lake boundary repeats polygon vertices");
  for(let i=0;i<polygon.length;i++){
+  const previous=polygon[(i+polygon.length-1)%polygon.length]!,current=polygon[i]!,next=polygon[(i+1)%polygon.length]!;
+  const incomingX=current.x-previous.x,incomingZ=current.z-previous.z,outgoingX=next.x-current.x,outgoingZ=next.z-current.z;
+  const turn=incomingX*outgoingZ-incomingZ*outgoingX,directionDot=incomingX*outgoingX+incomingZ*outgoingZ;
+  if(Math.abs(turn)<=EPS&&directionDot<0)throw new Error("lake boundary contains overlapping adjacent edges at vertex "+i);
+ }
+ for(let i=0;i<polygon.length;i++){
   const a=polygon[i]!,b=polygon[(i+1)%polygon.length]!;
   if(distance(a,b)<=EPS)throw new Error("lake boundary contains a zero-length edge");
-  const previous=polygon[(i+polygon.length-1)%polygon.length]!;
-  const incomingX=a.x-previous.x,incomingZ=a.z-previous.z,outgoingX=b.x-a.x,outgoingZ=b.z-a.z;
-  const turn=incomingX*outgoingZ-incomingZ*outgoingX,directionDot=incomingX*outgoingX+incomingZ*outgoingZ;
-  if(Math.abs(turn)<=EPS&&directionDot< -EPS)throw new Error("lake boundary contains overlapping adjacent edges at vertex "+i);
   for(let j=i+1;j<polygon.length;j++){
    if(j===i||(j+1)%polygon.length===i||(i+1)%polygon.length===j)continue;
    if(segmentsIntersect(a,b,polygon[j]!,polygon[(j+1)%polygon.length]!))throw new Error("lake boundary self-intersects");
