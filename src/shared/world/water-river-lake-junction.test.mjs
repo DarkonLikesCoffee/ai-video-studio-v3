@@ -130,3 +130,20 @@ test("concave surface overlap is detected even when all vertices and vertex aver
  const descriptor={...args.descriptor,shorelineBoundaryEdgeIndices:[0]};
  assert.throws(()=>createRiverLakeJunctionGeometry({...args,lakeBody:concaveLake,descriptor}),/interiors overlap/);
 });
+
+test("result validator safely rejects missing or malformed geometry structures",()=>{
+ const {args,result}=build();
+ const malformed=[
+  null,
+  {},
+  {...result,sharedSeam:null},
+  {...result,riverSide:null},
+  {...result,lakeSide:null},
+  {...result,surfacePartition:null},
+  {...result,sharedSeam:{...result.sharedSeam,vertices:[{x:NaN,y:3,z:0,seamT:0}]}}
+ ];
+ for(const value of malformed){
+  assert.doesNotThrow(()=>validateRiverLakeJunctionGeometry(args,value));
+  assert.equal(validateRiverLakeJunctionGeometry(args,value).valid,false);
+ }
+});
